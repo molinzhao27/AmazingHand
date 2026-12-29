@@ -1,0 +1,788 @@
+{
+ "schema": "open-hand-photo-fit/1",
+ "hand": "right",
+ "units": "mm unless the key says deg or in",
+ "frame": "origin at wrist-crease centre; +x to pinky, +y distal through the middle MCP, +z dorsal; z = 0 is the table (volar contact) plane, not the crease height",
+ "point_meaning": "mcp/pip/dip/thumb joints are dorsal skin points over the joint, tip/web/edge points are silhouettes at about half thickness",
+ "u95": "95% half-width from Monte Carlo (focal length, ruler scale, heights, landmark reading)",
+ "position": {
+  "index": {
+   "tip": {
+    "value": [
+     -48.5,
+     186.2,
+     8.8
+    ],
+    "u95": [
+     4.8,
+     5.2,
+     3.7
+    ]
+   },
+   "dip": {
+    "value": [
+     -44.5,
+     160.5,
+     18.8
+    ],
+    "u95": [
+     4.1,
+     4.6,
+     5.8
+    ]
+   },
+   "pip": {
+    "value": [
+     -36.9,
+     134.4,
+     24.8
+    ],
+    "u95": [
+     3.4,
+     4.0,
+     6.2
+    ]
+   },
+   "mcp": {
+    "value": [
+     -23.2,
+     91.1,
+     30.9
+    ],
+    "u95": [
+     2.9,
+     3.8,
+     6.8
+    ]
+   }
+  },
+  "middle": {
+   "tip": {
+    "value": [
+     -7.0,
+     200.6,
+     7.2
+    ],
+    "u95": [
+     5.2,
+     5.2,
+     3.7
+    ]
+   },
+   "dip": {
+    "value": [
+     -6.6,
+     170.6,
+     18.1
+    ],
+    "u95": [
+     4.3,
+     4.5,
+     4.3
+    ]
+   },
+   "pip": {
+    "value": [
+     -3.9,
+     140.5,
+     19.7
+    ],
+    "u95": [
+     3.5,
+     3.9,
+     3.8
+    ]
+   },
+   "mcp": {
+    "value": [
+     0.0,
+     91.2,
+     28.2
+    ],
+    "u95": [
+     0.0,
+     3.7,
+     4.7
+    ]
+   }
+  },
+  "ring": {
+   "tip": {
+    "value": [
+     31.1,
+     188.8,
+     7.1
+    ],
+    "u95": [
+     4.8,
+     4.8,
+     2.8
+    ]
+   },
+   "dip": {
+    "value": [
+     28.6,
+     159.4,
+     14.3
+    ],
+    "u95": [
+     4.2,
+     4.2,
+     3.0
+    ]
+   },
+   "pip": {
+    "value": [
+     24.6,
+     128.2,
+     15.2
+    ],
+    "u95": [
+     3.3,
+     3.4,
+     3.0
+    ]
+   },
+   "mcp": {
+    "value": [
+     24.0,
+     85.6,
+     24.6
+    ],
+    "u95": [
+     3.3,
+     3.6,
+     4.1
+    ]
+   }
+  },
+  "pinky": {
+   "tip": {
+    "value": [
+     68.1,
+     150.2,
+     5.0
+    ],
+    "u95": [
+     4.3,
+     4.2,
+     2.2
+    ]
+   },
+   "dip": {
+    "value": [
+     59.6,
+     124.0,
+     12.7
+    ],
+    "u95": [
+     3.5,
+     3.6,
+     2.2
+    ]
+   },
+   "pip": {
+    "value": [
+     51.0,
+     102.7,
+     15.4
+    ],
+    "u95": [
+     3.1,
+     3.1,
+     2.7
+    ]
+   },
+   "mcp": {
+    "value": [
+     41.9,
+     76.3,
+     22.9
+    ],
+    "u95": [
+     3.5,
+     3.3,
+     3.4
+    ]
+   }
+  },
+  "thumb": {
+   "ip": {
+    "value": [
+     -73.4,
+     84.7,
+     33.9
+    ],
+    "u95": [
+     2.9,
+     4.2,
+     11.0
+    ]
+   },
+   "mcp": {
+    "value": [
+     -60.6,
+     55.2,
+     37.8
+    ],
+    "u95": [
+     3.1,
+     4.5,
+     10.9
+    ]
+   },
+   "tip": {
+    "value": [
+     -89.9,
+     110.8,
+     14.3
+    ],
+    "u95": [
+     3.6,
+     4.6,
+     4.0
+    ]
+   }
+  },
+  "web": {
+   "index_middle": {
+    "value": [
+     -14.9,
+     108.0,
+     13.3
+    ],
+    "u95": [
+     2.7,
+     3.4,
+     3.0
+    ]
+   },
+   "middle_ring": {
+    "value": [
+     11.3,
+     104.0,
+     12.1
+    ],
+    "u95": [
+     2.6,
+     3.1,
+     2.5
+    ]
+   },
+   "ring_pinky": {
+    "value": [
+     34.2,
+     92.8,
+     11.2
+    ],
+    "u95": [
+     2.6,
+     2.8,
+     1.9
+    ]
+   },
+   "thumb_index": {
+    "value": [
+     -49.4,
+     68.7,
+     21.5
+    ],
+    "u95": [
+     2.0,
+     3.4,
+     6.1
+    ]
+   }
+  },
+  "wrist": {
+   "radial": {
+    "value": [
+     -38.0,
+     1.5,
+     20.1
+    ],
+    "u95": [
+     1.4,
+     2.6,
+     7.4
+    ]
+   },
+   "ulnar": {
+    "value": [
+     38.0,
+     -1.5,
+     14.7
+    ],
+    "u95": [
+     1.4,
+     2.6,
+     8.3
+    ]
+   }
+  },
+  "palm_edge": {
+   "mcp_radial": {
+    "value": [
+     -39.7,
+     89.5,
+     16.9
+    ],
+    "u95": [
+     2.4,
+     3.4,
+     6.6
+    ]
+   },
+   "mcp_ulnar": {
+    "value": [
+     54.8,
+     75.5,
+     9.7
+    ],
+    "u95": [
+     2.6,
+     2.7,
+     3.2
+    ]
+   },
+   "mid_ulnar": {
+    "value": [
+     52.1,
+     54.4,
+     11.5
+    ],
+    "u95": [
+     2.3,
+     2.5,
+     4.0
+    ]
+   }
+  }
+ },
+ "length": {
+  "index": {
+   "proximal": {
+    "value": 45.8,
+    "u95": 2.5
+   },
+   "middle": {
+    "value": 27.9,
+    "u95": 1.5
+   },
+   "distal": {
+    "value": 26.0,
+    "u95": 1.2
+   },
+   "mcp_to_tip": {
+    "value": 99.7,
+    "u95": 3.5
+   }
+  },
+  "middle": {
+   "proximal": {
+    "value": 50.2,
+    "u95": 2.7
+   },
+   "middle": {
+    "value": 30.2,
+    "u95": 1.3
+   },
+   "distal": {
+    "value": 30.0,
+    "u95": 1.6
+   },
+   "mcp_to_tip": {
+    "value": 110.5,
+    "u95": 3.8
+   }
+  },
+  "ring": {
+   "proximal": {
+    "value": 43.7,
+    "u95": 2.7
+   },
+   "middle": {
+    "value": 31.5,
+    "u95": 1.4
+   },
+   "distal": {
+    "value": 29.6,
+    "u95": 1.4
+   },
+   "mcp_to_tip": {
+    "value": 104.7,
+    "u95": 3.5
+   }
+  },
+  "pinky": {
+   "proximal": {
+    "value": 28.9,
+    "u95": 2.7
+   },
+   "middle": {
+    "value": 23.2,
+    "u95": 1.3
+   },
+   "distal": {
+    "value": 27.6,
+    "u95": 1.4
+   },
+   "mcp_to_tip": {
+    "value": 79.6,
+    "u95": 3.3
+   }
+  }
+ },
+ "angle": {
+  "index": {
+   "splay_deg": {
+    "value": -17.5,
+    "u95": 3.4
+   }
+  },
+  "middle": {
+   "splay_deg": {
+    "value": -4.5,
+    "u95": 4.1
+   }
+  },
+  "ring": {
+   "splay_deg": {
+    "value": 0.8,
+    "u95": 3.9
+   }
+  },
+  "pinky": {
+   "splay_deg": {
+    "value": 19.0,
+    "u95": 5.9
+   }
+  }
+ },
+ "width": {
+  "index": {
+   "pad": {
+    "value": 18.6,
+    "u95": 0.8
+   },
+   "dip": {
+    "value": 20.2,
+    "u95": 0.9
+   },
+   "pip": {
+    "value": 22.8,
+    "u95": 0.9
+   },
+   "proximal": {
+    "value": 23.9,
+    "u95": 0.9
+   }
+  },
+  "middle": {
+   "pad": {
+    "value": 19.5,
+    "u95": 0.8
+   },
+   "dip": {
+    "value": 19.2,
+    "u95": 0.9
+   },
+   "pip": {
+    "value": 22.7,
+    "u95": 0.9
+   },
+   "proximal": {
+    "value": 21.8,
+    "u95": 0.8
+   }
+  },
+  "ring": {
+   "pad": {
+    "value": 19.4,
+    "u95": 0.8
+   },
+   "dip": {
+    "value": 19.6,
+    "u95": 0.9
+   },
+   "pip": {
+    "value": 22.0,
+    "u95": 0.8
+   },
+   "proximal": {
+    "value": 20.6,
+    "u95": 0.9
+   }
+  },
+  "pinky": {
+   "pad": {
+    "value": 17.4,
+    "u95": 0.8
+   },
+   "dip": {
+    "value": 17.4,
+    "u95": 0.8
+   },
+   "pip": {
+    "value": 19.5,
+    "u95": 0.9
+   },
+   "proximal": {
+    "value": 21.5,
+    "u95": 0.9
+   }
+  }
+ },
+ "palm": {
+  "breadth_mcp_with_soft_tissue": {
+   "value": 95.8,
+   "u95": 2.8
+  },
+  "wrist_breadth_dorsal_view": {
+   "value": 76.2,
+   "u95": 3.2
+  },
+  "mcp_center_span_index_pinky": {
+   "value": 67.3,
+   "u95": 4.0
+  },
+  "mcp_pitch_index_middle": {
+   "value": 23.4,
+   "u95": 3.0
+  },
+  "mcp_pitch_middle_ring": {
+   "value": 25.0,
+   "u95": 3.4
+  },
+  "mcp_pitch_ring_pinky": {
+   "value": 20.2,
+   "u95": 3.7
+  },
+  "wrist_to_middle_mcp": {
+   "value": 91.2,
+   "u95": 3.7
+  },
+  "wrist_to_middle_tip": {
+   "value": 200.6,
+   "u95": 5.2
+  }
+ },
+ "palm_view": {
+  "index": {
+   "distal": {
+    "value": 27.6,
+    "u95": 2.9
+   },
+   "middle": {
+    "value": 21.9,
+    "u95": 2.5
+   },
+   "pip_to_base_crease": {
+    "value": 28.8,
+    "u95": 2.2
+   },
+   "width_dip": {
+    "value": 20.1,
+    "u95": 0.5
+   },
+   "width_pip": {
+    "value": 23.2,
+    "u95": 0.6
+   },
+   "width_proximal": {
+    "value": 24.5,
+    "u95": 0.7
+   },
+   "width_pad": {
+    "value": 18.5,
+    "u95": 0.5
+   }
+  },
+  "middle": {
+   "distal": {
+    "value": 27.8,
+    "u95": 3.2
+   },
+   "middle": {
+    "value": 25.4,
+    "u95": 2.7
+   },
+   "pip_to_base_crease": {
+    "value": 32.7,
+    "u95": 2.5
+   },
+   "width_dip": {
+    "value": 19.2,
+    "u95": 0.5
+   },
+   "width_pip": {
+    "value": 22.8,
+    "u95": 0.6
+   },
+   "width_proximal": {
+    "value": 22.5,
+    "u95": 0.6
+   },
+   "width_pad": {
+    "value": 19.4,
+    "u95": 0.5
+   }
+  },
+  "ring": {
+   "distal": {
+    "value": 29.7,
+    "u95": 2.9
+   },
+   "middle": {
+    "value": 24.2,
+    "u95": 2.3
+   },
+   "pip_to_base_crease": {
+    "value": 27.3,
+    "u95": 2.1
+   },
+   "width_dip": {
+    "value": 19.1,
+    "u95": 0.5
+   },
+   "width_pip": {
+    "value": 21.8,
+    "u95": 0.6
+   },
+   "width_proximal": {
+    "value": 20.9,
+    "u95": 0.6
+   },
+   "width_pad": {
+    "value": 18.7,
+    "u95": 0.5
+   }
+  },
+  "pinky": {
+   "distal": {
+    "value": 26.6,
+    "u95": 2.5
+   },
+   "middle": {
+    "value": 16.2,
+    "u95": 2.3
+   },
+   "pip_to_base_crease": {
+    "value": 18.0,
+    "u95": 2.0
+   },
+   "width_dip": {
+    "value": 17.2,
+    "u95": 0.5
+   },
+   "width_pip": {
+    "value": 18.3,
+    "u95": 0.5
+   },
+   "width_proximal": {
+    "value": 18.9,
+    "u95": 0.5
+   },
+   "width_pad": {
+    "value": 16.8,
+    "u95": 0.5
+   }
+  },
+  "thumb": {
+   "distal": {
+    "value": 27.0,
+    "u95": 5.1
+   }
+  },
+  "wrist_crease_breadth": {
+   "value": 67.2,
+   "u95": 4.8
+  },
+  "wrist_crease_to_middle_tip": {
+   "value": 199.2,
+   "u95": 8.0
+  },
+  "breadth_mcp": {
+   "value": 93.7,
+   "u95": 3.0
+  }
+ },
+ "side_view": {
+  "thumb": {
+   "distal": {
+    "value": 36.6,
+    "u95": 3.1
+   },
+   "proximal": {
+    "value": 38.9,
+    "u95": 3.4
+   },
+   "width_ip": {
+    "value": 30.2,
+    "u95": 2.7
+   }
+  },
+  "index": {
+   "depth_pip": {
+    "value": 20.0,
+    "u95": 2.4
+   }
+  },
+  "hand_depth_mcp_oblique_upper_bound": {
+   "value": 40.0,
+   "u95": 3.8
+  }
+ },
+ "bias": {
+  "uncorrected_wrist_to_middle_tip": {
+   "value": 207.6,
+   "u95": 5.1
+  },
+  "uncorrected_wrist_breadth": {
+   "value": 79.0,
+   "u95": 1.9
+  },
+  "uncorrected_palm_breadth": {
+   "value": 97.4,
+   "u95": 2.4
+  }
+ },
+ "ruler": {
+  "long_in": {
+   "value": 7.602,
+   "u95": 0.185
+  },
+  "short_in": {
+   "value": 7.335,
+   "u95": 0.184
+  },
+  "tick_length_in": {
+   "value": 7.618,
+   "u95": 0.009
+  },
+  "scale_mm_per_solver_unit": {
+   "value": 1.022,
+   "u95": 0.026
+  }
+ },
+ "dorsal_view_to_view_rms_mm": {
+  "index.tip": 0.2,
+  "index.dip": 0.3,
+  "index.pip": 0.5,
+  "index.mcp": 0.7,
+  "middle.tip": 0.4,
+  "middle.dip": 0.4,
+  "middle.pip": 0.2,
+  "middle.mcp": 1.2,
+  "ring.tip": 0.5,
+  "ring.dip": 0.3,
+  "ring.pip": 0.4,
+  "ring.mcp": 2.0,
+  "pinky.tip": 1.0,
+  "pinky.dip": 0.2,
+  "pinky.pip": 0.6,
+  "pinky.mcp": 2.2,
+  "thumb.ip": 0.7,
+  "thumb.mcp": 0.3
+ }
+}
