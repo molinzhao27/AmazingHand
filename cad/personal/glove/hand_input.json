@@ -1,0 +1,63 @@
+{
+  "_status": "PROVISIONAL placeholder dimensions. Replace with caliper / string measurements of the finished hand. Lengths in mm, angles in degrees.",
+
+  "hand": {
+    "hand_length": 186,
+    "palm_width_mcp": 87,
+    "palm_depth_mcp": 30,
+    "wrist_width": 63,
+    "wrist_depth": 34,
+    "cuff_end_width": 63,
+    "cuff_end_depth": 34
+  },
+
+  "fingers": {
+    "index":  {"exposed_length": 71, "diameter": 19, "root_y": 104, "pip_from_web": 25, "dip_from_web": 48},
+    "middle": {"exposed_length": 78, "diameter": 20, "root_y": 108, "pip_from_web": 28, "dip_from_web": 54},
+    "ring":   {"exposed_length": 72, "diameter": 19, "root_y": 104, "pip_from_web": 26, "dip_from_web": 49},
+    "little": {"exposed_length": 56, "diameter": 16, "root_y": 92,  "pip_from_web": 19, "dip_from_web": 37},
+    "tip_diameter_ratio": 0.88,
+    "dorsal_web_drop": 5
+  },
+
+  "thumb": {
+    "exposed_length": 57,
+    "diameter": 21,
+    "tip_diameter_ratio": 0.88,
+    "thenar_base_diameter": 26,
+    "base_center_y": 44,
+    "base_center_from_radial_edge": 25,
+    "splay_deg": 35,
+    "lift_deg": 35
+  },
+
+  "rest_pose": {"pip_deg": 25, "dip_deg": 15, "pattern_curl_share": 0.7},
+  "max_flex":  {"mcp_deg": 85, "pip_deg": 80, "dip_deg": 55},
+
+  "fit": {
+    "girth_scale": 0.95,
+    "test_finger": "middle",
+    "test_girth_scales": [1.0, 0.95, 0.90]
+  },
+
+  "fabric": {
+    "name": "not chosen yet",
+    "thickness_mm": 0.5,
+    "greatest_stretch": "length",
+    "measured_stretch_length_pct": null,
+    "measured_stretch_width_pct": null,
+    "measured_recovery_pct": null
+  },
+
+  "sewing": {"seam_allowance": 4, "hem_allowance": 10},
+
+  "cuff": {
+    "length_past_wrist": 40,
+    "opening_top_y": 60,
+    "underlap": 15,
+    "palm_turn_under": 8,
+    "radial_dart_share": 0.4
+  },
+
+  "page": {"width": 215.9, "height": 279.4, "margin_x": 12, "margin_top": 15, "margin_bottom": 14, "overlap": 12}
+}
