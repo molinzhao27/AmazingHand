@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><title>Talon × AmazingHand</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+#desk{transition:none}#views{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#252832ee;padding:5px;border-radius:30px}
+#views button{font:500 14px system-ui;color:white;border:0;background:transparent;padding:9px 16px;border-radius:25px;cursor:pointer}
+#views button:hover,#views button.active{color:#171a20;background:white}
+#wait{position:fixed;top:50%;width:100%;text-align:center}
+#roll{position:fixed;top:18px;right:20px;display:flex;align-items:center;gap:9px;background:#252832e8;color:white;border-radius:25px;padding:10px 16px;font-size:13px}
+input{accent-color:#edeff2;width:105px}output{width:35px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<canvas id="desk"></canvas><label id="roll" hidden>Wrist<input type="range" min="-84" max="84" value="0"><output>0°</output></label><div id="wait">Loading AmazingHand…</div>
+<div id="views" hidden><button>Arm</button><button>Palm</button><button>Back</button><button>Desk</button></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+// DESKWORLD_STAGE
+const orbit=new OrbitControls(camera,canvas)
+const views=[
+ [[.219,-.055,.18],[-.10,-1,.32],1.03],
+ [[.405,-.10,.17],[-.16,-1,.13],.64],
+ [[.405,-.10,.17],[.27,1,.42],.64],
+ [[.31,0,.13],[.66,-.95,.69],1.44]
+]
+let current=0
+function draw(){renderer.render(stage,camera)}
+function view(i){
+ current=i
+ for(const part of order)if(part.kind==='mac'&&part.root)part.root.visible=i!==2
+ if(mac)mac.caps.visible=i!==2
+ if(contact)contact.update(renderer,stage)
+ renderer.shadowMap.needsUpdate=true
+ const [target,dir,r]=views[i]
+ orbit.target.fromArray(target)
+ camera.position.fromArray(dir).setLength(r*Math.max(1,1.3/camera.aspect)).add(orbit.target)
+ orbit.update()
+ document.querySelectorAll('#views button').forEach((b,j)=>b.classList.toggle('active',i===j))
+ draw()
+}
+function resize(){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+ renderer.setSize(innerWidth,innerHeight,false)
+ camera.aspect=innerWidth/innerHeight
+ camera.updateProjectionMatrix()
+ view(current)
+}
+async function show(){
+ const hand=new THREE.Group()
+ stage.add(hand)
+ const pivot=new Vector3(...PIVOT),axis=new Vector3(...AXIS)
+ function roll(deg){
+   hand.quaternion.setFromAxisAngle(axis,deg*Math.PI/180)
+   hand.position.copy(pivot).sub(pivot.clone().applyQuaternion(hand.quaternion))
+   document.querySelector('output').textContent=deg+'°'
+   contact.update(renderer,stage)
+   renderer.shadowMap.needsUpdate=true
+   draw()
+ }
+ const buf=await (await fetch('amazing.bin',{cache:'no-store'})).arrayBuffer()
+ for(let at=0;at<buf.byteLength;){
+  const [n,count,color,isHand]=new Uint32Array(buf,at,4);at+=16
+  const geo=crease(new Float32Array(buf,at,3*n),new Uint32Array(buf,at+12*n,count))
+  at+=12*n+4*count
+  const obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.46,metalness:[0x777e85,0x535860,0xa5aab0].includes(color)?.68:0}))
+  obj.castShadow=obj.receiveShadow=true
+  obj.layers.enable(1)
+  if(isHand)hand.add(obj);else stage.add(obj)
+ }
+ light(night.matches)
+ const ws=new WebSocket(new URL('ws',location.href.replace(/^http/,'ws')))
+ ws.onmessage=({data})=>{
+  const msg=JSON.parse(data)
+  if(msg.t==='scene')scene=msg
+  if(msg.t!=='state'||!scene||scene.v!==msg.v)return
+  ws.onmessage=null;ws.close()
+  for(const b of scene.bodies)if(b.kind==='arm')b.geoms=[]
+  build(scene,msg.p)
+  settle(performance.now())
+  contact.update(renderer,stage)
+  renderer.shadowMap.needsUpdate=true
+  resize()
+  orbit.addEventListener('change',draw)
+  addEventListener('resize',resize)
+  root.classList.add('ready')
+  $('wait').remove()
+  $('views').hidden=location.search.includes('clean')
+  document.querySelectorAll('#views button').forEach((b,i)=>b.onclick=()=>view(i))
+  $('roll').hidden=$('views').hidden
+  const slider=document.querySelector('input')
+  slider.oninput=()=>roll(+slider.value)
+  slider.value=new URLSearchParams(location.search).get('roll')||'0'
+  roll(+slider.value)
+  view(Math.max(0,['arm','palm','back','desk'].indexOf(location.hash.slice(1))))
+ }
+}
+show().catch(e=>{$('wait').textContent=e.message;console.error(e)})
+</script>
