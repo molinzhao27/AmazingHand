@@ -1,0 +1,88 @@
+{
+ "note": "Hand-picked landmarks in the 921 x 2000 px photos (x right, y down; right hand). sigma in px. 'axis' items constrain only the distance from the bone's projected centre line. Joint centres in the side views are midpoints between the palmar crease and the dorsal contour.",
+ "ruler_open_dorsal": {
+  "note": "Measure-app ruler on the table in the open_dorsal photo: tick rows and their reading in inches (ticks under the label skipped)",
+  "row_px": [1427, 1381, 1336, 1290.5, 1245, 1198.5, 1153, 1016, 970, 923.5, 878, 831, 784.5],
+  "inch": [0, 0.5, 1, 1.5, 2, 2.5, 3, 4.5, 5, 5.5, 6, 6.5, 7],
+  "end_px": [[193, 1427], [163, 728]]
+ },
+ "overlay_L_px": {
+  "open_palm": [[785, 715], [184, 699], [192, 1341]],
+  "relaxed": [[759, 808], [173, 795], [177, 1431]],
+  "less_curled": [[746, 784], [158, 787], [178, 1414]],
+  "open_dorsal_c": [[695, 731], [79, 712], [90, 1366]]
+ },
+ "skin_mark_px": {"relaxed": [505, 1455], "less_curled": [402, 1454]},
+ "open": {
+  "open_dorsal": {
+   "wrist": [488, 1462],
+   "index": {"MCP": [405, 1135], "PIP": [362, 960], "DIP": [344, 862], "TIP": [315, 779]},
+   "middle": {"MCP": [505, 1135], "PIP": [479, 942], "DIP": [470, 826], "TIP": [464, 731]},
+   "ring": {"MCP": [580, 1155], "PIP": [586, 985], "DIP": [599, 873], "TIP": [604, 776]},
+   "little": {"MCP": [650, 1185], "PIP": [687, 1080], "DIP": [714, 1005], "TIP": [733, 917]}
+  },
+  "open_dorsal_b": {
+   "wrist": [450, 1455],
+   "index": {"MCP": [325, 1035], "PIP": [252, 812], "DIP": [212, 690], "TIP": [188, 578]},
+   "middle": {"MCP": [445, 1035], "PIP": [413, 780], "DIP": [395, 635], "TIP": [382, 508]},
+   "ring": {"MCP": [540, 1060], "PIP": [548, 845], "DIP": [560, 693], "TIP": [566, 565]},
+   "little": {"MCP": [635, 1100], "PIP": [685, 950], "DIP": [713, 860], "TIP": [742, 746]}
+  },
+  "open_dorsal_c": {
+   "wrist": [365, 1400],
+   "index": {"MCP": [300, 1100], "PIP": [253, 930], "DIP": [235, 838], "TIP": [221, 763]},
+   "middle": {"MCP": [382, 1100], "PIP": [372, 915], "DIP": [365, 805]},
+   "ring": {"MCP": [458, 1118], "PIP": [470, 965], "DIP": [484, 862], "TIP": [490, 771]},
+   "little": {"MCP": [528, 1150], "PIP": [563, 1055], "DIP": [588, 985], "TIP": [609, 906]}
+  },
+  "open_palm": {
+   "wrist": [531, 1424],
+   "index": {"PIP": [590, 920], "DIP": [600, 852], "TIP": [602, 764]},
+   "middle": {"PIP": [480, 908], "DIP": [478, 826], "TIP": [477, 735]},
+   "ring": {"PIP": [393, 960], "DIP": [376, 877], "TIP": [368, 780]},
+   "little": {"PIP": [320, 1053], "DIP": [292, 1003], "TIP": [273, 914]}
+  }
+ },
+ "rest": {
+  "relaxed": {
+   "photo": "IMG_6881",
+   "points": {
+    "wrist": [617, 1565, 12],
+    "index.TIP": [371, 881, 4], "index.DIP": [455, 924, 6], "index.PIP": [527, 982, 6], "index.MCP": [603, 1185, 10],
+    "middle.TIP": [370, 907, 8],
+    "ring.TIP": [394, 963, 5],
+    "little.TIP": [453, 1064, 5],
+    "thumb.TIP": [352, 1062, 5], "thumb.IP": [398, 1165, 8], "thumb.MCP": [462, 1325, 14], "thumb.CMC": [520, 1500, 22]
+   },
+   "axis": {
+    "middle.distal": [406, 925, 8],
+    "ring.distal": [439, 979, 7], "ring.middle": [507, 1023, 10],
+    "little.distal": [500, 1086, 7]
+   },
+   "dorsal_edge_x": {"index": [652, 1175, 6], "middle": [672, 1195, 6]},
+   "metacarpal_dorsal_line": [[673, 1205], [676, 1370]],
+   "forearm_centreline": [[619, 1650], [684, 1900]],
+   "thumb_nail_offset": [0.0, 0.2],
+   "hidden": {"middle": ["DIP", "PIP"], "ring": ["PIP"], "little": ["DIP", "PIP"]}
+  },
+  "less_curled": {
+   "photo": "IMG_6879",
+   "points": {
+    "wrist": [493, 1548, 12],
+    "index.TIP": [374, 820, 4], "index.DIP": [423, 905, 6], "index.PIP": [474, 988, 6], "index.MCP": [530, 1195, 10],
+    "ring.TIP": [374, 903, 8],
+    "little.TIP": [420, 1003, 7],
+    "thumb.TIP": [333, 1033, 5], "thumb.IP": [362, 1178, 8], "thumb.MCP": [390, 1335, 14], "thumb.CMC": [425, 1510, 22]
+   },
+   "axis": {
+    "ring.distal": [408, 922, 9], "ring.middle": [442, 964, 9],
+    "little.distal": [452, 1035, 9]
+   },
+   "dorsal_edge_x": {"index": [574, 1180, 6], "middle": [594, 1195, 6]},
+   "metacarpal_dorsal_line": [[592, 1200], [570, 1400]],
+   "forearm_centreline": [[508, 1650], [608.5, 1900]],
+   "thumb_nail_offset": [0.1, 0.2],
+   "hidden": {"middle": ["TIP", "DIP", "PIP"], "ring": ["PIP"], "little": ["DIP", "PIP"]}
+  }
+ }
+}
