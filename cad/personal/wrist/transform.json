@@ -1,0 +1,150 @@
+{
+  "units": "mm",
+  "convention": "p_talon = T_talon_hand_from_personal_hand @ [x, y, z, 1] (column vectors, row-major lists)",
+  "frames": {
+    "talon_hand": "Talon 'hand' body at roll 0. Origin on J4 pitch axis, +X distal, +Y left, +Z up. J5 axis is parallel to X through (y=11.781, z=0).",
+    "personal_hand": "Right hand. Origin at wrist crease on the palm mounting face, +x pinky, +y distal, +z dorsal."
+  },
+  "T_talon_hand_from_personal_hand": [
+    [
+      0.0,
+      1.0,
+      0.0,
+      103.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      11.781
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_personal_hand_from_talon_hand": [
+    [
+      -0.0,
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      -103.0
+    ],
+    [
+      -0.0,
+      -1.0,
+      -0.0,
+      11.781
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "crease_from_J4_mm": 103.0,
+  "talon_mating_face_x_mm": 82.5,
+  "remove_talon_parts": [
+    "36_cradle",
+    "37_hook",
+    "38_round_tip_TPU",
+    "J6_HX-35H"
+  ],
+  "palm_interface": {
+    "face": "y = 0",
+    "outline_mm": {
+      "x": 60.0,
+      "z": 31.0,
+      "corner_radius": 7.0
+    },
+    "M3_centres_xz_mm": [
+      [
+        -18.0,
+        -8.0
+      ],
+      [
+        -18.0,
+        8.0
+      ],
+      [
+        18.0,
+        -8.0
+      ],
+      [
+        18.0,
+        8.0
+      ]
+    ],
+    "M3_screw": "M3x10 button head from the arm side",
+    "M3_reach_into_palm_mm": 7.2,
+    "clear_centre_xz_mm": [
+      16.0,
+      12.0
+    ],
+    "tendon_centres_xz_mm": [
+      [
+        -24.0,
+        -7.2
+      ],
+      [
+        -24.0,
+        -3.6
+      ],
+      [
+        -24.0,
+        0.0
+      ],
+      [
+        -24.0,
+        3.6
+      ],
+      [
+        -24.0,
+        7.2
+      ],
+      [
+        24.0,
+        -7.2
+      ],
+      [
+        24.0,
+        -3.6
+      ],
+      [
+        24.0,
+        0.0
+      ],
+      [
+        24.0,
+        3.6
+      ],
+      [
+        24.0,
+        7.2
+      ]
+    ],
+    "tendon_exit_slot_mm": 1.2,
+    "sheath_od_mm": 2.0
+  },
+  "files": {
+    "A_talon_base": "step/A_talon_base.step (Talon hand frame)",
+    "B_palm_plate": "step/B_palm_plate.step (Talon hand frame)",
+    "assembly": "step/wrist_adapter_hand_frame.step (personal hand frame)",
+    "stl": "stl/*.stl (print orientation, not assembly pose)"
+  }
+}

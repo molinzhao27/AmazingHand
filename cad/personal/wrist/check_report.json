@@ -1,0 +1,131 @@
+{
+  "datums_match_source": {
+    "pass": true,
+    "ecc": 11.781,
+    "band_distal_x": 82.5,
+    "band_half_y": 25.3,
+    "band_half_z": 20.5
+  },
+  "transform_right_handed": {
+    "pass": true,
+    "det": 1.0
+  },
+  "crease_within_110": {
+    "pass": true,
+    "crease_from_J4": 103.0
+  },
+  "base_seats_on_band": {
+    "pass": true,
+    "contact_mm2": 378.0
+  },
+  "no_static_interference": {
+    "pass": true,
+    "overlaps_mm3": {}
+  },
+  "original_tie_screws_fit": {
+    "pass": true,
+    "overlap_mm3": 0,
+    "thread_in_cup_mm": [
+      7.0,
+      7.0,
+      7.0,
+      7.0
+    ],
+    "open_pilot_depth_mm": [
+      8.5,
+      8.5,
+      8.5,
+      8.5
+    ]
+  },
+  "tie_driver_access_with_B_off": {
+    "pass": true
+  },
+  "palm_screws_and_driver": {
+    "pass": true,
+    "reach_into_palm_mm": 7.2
+  },
+  "side_screws_nuts_and_driver": {
+    "pass": true,
+    "overlap_mm3": 0,
+    "engagement_past_nut_seat_mm": 5.0,
+    "gap_between_screw_tips_mm": 7.4
+  },
+  "removal_path_and_key": {
+    "pass": true,
+    "slide_mm3": 0.0,
+    "reversed_mm3": 33.0
+  },
+  "bus_plug_passes_core": {
+    "pass": true
+  },
+  "tendon_lanes_clear": {
+    "pass": true,
+    "sheath_mm3": 0.0,
+    "tendon_mm3": 0.0
+  },
+  "roll_sweep_vs_wrist": {
+    "pass": true,
+    "min_gap_mm": 48.5,
+    "poses": 25
+  },
+  "roll_sweep_sheath_beside_cup": {
+    "pass": true,
+    "min_gap_mm": 3.0,
+    "sheath_from_x": 32
+  },
+  "pitch_roll_sweep_vs_forearm": {
+    "pass": true,
+    "min_gap_mm": 58.47,
+    "poses": 180
+  },
+  "stl_A_talon_base": {
+    "pass": true,
+    "size_mm": [
+      54.0,
+      50.6,
+      15.5
+    ],
+    "volume_cm3": 12.45
+  },
+  "stl_B_palm_plate": {
+    "pass": true,
+    "size_mm": [
+      60.0,
+      31.0,
+      15.0
+    ],
+    "volume_cm3": 10.77
+  },
+  "stl_palm_stub": {
+    "pass": true,
+    "size_mm": [
+      60.0,
+      31.0,
+      10.0
+    ],
+    "volume_cm3": 15.89
+  },
+  "assembly_step_in_hand_frame": {
+    "pass": true,
+    "y": [
+      -20.5,
+      0.0
+    ],
+    "x": [
+      -30.0,
+      30.0
+    ],
+    "z": [
+      -15.5,
+      37.08
+    ]
+  },
+  "mass_estimate_g": {
+    "claw_and_J6_removed": 104,
+    "adapter_solid_petg_plus_screws": 41,
+    "hand_budget_for_same_shoulder_moment": 77,
+    "assumes": "arm horizontal, hand centre of mass 75 mm past crease, claw compared with a 20 g cube"
+  },
+  "sheath_roll_chord_mm": 33.5
+}
