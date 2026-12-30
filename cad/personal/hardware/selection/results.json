@@ -1,0 +1,457 @@
+{
+ "nominal": {
+  "mu": 0.12,
+  "bend": 180.0,
+  "spring": 1.5,
+  "tip": 1.0,
+  "radius": 6.0,
+  "length": 1250.0,
+  "ea": 8000.0
+ },
+ "range": {
+  "mu": [
+   0.04,
+   0.21
+  ],
+  "bend": [
+   90,
+   360
+  ],
+  "spring": [
+   1.0,
+   3.0
+  ],
+  "tip": [
+   0.0,
+   2.0
+  ],
+  "radius": [
+   5.0,
+   8.0
+  ],
+  "length": [
+   1000,
+   1500
+  ],
+  "ea": [
+   3000,
+   15000
+  ]
+ },
+ "friction_factor": 1.458,
+ "flexors": {
+  "index": {
+   "travel_mm": 21.04,
+   "line_mm": 23.215,
+   "turn_deg": 221.687,
+   "close_n": 5.007,
+   "grip_n": 14.569,
+   "close_kgcm": 0.306,
+   "grip_kgcm": 0.891,
+   "grip_empty_n": 3.222
+  },
+  "middle": {
+   "travel_mm": 24.3,
+   "line_mm": 26.454,
+   "turn_deg": 252.615,
+   "close_n": 4.871,
+   "grip_n": 12.867,
+   "close_kgcm": 0.298,
+   "grip_kgcm": 0.787,
+   "grip_empty_n": 3.338
+  },
+  "ring": {
+   "travel_mm": 22.21,
+   "line_mm": 24.376,
+   "turn_deg": 232.778,
+   "close_n": 4.952,
+   "grip_n": 12.753,
+   "close_kgcm": 0.303,
+   "grip_kgcm": 0.78,
+   "grip_empty_n": 3.397
+  },
+  "little": {
+   "travel_mm": 18.81,
+   "line_mm": 21.021,
+   "turn_deg": 200.734,
+   "close_n": 5.236,
+   "grip_n": 11.664,
+   "close_kgcm": 0.32,
+   "grip_kgcm": 0.714,
+   "grip_empty_n": 3.407
+  },
+  "thumb": {
+   "travel_mm": 12.2,
+   "line_mm": 14.75,
+   "turn_deg": 140.852,
+   "close_n": 7.407,
+   "grip_n": 16.565,
+   "close_kgcm": 0.453,
+   "grip_kgcm": 1.013,
+   "grip_empty_n": 3.958
+  }
+ },
+ "pad_force_at_rated_n": {
+  "SCS0009 @6V": {
+   "index": 0.798,
+   "middle": 0.936,
+   "ring": 0.947,
+   "little": 1.072,
+   "thumb": 0.658
+  },
+  "STS3032 @6V": {
+   "index": 1.871,
+   "middle": 2.222,
+   "ring": 2.257,
+   "little": 2.557,
+   "thumb": 1.631
+  },
+  "STS3215-C001 @6V": {
+   "index": 5.45,
+   "middle": 6.51,
+   "ring": 6.624,
+   "little": 7.505,
+   "thumb": 4.872
+  },
+  "STS3215-C001 @7.4V": {
+   "index": 6.882,
+   "middle": 8.225,
+   "ring": 8.371,
+   "little": 9.485,
+   "thumb": 6.168
+  }
+ },
+ "sensitivity": {
+  "mu": {
+   "0.04": {
+    "close_kgcm": 0.352,
+    "grip_kgcm": 0.788,
+    "turn_deg": 251.0
+   },
+   "0.21": {
+    "close_kgcm": 0.601,
+    "grip_kgcm": 1.345,
+    "turn_deg": 254.99
+   }
+  },
+  "bend": {
+   "90": {
+    "close_kgcm": 0.375,
+    "grip_kgcm": 0.839,
+    "turn_deg": 251.366
+   },
+   "360": {
+    "close_kgcm": 0.661,
+    "grip_kgcm": 1.478,
+    "turn_deg": 255.943
+   }
+  },
+  "spring": {
+   "1.0": {
+    "close_kgcm": 0.356,
+    "grip_kgcm": 0.98,
+    "turn_deg": 251.707
+   },
+   "3.0": {
+    "close_kgcm": 0.743,
+    "grip_kgcm": 1.114,
+    "turn_deg": 255.339
+   }
+  },
+  "tip": {
+   "0.0": {
+    "close_kgcm": 0.453,
+    "grip_kgcm": 0.242,
+    "turn_deg": 252.615
+   },
+   "2.0": {
+    "close_kgcm": 0.453,
+    "grip_kgcm": 1.785,
+    "turn_deg": 252.615
+   }
+  },
+  "radius": {
+   "5.0": {
+    "close_kgcm": 0.378,
+    "grip_kgcm": 0.845,
+    "turn_deg": 303.138
+   },
+   "8.0": {
+    "close_kgcm": 0.604,
+    "grip_kgcm": 1.351,
+    "turn_deg": 189.461
+   }
+  },
+  "length": {
+   "1000": {
+    "close_kgcm": 0.453,
+    "grip_kgcm": 1.013,
+    "turn_deg": 251.161
+   },
+   "1500": {
+    "close_kgcm": 0.453,
+    "grip_kgcm": 1.013,
+    "turn_deg": 254.068
+   }
+  },
+  "ea": {
+   "3000": {
+    "close_kgcm": 0.453,
+    "grip_kgcm": 1.013,
+    "turn_deg": 264.728
+   },
+   "15000": {
+    "close_kgcm": 0.453,
+    "grip_kgcm": 1.013,
+    "turn_deg": 249.223
+   }
+  }
+ },
+ "bad_corner": {
+  "close_kgcm": 1.907,
+  "grip_kgcm": 2.858,
+  "turn_deg": 270.989
+ },
+ "splay": {
+  "1 mm, r3, SCS0009 @6V": {
+   "arm_mm": 2.865,
+   "turn_deg": 19.099,
+   "pull_n": 30.259,
+   "rated_use": 1.234,
+   "count_deg": 0.307,
+   "backlash_deg": 0.524,
+   "friction_deg": 4.825,
+   "arm_move_deg": 7.854
+  },
+  "1 mm, r3, STS3032 @6V": {
+   "arm_mm": 2.865,
+   "turn_deg": 19.099,
+   "pull_n": 30.259,
+   "rated_use": 0.617,
+   "count_deg": 0.092,
+   "backlash_deg": 0.524,
+   "friction_deg": 4.825,
+   "arm_move_deg": 7.854
+  },
+  "1 mm, r3, STS3215-C001 @6V": {
+   "arm_mm": 2.865,
+   "turn_deg": 19.099,
+   "pull_n": 30.259,
+   "rated_use": 0.231,
+   "count_deg": 0.092,
+   "backlash_deg": 0.524,
+   "friction_deg": 4.825,
+   "arm_move_deg": 7.854
+  },
+  "1 mm, r6, SCS0009 @6V": {
+   "arm_mm": 2.865,
+   "turn_deg": 9.549,
+   "pull_n": 30.259,
+   "rated_use": 2.468,
+   "count_deg": 0.614,
+   "backlash_deg": 1.047,
+   "friction_deg": 4.825,
+   "arm_move_deg": 7.854
+  },
+  "1 mm, r6, STS3032 @6V": {
+   "arm_mm": 2.865,
+   "turn_deg": 9.549,
+   "pull_n": 30.259,
+   "rated_use": 1.234,
+   "count_deg": 0.184,
+   "backlash_deg": 1.047,
+   "friction_deg": 4.825,
+   "arm_move_deg": 7.854
+  },
+  "1 mm, r6, STS3215-C001 @6V": {
+   "arm_mm": 2.865,
+   "turn_deg": 9.549,
+   "pull_n": 30.259,
+   "rated_use": 0.463,
+   "count_deg": 0.184,
+   "backlash_deg": 1.047,
+   "friction_deg": 4.825,
+   "arm_move_deg": 7.854
+  },
+  "2 mm, r3, SCS0009 @6V": {
+   "arm_mm": 5.73,
+   "turn_deg": 38.197,
+   "pull_n": 18.045,
+   "rated_use": 0.736,
+   "count_deg": 0.153,
+   "backlash_deg": 0.262,
+   "friction_deg": 2.412,
+   "arm_move_deg": 3.927
+  },
+  "2 mm, r3, STS3032 @6V": {
+   "arm_mm": 5.73,
+   "turn_deg": 38.197,
+   "pull_n": 18.045,
+   "rated_use": 0.368,
+   "count_deg": 0.046,
+   "backlash_deg": 0.262,
+   "friction_deg": 2.412,
+   "arm_move_deg": 3.927
+  },
+  "2 mm, r3, STS3215-C001 @6V": {
+   "arm_mm": 5.73,
+   "turn_deg": 38.197,
+   "pull_n": 18.045,
+   "rated_use": 0.138,
+   "count_deg": 0.046,
+   "backlash_deg": 0.262,
+   "friction_deg": 2.412,
+   "arm_move_deg": 3.927
+  },
+  "2 mm, r6, SCS0009 @6V": {
+   "arm_mm": 5.73,
+   "turn_deg": 19.099,
+   "pull_n": 18.045,
+   "rated_use": 1.472,
+   "count_deg": 0.307,
+   "backlash_deg": 0.524,
+   "friction_deg": 2.412,
+   "arm_move_deg": 3.927
+  },
+  "2 mm, r6, STS3032 @6V": {
+   "arm_mm": 5.73,
+   "turn_deg": 19.099,
+   "pull_n": 18.045,
+   "rated_use": 0.736,
+   "count_deg": 0.092,
+   "backlash_deg": 0.524,
+   "friction_deg": 2.412,
+   "arm_move_deg": 3.927
+  },
+  "2 mm, r6, STS3215-C001 @6V": {
+   "arm_mm": 5.73,
+   "turn_deg": 19.099,
+   "pull_n": 18.045,
+   "rated_use": 0.276,
+   "count_deg": 0.092,
+   "backlash_deg": 0.524,
+   "friction_deg": 2.412,
+   "arm_move_deg": 3.927
+  },
+  "3 mm, r3, SCS0009 @6V": {
+   "arm_mm": 8.594,
+   "turn_deg": 57.296,
+   "pull_n": 13.974,
+   "rated_use": 0.57,
+   "count_deg": 0.102,
+   "backlash_deg": 0.175,
+   "friction_deg": 1.608,
+   "arm_move_deg": 2.618
+  },
+  "3 mm, r3, STS3032 @6V": {
+   "arm_mm": 8.594,
+   "turn_deg": 57.296,
+   "pull_n": 13.974,
+   "rated_use": 0.285,
+   "count_deg": 0.031,
+   "backlash_deg": 0.175,
+   "friction_deg": 1.608,
+   "arm_move_deg": 2.618
+  },
+  "3 mm, r3, STS3215-C001 @6V": {
+   "arm_mm": 8.594,
+   "turn_deg": 57.296,
+   "pull_n": 13.974,
+   "rated_use": 0.107,
+   "count_deg": 0.031,
+   "backlash_deg": 0.175,
+   "friction_deg": 1.608,
+   "arm_move_deg": 2.618
+  },
+  "3 mm, r6, SCS0009 @6V": {
+   "arm_mm": 8.594,
+   "turn_deg": 28.648,
+   "pull_n": 13.974,
+   "rated_use": 1.14,
+   "count_deg": 0.205,
+   "backlash_deg": 0.349,
+   "friction_deg": 1.608,
+   "arm_move_deg": 2.618
+  },
+  "3 mm, r6, STS3032 @6V": {
+   "arm_mm": 8.594,
+   "turn_deg": 28.648,
+   "pull_n": 13.974,
+   "rated_use": 0.57,
+   "count_deg": 0.061,
+   "backlash_deg": 0.349,
+   "friction_deg": 1.608,
+   "arm_move_deg": 2.618
+  },
+  "3 mm, r6, STS3215-C001 @6V": {
+   "arm_mm": 8.594,
+   "turn_deg": 28.648,
+   "pull_n": 13.974,
+   "rated_use": 0.214,
+   "count_deg": 0.061,
+   "backlash_deg": 0.349,
+   "friction_deg": 1.608,
+   "arm_move_deg": 2.618
+  },
+  "5 mm, r3, SCS0009 @6V": {
+   "arm_mm": 14.324,
+   "turn_deg": 95.493,
+   "pull_n": 10.717,
+   "rated_use": 0.437,
+   "count_deg": 0.061,
+   "backlash_deg": 0.105,
+   "friction_deg": 0.965,
+   "arm_move_deg": 1.571
+  },
+  "5 mm, r3, STS3032 @6V": {
+   "arm_mm": 14.324,
+   "turn_deg": 95.493,
+   "pull_n": 10.717,
+   "rated_use": 0.219,
+   "count_deg": 0.018,
+   "backlash_deg": 0.105,
+   "friction_deg": 0.965,
+   "arm_move_deg": 1.571
+  },
+  "5 mm, r3, STS3215-C001 @6V": {
+   "arm_mm": 14.324,
+   "turn_deg": 95.493,
+   "pull_n": 10.717,
+   "rated_use": 0.082,
+   "count_deg": 0.018,
+   "backlash_deg": 0.105,
+   "friction_deg": 0.965,
+   "arm_move_deg": 1.571
+  },
+  "5 mm, r6, SCS0009 @6V": {
+   "arm_mm": 14.324,
+   "turn_deg": 47.746,
+   "pull_n": 10.717,
+   "rated_use": 0.874,
+   "count_deg": 0.123,
+   "backlash_deg": 0.209,
+   "friction_deg": 0.965,
+   "arm_move_deg": 1.571
+  },
+  "5 mm, r6, STS3032 @6V": {
+   "arm_mm": 14.324,
+   "turn_deg": 47.746,
+   "pull_n": 10.717,
+   "rated_use": 0.437,
+   "count_deg": 0.037,
+   "backlash_deg": 0.209,
+   "friction_deg": 0.965,
+   "arm_move_deg": 1.571
+  },
+  "5 mm, r6, STS3215-C001 @6V": {
+   "arm_mm": 14.324,
+   "turn_deg": 47.746,
+   "pull_n": 10.717,
+   "rated_use": 0.164,
+   "count_deg": 0.037,
+   "backlash_deg": 0.209,
+   "friction_deg": 0.965,
+   "arm_move_deg": 1.571
+  }
+ }
+}
