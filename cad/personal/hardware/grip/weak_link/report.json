@@ -1,0 +1,524 @@
+{
+ "status": "Calculated. Nothing wound, pulled, printed or powered. No rating and no protection credit.",
+ "assumed": {
+  "strand_mm": 0.08,
+  "strand_break_N": {
+   "low": 1.01,
+   "middle": 1.16,
+   "high": 1.41
+  },
+  "scatter_cv": 0.03
+ },
+ "plans_by_strand_strength": {
+  "low": {
+   "index_flex": {
+    "assist_legs": 4,
+    "main_legs": 4,
+    "assist_break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "assist_cap_N": 4.89,
+    "main_break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "main_cap_N": 7.81,
+    "stop_N": 2.5,
+    "hand_limit_N": 4.3,
+    "fist_needs_N": 2.92,
+    "reaches_fist": false
+   },
+   "middle_flex": {
+    "assist_legs": 4,
+    "main_legs": 4,
+    "assist_break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "assist_cap_N": 4.8,
+    "main_break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "main_cap_N": 7.81,
+    "stop_N": 2.5,
+    "hand_limit_N": 4.2,
+    "fist_needs_N": 3.62,
+    "reaches_fist": false
+   },
+   "ring_flex": {
+    "assist_legs": 4,
+    "main_legs": 4,
+    "assist_break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "assist_cap_N": 4.52,
+    "main_break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "main_cap_N": 7.26,
+    "stop_N": 2.5,
+    "hand_limit_N": 3.9,
+    "fist_needs_N": 3.34,
+    "reaches_fist": false
+   },
+   "little_flex": {
+    "assist_legs": 3,
+    "main_legs": 4,
+    "assist_break_N": [
+     2.88,
+     3.02,
+     3.28
+    ],
+    "assist_cap_N": 4.25,
+    "main_break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "main_cap_N": 6.78,
+    "stop_N": 1.7,
+    "hand_limit_N": 3.6,
+    "fist_needs_N": 3.06,
+    "reaches_fist": false
+   },
+   "thumb_side": {
+    "legs": 4,
+    "break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "cap_N": 6.21,
+    "stop_N": 3.0,
+    "hand_limit_N": 4.0
+   },
+   "thumb_flex": {
+    "legs": 4,
+    "break_N": [
+     3.84,
+     4.02,
+     4.37
+    ],
+    "cap_N": 7.5,
+    "stop_N": 3.0,
+    "hand_limit_N": 3.6
+   }
+  },
+  "middle": {
+   "index_flex": {
+    "assist_legs": 3,
+    "main_legs": 4,
+    "assist_break_N": [
+     3.31,
+     3.47,
+     3.77
+    ],
+    "assist_cap_N": 4.89,
+    "main_break_N": [
+     4.41,
+     4.62,
+     5.03
+    ],
+    "main_cap_N": 7.81,
+    "stop_N": 2.1,
+    "hand_limit_N": 4.3,
+    "fist_needs_N": 2.92,
+    "reaches_fist": false
+   },
+   "middle_flex": {
+    "assist_legs": 3,
+    "main_legs": 4,
+    "assist_break_N": [
+     3.31,
+     3.47,
+     3.77
+    ],
+    "assist_cap_N": 4.8,
+    "main_break_N": [
+     4.41,
+     4.62,
+     5.03
+    ],
+    "main_cap_N": 7.81,
+    "stop_N": 2.1,
+    "hand_limit_N": 4.2,
+    "fist_needs_N": 3.62,
+    "reaches_fist": false
+   },
+   "ring_flex": {
+    "assist_legs": 3,
+    "main_legs": 4,
+    "assist_break_N": [
+     3.31,
+     3.47,
+     3.77
+    ],
+    "assist_cap_N": 4.52,
+    "main_break_N": [
+     4.41,
+     4.62,
+     5.03
+    ],
+    "main_cap_N": 7.26,
+    "stop_N": 2.1,
+    "hand_limit_N": 3.9,
+    "fist_needs_N": 3.34,
+    "reaches_fist": false
+   },
+   "little_flex": {
+    "assist_legs": 3,
+    "main_legs": 4,
+    "assist_break_N": [
+     3.31,
+     3.47,
+     3.77
+    ],
+    "assist_cap_N": 4.25,
+    "main_break_N": [
+     4.41,
+     4.62,
+     5.03
+    ],
+    "main_cap_N": 6.78,
+    "stop_N": 2.1,
+    "hand_limit_N": 3.6,
+    "fist_needs_N": 3.06,
+    "reaches_fist": false
+   },
+   "thumb_side": {
+    "legs": 4,
+    "break_N": [
+     4.41,
+     4.62,
+     5.03
+    ],
+    "cap_N": 6.21,
+    "stop_N": 3.5,
+    "hand_limit_N": 4.0
+   },
+   "thumb_flex": {
+    "legs": 4,
+    "break_N": [
+     4.41,
+     4.62,
+     5.03
+    ],
+    "cap_N": 7.5,
+    "stop_N": 3.5,
+    "hand_limit_N": 3.6
+   }
+  },
+  "high": {
+   "index_flex": {
+    "assist_legs": 3,
+    "main_legs": 4,
+    "assist_break_N": [
+     4.03,
+     4.22,
+     4.59
+    ],
+    "assist_cap_N": 4.89,
+    "main_break_N": [
+     5.37,
+     5.63,
+     6.12
+    ],
+    "main_cap_N": 7.81,
+    "stop_N": 2.6,
+    "hand_limit_N": 4.3,
+    "fist_needs_N": 2.92,
+    "reaches_fist": false
+   },
+   "middle_flex": {
+    "assist_legs": 3,
+    "main_legs": 4,
+    "assist_break_N": [
+     4.03,
+     4.22,
+     4.59
+    ],
+    "assist_cap_N": 4.8,
+    "main_break_N": [
+     5.37,
+     5.63,
+     6.12
+    ],
+    "main_cap_N": 7.81,
+    "stop_N": 2.6,
+    "hand_limit_N": 4.2,
+    "fist_needs_N": 3.62,
+    "reaches_fist": false
+   },
+   "ring_flex": {
+    "assist_legs": 2,
+    "main_legs": 4,
+    "assist_break_N": [
+     2.68,
+     2.81,
+     3.06
+    ],
+    "assist_cap_N": 4.52,
+    "main_break_N": [
+     5.37,
+     5.63,
+     6.12
+    ],
+    "main_cap_N": 7.26,
+    "stop_N": 1.6,
+    "hand_limit_N": 3.9,
+    "fist_needs_N": 3.34,
+    "reaches_fist": false
+   },
+   "little_flex": {
+    "assist_legs": 2,
+    "main_legs": 4,
+    "assist_break_N": [
+     2.68,
+     2.81,
+     3.06
+    ],
+    "assist_cap_N": 4.25,
+    "main_break_N": [
+     5.37,
+     5.63,
+     6.12
+    ],
+    "main_cap_N": 6.78,
+    "stop_N": 1.6,
+    "hand_limit_N": 3.6,
+    "fist_needs_N": 3.06,
+    "reaches_fist": false
+   },
+   "thumb_side": {
+    "legs": 4,
+    "break_N": [
+     5.37,
+     5.63,
+     6.12
+    ],
+    "cap_N": 6.21,
+    "stop_N": 4.0,
+    "hand_limit_N": 4.0
+   },
+   "thumb_flex": {
+    "legs": 4,
+    "break_N": [
+     5.37,
+     5.63,
+     6.12
+    ],
+    "cap_N": 7.5,
+    "stop_N": 3.6,
+    "hand_limit_N": 3.6
+   }
+  }
+ },
+ "spread_lanes_if_pulled_by_mistake": {
+  "low": {
+   "index_side": {
+    "likely_highest_break_N": 4.37,
+    "cap_N": 6.56
+   },
+   "middle_side": {
+    "likely_highest_break_N": 4.37,
+    "cap_N": 7.0
+   },
+   "ring_side": {
+    "likely_highest_break_N": 4.37,
+    "cap_N": 6.56
+   },
+   "little_side": {
+    "likely_highest_break_N": 4.37,
+    "cap_N": 6.21
+   }
+  },
+  "middle": {
+   "index_side": {
+    "likely_highest_break_N": 5.03,
+    "cap_N": 6.56
+   },
+   "middle_side": {
+    "likely_highest_break_N": 5.03,
+    "cap_N": 7.0
+   },
+   "ring_side": {
+    "likely_highest_break_N": 5.03,
+    "cap_N": 6.56
+   },
+   "little_side": {
+    "likely_highest_break_N": 5.03,
+    "cap_N": 6.21
+   }
+  },
+  "high": {
+   "index_side": {
+    "likely_highest_break_N": 6.12,
+    "cap_N": 6.56
+   },
+   "middle_side": {
+    "likely_highest_break_N": 6.12,
+    "cap_N": 7.0
+   },
+   "ring_side": {
+    "likely_highest_break_N": 6.12,
+    "cap_N": 6.56
+   },
+   "little_side": {
+    "likely_highest_break_N": 6.12,
+    "cap_N": 6.21
+   }
+  }
+ },
+ "why_not_the_full_hand_limit": {
+  "index": {
+   "hand_limit_N": 4.3,
+   "assist_link_must_hold_N": 6.08,
+   "assist_cap_N": 4.89,
+   "highest_stop_with_a_scatter_free_link_N": 3.3,
+   "fist_needs_N": 2.92
+  },
+  "middle": {
+   "hand_limit_N": 4.2,
+   "assist_link_must_hold_N": 5.96,
+   "assist_cap_N": 4.8,
+   "highest_stop_with_a_scatter_free_link_N": 3.2,
+   "fist_needs_N": 3.62
+  },
+  "ring": {
+   "hand_limit_N": 3.9,
+   "assist_link_must_hold_N": 5.58,
+   "assist_cap_N": 4.52,
+   "highest_stop_with_a_scatter_free_link_N": 3.0,
+   "fist_needs_N": 3.34
+  },
+  "little": {
+   "hand_limit_N": 3.6,
+   "assist_link_must_hold_N": 5.2,
+   "assist_cap_N": 4.25,
+   "highest_stop_with_a_scatter_free_link_N": 2.8,
+   "fist_needs_N": 3.06
+  }
+ },
+ "stretch": {
+  "equalizer": {
+   "at_working_mm": [
+    0.03,
+    0.61
+   ],
+   "at_break_mm": [
+    0.7,
+    2.81
+   ],
+   "elastic_return_mm": 0.02
+  },
+  "thumb_tray": {
+   "at_working_mm": [
+    0.05,
+    1.1
+   ],
+   "at_break_mm": [
+    1.26,
+    5.03
+   ],
+   "elastic_return_mm": 0.03
+  },
+  "drum_travel_used_if_both_long_links_were_not_prestretched_mm": 0.92,
+  "least_long_drum_spare_mm": 2.01,
+  "thumb_bend_spare_adverse_before_and_after_that_stretch_mm": {
+   "150": [
+    5.09,
+    3.99
+   ],
+   "120": [
+    1.64,
+    0.54
+   ]
+  }
+ },
+ "alternatives": {
+  "thread_tex27_single_N": 9.9,
+  "thread_tex27_loop_N": 19.8,
+  "mono_2lb_loop_label_N": 17.79,
+  "lead_0p7_weakest_N": 6.34,
+  "lead_0p5_by_tongue_mm_N": {
+   "1.0": [
+    2.74,
+    4.62
+   ],
+   "1.4": [
+    3.11,
+    5.24
+   ],
+   "1.8": [
+    3.59,
+    6.04
+   ],
+   "2.2": [
+    4.24,
+    7.14
+   ],
+   "2.6": [
+    5.18,
+    8.73
+   ]
+  }
+ },
+ "geometry": {
+  "equalizer_lane": {
+   "least_gap_mm": {
+    "base": 2.15,
+    "lid": 3.2,
+    "tendon knot": 0.05
+   },
+   "wire_overlaps": [],
+   "halves_apart_mm": 0.4,
+   "opening_after_break_mm": {
+    "assist": [
+     16.76,
+     34.62
+    ],
+    "main": [
+     1.06,
+     35.66
+    ]
+   },
+   "peg_spacing_mm": 4.7,
+   "longest_knot_mm": 2.6,
+   "free_behind_peg_with_3mm_knot_mm": 0.0,
+   "peg_bending_MPa_at_8N": 6.12
+  },
+  "thumb_tray": {
+   "least_gap_mm": 0.2,
+   "overlaps": [],
+   "post_spacing_mm": 10.0,
+   "gap_between_shuttles_mm": 3.0,
+   "stroke_room_mm": 60.0,
+   "opening_after_break_at_rest_mm": 60.0,
+   "sleeve_side_play_in_height_mm": 0.4
+  },
+  "spread_tray": {
+   "least_gap_mm": 0.2,
+   "overlaps": [],
+   "spring_preload_N": 6.9
+  },
+  "jig": {
+   "overlap_mm3": 0.0,
+   "wall_top_below_line_mm": 1.0
+  },
+  "plastic_g": {
+   "sleeve": 0.04,
+   "jig": 2.86,
+   "loop_pair": 0.49
+  }
+ }
+}
