@@ -1,6 +1,6 @@
 # Personal right hand
 
-**[Current hardware · ten independent pulls](hardware/README.md)** · [First print](hardware/START.md) · [Guide](hardware/build_guide/hand_assembly.pdf) · [3D bench](hardware/layout/ten_line_bench.glb)
+**[Current hardware · ten independent pulls](hardware/README.md)** · [Amazon shopping list](shopping/README.md) · [Interactive checklist](shopping/index.html) · [First print](hardware/START.md) · [Guide](hardware/build_guide/hand_assembly.pdf) · [3D bench](hardware/layout/ten_line_bench.glb)
 
 The current right hand has four spreading knuckles, a swinging thumb, rounded line guides, an open palm frame and a separate desk stand. The design below documents the earlier five-pull assembly and the photo target. Use the new plates, line lengths and fit tests together.
 
