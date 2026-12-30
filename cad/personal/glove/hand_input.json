@@ -1,45 +1,75 @@
 {
-  "_status": "PROVISIONAL placeholder dimensions. Replace with caliper / string measurements of the finished hand. Lengths in mm, angles in degrees.",
-
+  "_status": "First toile. Sized from the slim outer envelope in mm. Check fit with the chosen fabric before cutting a final pair of panels.",
   "hand": {
-    "hand_length": 186,
-    "palm_width_mcp": 87,
-    "palm_depth_mcp": 30,
-    "wrist_width": 63,
-    "wrist_depth": 34,
+    "hand_length": 199.0,
+    "palm_width_mcp": 92.0,
+    "palm_depth_mcp": 33.0,
+    "wrist_width": 69.4,
+    "wrist_depth": 32.6,
     "cuff_end_width": 63,
-    "cuff_end_depth": 34
+    "cuff_end_depth": 33
   },
-
   "fingers": {
-    "index":  {"exposed_length": 71, "diameter": 19, "root_y": 104, "pip_from_web": 25, "dip_from_web": 48},
-    "middle": {"exposed_length": 78, "diameter": 20, "root_y": 108, "pip_from_web": 28, "dip_from_web": 54},
-    "ring":   {"exposed_length": 72, "diameter": 19, "root_y": 104, "pip_from_web": 26, "dip_from_web": 49},
-    "little": {"exposed_length": 56, "diameter": 16, "root_y": 92,  "pip_from_web": 19, "dip_from_web": 37},
+    "index": {
+      "exposed_length": 79.6,
+      "diameter": 21.1,
+      "root_y": 108.3,
+      "pip_from_web": 29.7,
+      "dip_from_web": 55.0
+    },
+    "middle": {
+      "exposed_length": 89.9,
+      "diameter": 20.5,
+      "root_y": 108.3,
+      "pip_from_web": 36.3,
+      "dip_from_web": 63.7
+    },
+    "ring": {
+      "exposed_length": 80.1,
+      "diameter": 19.4,
+      "root_y": 105.2,
+      "pip_from_web": 30.8,
+      "dip_from_web": 56.3
+    },
+    "little": {
+      "exposed_length": 55.9,
+      "diameter": 17.1,
+      "root_y": 97.8,
+      "pip_from_web": 16.7,
+      "dip_from_web": 34.5
+    },
     "tip_diameter_ratio": 0.88,
     "dorsal_web_drop": 5
   },
-
   "thumb": {
-    "exposed_length": 57,
-    "diameter": 21,
-    "tip_diameter_ratio": 0.88,
-    "thenar_base_diameter": 26,
-    "base_center_y": 44,
-    "base_center_from_radial_edge": 25,
-    "splay_deg": 35,
-    "lift_deg": 35
+    "exposed_length": 59.2,
+    "diameter": 20.6,
+    "tip_diameter_ratio": 0.99,
+    "thenar_base_diameter": 25.2,
+    "base_center_y": 47.3,
+    "base_center_from_radial_edge": 26.3,
+    "splay_deg": 25,
+    "lift_deg": 28
   },
-
-  "rest_pose": {"pip_deg": 25, "dip_deg": 15, "pattern_curl_share": 0.7},
-  "max_flex":  {"mcp_deg": 85, "pip_deg": 80, "dip_deg": 55},
-
+  "rest_pose": {
+    "pip_deg": 32,
+    "dip_deg": 14,
+    "pattern_curl_share": 0.55
+  },
+  "max_flex": {
+    "mcp_deg": 56,
+    "pip_deg": 74,
+    "dip_deg": 38
+  },
   "fit": {
     "girth_scale": 0.95,
     "test_finger": "middle",
-    "test_girth_scales": [1.0, 0.95, 0.90]
+    "test_girth_scales": [
+      1.0,
+      0.95,
+      0.9
+    ]
   },
-
   "fabric": {
     "name": "not chosen yet",
     "thickness_mm": 0.5,
@@ -48,16 +78,23 @@
     "measured_stretch_width_pct": null,
     "measured_recovery_pct": null
   },
-
-  "sewing": {"seam_allowance": 4, "hem_allowance": 10},
-
+  "sewing": {
+    "seam_allowance": 4,
+    "hem_allowance": 10
+  },
   "cuff": {
-    "length_past_wrist": 40,
-    "opening_top_y": 60,
+    "length_past_wrist": 8,
+    "opening_top_y": 68,
     "underlap": 15,
     "palm_turn_under": 8,
     "radial_dart_share": 0.4
   },
-
-  "page": {"width": 215.9, "height": 279.4, "margin_x": 12, "margin_top": 15, "margin_bottom": 14, "overlap": 12}
+  "page": {
+    "width": 215.9,
+    "height": 279.4,
+    "margin_x": 12,
+    "margin_top": 15,
+    "margin_bottom": 14,
+    "overlap": 12
+  }
 }
