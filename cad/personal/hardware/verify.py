@@ -109,6 +109,7 @@ def verify_hand():
         "hand": "assembly/hand_10.step",
         "trial_foot": "trials/trials.step",
         "interfaces": "interfaces.json",
+        "guides": "assembly/guide_paths.json",
         "links": "dynamics/links.json",
         "loads": "transmission/budget.json",
     }

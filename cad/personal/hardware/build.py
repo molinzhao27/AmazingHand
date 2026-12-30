@@ -207,7 +207,15 @@ def mesh_items(manifest=None):
             yield n, m["group"], m["bone"], tm.Trimesh(f["v"], f["f"], process=False)
 
 
+def save_routes(data):
+    # Independent inspection tools should not require a CAD builder's private BREP cache.
+    fields = ("entry", "paths")
+    guides = {n: {k: v[k] for k in fields} for n, v in data.items()}
+    (ASM / "guide_paths.json").write_text(json.dumps(guides, separators=(",", ":")) + "\n")
+
+
 def motion_data(data):
+    save_routes(data)
     h = Kinematics(data)
     required = ("pivot", "axis", "limits", "pull_mm")
     write(

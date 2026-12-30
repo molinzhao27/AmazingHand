@@ -14,7 +14,6 @@ import numpy as np
 from shapely import polygons, union_all
 
 from hardware.cords import length
-from hardware.parts import load_interfaces
 from hardware.wear import paths
 from hardware.frames import ASM, JOINT_LIMITS, LINKS, Kinematics
 from hardware.trials import trials as T
@@ -29,7 +28,7 @@ GAP = 2.0  # outline to finger, all round
 PIN_END = 6.0  # half of the 12 mm joint pins
 DOT = (-5.4, 16.0)  # ink dot on the flat thumb-side face of the last link: x, and distance past the DIP pin
 SOURCES = {"travel": HW / "wear/travel.json", "postures": ASM / "postures.json", "hand": ASM / "hand_10.step", "trial_foot": T.DEST / "trials.step",
-           "interfaces": HW / "interfaces.json", "links": HW / "dynamics/links.json",
+           "interfaces": HW / "interfaces.json", "guides": ASM / "guide_paths.json", "links": HW / "dynamics/links.json",
            "loads": HW / "transmission/budget.json"}
 
 
@@ -39,7 +38,9 @@ def digest(path):
 
 class Scene:
     def __init__(self):
-        self.kin = Kinematics(load_interfaces())
+        axes = json.loads(SOURCES["interfaces"].read_text())
+        guides = json.loads(SOURCES["guides"].read_text())
+        self.kin = Kinematics({n: frame | guides[n] for n, frame in axes.items()})
         self.spec = self.kin.specs["index"]
         self.seat = float(self.spec.seat_deg)
         raw = json.loads(SOURCES["postures"].read_text())
@@ -146,5 +147,3 @@ class Scene:
         at = np.array([np.mean([self.solids[f"index_pin{i}"].BoundingBox().__getattribute__(a + b) for b in ("min", "max")])
                        for i in range(3) for a in "xyz"]).reshape(3, 3)
         return float(np.abs(at - self.kin.points(self.kin.rest)["index"][:3]).max())
-
-

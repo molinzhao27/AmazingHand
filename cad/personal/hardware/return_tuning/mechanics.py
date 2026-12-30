@@ -202,7 +202,7 @@ def main():
                index_poses={f"{b:g} N": pose_study(fingers()["index"], b) for b in (2.0, 4.0)})
     (HERE / "requirements.json").write_text(json.dumps(rep, indent=1) + "\n")
     with open(HERE / "requirements.csv", "w", newline="") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         for i, (n, r) in enumerate(rep["digits"].items()):
             for q in r["joints"]:
                 row = dict(digit=n, **q, **{k: v for k, v in r.items() if isinstance(v, float)})

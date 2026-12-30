@@ -19,6 +19,7 @@ def main():
     }
     data.update(height_y=c["y"], cuff=CUFF - c["y"], rib=az * 92 / (2 * np.pi))
     data.update({"uv_" + k: q for k, q in c["uv"].items()})
+    (BUILD / "viewer").mkdir(parents=True, exist_ok=True)
     np.savez(BUILD / "viewer/knit.npz", **{k: q.astype("f4") for k, q in data.items()})
     knit(BUILD / "viewer")
 
