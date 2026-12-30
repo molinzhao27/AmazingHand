@@ -113,6 +113,31 @@ def gap(m, d):
     return {"mm": round(float(best[0]), 2), "pair": best[1]}
 
 
+def independent_sweep(m,d,p,count=21):
+    """Grid over independent pulls for all ten digit pairs, fixed rest bases.
+
+    Each point interpolates joint angles on the spec arc. A separate
+    integration test exercises the actual spool commands under gravity.
+    """
+    ids = [[m.geom(f"{n}_{j}").id for j in (1,2,3)] for n in NAMES]
+    grid = np.linspace(0.,1., count)
+    ranges = np.repeat(np.arange(5),[3,3,3,3,2])
+    out = {}
+    for i,a in enumerate(NAMES):
+        for j,b in enumerate(NAMES[i+1:],i+1):
+            best=(1.,0.,0.)
+            for x in grid:
+                for y in grid:
+                    u = x*(ranges==i) + y*(ranges==j)
+                    d.qpos[:] = p['rest'] + u*(p['flexed'] - p['rest'])
+                    mujoco.mj_fwdPosition(m,d)
+                    best = min(best,(min(mujoco.mj_geomDistance(m,d,s,t,0.3,None)
+                         for s in ids[i] for t in ids[j]),x,y))
+            out[a+'/'+b] = {'mm':round(float(best[0]/MM),3),
+                            'fractions':[round(float(z),2) for z in best[1:]]}
+    return out
+
+
 def diagnose(variant):
     hand = Hand(variant)
     p = parameters(hand)
@@ -244,6 +269,12 @@ def diagnose(variant):
         stuck &= 0.9 * out["bound_deg"] - 0.01 <= e <= out["bound_deg"] + 0.01
     checks["friction_is_dry"] = bool(stuck)
 
+    r["independent_sweep"] = independent_sweep(m, d, p)
+    checks["digit_clearance"] = min(
+        r["gap_rest"]["mm"], r["gap_flexed"]["mm"],
+        *(v["min_digit_gap"]["mm"] for v in r["tendons"].values()),
+        *(v["mm"] for v in r["independent_sweep"].values())
+    ) > 0
     r["checks"] = checks
     r["pass"] = all(checks.values())
     return r

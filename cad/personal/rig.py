@@ -12,7 +12,7 @@ from scipy.spatial.transform import Rotation
 
 HERE = Path(__file__).resolve().parent
 NAMES = ("index", "middle", "ring", "little", "thumb")
-POSES = ("spread", "easy", "rest", "curl")
+POSES = ("spread", "easy", "rest", "relaxed", "curl")
 AXES = np.eye(3)
 X, Y, Z = AXES
 
@@ -29,7 +29,7 @@ def rz(a):
     return Rotation.from_rotvec(Z * np.deg2rad(a)).as_matrix()
 
 
-def transform(r=np.eye(3), t=np.zeros(3)):
+def transform(r=AXES, t=(0.0, 0.0, 0.0)):
     a = np.eye(4)
     a[:3, :3], a[:3, 3] = r, t
     return a
@@ -57,6 +57,10 @@ class Hand:
         self.lengths = {
             n: np.array(d["lengths"]) * self.scale for n, d in self.digits.items()
         }
+        # Keep the measured knuckle and the three segment proportions.
+        # The adjustment is in finished mm, independent of photo scale.
+        ring = self.lengths["ring"]
+        ring *= 1 - self.factors.get("ring_shortening_mm", 0.0) / ring.sum()
         self.widths = {
             n: np.array(d["widths"])
             * self.scale

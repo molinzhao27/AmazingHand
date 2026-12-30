@@ -272,6 +272,11 @@ def build(args):
     rest = np.empty_like(posed)
     rest[f.ravel()] = tri.reshape(-1, 3)  # the exported STL is what gets rendered
 
+    if args.cover:
+        # Same topology, moved just enough to clear the mechanism.
+        rest = np.load(args.cover)["vertices"].astype(float)
+        if rest.shape!=posed.shape or np.linalg.norm(rest-posed,axis=1).max()>6:
+            raise ValueError("Regenerate the correct cover for this pose")
     data = np.hstack([skin.mesh.vertices, rest, skin.weights])
     for _ in range(args.levels):
         op, f = loop_operator(f, len(data))
@@ -282,104 +287,31 @@ def build(args):
     normals = np.asarray(tm.Trimesh(rest, f, process=False).vertex_normals)
     base = rest.copy()
 
-    # ---- seam lines on the rest pose
-    on_thumb = c["thumb"]
-    clear = (c["tip"] < 0) & (c["cuff"] < 0)
-    hand_side, thumb_side = clear & (on_thumb < 0), clear & (on_thumb > 0)
-    lines = {
-        "back": isolines(base, f, c["hand_back"], hand_side),
-        "front": isolines(base, f, c["hand_front"], hand_side & (c["gusset"] > 0.12)),
-        "thumb_back": isolines(base, f, c["thumb_back"], thumb_side),
-        "thumb_front": isolines(base, f, c["thumb_front"], thumb_side & (c["g_thumb"] > 0.12)),
-        "gusset": isolines(base, f, on_thumb, clear),
-    }
-    lines = {k: [resample(p, 0.1) for p in q] for k, q in lines.items()}
-    lines = {k: [p for p in q if len(p) > 50] for k, q in lines.items()}
-    edges = {
-        "tip": isolines(base, f, c["tip"]),
-        "cuff": isolines(base, f, c["cuff"], c["y"] > 5),
-    }
-    edges = {k: [q for q in (resample(p, 0.1) for p in v) if len(q) > 50] for k, v in edges.items()}
-    for k, q in {**lines, **edges}.items():
-        print(f"{k:12s}", len(q), "runs", [round(len(p) / 10) for p in q], "mm")
-
-    def distance(groups, cap):
-        d, _ = cKDTree(np.vstack(groups)).query(base, distance_upper_bound=cap, workers=8)
-        return np.minimum(d, cap)
-
-    seam = distance([p for q in lines.values() for p in q], 6.0)
-    tip = np.sign(c["tip"]) * distance(edges["tip"], 40.0)
-    cuff = np.sign(c["cuff"]) * distance(edges["cuff"], 30.0)
-    point = np.full(len(base), 9.0)
-    for q, end in zip(c["points"], c["ends"]):
-        ok = (c["height"] > 2) & (on_thumb < -1)
-        fade = smoothstep((c["y"] - 25) / 5) * (1 - smoothstep((c["y"] - end + 5) / 5))
-        point = np.minimum(point, np.where(ok, np.abs(q) + 1.6 * (1 - fade), 9.0))
-
-    # ---- relief, mm along the surface normal
-    cloth = 1 - smoothstep((tip + 0.3) / 0.6)
-    up = 0.07 * ripple(base) * cloth
-    up += relief(hand, c) * cloth
-    up += cloth * (0.17 * gauss((seam - 0.95) / 0.65) - 0.30 * gauss(seam / 0.34))
-    up += 0.50 * gauss(point / 0.55) - 0.12 * gauss((point - 1.25) / 0.5)
-    up += 0.34 * smoothstep((tip + 0.12) / 0.55) - 0.16 * gauss((tip + 0.45) / 0.35)
-    # Ribbed band, its rib count closing exactly around the wrist.
-    band = smoothstep((cuff + 0.1) / 0.8)
-    ring = (np.abs(c["y"] - 7) < 0.6)
-    centre = base[ring].mean(0)
-    angle = np.arctan2(base[:, 2] - centre[2], (base[:, 0] - centre[0]) * 0.55)
-    order = np.argsort(angle[ring])
-    loop = base[ring][order][:, [0, 2]]
-    bins = np.linspace(-np.pi, np.pi, 361)
-    which = np.digitize(angle[ring][order], bins) - 1
-    mean = np.array([loop[which == k].mean(0) for k in range(360)])
-    step = np.linalg.norm(np.roll(mean, -1, 0) - mean, axis=1)
-    around = np.interp(angle, (bins[1:] + bins[:-1]) / 2, np.cumsum(step) - step[0], period=2 * np.pi)
-    girth = step.sum()
-    ribs = round(girth / 2.3)
-    phase = np.interp(np.mod(angle, 2 * np.pi),
-                      np.linspace(0, 2 * np.pi, 361),
-                      np.r_[0, np.cumsum(np.roll(step, -180))] / girth)  # fmt: skip
-    hem = smoothstep((c["y"] - 2.4) / 0.7)
-    up += band * (0.16 + 0.20 * np.cos(2 * np.pi * ribs * phase) * hem)
-    up -= 0.22 * gauss((cuff + 0.1) / 0.35)
-    up += 0.10 * (1 - hem) - 0.20 * gauss((c["y"] - 2.7) / 0.35)
-    up *= smoothstep((c["y"] + 0.4) / 0.9)  # leave the flat wrist end alone
-    out = base + normals * (up * s)[:, None]
-    print("relief mm  min %.2f  max %.2f" % (up.min(), up.max()), " girth %.0f mm, %d ribs" % (girth, ribs))
-
-    # ---- topstitching sits on the displaced cloth
-    moved = np.asarray(tm.Trimesh(out, f, process=False).vertex_normals)
-    tree = cKDTree(base)
-    thread = []
-
-    def topstitch(field, keep, where):
-        side = np.where(field > 0, 1, -1) * distance([p for k in where for p in lines[k]], 6.0)
-        for p in isolines(base, f, side, keep & (np.abs(side) < 3), 1.05):
-            if len(p) > 8:
-                thread.extend(stitches(p, tree, out, moved))
-
-    # Stay clear of crossing seams so runs end neatly beside them.
-    topstitch(c["hand_back"], clear & (on_thumb < -1.5) & (tip < -1.2) & (cuff < -1.0), ["back"])
-    topstitch(c["thumb_back"], clear & (on_thumb > 1.5) & (tip < -1.2), ["thumb_back"])
-    topstitch(-on_thumb, clear & (cuff < -1.0) & (np.abs(on_thumb) < 9), ["gusset"])
-    print("stitches", len(thread), " triangles", len(f))
-
+    # Seamless liner. Grain follows the fingers and turns with the thumb.
+    # No applied grip caps, decorative seams, back ridges or colour blocks.
+    y = c["y"]
+    cuff = CUFF - y
+    band = smoothstep(cuff / 4.)
+    az = np.arctan2(flat[:,2], flat[:,0]*.50)
+    fold = .76*relief(hand,c)
+    knit = .05*ripple(base)+fold
+    knit += .11*band*np.cos(az*92) + .08*band
+    knit += .16*gauss((y-.9)/.6) - .09*gauss((y-2.4)/.45)
+    film = .032*ripple(base) + 1.15*fold
+    film += .22*gauss((y-2.0)/.65)
+    fade = smoothstep((y-.1)/.5)
     uv = c["uv"]
     np.savez(
-        args.out / "glove.npz",
-        vertices=out.astype("f4"), faces=f.astype("i4"),
-        thumb=on_thumb.astype("f4"), hand_back=c["hand_back"].astype("f4"),
-        hand_front=c["hand_front"].astype("f4"), thumb_back=c["thumb_back"].astype("f4"),
-        thumb_front=c["thumb_front"].astype("f4"), seam=seam.astype("f4"),
-        tip=tip.astype("f4"), cuff=cuff.astype("f4"), point=point.astype("f4"),
-        rib=(phase * ribs).astype("f4"), height_y=c["y"].astype("f4"),
-        thread=np.concatenate(thread).astype("f4"),
-        thread_len=np.array([len(t) for t in thread], "i4"),
+        args.out/"glove.npz",vertices=(base+normals*(fade*knit*s)[:,None]).astype("f4"),
+        film=(base+normals*(fade*film*s)[:,None]).astype("f4"),
+        faces=f.astype("i4"),thumb=c["thumb"].astype("f4"),
+        hand_back=c["hand_back"].astype("f4"), hand_front=c["hand_front"].astype("f4"),
+        thumb_back=c["thumb_back"].astype("f4"), thumb_front=c["thumb_front"].astype("f4"),
+        cuff=cuff.astype("f4"),rib=(az*92/(2*np.pi)).astype("f4"), height_y=y.astype("f4"),
         landmarks=np.array([hand.landmarks(args.pose)[m] for m in NAMES], "f4"),
         frames=hand.frames(args.pose).astype("f4"),
-        **{"uv_" + k: q.astype("f4") for k, q in uv.items()},
-    )  # fmt: skip
+        **{"uv_"+k:q.astype("f4") for k,q in uv.items()})
+    print(len(f), "triangles, seamless white knit or film")
 
 
 # ------------------------------------------------------------------ knit tile
@@ -433,6 +365,7 @@ def knit(path, wales=8, courses=10, px=112):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--cover", type=Path)
     p.add_argument("--variant", default="slim")
     p.add_argument("--pose", default="rest")
     p.add_argument("--levels", type=int, default=2, help="Loop subdivisions")

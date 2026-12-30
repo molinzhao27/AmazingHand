@@ -42,8 +42,6 @@ ASSUMED = {
     "damping_time": 0.06,  # s, joint damping / stiffness
     "range_deg": {"mcp": (-10, 90), "pip": (0, 105), "dip": (0, 80), "ip": (-5, 80)},
     "slack_mm": 1.0,
-    # The profile's curl moves the thumb at the CMC, which is fixed here.
-    "thumb_flexed_deg": (44.0, 45.0),
 }
 # Default friction rows creep back to zero error within a second and would hide
 # the effect of dry friction on return. These settings hold it for many seconds.
@@ -130,7 +128,6 @@ def parameters(hand):
     kind = [n.split("_")[1] for n in names]
     rest = flexion(hand, "rest")
     flexed = flexion(hand, "curl")
-    flexed[-2:] = ASSUMED["thumb_flexed_deg"]
     arm = np.array([ASSUMED["moment_arm_mm"][k] for k in kind]) * MM * hand.scale
     limits = np.deg2rad([ASSUMED["range_deg"][k] for k in kind])
     k = arm * ASSUMED["nominal_tension"] / np.deg2rad(flexed - rest)
@@ -183,7 +180,12 @@ def xml(hand, springref=None, friction=0.0, gravity="palm_down", skin=""):
             f'vertex="{vec(mesh.vertices * MM)}" '
             f'face="{" ".join(map(str, mesh.faces.ravel()))}"/>'
         )
-        return f'<geom name="{name}" class="link" mesh="{name}" rgba="{COLORS[color]}"/>'
+        # Each digit sees the other four and external objects, never its own
+        # overlapping joint volumes or the palm loft that contains its root.
+        bit = 0 if color == 'palm' else 4 << NAMES.index(color)
+        mask = 2 if not bit else 126 ^ bit
+        return (f'<geom name="{name}" class="link" mesh="{name}" rgba="{COLORS[color]}" '
+                f'contype="{1 | bit}" conaffinity="{mask}"/>')
 
     palm = geom("palm", palm_mesh(hand), "palm")
     j = 0
@@ -253,7 +255,7 @@ def xml(hand, springref=None, friction=0.0, gravity="palm_down", skin=""):
   <visual><global offwidth="1600" offheight="1200"/><map znear="0.02"/><headlight ambient="0.3 0.3 0.3" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1"/></visual>
   <statistic center="0 0.085 -0.01" extent="0.25"/>
   <default>
-    <!-- Links touch external objects (contype 2, conaffinity 1), never each other. -->
+    <!-- External objects use contype 2 and conaffinity 1. Digit bits start at 4. -->
     <default class="link"><geom type="mesh" contype="1" conaffinity="2" density="{ASSUMED["density"]:g}"/></default>
     <site size="0.002" rgba="0.9 0.2 0.1 1" group="3"/>
   </default>

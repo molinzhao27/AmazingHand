@@ -15,12 +15,8 @@ from mathutils import Matrix, Vector
 HERE = Path(__file__).resolve().parent
 
 # Linear-light colours.
-PETROL = (0.0072, 0.0190, 0.0232)
-GRAPHITE = (0.0150, 0.0178, 0.0200)
-INK = (0.0070, 0.0092, 0.0108)
-THREAD = (0.0420, 0.0800, 0.0900)
-SILICONE = (0.082, 0.104, 0.106)
-WALE = 0.92  # mm between knit columns
+WHITE = (.80,.81,.78)
+WALE = .78
 
 
 # ------------------------------------------------------------- node shorthand
@@ -74,12 +70,21 @@ class Nodes:
         return node.outputs[1]
 
 
-def glove_material(maps):
+def glove_material(maps, finish):
     mat = bpy.data.materials.new("Glove")
     n = Nodes(mat)
     above = lambda a: n.math("GREATER_THAN", a, 0.0)  # noqa: E731
+    if finish == "film":
+        position=n.attr("rest_position",True)
+        grain=n.new("ShaderNodeTexNoise",0,Vector=position,Scale=13.,Detail=2.)
+        bump=n.new("ShaderNodeBump",0,Strength=.40,Distance=.032,Height=grain)
+        coat=n.new("ShaderNodeBsdfPrincipled",0,Base_Color=WHITE,Roughness=.45,
+                   Specular_IOR_Level=.43,Normal=bump,Subsurface_Weight=.15,Subsurface_Scale=.35)
+        out=n.tree.nodes.new("ShaderNodeOutputMaterial")
+        n.tree.links.new(coat,out.inputs["Surface"])
+        return mat
     thumb = above(n.attr("thumb"))
-    cuff_d, tip_d = n.attr("cuff"), n.attr("tip")
+    cuff_d = n.attr("cuff")
     cuff = above(cuff_d)
     back = n.mix(thumb, above(n.attr("hand_back")), above(n.attr("thumb_back")))
     front = n.mix(thumb, above(n.attr("hand_front")), above(n.attr("thumb_front")))
@@ -112,39 +117,15 @@ def glove_material(maps):
                                              "interpolation": "Cubic"}, Vector=sep)  # fmt: skip
     loops = n.mix(cuff, loops, rib_tex)
 
-    # ---- cloth colour
-    cloth = n.mix(front, INK, GRAPHITE)
-    cloth = n.mix(back, cloth, PETROL)
-    cloth = n.mix(cuff, cloth, GRAPHITE)
-    melange = n.new("ShaderNodeTexNoise", 0, Vector=position, Scale=2.1, Detail=3.0, Roughness=0.7)
-    value = n.math("MULTIPLY_ADD", n.math("SUBTRACT", tone, 0.5), 0.75, 1.0)
-    value = n.math("MULTIPLY", value, n.ramp(melange, 0.3, 0.7, 0.86, 1.14))
-    value = n.math("MULTIPLY", value, n.ramp(loops, 0.05, 0.75, 0.30, 1.12))
-    value = n.math("MULTIPLY", value, n.ramp(n.attr("seam"), 0.05, 0.42, 0.28, 1.0))
-    cloth = n.new("ShaderNodeVectorMath", 0, {"operation": "SCALE"}, Vector=cloth, Scale=value)
-
-    # ---- silicone, with contour grip ridges set in from the edge
-    rubber = n.math("GREATER_THAN", tip_d, 0.0)
-    ridge = n.math("SINE", n.math("MULTIPLY", n.math("SUBTRACT", tip_d, 1.35), 2 * math.pi / 1.15))
-    ridge = n.math("MULTIPLY", n.ramp(ridge, -0.55, 0.45), n.ramp(tip_d, 1.45, 1.7))
-    grain = n.new("ShaderNodeTexNoise", 0, Vector=position, Scale=7.0, Detail=2.0)
-
-    # ---- bump, distances in mm
-    fade = n.math("MULTIPLY", n.ramp(n.attr("seam"), 0.10, 0.5), n.math("SUBTRACT", 1.0, rubber))
-    fine = n.new("ShaderNodeTexNoise", 0, Vector=position, Scale=14.0, Detail=2.0)
-    relief = n.math("MULTIPLY", n.math("MULTIPLY", loops, 0.40), fade)
-    relief = n.math("ADD", relief, n.math("MULTIPLY", n.math("MULTIPLY", fine, 0.025), fade))
-    relief = n.math("ADD", relief, n.math("MULTIPLY", n.math("MULTIPLY", ridge, 0.20), rubber))
-    relief = n.math("ADD", relief, n.math("MULTIPLY", n.math("MULTIPLY", grain, 0.012), rubber))
-    bump = n.new("ShaderNodeBump", 0, Strength=1.0, Distance=1.0, Height=relief)
-
-    textile = n.new("ShaderNodeBsdfPrincipled", 0, Base_Color=cloth, Roughness=0.88, Normal=bump,
-                    Specular_IOR_Level=0.22, Sheen_Weight=0.22, Sheen_Roughness=0.42,
-                    Sheen_Tint=(0.55, 0.78, 0.84))  # fmt: skip
-    silicone = n.new("ShaderNodeBsdfPrincipled", 0, Base_Color=SILICONE, Roughness=0.46, Normal=bump,
-                     Specular_IOR_Level=0.42, Subsurface_Weight=0.35, Subsurface_Scale=1.0,
-                     Subsurface_Radius=(1.0, 1.1, 1.1))  # fmt: skip
-    shader = n.new("ShaderNodeMixShader", 0, i0=rubber, i1=textile, i2=silicone)
+    # A single white yarn. Variation is only the shadows in its weave.
+    value = n.ramp(loops,.05,.8,.70,1.04)
+    value = n.math("MULTIPLY",value,n.ramp(tone,.18,.78,.87,1.05))
+    cloth = n.new("ShaderNodeVectorMath",0,{"operation":"SCALE"},Vector=WHITE,Scale=value)
+    fine = n.new("ShaderNodeTexNoise",0,Vector=position,Scale=14,Detail=2.)
+    relief=n.math("MULTIPLY_ADD",loops,.26,n.math("MULTIPLY",fine,.025))
+    bump=n.new("ShaderNodeBump",0,Strength=.92,Distance=.93,Height=relief)
+    shader=n.new("ShaderNodeBsdfPrincipled",0,Base_Color=cloth,Roughness=.83,Normal=bump,
+                 Specular_IOR_Level=.23,Sheen_Weight=.25,Sheen_Roughness=.44)
     out = n.tree.nodes.new("ShaderNodeOutputMaterial")
     n.tree.links.new(shader, out.inputs["Surface"])
     return mat
@@ -165,8 +146,8 @@ def world(p):
     return np.stack([p[..., 0], -p[..., 2], p[..., 1]], -1)
 
 
-def glove(data, maps, floor):
-    v, f = world(data["vertices"]) - [0, 0, floor], data["faces"]
+def glove(data, maps, floor, finish):
+    v, f = world(data["film" if finish=="film" else "vertices"]) - [0, 0, floor], data["faces"]
     mesh = bpy.data.meshes.new("Glove")
     mesh.vertices.add(len(v))
     mesh.vertices.foreach_set("co", v.astype("f4").ravel())
@@ -177,8 +158,8 @@ def glove(data, maps, floor):
     mesh.update(calc_edges=True)
     mesh.validate()
     mesh.polygons.foreach_set("use_smooth", np.ones(len(f), bool))
-    for k in ("thumb", "hand_back", "hand_front", "thumb_back", "thumb_front", "seam", "tip",
-              "cuff", "point", "rib", "height_y"):  # fmt: skip
+    for k in ("thumb", "hand_back", "hand_front", "thumb_back", "thumb_front",
+              "cuff", "rib", "height_y"):  # fmt: skip
         mesh.attributes.new(k, "FLOAT", "POINT").data.foreach_set("value", data[k])
     for k in data.files:
         if k.startswith("uv_"):
@@ -186,22 +167,9 @@ def glove(data, maps, floor):
             mesh.attributes.new(k, "FLOAT_VECTOR", "POINT").data.foreach_set("vector", q.ravel())
     mesh.attributes.new("rest_position", "FLOAT_VECTOR", "POINT").data.foreach_set(
         "vector", data["vertices"].ravel())  # fmt: skip
-    mesh.materials.append(glove_material(maps))
+    mesh.materials.append(glove_material(maps,finish))
     ob = bpy.data.objects.new("Glove", mesh)
     bpy.context.collection.objects.link(ob)
-
-    curve = bpy.data.curves.new("Topstitch", "CURVE")
-    curve.dimensions, curve.bevel_depth, curve.bevel_resolution = "3D", 0.135, 3
-    curve.use_fill_caps = True
-    p, start = world(data["thread"]) - [0, 0, floor], 0
-    for count in data["thread_len"]:
-        spline = curve.splines.new("POLY")
-        spline.points.add(int(count) - 1)
-        q = np.c_[p[start : start + count], np.ones(count)]
-        spline.points.foreach_set("co", q.astype("f4").ravel())
-        start += count
-    curve.materials.append(plain("Thread", THREAD, 0.55, Sheen_Weight=0.3))
-    bpy.context.collection.objects.link(bpy.data.objects.new("Topstitch", curve))
 
 
 def sweep():
@@ -215,7 +183,7 @@ def sweep():
     mesh = bpy.data.meshes.new("Sweep")
     mesh.from_pydata(verts, [], faces)
     mesh.polygons.foreach_set("use_smooth", [True] * len(faces))
-    mesh.materials.append(plain("Paper", (0.43, 0.425, 0.41), 0.9, Specular_IOR_Level=0.1))
+    mesh.materials.append(plain("Paper", (0.185,0.207,0.216), 0.9, Specular_IOR_Level=0.1))
     bpy.context.collection.objects.link(bpy.data.objects.new("Sweep", mesh))
 
 
@@ -250,6 +218,7 @@ def views(data, floor):
     thumb, index = marks[4], marks[0]
     return {
         # azimuth, elevation, target, distance, lens, size, f-stop, lights turned by
+        "side": (-89, 2, centre, 800, 145, (1480,1780), 35.0,-48),
         "hero": (-37, 10, centre + [0, 0, 1], 760, 140, (1600, 2000), 24.0, 0),
         "closeup": (-98, 9, thumb[3] * 0.33 + index[2] * 0.67, 420, 135, (2000, 1600), 13.0, -40),
         "palm": (-140, 8, centre + [0, 0, 1], 760, 140, (1600, 2000), 24.0, -100),
@@ -259,6 +228,7 @@ def views(data, floor):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--finish",choices=["knit","film"],default="knit")
     p.add_argument("--views", nargs="+", default=["hero", "closeup", "macro", "palm"])
     p.add_argument("--samples", type=int, default=256)
     p.add_argument("--scale", type=int, default=100, help="resolution percent")
@@ -294,7 +264,7 @@ def main():
 
     data = np.load(args.data / "glove.npz")
     floor = float(data["vertices"][:, 1].min())
-    glove(data, args.data, floor)
+    glove(data, args.data, floor,args.finish)
     sweep()
     scene.world = bpy.data.worlds.new("Studio")
     scene.world.use_nodes = True
@@ -308,7 +278,7 @@ def main():
     camera.data.sensor_fit = "HORIZONTAL"
     paper = bpy.data.objects["Sweep"]
     subject = bpy.data.collections.new("Subject")
-    for name in ("Glove", "Topstitch"):
+    for name in ("Glove",):
         subject.objects.link(bpy.data.objects[name])
     for name in args.views:
         az, el, at, dist, lens, size, stop, turn = views(data, floor)[name]
@@ -328,8 +298,8 @@ def main():
         # Scene units are mm, so the metre-based aperture has to be scaled up.
         camera.data.dof.aperture_fstop = stop / 1000
         scene.render.resolution_x, scene.render.resolution_y = size
-        scene.view_settings.exposure = -0.45 if name in ("closeup", "macro") else 0.0
-        scene.render.filepath = str(args.out / f"{name}.png")
+        scene.view_settings.exposure = -0.45 if name in ("closeup", "macro") else -.35
+        scene.render.filepath = str(args.out / f"{args.finish}_{name}.png")
         bpy.ops.render.render(write_still=True)
     if args.save_blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(args.out / "glove.blend"))

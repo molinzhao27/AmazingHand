@@ -60,10 +60,10 @@ def palm(hand, x, y, z):
         axis = root[0] * (0.6 + 0.4 * np.clip(y / root[1], 0, 1))
         high = (
             high
-            + gauss((x - axis) / (5.3 * s))
+            + gauss((x - axis) / (8.1 * s))
             * (
-                0.63 * gauss((y - root[1] * 0.68) / (25 * s))
-                + 1.65 * gauss((y - root[1]) / (6.8 * s))
+                0.3 * gauss((y - root[1] * 0.68) / (25 * s))
+                + 0.43 * gauss((y - root[1]) / (12.4 * s))
             )
             * s
         )
@@ -100,7 +100,13 @@ def finger(hand, n, frames, x, y, z):
         xx, yy, zz = local(frames[1], x, y, z)
         val, along = tip_segment(xx, yy, zz, l2, l3, w1, w2, w3, s, thumb=True)
         out, blend = mix(d, val, 3.0 * s)
-        return out, (1 - blend) * t + blend * (l1 + along)
+        arc = (1 - blend) * t + blend * (l1 + along)
+        # Carve a symmetric waist only over the proximal thumb. The pad,
+        # thenar and final ~15 mm of the tip retain their prior contours.
+        waist = smoothstep((arc / l1 - 0.62) / 0.60) * (
+            1.0 - smoothstep((arc - l1 - 0.52 * l2) / (0.84 * l2))
+        )
+        return out + s * hand.factors.get("thumb_waist_radius_mm", 0) * waist, arc
     xx, yy, zz = local(frames[0], x, y, z)
     # A slightly raised PIP, a narrower waist, and flat nail-side profile.
     t = np.clip(yy / l1, 0, 1)
@@ -132,7 +138,42 @@ def tip_segment(x, y, z, l2, l3, w1, w2, w3, s, thumb=False):
     offset = s * (0.3 * gauss(t / 0.22) - 0.72 * gauss((v - 0.88) / 0.46))
     zp = (z - offset) / np.where(z > offset, 0.91, 0.99)
     cap = (y - along) * np.where(y > along, radius / dome, 1.0)
-    return np.sqrt(x * x + zp * zp + cap * cap) - radius, y
+    dist = np.sqrt(x * x + zp * zp + cap * cap) - radius
+    # A fingertip has a long pad that turns up to meet a much flatter
+    # nail-side surface. The apex sits above the bone axis. A common
+    # axial factor closes both radii without leaving a flat end face.
+    # The axial samples are fractions of the final bone, not extra length.
+    u = np.clip((y - l2) / l3, 0.0, 1.0)
+    r = w3 * 0.5
+    shape = np.sqrt(np.maximum(1.0 - u, 0.0))
+    # z midline, half-depth and half-width. Interpolate radius / sqrt(1-u)
+    # so the end has finite curvature instead of a point or flat truncation.
+    station = np.array([0.0, 0.22, 0.42, 0.57, 0.70, 0.82, 0.91, 0.965, 1.0])
+    high = np.array([0.96, 0.86, 0.825, 0.80, 0.78, 0.74, 0.68, 0.58, 0.305])
+    low = np.array([-1.02, -1.0, -1.02, -0.989, -0.883, -0.66, -0.393, -0.125, 0.305])
+    half = np.array([1.05, 1.00, 0.98, 0.95, 0.897, 0.797, 0.632, 0.437, 0])
+    if thumb:
+        # Squarer pad on the thumb, but the same gently upturned apex.
+        low -= np.array([0, 0, 0, 0.016, 0.027, 0.045, 0.048, 0.025, 0])
+    root = np.sqrt(1 - station[:-1])
+    profiles = np.stack(
+        [
+            (low + high) / 2,
+            np.r_[(high - low)[:-1] / (2 * root), 1.94],
+            np.r_[half[:-1] / root, 2.44],
+        ],
+        axis=1,
+    )
+    mid, dz, dx = PchipInterpolator(station, profiles)(u).T
+    # Mild transverse flattening on the nail side, rounded pad underneath.
+    exponent = 2.12 + 0.32 * smoothstep(((z / r - mid) + 0.06) / 0.5)
+    normalized = (
+        (np.abs(x) / (dx * r)) ** exponent + (np.abs(z / r - mid) / dz) ** exponent
+    ) ** (1 / exponent)
+    # Smooth continuation beyond the end gives the extractor a reliable zero.
+    q = (end - y) / l3
+    pad = r * (normalized**2 - q) / (normalized + shape + 0.075)
+    return dist + (pad - dist) * smoothstep((u - 0.04) / 0.25), y
 
 
 def distance(hand, frames, x, y, z, weights=False):
@@ -164,6 +205,11 @@ def distance(hand, frames, x, y, z, weights=False):
             + (14 if i == 4 else 10.0)
             * (1 - smoothstep((t / s - (18 if i == 4 else 1)) / 20))
         ) * s
+        if i != 4:
+            # Blend the sides of each knuckle more tightly than the webs.
+            k *= 1.0 - 0.60 * smoothstep((zz / s + 1) / 10)
+            if i in (0, 3):
+                k *= 1.0 - 0.50 * smoothstep((np.abs(xx / s) - 30) / 9)
         a[mask], b = mix(a[mask], d, k)
         if weights:
             l1, l2, _ = hand.lengths[n]

@@ -240,15 +240,15 @@ def _screw(y, z, side):
 def _distal(d, screw_side):
     j = d.n - 1
     y0, W, R = d.piv[j], d.W[j], d.R[j]
-    k = 0.92  # width and height where the fingertip dome starts, relative to the joint
+    k = 0.88  # width and height where the fingertip dome starts, relative to the joint
     ay = min(0.62 * W, 0.5 * (d.tip - y0))
     env = _envelope(y0, W, 2 * R, d.tip - ay, k * W, 2 * k * R, y0 - R - 0.5, d.tip - ay)
     rings = []
     for u in (0, 0.2, 0.4, 0.58, 0.73, 0.85, 0.94, 1.0):
-        q = 0.985 * u
-        f = k * sqrt(1 - q**2.2)  # drops towards the palmar pad as it closes
+        q = 0.990 * u
+        f = k * sqrt(1 - q**1.92)  # taper under the pad without puncturing the skin
         rings.append(_section(d.tip - ay + u * ay, f * W, 2 * f * R).moved(
-            cq.Location(Vector(0, 0, -0.35 * R * (k - f)))))
+            cq.Location(Vector(0, 0, 0.36 * R * (k - f)))))
     env = env.fuse(Solid.makeLoft(rings, True)).clean()
     part = _child_side(d, j, env)
     r = d.line_r[j]
@@ -267,6 +267,23 @@ def _solid(name, shape):
     if len(s) != 1 or not s[0].isValid():
         raise RuntimeError(f"{name}: expected one valid solid, got {len(s)}")
     return s[0]
+
+
+def step_link(shape):
+    """Break the spherical tendon-mouth trims at their local centre plane.
+
+    A periodic face with multiple inner loops can reopen with an inverted
+    boundary after a STEP exchange. Keeping the centre meridian as an edge
+    avoids that ambiguity. This is still one solid with the original bores.
+    Don't call clean() here, as it would merge the periodic faces again.
+    """
+    local = shape.located(cq.Location())
+    plane = cq.Face.makePlane(300, 300, (0, 45, 0), (1, 0, 0))
+    a, b = local.split(plane).Solids()
+    solids = a.fuse(b).Solids()
+    if len(solids) != 1 or not solids[0].isValid():
+        raise ValueError("Failed to split a link's STEP trims")
+    return solids[0].moved(shape.location())
 
 
 def build_digit(lengths, widths, rest, *, flex_max=None, screw_side=1):

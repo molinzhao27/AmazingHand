@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Right hand · Talon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{color-scheme:light;--ink:#18262a;--soft:#506064;--air:#cbd1d2;--floor:#9da6aa;--frost:rgba(249,250,249,.92);--line:#ced5d6;--green:#166352}
+body{font:14px/1.4 system-ui;color:var(--ink);background:radial-gradient(ellipse 72% 85% at 50% 28%,#d7dcdc,#abb5b8);-webkit-font-smoothing:antialiased}
+#desk{transition:none}
+header,#controls,#views,#wait{position:fixed;z-index:1}
+header{top:23px;left:25px;pointer-events:none;text-shadow:0 1px 7px #fff9}
+header small{font-size:10.5px;font-weight:650;letter-spacing:.14em}
+h1{font-size:25px;font-weight:565;letter-spacing:-.045em;line-height:1.22;margin:1px 0 3px}
+header p{font-size:12px;color:#324347}
+#controls,#views{border-radius:18px;background:var(--frost);box-shadow:0 8px 26px #142a3214,0 1px 3px #142a3212;border:1px solid #ffffff7a;backdrop-filter:blur(12px)}
+#controls{right:20px;top:20px;padding:16px;width:245px}
+fieldset{border:none;min-width:0}
+label,legend{font-size:11px;font-weight:630;color:var(--soft);line-height:1.3}
+button,select{border:0;font:500 12.5px system-ui;cursor:pointer;color:inherit;background:none;border-radius:9px;padding:8px 11px;height:auto;min-width:0}
+button:hover{background:#19292d12}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.group{display:flex;gap:2px;background:#e3e8e8;border-radius:11px;padding:3px;margin:6px 0 14px}
+.group button{flex:auto;padding:7px 5px;font-size:12px}
+select{width:100%;display:block;background:white;border:1px solid var(--line);margin:5px 0 12px}
+.row{display:flex;align-items:center;gap:9px;margin:7px 0}
+input{width:1px;flex:auto;accent-color:var(--green);cursor:pointer}
+output{font-variant-numeric:tabular-nums;min-width:32px;text-align:right;color:var(--ink)}
+#note{color:var(--soft);font-size:11px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+#views{bottom:20px;left:50%;transform:translateX(-50%);padding:5px;display:flex;gap:3px;white-space:nowrap}
+#views button{padding:9px 15px;border-radius:13px}
+#wait{left:50%;top:50%;transform:translate(-50%,-50%)}
+#controls[hidden],#views[hidden],.row[hidden]{display:none!important}
+@media(max-width:830px),(max-height:500px){
+header{top:12px;left:16px}h1{font-size:19px}header p{display:none}header small{font-size:9px}
+#views{top:70px;bottom:auto;flex-direction:column;left:12px;transform:none;gap:0;border-radius:13px;padding:3px}
+#views button{padding:7px 11px;font-size:11px;border-radius:10px}
+#controls{width:calc(100% - 24px);max-width:470px;right:50%;transform:translateX(50%);top:auto;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:10px 12px}
+#controls label,legend{font-size:10px}#note{grid-column:span 2;margin-top:3px;padding-top:6px}
+.group,select{margin:3px 0 4px}select{font-size:12px;padding:8px 6px}.group button{font-size:11px;padding:7px 2px}
+}
+@media (max-height:480px){#controls{width:300px;right:8px;transform:none}#note{display:none}}
+</style>
+</head>
+<body>
+<canvas id="desk" aria-label="Rotate the hand with a drag. Scroll to zoom."></canvas>
+<header hidden id="title"><small id="label">TALON</small><h1>Right hand</h1><p>199 mm &nbsp; · &nbsp; photo fit</p></header>
+<aside id="controls" hidden>
+<fieldset><legend>Surface</legend><div class="group" id="finish"><button data-v="knit">Knit</button><button data-v="film">Smooth</button><button data-v="bare">Bare</button></div></fieldset>
+<label>Pose<select id="posture"><option value="rest">Natural rest</option><option value="curl">Curl</option><option value="relaxed">Relaxed study</option><option value="easy">Lighter bend</option><option value="spread">Open hand</option></select></label>
+<label class="row" id="closeLine">Curl<input id="bend" type="range" min="0" max="100" step="1" value="0"><output id="bv">0%</output></label>
+<label class="row" id="rollLine">Wrist<input id="roll" type="range" min="-84" max="84" step="1" value="0"><output id="rv">0°</output></label>
+<p id="note"></p>
+</aside>
+<div id="views" hidden role="group" aria-label="Camera">
+<button data-v="arm">Talon</button><button data-v="side">Profile</button><button data-v="back">Back</button><button data-v="palm">Palm</button><button data-v="desk">Desk</button>
+</div>
+<div id="wait" role="status">Loading the hand…</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+// DESKWORLD_STAGE
+const spec=/*MODEL*/
+const query=new URLSearchParams(location.search)
+const clean=query.has('clean')
+const choices=id=>[...$(id).querySelectorAll('button')]
+const valid=(id,v,d)=>choices(id).some(b=>b.dataset.v===v)?v:d
+let view=valid('views',query.get('view')||location.hash.slice(1),'arm')
+const right=query.get('mount')!=='left'
+let finish=valid('finish',query.get('finish'),'knit')
+let posture=[...$('posture').options].find(o=>o.value===query.get('pose'))?.value||'rest'
+const limited=p=>!['rest','curl'].includes(p)
+const orbit=new OrbitControls(camera,canvas)
+orbit.minDistance=.095
+orbit.maxDistance=3.2
+const fixedArm=new THREE.Group(),rollGroup=new THREE.Group(),handRoot=new THREE.Group(),mount=new THREE.Group(),skeleton=new THREE.Group()
+const digits=Array.from({length:16},()=>new THREE.Group())
+digits.forEach(d=>skeleton.add(d))
+const fixture=new THREE.Group(),turret=new THREE.Group()
+stage.add(fixture)
+fixture.add(turret)
+turret.add(fixedArm,rollGroup)
+handRoot.add(skeleton)
+const mounted=new Matrix4().fromArray(spec.wrist)
+const pivot=new Vector3(...spec.pivot), axis=new Vector3(...spec.axis)
+const studioPose=new Matrix4().makeRotationX(Math.PI/2)
+let cover,packed,face
+const busy=$('wait')
+const onDesk=()=>['arm','desk'].includes(view)
+const V=pair=>new Float32Array(packed,...pair), I=pair=>new Uint32Array(packed,...pair)
+const pressed=(id,tag)=>choices(id).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tag))
+function draw(){renderer.render(stage,camera)}
+function shadows(){
+  if(onDesk()&&contact)contact.update(renderer,stage)
+  renderer.shadowMap.needsUpdate=true
+}
+function deskSnapshot(){
+  // Observe one frame. Never issue simulation, hardware or scene commands.
+  return new Promise(resolve=>{
+    const ws=new WebSocket(new URL('ws',location.href.replace(/^http/,'ws')))
+    let done=false
+    const finishScene=()=>{if(done)return;done=true;ws.close();resolve()}
+    ws.onerror=finishScene
+    setTimeout(finishScene,4200)
+    ws.onmessage=({data})=>{
+      if(done)return
+      const msg=JSON.parse(data)
+      if(msg.t==='scene')scene=msg
+      if(msg.t!=='state'||!scene||scene.v!==msg.v)return
+      for(const b of scene.bodies)if(b.kind==='arm')b.geoms=[]
+      build(scene,msg.p)
+      settle(performance.now())
+      finishScene()
+    }
+  })
+}
+function loadMesh(){
+  // Opposite edge, same inset. The clamp turns 180 degrees as a rigid
+  // assembly, then J1 turns from -14 to +14 so the reach stays forward.
+  if(right){
+    fixture.position.x=deskBox?deskBox.x0+deskBox.x1:0
+    fixture.rotation.z=Math.PI
+    turret.rotation.z=degToRad(28)
+  }
+  for(const g of spec.groups){
+    const obj=new THREE.Mesh(crease(V(g.pos),I(g.tri)),new THREE.MeshStandardMaterial({
+      color:g.color,roughness:g.kind==='pin'?.3:.47,metalness:['M2','pin'].includes(g.kind)?.62:.05
+    }))
+    obj.castShadow=obj.receiveShadow=true
+    obj.layers.enable(1)
+    if(g.slot==='base')fixture.add(obj)
+    if(g.slot==='arm')fixedArm.add(obj)
+    if(g.slot==='roll')rollGroup.add(obj)
+    if(g.slot==='mount')mount.add(obj)
+    if(g.slot==='hand')digits[g.bone].add(obj)
+  }
+  const geo=new THREE.BufferGeometry()
+  face=new THREE.BufferAttribute(V(spec.poses.rest).slice(),3).setUsage(THREE.DynamicDrawUsage)
+  geo.setAttribute('position',face)
+  geo.setIndex(new THREE.BufferAttribute(I(spec.tri),1))
+  // Object-space height variation follows the spread pose under flexion.
+  geo.setAttribute('flatPosition',new THREE.BufferAttribute(V(spec.poses.spread),3))
+  const knit=new THREE.MeshPhysicalMaterial({color:0xe4e6e1,roughness:.86,sheen:.34,sheenColor:0xeeeeeb})
+  knit.onBeforeCompile=shader=>{
+    shader.vertexShader='attribute vec3 flatPosition; varying vec3 vFlat;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vFlat=flatPosition;')
+    shader.fragmentShader='varying vec3 vFlat;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec2 stitch=vec2(vFlat.x+vFlat.z*.41,vFlat.y)*vec2(7140.,9010.);
+      float mask=1.-smoothstep(2.,6.,length(fwidth(stitch)));
+      float loop=.53*cos(stitch.x+1.4*sin(stitch.y))+.47*cos(stitch.y+.9*cos(stitch.x));
+      diffuseColor.rgb*=.97+mask*.14*loop;`)
+  }
+  cover=new THREE.Mesh(geo,knit)
+  cover.userData={knit,film:new THREE.MeshPhysicalMaterial({color:0xe8e9e3,roughness:.45,clearcoat:.1,clearcoatRoughness:.38})}
+  cover.receiveShadow=cover.castShadow=true
+  cover.layers.enable(1)
+  handRoot.add(cover,mount)
+}
+function applyPose(){
+  if(finish==='bare'&&limited(posture)){posture='rest';$('bend').value=0}
+  $('posture').value=posture
+  for(const item of $('posture').options)item.disabled=finish==='bare'&&limited(item.value)
+  pressed('finish',finish)
+  $('closeLine').hidden=limited(posture)
+  $('bv').textContent=$('bend').value+'%'
+  const f=+$('bend').value*spec.steps/100, lo=Math.min(Math.floor(f),spec.steps-1), a=f-lo
+  const mesh=i=>V(spec.poses[i?'close'+i:'rest'])
+  skeleton.visible=finish==='bare'
+  cover.visible=!skeleton.visible
+  if(cover.visible){
+    cover.material=cover.userData[finish]
+    if(limited(posture))face.array.set(V(spec.poses[posture]))
+    else{
+      const x=mesh(lo),y=mesh(lo+1)
+      for(let j=0;j<x.length;j++)face.array[j]=(1-a)*x[j]+a*y[j]
+    }
+    face.needsUpdate=true
+    cover.geometry.computeVertexNormals()
+    cover.geometry.computeBoundingSphere()
+  }else{
+    for(let i=1;i<digits.length;i++){
+      const p=new Vector3(),q=new Quaternion(),s=new Vector3()
+      const o=digits[i]
+      new Matrix4().fromArray(spec.frames[lo][i]).decompose(o.position,o.quaternion,o.scale)
+      new Matrix4().fromArray(spec.frames[lo+1][i]).decompose(p,q,s)
+      o.position.lerp(p,a);o.quaternion.slerp(q,a)
+    }
+  }
+  $('note').textContent=limited(posture)?'Shape study only. The physical knuckles have fixed spacing and splay.':
+     finish==='bare'?'Open palm · 14 hinges · 5 tendons. Brass lines show the exposed runs.':
+     'Glove concept · drag to orbit, scroll to zoom. The desk view is read-only.'
+}
+function applyRoll(){
+  const r=+$('roll').value
+  $('rv').textContent=r+'°'
+  rollGroup.quaternion.setFromAxisAngle(axis,degToRad(r))
+  rollGroup.position.copy(pivot).sub(pivot.clone().applyQuaternion(rollGroup.quaternion))
+  rollGroup.updateMatrix()
+  const T=onDesk()?new Matrix4().multiplyMatrices(rollGroup.matrix,mounted):studioPose
+  T.decompose(handRoot.position,handRoot.quaternion,handRoot.scale)
+}
+function setCamera(){
+  pressed('views',view)
+  const desk=onDesk()
+  fixture.visible=mount.visible=desk
+  ;(desk?turret:stage).add(handRoot)
+  $('label').textContent=desk?'TALON   /   '+(right?'RIGHT':'LEFT')+' MOUNT':'TALON   /   HAND STUDY'
+  if(contact)contact.sheet.visible=desk
+  if(mac)mac.caps.visible=desk
+  for(const part of order)if(part.root)part.root.visible=desk
+  $('rollLine').hidden=!desk
+  applyRoll()
+  const aspect=camera.aspect
+  const small=innerWidth<=830||innerHeight<=500
+  let at,dir,r
+  if(desk){
+    const sign=right?-1:1,x=fixture.position.x
+    ;[at,dir,r]=view==='desk'?[[x+sign*.31,0,.15],[sign*.68,-.97,.70],1.51]:[[x+sign*.31,-.05,.19],[sign*.40,-1,.45],1.22]
+    r*=Math.max(1,1.42/aspect)
+  }else{
+    const flat=posture==='spread'
+    at=[flat?-.016:-.004,flat?.01:.023,flat?.096:.082]
+    dir={back:[0,-1,.04],side:[-1,-.02,.03],palm:[0,1,.03]}[view]
+    r=(flat?.478:.427)*Math.max(1,(flat?.98:.76)/aspect)
+  }
+  if(small&&!clean)r*=1.18
+  orbit.target.fromArray(at)
+  camera.position.fromArray(dir).setLength(r).add(orbit.target)
+  camera.clearViewOffset()
+  if(!clean)camera.setViewOffset(innerWidth,innerHeight,small?-24:(desk?38:48),small?44:8,innerWidth,innerHeight)
+  camera.updateProjectionMatrix()
+  shadows()
+  orbit.update();draw()
+}
+function resizePreview(){
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  renderer.setSize(innerWidth,innerHeight,false)
+  camera.aspect=innerWidth/innerHeight
+  setCamera()
+}
+async function show(){
+  light(false)
+  const [buf]=await Promise.all([fetch('personal.bin',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Missing hand geometry');return r.arrayBuffer()}),deskSnapshot()])
+  packed=buf
+  loadMesh()
+  $('roll').value=query.get('roll')||(right?'-16':'0')
+  $('bend').value=posture==='curl'?'100':'0'
+  for(const id of ['title','controls','views'])$(id).hidden=clean
+  choices('views').forEach(b=>b.onclick=()=>{view=b.dataset.v;setCamera()})
+  choices('finish').forEach(b=>b.onclick=()=>{const old=posture;finish=b.dataset.v;applyPose();if(posture!==old)setCamera();else{shadows();draw()}})
+  $('posture').onchange=e=>{
+    const old=posture;posture=e.target.value
+    $('bend').value=posture==='curl'?'100':'0'
+    applyPose()
+    if(posture==='spread'||old==='spread')setCamera()
+    else{shadows();draw()}
+  }
+  $('bend').oninput=()=>{
+    posture=+$('bend').value?'curl':'rest';applyPose()
+    renderer.shadowMap.needsUpdate=true;draw()
+  }
+  $('roll').oninput=()=>{applyRoll();renderer.shadowMap.needsUpdate=true;draw()}
+  $('bend').onchange=$('roll').onchange=()=>{shadows();draw()}
+  applyPose();resizePreview()
+  orbit.addEventListener('change',draw)
+  addEventListener('resize',resizePreview)
+  root.classList.add('ready')
+  busy.remove()
+}
+show().catch(e=>{busy.textContent=e.message;console.error(e)})
+</script>
+</body></html>

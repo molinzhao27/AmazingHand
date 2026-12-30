@@ -126,10 +126,10 @@ def main():
             "stretch across": changed(fabric__greatest_stretch="width"), "no rest curl": changed(rest_pose__pattern_curl_share=0),
             "3 mm seams": changed(sewing__seam_allowance=3), "long cuff": changed(cuff__length_past_wrist=120),
             "thick cloth": changed(fabric__thickness_mm=1.2)}
-    bad = {"text for a number": changed(hand__palm_width_mcp="87"), "tip does not add up": changed(hand__hand_length=200),
+    bad = {"text for a number": changed(hand__palm_width_mcp="87"), "tip does not add up": changed(hand__hand_length=BASE["hand"]["hand_length"]+20),
            "fingers too fat for palm": changed(hand__palm_width_mcp=60),
            "thumb hole off the palm": changed(thumb__base_center_y=88),
-           "joint past the tip": changed(fingers__little__dip_from_web=55)}
+           "joint past the tip": changed(fingers__little__dip_from_web=BASE["fingers"]["little"]["exposed_length"]+2)}
     for name, p in good.items():
         with tempfile.TemporaryDirectory() as t:
             r = run(p, t)
