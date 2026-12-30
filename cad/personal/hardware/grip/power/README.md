@@ -1,6 +1,6 @@
 # Power and wiring for the ten-motor hand
 
-The [current order](../order/README.md) uses the **G2RL-1A-E DC12** relay. Use its [wiring](../power_value/installed/wiring.svg), [layout](../power_value/installed/layout.svg), [leads](../power_value/installed/leads.csv) and [report](../power_value/installed/report.json). The drawings and currents in this folder refer to the G2R alternative. The two footprints differ. Commissioning checks below still apply.
+The [current order](../order/README.md) uses the **G2RL-1A-E DC12** relay. Use its [wiring](../power_value/installed/wiring.svg), [layout](../power_value/installed/layout.svg), [wire list](../power_value/installed/wires.csv), [small parts](../power_value/installed/components.csv), [leads](../power_value/installed/leads.csv) and [report](../power_value/installed/report.json). The drawings and currents in this folder refer to the G2R alternative. The two footprints and pin numbers differ. The build notes, start sequence and bring-up below apply to both.
 
 **It fits the current rack and bench on paper, with one wire kit and no custom circuit board. The parts come to $106.57–138.68, including the mains cord and USB cable.** That puts the core hand at $237.73–293.22, against $250.32–304.25 in the [economy list](../economy/README.md). Before tax and shipping. Nothing here has been bought, built, measured or powered.
 
@@ -8,7 +8,7 @@ The [current order](../order/README.md) uses the **G2RL-1A-E DC12** relay. Use i
 
 ![Wiring](wiring.svg)
 
-[Leads and tails](leads.csv) · [Extra holes](drill.csv) · [Wire list](wires.csv) · [Pin map](pins.csv) · [Parts and prices](bom.csv) · [Inputs](design.json) · [All results](report.json)
+[Leads and tails](leads.csv) · [Extra holes](drill.csv) · [Wire list](wires.csv) · [Small parts, which end goes where](components.csv) · [Pin map](pins.csv) · [Parts and prices](bom.csv) · [Inputs](design.json) · [All results](report.json)
 
 ## Decisions
 
@@ -23,6 +23,45 @@ The [current order](../order/README.md) uses the **G2RL-1A-E DC12** relay. Use i
 | Relay with START and STOP | After a power cut, STOP or controller reset, the motors stay off until START is pressed. |
 
 STOP and the J0 plug remove motor power. **They do not slacken the lines, and a held bottle may drop.** Use the rack's slack position to unload the lines. This is not a safety-rated stop.
+
+## Relay pins and small parts
+
+**G2RL-1A-E only**, from [Omron's drawing, page 5](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf). Seen from below, one row is 1, 3, 4 and the other is 8, 6, 5. Seen from the parts side it is mirrored.
+
+| Pins | Connect to |
+|---|---|
+| 1 | Coil +: START, D1's band and D2's band |
+| 8 | Coil −: STOP, D2's plain end |
+| 3 **and** 6, joined | 12 V from F0 |
+| 4 **and** 5, joined | Both regulators, D1's plain end |
+
+The coil has no polarity of its own. Pin 1 as + is our choice, and D2 has to match it. **Do not use these numbers on a G2R.** Its drawings here leave the pins unnamed, so take them from its own sheet.
+
+[components.csv](components.csv) lists both ends of every resistor, diode and capacitor. These matter most:
+
+- **D2 goes directly across the coil, band at coil +.** Left out, the coil can destroy Q1. Reversed, it shorts the 12 V coil supply through Q1 when START is pressed with the permit on.
+- **D1:** band at coil + as well.
+- **Voltage dividers:** 33k on the bank side, 10k on the GND side. Swapped, the ESP32 pin gets over 4 V.
+- **Signal resistors:** the 470 is in series. The 10k goes from the servo side of it to GND.
+- **Q1's 10k:** from base to emitter, on the base side of its 1k. A PN2222A reads emitter, base, collector with the flat side facing you and legs down. A **P2N2222A is reversed**.
+- **C1 and C2:** striped side to GND.
+- Resistors work either way round. Only their place matters.
+
+**GND12 to GND link.** Three black strands, 70 mm, join the 12 V return to the motor and controller return. Without it Q1 has no return until a regulator is fitted. It is never switched.
+
+## Emptying the banks
+
+The controller reports a welded relay if a bank stays above 1 V for 3 s after power off. With no servo fitted, the divider alone needs about 73 s. One **1k, 1/4 W bleeder per bank**, ahead of the fuses, fixes that. The 3 s limit is unchanged.
+
+| | Time |
+|---|---:|
+| Typical, 5.5 V to 1 V | 1.7 s |
+| Worst case: 6.26 V to 0.74 V, capacitor +20 %, resistor +1 %, reading 0.26 V off | 2.5 s |
+| Allowed: 3 s less the 0.1 s confirmation | 2.9 s |
+
+- **The regulators' own capacitors are not published.** There is room for about 170 µF more per bank. Measure the time in step 4. If it is too long, solder one of the two spare 1k resistors beside the first. Do not lengthen the limit.
+- Each bank now draws a constant 5.9 mA through its bleeder and divider. This is in every current and voltage figure here. It adds about 7 mA at the brick.
+- A bleeder makes 0.03 W normally, and 0.15 W if a failed regulator puts 12.4 V on the bank.
 
 ## Lead lengths
 
@@ -98,6 +137,7 @@ Holding current is scaled from torque and then doubled. It is **not a measuremen
 | One mated servo plug contact | at most 37 mΩ |
 | Lead gauge | 26 AWG or thicker on the MG996R, 28 AWG on the MG90S. Otherwise fit smaller fuses |
 | 3.3 V signal | 3.15 V reaches the servo. No maker publishes what these servos need, so test it at the highest bank voltage |
+| Empty bank, from relay opening to 0.74 V on a meter or scope | at most 2.9 s |
 | Bank voltage as read by the ESP32 | Up to 0.26 V off. Compare with a meter |
 
 There is **no position, force or current feedback**. The controller sees only the two bank voltages.
@@ -127,6 +167,7 @@ The 20 ms, 0.5 s, 1 s and 90 s values are starting points to test.
 - Bank A bus red and bank B bus brown, three 22 AWG strands each. **Never join them.** The two return buses are the 20 AWG ends cut from the regulator outputs, doubled.
 - Cut each regulator output lead to 120 mm and solder it. Its servo plug is not meant for 6 A. Tie both regulators down.
 - Lay out the real fuse holders and capacitors before soldering. I could not confirm the holder's size, so the drawing reserves 18 × 8 × 25 mm each.
+- Sleeve the bleeder leads and keep the GND12 link insulated. Both pass the bank buses.
 - Tallest part is 33.1 mm above the base. The rack reserves 35 mm.
 
 **Mounting**
@@ -149,15 +190,51 @@ The 20 ms, 0.5 s, 1 s and 90 s values are starting points to test.
 
 The estimate is 1.0 W of heat in a large motor and 1.5 W in a small one during a hold. A small motor would warm about 7 °C on average in 30 s, but the winding can run hotter than the case. For first tests use a borrowed thermometer and stop at 55 °C case temperature, the top of the published range. Add two $0.95 thermistors, on middle_flex and thumb_flex, before allowing longer or repeated holds. If money is left for one sensor, a [current monitor](https://www.adafruit.com/product/6340) ($9.95) on the 12 V feed tells you more, because it can show a stalled motor. It is not in the design or total.
 
+## Start sequence
+
+This needs a bench image with a real calibration row. The shipped image refuses `arm`.
+
+1. Hand empty, lines slack, STOP twisted out, J0 plug out.
+2. Connect USB and start `hand.py`. Wait for DISARMED, which needs both banks below 1 V.
+3. Push in the J0 plug. Nothing should happen.
+4. Type `arm`. **Do not touch START yet.** Within the first second it counts as stuck.
+5. When it says WAIT_START, press START once, within 30 s.
+6. Wait for READY, then enable one motor at a time.
+
+To stop, press Enter or STOP, or pull J0. Starting again always needs `reset` after a fault, `arm`, and a new press of START.
+
 ## Before all ten motors
 
-Stop at the first failure. Leave the horns off until step 4.
+Stop at the first failure. Leave the horns off until step 5.
 
-1. With no regulators connected, check polarity and every branch with a meter. Prove START, STOP, plug pull, USB pull and a controller reset with only the relay powered.
-2. Add the regulators. Load each one with a resistor to 2.5 A and 4 A. Record voltage, ripple and temperature.
-3. Briefly interrupt mains power and check that nothing restarts.
-4. Test one MG996R and one MG90S. Measure 3.3 V signal acceptance, start current, and holding current at 9.6 N and 8 N. If holding exceeds 0.63 or 0.49 A, update `design.json` before buying the rest.
-5. Repeat with one full bank, then both. Watch voltage with an oscilloscope while motors start and reverse.
+**Do not jumper GPIO16, Q1, START or STOP, and do not invent a calibration row to make the relay close.** Until step 3 is allowed, the relay stays open, and that is the correct result.
+
+1. **Unpowered, with a meter.** J0 plug and USB out. A1, regulators, fuses F1–F6 and servos out, F0 in. Check D1, D2 and Q1 loose, before soldering. Check the dividers before fitting C1, C2 and the bleeders.
+
+   | Between | Expect |
+   |---|---|
+   | J0 sleeve, GND12, GND and every plug's GND pin | under 1 Ω |
+   | J0 centre and K1 contact in (G2RL 3 and 6) | under 1 Ω |
+   | K1 contact in and out (G2RL 3/6 and 4/5) | open |
+   | K1 coil + and − (G2RL 1 and 8) | about 360 Ω, red probe on coil +. 275 Ω for a G2R |
+   | F0 and coil + | open, under 1 Ω with START held |
+   | Coil − and Q1 collector | under 1 Ω, open with STOP pressed |
+   | Each bank and its divider tap, then tap and GND | 33k, then 10k |
+   | Each bank and GND, bleeder fitted | about 980 Ω once the capacitor settles |
+   | Bank A and bank B | about 2k, through the two bleeders. Near 0 Ω means they are joined |
+   | Each GPIO socket and its plug's signal pin, then signal pin and GND | 470 Ω, then 10k |
+   | Each bank and its V+ pins, fuses out, then in | not joined directly, then under 1 Ω |
+
+   The coil hides D2 from the meter once both are fitted. Check its band by eye.
+2. **Relay must refuse.** Fit A1 with the shipped dry-run image. Regulators and servos stay out. Check that the brick's plug is centre positive, then connect it and USB. GPIO16 reads 0 V, `arm` answers `not-calibrated`, and START does not close the relay. This proves the permit blocks it. It does not prove the relay can close.
+3. **Relay must close and open.** This needs the bench image, a separate approval, and one real row in `calibration.h`. Measure that row on one loose servo, horn off, with nothing attached, using a servo tester that shows the pulse width. The board cannot supply this first row, and no tester is on the order list. Regulators and servos stay off the board. Type `arm`. In the 30 s of WAIT_START, START closes the relay and it stays closed. Then check that STOP, a pulled J0 plug, a pulled USB cable and a controller reset each open it. Twisting STOP out or reconnecting must not close it. START_TIMEOUT after 30 s is expected here, since no bank comes up.
+4. **Regulators, still no servos.** Fit both, repeat step 3, and reach READY.
+   - Time each empty bank after STOP. It must reach 0.74 V within 2.9 s, with no RAILS_LIVE.
+   - Press STOP and twist it out as fast as you can. The relay must stay open. The regulators' input capacitors could briefly feed the coil through D1, and their size is not published.
+   - Load each regulator with a resistor to 2.5 A and 4 A. Record voltage, ripple and temperature.
+   - Briefly interrupt mains power and check that nothing restarts.
+5. **One MG996R, then one MG90S,** each with its own measured row. Measure 3.3 V signal acceptance, start current, and holding current at 9.6 N and 8 N, within whatever pull the [release check](../release_check/README.md) allows. If holding exceeds 0.63 or 0.49 A, update `design.json` before buying the rest.
+6. **One full bank, then both.** Watch voltage with an oscilloscope while motors start and reverse, one at a time.
 
 If 3.3 V signals are unreliable, add a 74AHCT buffer powered from the motor bank.
 
@@ -169,7 +246,7 @@ python -m pytest -q test_power.py
 python panel.py      # printed parts, needs cadquery
 ```
 
-`power.py` rebuilds the tables and both drawings from `design.json`, `bom.csv`, the rack and the bench. [layout.py](layout.py) holds the routes and fit checks. The 37 checks cover pins, wiring, relay logic, arithmetic and fit. Unmet limits are reported separately, so a pass does not hide them.
+`power.py` rebuilds the tables and both drawings from `design.json`, `bom.csv`, the rack and the bench. [layout.py](layout.py) holds the routes and fit checks. The 39 checks cover pins, wiring, relay logic, arithmetic and fit. Unmet limits are reported separately, so a pass does not hide them.
 
 ## Sources
 

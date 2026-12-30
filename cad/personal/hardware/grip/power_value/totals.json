@@ -90,8 +90,8 @@
  },
  "electrical": {
   "brick_a_one_start": {
-   "now": 4.213,
-   "with_G2RL": 4.323,
+   "now": 4.22,
+   "with_G2RL": 4.331,
    "limit": 5.0
   },
   "lowest_servo_start_v": 4.865,
@@ -116,9 +116,9 @@
   }
  },
  "direct_dc": {
-  "lowest_v": 5.7,
+  "lowest_v": 5.701,
   "highest_v": 6.0,
-  "tolerance_allowed_pct": 2.561,
+  "tolerance_allowed_pct": 2.554,
   "fits_5_pct_tolerance": false,
   "fits_3_pct_tolerance": false,
   "two_5v_adapters_and_cords": 4238,

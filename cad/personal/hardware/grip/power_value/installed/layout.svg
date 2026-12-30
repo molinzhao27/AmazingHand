@@ -84,6 +84,7 @@
 <rect x="72.0" y="1018.2" width="704.0" height="7.7" fill="#854625" stroke="#854625" stroke-width="1.2" />
 <rect x="72.0" y="992.6" width="704.0" height="7.7" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.2" />
 <rect x="72.0" y="867.8" width="704.0" height="7.7" fill="#111827" stroke="#111827" stroke-width="1.2" />
+<polyline points="388.8,1239.6 443.2,1239.6 443.2,871.6" fill="none" stroke="#111827" stroke-width="4" stroke-dasharray="9 5"/>
 <rect x="91.2" y="1188.4" width="243.2" height="134.4" fill="#fff" stroke="#334155" stroke-width="1.2" />
 <text x="212.8" y="1259.6" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">U1 regulator A</text>
 <rect x="91.2" y="1034.8" width="243.2" height="134.4" fill="#fff" stroke="#334155" stroke-width="1.2" />
@@ -93,15 +94,19 @@
 <rect x="353.6" y="1082.8" width="67.2" height="67.2" fill="#fff" stroke="#334155" stroke-width="1.2" />
 <text x="387.2" y="1120.4" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">C2</text>
 <rect x="347.2" y="1169.2" width="83.2" height="70.4" fill="#fff" stroke="#334155" stroke-width="1.2" />
-<text x="388.8" y="1208.4" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">Q1 D1 D2</text>
+<text x="388.8" y="1208.4" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">Q1 D1</text>
 <rect x="449.6" y="1247.9" width="185.6" height="81.3" fill="#fff" stroke="#334155" stroke-width="1.2" />
-<text x="542.4" y="1292.6" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">K1 G2RL</text>
+<text x="542.4" y="1276.6" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">K1 G2RL</text>
+<text x="542.4" y="1292.6" font-size="11" font-weight="400" text-anchor="middle" fill="#111827">coil 1 (+) and 8, D2 band at 1</text>
+<text x="542.4" y="1308.6" font-size="11" font-weight="400" text-anchor="middle" fill="#111827">in 3 + 6, out 4 + 5</text>
 <rect x="648.0" y="1278.0" width="108.8" height="51.2" fill="#fff" stroke="#334155" stroke-width="1.2" />
 <text x="702.4" y="1307.6" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">F0 5 A</text>
 <rect x="449.6" y="1054.6" width="348.2" height="178.6" fill="#fff" stroke="#334155" stroke-width="1.2" />
 <text x="623.7" y="1147.9" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">A1 ESP32</text>
 <rect x="353.6" y="1041.2" width="83.2" height="32.0" fill="#fff" stroke="#334155" stroke-width="1.2" />
 <text x="395.2" y="1061.2" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">dividers</text>
+<rect x="462.4" y="1027.1" width="102.4" height="24.3" fill="#fff" stroke="#334155" stroke-width="1.2" />
+<text x="513.6" y="1043.3" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">RB1 RB2 1k</text>
 <rect x="72.0" y="881.2" width="704.0" height="35.2" fill="#fff" stroke="#334155" stroke-width="1.2" />
 <text x="424.0" y="902.8" font-size="12" font-weight="700" text-anchor="middle" fill="#111827">470 and 10k, one pair per lane</text>
 <rect x="59.2" y="926.0" width="115.2" height="51.2" fill="#fff" stroke="#334155" stroke-width="1.2" />
@@ -146,22 +151,25 @@
 <text x="850.0" y="867.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">BANK A: red, 3 x 22 AWG, to F1 F2 F3</text>
 <text x="850.0" y="888.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">BANK B: brown, 3 x 22 AWG, to F4 F5 F6</text>
 <text x="850.0" y="909.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">GND: black, 2 x 20 AWG offcuts, all returns</text>
-<text x="850.0" y="930.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827"></text>
-<text x="850.0" y="951.0" font-size="13" font-weight="700" text-anchor="start" fill="#111827">Lead needed, case to header</text>
-<text x="850.0" y="972.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P1 thumb side: 363 mm, add 190 mm tail</text>
-<text x="850.0" y="993.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P2 index side: 316 mm, add 180 mm tail</text>
-<text x="850.0" y="1014.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P3 middle side: 269 mm, add 170 mm tail</text>
-<text x="850.0" y="1035.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P4 thumb flex: 222 mm, add 160 mm tail</text>
-<text x="850.0" y="1056.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P5 index flex: 229 mm</text>
-<text x="850.0" y="1077.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P6 middle flex: 267 mm</text>
-<text x="850.0" y="1098.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P7 ring flex: 310 mm, add 190 mm tail</text>
-<text x="850.0" y="1119.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P8 little flex: 263 mm</text>
-<text x="850.0" y="1140.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P9 ring side: 236 mm, add 170 mm tail</text>
-<text x="850.0" y="1161.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P10 little side: 261 mm, add 160 mm tail</text>
-<text x="850.0" y="1182.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827"></text>
-<text x="850.0" y="1203.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Tails shown for 175 mm small and 300 mm large leads.</text>
-<text x="850.0" y="1224.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Measure yours first, then use leads.csv.</text>
+<text x="850.0" y="930.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Dashed: GND12 to GND link, 3 x 22 AWG black,</text>
+<text x="850.0" y="951.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">insulated, under both bank buses.</text>
+<text x="850.0" y="972.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">RB1 bank A to GND, RB2 bank B to GND. Sleeve the leads.</text>
+<text x="850.0" y="993.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827"></text>
+<text x="850.0" y="1014.0" font-size="13" font-weight="700" text-anchor="start" fill="#111827">Lead needed, case to header</text>
+<text x="850.0" y="1035.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P1 thumb side: 363 mm, add 190 mm tail</text>
+<text x="850.0" y="1056.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P2 index side: 316 mm, add 180 mm tail</text>
+<text x="850.0" y="1077.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P3 middle side: 269 mm, add 170 mm tail</text>
+<text x="850.0" y="1098.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P4 thumb flex: 222 mm, add 160 mm tail</text>
+<text x="850.0" y="1119.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P5 index flex: 229 mm</text>
+<text x="850.0" y="1140.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P6 middle flex: 267 mm</text>
+<text x="850.0" y="1161.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P7 ring flex: 310 mm, add 190 mm tail</text>
+<text x="850.0" y="1182.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P8 little flex: 263 mm</text>
+<text x="850.0" y="1203.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P9 ring side: 236 mm, add 170 mm tail</text>
+<text x="850.0" y="1224.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">P10 little side: 261 mm, add 160 mm tail</text>
 <text x="850.0" y="1245.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827"></text>
-<text x="850.0" y="1266.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Board sits on 6 mm printed spacers.</text>
-<text x="850.0" y="1287.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Tallest part 33.1 mm. Rack reserves 35 mm.</text>
+<text x="850.0" y="1266.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Tails shown for 175 mm small and 300 mm large leads.</text>
+<text x="850.0" y="1287.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Measure yours first, then use leads.csv.</text>
+<text x="850.0" y="1308.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827"></text>
+<text x="850.0" y="1329.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Board sits on 6 mm printed spacers.</text>
+<text x="850.0" y="1350.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Tallest part 33.1 mm. Rack reserves 35 mm.</text>
 </svg>

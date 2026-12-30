@@ -8,6 +8,7 @@ import argparse
 import csv
 import io
 import json
+from math import log
 from pathlib import Path
 
 import layout as L
@@ -62,6 +63,45 @@ def hold_a(channel, v, factor=None, force=None, radius=None):
 
 def bank(name):
     return [c for c, d in CH.items() if d["bank"] == name]
+
+
+def bleed_ohm(ohm=None):
+    """One bleeder with the 43k voltage divider beside it."""
+    s, r = D["sense"], ohm or D["bleeder"]["ohm"]
+    return 1 / (1 / r + 1 / (s["top_ohm"] + s["bottom_ohm"]))
+
+
+def static_a():
+    """Drawn by the bleeder and divider of one bank all the time, at the highest regulator voltage."""
+    return REG["v"] * (1 + REG["tol_assumed"]) / bleed_ohm(D["bleeder"]["ohm"] * (1 - D["bleeder"]["tol"]))
+
+
+def discharge():
+    """Empty bank after the relay opens. C1 or C2 only: the regulator's own capacitors are not published."""
+    b, err = D["bleeder"], W["adc_error_v"]
+    r, c = bleed_ohm(b["ohm"] * (1 + b["tol"])), b["bank_cap_f"] * (1 + b["cap_tol"])
+    allowed = b["firmware_off_limit_s"] - b["firmware_off_confirm_s"]
+    high, low = D["sense"]["trip_high_v"] + err, b["firmware_off_v"] - err  # worst true voltages for the same readings
+    s = D["sense"]
+    return {
+        "worst_start_v": high,
+        "worst_end_v": low,
+        "nominal_s": bleed_ohm() * b["bank_cap_f"] * log(REG["v"] / b["firmware_off_v"]),
+        "worst_s": r * c * log(high / low),
+        "allowed_s": allowed,
+        "divider_alone_nominal_s": (s["top_ohm"] + s["bottom_ohm"]) * b["bank_cap_f"] * log(REG["v"] / b["firmware_off_v"]),
+        "room_for_regulator_uf": 1e6 * (allowed / (r * log(high / low)) - c),
+    }
+
+
+def bleeder_heat():
+    r = D["bleeder"]["ohm"] * (1 - D["bleeder"]["tol"])
+    return {
+        "bank_static_ma": 1e3 * static_a(),
+        "normal_w": (REG["v"] * (1 + REG["tol_assumed"])) ** 2 / r,
+        "regulator_shorted_to_12v_w": (PS["v"] * (1 + PS["tol"])) ** 2 / r,
+        "rated_w": D["bleeder"]["rated_w"],
+    }
 
 
 def strand_ohm(use, metres):
@@ -139,7 +179,7 @@ def accept(hold):
     """Readings that must hold on the real parts. Each comes from a limit in this design, not from a measurement."""
     out, low = {}, SERVO["MG996R"]["v"][0]
     big = [c for c in CH if kind(c) == "MG996R"]
-    rest = {c: sum(hold[k] for k in bank(CH[c]["bank"]) if k != c) for c in CH}
+    rest = {c: static_a() + sum(hold[k] for k in bank(CH[c]["bank"]) if k != c) for c in CH}
     lead = 2 * ohm(REG["lead_awg"], REG["lead_m"]) + 2 * bus_ohm()
     v0 = REG["v"] * (1 - REG["tol_assumed"])
     out["MG996R start current, most A"] = min(min((v0 - lead * rest[c] - low) / (lead + path_ohm(c)) for c in big), min(REG["continuous_a"] - rest[c] for c in big))
@@ -150,10 +190,11 @@ def accept(hold):
     out["one mated plug contact, most ohm"] = min(D["wire"]["contact_ohm"] + (((v0 - lead * rest[c]) * motor / low) - motor - lead - path_ohm(c)) / W["mated_contacts"] for c in big)
     f = D["fuse"]
     out["MG90S hold average within one fuse group, most A"] = f["continuous_fraction"] * f["branch"]["MG90S"]["a"] / 3
-    small = sum(hold[c] for c in bank("A") if kind(c) == "MG90S")
+    small = static_a() + sum(hold[c] for c in bank("A") if kind(c) == "MG90S")
     out["MG996R hold with the small motors as estimated, most A"] = (f["continuous_fraction"] * REG["continuous_a"] - small) / 2
     out["servo signal high at its header, V available"] = D["esp32"]["io_v"] * D["signal"]["pulldown_ohm"] / (D["signal"]["series_ohm"] + D["signal"]["pulldown_ohm"])
     out["bank reading error of the controller, V"] = W["adc_error_v"]
+    out["empty bank down to 0.74 V after the relay opens, most s"] = discharge()["allowed_s"]
     return out
 
 
@@ -221,7 +262,7 @@ def calculate():
     banks = {}
     for b in "AB":
         cs = bank(b)
-        h = sum(hold[c] for c in cs)
+        h = static_a() + sum(hold[c] for c in cs)
         gain = sorted(
             (stall[c] - hold[c] for c in cs if kind(c) == "MG996R"), reverse=True
         )
@@ -229,14 +270,14 @@ def calculate():
             "hold_a": h,
             "one_large_start_a": h + gain[0],
             "two_large_start_a": h + sum(gain),
-            "all_stalled_a": sum(stall[c] for c in cs),
+            "all_stalled_a": static_a() + sum(stall[c] for c in cs),
         }
-    total = sum(hold.values())
+    total = 2 * static_a() + sum(hold.values())
     large = max(stall[c] - hold[c] for c in CH if kind(c) == "MG996R")
     small = max(stall[c] - hold[c] for c in CH if kind(c) == "MG90S")
     cases = {
         "nominal hold, allowance removed": brick(
-            sum(hold_a(c, v0, factor=1.0) for c in CH)
+            2 * static_a() + sum(hold_a(c, v0, factor=1.0) for c in CH)
         ),
         "all ten holding": brick(total),
         "holding, one large start": brick(total + large),
@@ -244,11 +285,11 @@ def calculate():
         "holding, two large start, brick at 12.0 V": brick(total + 2 * large, 0.0),
         "holding, two large and two small start": brick(total + 2 * large + 2 * small),
         "holding, all four large start": brick(total + 4 * large),
-        "all ten stalled": brick(sum(stall.values())),
+        "all ten stalled": brick(2 * static_a() + sum(stall.values())),
     }
     volts = {}
     for c in CH:
-        others = sum(hold[k] for k in bank(CH[c]["bank"]) if k != c)
+        others = static_a() + sum(hold[k] for k in bank(CH[c]["bank"]) if k != c)
         volts[c] = {
             "hold_v": voltage(c, others, state="hold"),
             "start_v": voltage(c, others),
@@ -315,7 +356,10 @@ def calculate():
             - r["transistor_v"],
             "must_operate_v": r["operate_frac"] * PS["v"],
             "coil_ma": 1e3 * PS["v"] / r["coil_ohm"],
+            "pins": r["pins"],
         },
+        "bleeder": bleeder_heat(),
+        "empty_bank_discharge": discharge(),
         "signal": {
             "high_v": e["io_v"]
             * sig["pulldown_ohm"]
@@ -334,7 +378,7 @@ def calculate():
                 "hold_a": hold_a("thumb_side", v0, force=20.0),
             },
             "allowance 3 instead of 2, all holding": brick(
-                sum(hold_a(c, v0, factor=3.0) for c in CH)
+                2 * static_a() + sum(hold_a(c, v0, factor=3.0) for c in CH)
             ),
         },
         "accept_on_real_parts": accept(hold),
@@ -383,6 +427,10 @@ def calculate():
         < report["sense_mv"]["trip_low"]
         and report["sense_mv"]["trip_high"] < D["esp32"]["adc_mv"][1]
         and report["sense_mv"]["at_12v36"] < 1e3 * e["io_v"],
+        "an empty bank reads off inside the firmware's 3 s": report["empty_bank_discharge"]["worst_s"]
+        <= report["empty_bank_discharge"]["allowed_s"],
+        "bleeders stay within their rating, even with 12 V on a bank": report["bleeder"]["regulator_shorted_to_12v_w"]
+        <= report["bleeder"]["rated_w"],
         "relay coil stays sealed": report["relay"]["coil_v_sealed"]
         >= report["relay"]["must_operate_v"],
         "PWM step is finer than the servo dead band": report["pwm"]["step_us"]
@@ -467,7 +515,7 @@ def pins_csv():
         (
             "RUN_PERMIT",
             "out",
-            "1k to Q1 base, 10k to ground. Low opens the motor relay",
+            "1k to Q1 base, 10k from base to emitter. Low opens the motor relay",
             "J3",
         ),
         ("RAIL_A", "in", "33k over 10k from bank A, before the fuses", "J2"),
@@ -553,7 +601,52 @@ def wires():
         if t:
             w += [(f"P{d['lane']} {q} {c}", f"T{d['lane']} {q} {c}", g, m, col, t, how)
                   for q, col, m in (("V+", BANK_COLOUR[d["bank"]], k), ("GND", "black", k), ("SIG", "white", 1))]
+    # Added last, so the earlier wire numbers never change
+    q1, own = L.centre("Q1"), "part's own lead"
+    w.append(("GND12 bus", "GND bus", g, n["feed"], "black", L.on_board(q1, (q1[0], D["board"]["bus_y"]["GND bus"])), "under board, joins the two returns, never switched"))
+    for b, r in BLEED.items():
+        w += [(f"BANK {b} bus", f"{r} bleeder 1k end 1", "", "", "", 0, own), (f"{r} bleeder 1k end 2", "GND bus", "", "", "", 0, own + ", sleeved")]
+    w += [("D2 cathode (band)", "K1 coil +", "", "", "", 0, own + ", at the relay"), ("D2 anode", "K1 coil -", "", "", "", 0, own + ", at the relay")]
+    if k1 := D["relay"]["pins"]:
+        pair = "K1 pins {} and {}, both".format
+        w += [
+            ("K1 contact in", pair(*k1["contact_in"]), g, n["feed"], "red", 10, "under board, joins the two pads"),
+            ("K1 contact out", pair(*k1["contact_out"]), g, n["feed"], "red", 10, "under board, joins the two pads"),
+            ("K1 coil +", f"K1 pin {k1['coil_plus']}", "", "", "", 0, "solder pad"),
+            ("K1 coil -", f"K1 pin {k1['coil_minus']}", "", "", "", 0, "solder pad"),
+        ]
     return w
+
+
+BLEED = {"A": "RB1", "B": "RB2"}
+
+
+def components_csv():
+    """Every small part: which end goes where. The wire list shows only the wires between them."""
+    aux, rows = D["aux_pins"], []
+
+    def add(ref, value, one, two, way, check):
+        rows.append({"ref": ref, "value": value, "end_1": one, "end_2": two, "orientation": way, "check_before_power": check})
+
+    either, before = "no polarity, either way round", "with C1, C2, the bleeders, regulators, servos and A1 out"
+    for c, d in sorted(CH.items(), key=lambda i: i[1]["lane"]):
+        plug = f"P{d['lane']} SIG {c}"
+        add(f"RS{d['lane']}", "470", f"A1 GPIO{d['gpio']}", plug, either + ", in series", f"470 ohm from the GPIO{d['gpio']} socket to {plug}")
+        add(f"RP{d['lane']}", "10k", plug, "GND bus", either + ". Goes on the servo side of the 470", f"10k from {plug} to GND")
+    add("RQ1", "1k", f"A1 GPIO{aux['RUN_PERMIT']}", "Q1 base", either + ", in series", f"1k from the GPIO{aux['RUN_PERMIT']} socket to Q1 base")
+    add("RQ2", "10k", "Q1 base", "GND12 bus", either + ". Goes on the base side of the 1k", "10k from Q1 base to GND12, with Q1 out")
+    for b in "AB":
+        pin = f"A1 GPIO{aux['RAIL_' + b]}"
+        add(f"RT{b}", "33k", f"BANK {b} bus", pin, "the 33k MUST be on the bank side. Swapped, the pin gets over 4 V", f"33k from BANK {b} to the {pin[3:]} socket, {before}")
+        add(f"RG{b}", "10k", pin, "GND bus", "the 10k MUST be on the GND side", f"10k from the {pin[3:]} socket to GND, {before}")
+    for b, r in BLEED.items():
+        add(r, "1k 1/4 W", f"BANK {b} bus", "GND bus", either + ". On the bus, ahead of the fuses", f"about 980 ohm from BANK {b} to GND once fitted, with the regulators out")
+    for b, c in (("A", "C1"), ("B", "C2")):
+        add(c, "1000 uF 16 V", f"BANK {b} bus", "GND bus", "POLARISED. Long lead to the bank, striped side to GND", "look at the stripe")
+    add("D1", "1N4007", "K1 contact out", "K1 coil +", "POLARISED. Band at K1 coil +", "loose, before soldering: conducts only with the red probe on the plain end")
+    add("D2", "1N4007", "K1 coil -", "K1 coil +", "POLARISED. Band at K1 coil +, so it blocks in normal use", "loose, before soldering. In place the coil hides it, so check the band by eye")
+    add("Q1", "PN2222A", "emitter GND12 bus, base RQ1 and RQ2", "collector S1 STOP", "flat side facing you, legs down: emitter, base, collector", "confirm the legs with a meter's transistor test or the maker's sheet. P2N2222A is reversed")
+    return table(rows)
 
 
 BANK_COLOUR = {"A": "red", "B": "brown"}
@@ -637,7 +730,8 @@ def svg():
     box(30, 85, 130, 70, ["PS1 brick", "12 V, 5 A", "output floats"])
     box(200, 85, 110, 70, ["J0 plug", "pull to", "disconnect"], "#fef3c7")
     box(350, 85, 90, 70, ["F0", "5 A"])
-    box(490, 85, 120, 70, ["K1 contact", "open at rest", "16 A"], "#fef3c7")
+    k1 = D["relay"]["pins"]
+    box(490, 85, 120, 70, ["K1 contact", *(["in: 3 and 6", "out: 4 and 5"] if k1 else ["open at rest", "16 A"])], "#fef3c7")
     for a, b in ((160, 200), (310, 350), (440, 490), (610, 700)):
         line(R12, (a, y), (b, y))
     dot(465, y, R12)
@@ -653,10 +747,10 @@ def svg():
     box(490, cy - 25, 90, 50, ["S2 START", "push"], "#dcfce7")
     line(CTL, (580, cy), (650, cy), w=2)
     line(CTL, (650, y), (650, 160), w=2)
-    box(622, 160, 56, 34, ["D1"])
+    box(612, 160, 76, 34, ["D1", "band down"])
     line(CTL, (650, 194), (650, cy), (650, 278), w=2)
     dot(650, cy, CTL)
-    box(600, 278, 90, 48, ["K1 coil", "D2 across"])
+    box(600, 278, 90, 48, ["K1 coil", "1 is +, 8 is -" if k1 else "D2 across"])
     line(CTL, (600, 302), (560, 302), w=2)
     box(440, 277, 120, 50, ["S1 STOP", "push opens"], "#fee2e2", RA)
     line(CTL, (440, 302), (400, 302), w=2)
@@ -664,6 +758,27 @@ def svg():
     line(GND, (300, 302), (255, 302), (255, 330), w=2)
     line(SIG, (350, 327), (350, 540), w=2)
     text(358, 372, f"GPIO{D['aux_pins']['RUN_PERMIT']} through 1k", 12, fill=SIG)
+
+    # relay seen from below, with the coil diode
+    text(395, 402, "K1 from below, D2 at the coil", 13, 700)
+    o.append(f'<rect x="455" y="412" width="190" height="80" rx="4" fill="#f8fafc" stroke="{INK}" stroke-width="1.5"/>')
+    line(CTL, (480, 432), (420, 432), (420, 472), (480, 472), w=2)
+    o.append(f'<polygon points="410,461 430,461 420,445" fill="{CTL}"/><rect x="409" y="441" width="22" height="4" fill="{CTL}"/>')
+    text(368, 449, "band", 12, 700)
+    text(368, 465, "D2", 12, 700)
+    text(490, 456, "coil", 12)
+    pads = {1: (480, 432), 3: (590, 432), 4: (622, 432), 8: (480, 472), 6: (590, 472), 5: (622, 472)} if k1 else {"+": (480, 432), "-": (480, 472)}
+    for (n, (px, py)) in pads.items():
+        o.append(f'<circle cx="{px}" cy="{py}" r="9" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
+        text(px, py + 4, str(n), 12, 700, "middle")
+    if k1:
+        line(R12, (590, 441), (590, 463))
+        line(R12, (622, 441), (622, 463))
+        text(395, 509, "1 = coil +, 8 = coil -. No polarity of its own; D2 sets it.", 11)
+        text(395, 523, "3 and 6 from F0. 4 and 5 to U1, U2, D1. Not to scale.", 11)
+    else:
+        text(395, 509, "Take the pin numbers from this relay's own sheet.", 11)
+        text(395, 523, "The G2RL numbers do not apply to it.", 11)
 
     # 12 V return
     line(GND, (255, 155), (255, 345), (725, 345))
@@ -713,6 +828,15 @@ def svg():
                 "#eff6ff" if kind(c) == "MG996R" else "#f8fafc",
             )
             yy += h + 3
+    # bleeders and the link between the two returns
+    for b, y0, col in (("A", 205, RA), ("B", 510, RB)):
+        line(col, (925, y0 + 17), (890, y0 + 17), w=2)
+        box(790, y0, 100, 34, [f"{BLEED[b]} 1k", "bleeder"])
+        line(GND, (790, y0 + 17), (768, y0 + 17), w=2)
+        text(764, y0 + 21, "GND", 12, 700, "end")
+    line(GND, (725, 436), (725, 480), (692, 480), (692, 867))
+    text(735, 478, "GND12 to GND link,", 12, 700)
+    text(735, 494, "3 strands, never switched", 12)
     text(740, 158, "cut the output lead to 120 mm", 12)
     text(740, 174, "and solder it to the board", 12)
 
@@ -737,7 +861,7 @@ def svg():
     box(60, 640, 150, 60, ["Computer", "USB data and power"])
     line(SIG, (210, 670), (300, 670), w=2)
     line(SIG, (630, 700), (700, 700), w=2)
-    text(640, 690, "10 signals", 12, fill=SIG)
+    text(634, 690, "10 signals", 11, fill=SIG)
     box(700, 670, 150, 60, ["470 and 10k", "one pair per servo"])
     line(SIG, (850, 700), (1157, 700), (1157, 632), w=2)
     text(870, 692, "to the P1 to P10 headers on the board edge", 12, fill=SIG)
@@ -752,7 +876,7 @@ def svg():
     text(
         700,
         892,
-        "GND bus: all ten servo returns, U1 and U2 output returns, C1, C2, dividers and A1 GND",
+        "GND bus: ten servo returns, U1 and U2 outputs, C1, C2, bleeders, dividers, A1 GND, link to GND12",
         12,
     )
     text(
@@ -770,7 +894,7 @@ def svg():
     text(
         30,
         972,
-        "Never join the two bank buses. Leave the controller's 5V pin empty.",
+        "Never join the two bank buses. Leave the controller's 5V pin empty. Which end of each small part goes where: components.csv.",
         13,
     )
     o.append("</svg>")
@@ -791,6 +915,7 @@ def outputs():
         "report.json": json.dumps(r, indent=1) + "\n",
         "pins.csv": pins_csv(),
         "wires.csv": wires_csv(),
+        "components.csv": components_csv(),
         "wiring.svg": svg(),
         "layout.svg": L.svg(),
         "leads.csv": table(L.leads()),

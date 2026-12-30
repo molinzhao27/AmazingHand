@@ -11,8 +11,8 @@ S2,E-Switch PS1024A start button normally open,1,1.49,1.89,economy P9,https://ww
 F0-F6 holders,Keystone 3568 MINI fuse holder,7,8.26,9.17,economy P10,https://www.digikey.com/en/products/detail/keystone-electronics/3568/2137306,Size not confirmed. The layout reserves 18 x 8 x 25 mm each
 F0-F6 fuses,"Littelfuse 297 MINI: four 3 A, two 2 A, one 5 A, three spares",10,4.10,4.70,economy P11,https://www.digikey.com/en/products/detail/littelfuse-inc/0297003-U/3427703,
 C1 C2,Panasonic EEU-FR1C102 1000 uF 16 V,2,1.78,2.00,economy P12,https://www.findchips.com/search/EEU-FR1C102,
-D1 D2 Q1,Two 1N4007 and one PN2222A,1,0.30,0.70,allowance,,Seal-in diode and coil diode and permit transistor
-R,"470 x10, 10k x13, 33k x2, 1k x1, 1 % metal film",1,1.50,3.00,allowance,,10k x13 = ten signal pull-downs + two dividers + one at Q1
+D1 D2 Q1,Two 1N4007 and one PN2222A,1,0.30,0.70,allowance,,D1 seal-in and D2 across the relay coil and Q1 permit transistor. Not the P2N2222A: its emitter and collector are swapped
+R,"470 x10, 10k x13, 33k x2, 1k x5, 1 % 1/4 W metal film",1,1.50,3.00,allowance,,10k x13 = ten signal pull-downs + two dividers + one at Q1. 1k x5 = Q1 base + one bleeder per bank + two spare
 P1-P10,0.1 inch header strip cut to ten 3-pin plugs,1,1.00,3.50,allowance,,"Rated 3 A per contact or more. A lane with a tail uses its three pins at the servo end of the tail"
 B1,Perfboard 120 x 80 mm double sided plated,1,2.95,5.45,economy P15 and savings,https://skycraftsurplus.com/products/4-11-16in-x-3-1-8in-12x-8cm-protoboard-double-sided.html,Not a custom circuit board. High is a 90 x 150 mm one that must be cut to 120 x 80
 W,"BNTECHGO 22 AWG silicone wire, 7 colours, 3.05 m each",1,12.48,12.48,economy P17,https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/,The only wire to buy. Replaces the separate 9.48 pack of 18 AWG and the 20 AWG

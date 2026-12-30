@@ -9,7 +9,7 @@ gpio,header,signal,direction,servo,lane,bank,fuse,plug,note
 26,J2,little_flex,out,MG996R,8,B,F5,P8,"470 ohm in series, 10k to ground on the servo side"
 21,J3,ring_side,out,MG90S,9,A,F3,P9,"470 ohm in series, 10k to ground on the servo side"
 19,J3,little_side,out,MG90S,10,B,F6,P10,"470 ohm in series, 10k to ground on the servo side"
-16,J3,RUN_PERMIT,out,,,,,,"1k to Q1 base, 10k to ground. Low opens the motor relay"
+16,J3,RUN_PERMIT,out,,,,,,"1k to Q1 base, 10k from base to emitter. Low opens the motor relay"
 34,J2,RAIL_A,in,,,,,,"33k over 10k from bank A, before the fuses"
 35,J2,RAIL_B,in,,,,,,"33k over 10k from bank B, before the fuses"
 36,J2,NTC_1,in,,,,,,optional 10k thermistor with 10k to 3V3

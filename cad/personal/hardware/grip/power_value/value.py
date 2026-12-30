@@ -20,7 +20,9 @@ import power as P  # noqa: E402
 
 # Published on the makers' sheets. Links in README.md.
 RELAYS = {
-    "G2RL-1A-E": {"v_dc": 24, "a_dc": 16.0, "ohm_max": 0.1, "coil_ohm": 360.0, "operate": 0.70, "release": 0.10, "size": [29.0, 12.7], "h": 15.7},
+    "G2RL-1A-E": {"v_dc": 24, "a_dc": 16.0, "ohm_max": 0.1, "coil_ohm": 360.0, "operate": 0.70, "release": 0.10, "size": [29.0, 12.7], "h": 15.7,
+                  # Omron drawing page 5, bottom view. The coil has no polarity: 1 as + is this design's choice, and D2 must follow it.
+                  "pins": {"coil_plus": 1, "coil_minus": 8, "contact_in": [3, 6], "contact_out": [4, 5]}},
     "G5LE-1A4": {"v_dc": 30, "a_dc": 8.0, "ohm_max": 0.1, "coil_ohm": 360.0, "operate": 0.75, "release": 0.10, "size": [22.5, 16.5], "h": 19.0},
 }
 WIRE20 = {"awg": 20, "strands": {"feed": 2, "bus": 2, "large": 2, "small": 1}}
@@ -66,7 +68,7 @@ def with_design(relay=None, wire=None, *, files=False):
     try:
         if relay:
             q = RELAYS[relay]
-            P.D["relay"].update(contact_a=q["a_dc"], coil_ohm=q["coil_ohm"], operate_frac=q["operate"], release_frac=q["release"], contact_ohm_max=q["ohm_max"])
+            P.D["relay"].update(contact_a=q["a_dc"], coil_ohm=q["coil_ohm"], operate_frac=q["operate"], release_frac=q["release"], contact_ohm_max=q["ohm_max"], pins=q.get("pins"))
             parts["K1"].update(box=parts["K1"]["box"][:2] + q["size"], h=q["h"])
         if wire:
             P.W["awg"] = wire["awg"]
@@ -75,7 +77,10 @@ def with_design(relay=None, wire=None, *, files=False):
             if relay != "G2RL-1A-E" or wire:
                 raise ValueError("only the ordered configuration has drawings")
             P.D["relay"]["part"]="Omron G2RL-1A-E DC12"
+            pins = P.D["relay"]["pins"]
+            P.D["relay"]["pins_basis"] = "Omron G2RL sheet, page 5, bottom view. Coil has no polarity: 1 is + by choice, D2 band at 1"
             parts["K1"]["label"]="K1 G2RL"
+            parts["K1"]["sub"] = ["coil {coil_plus} (+) and {coil_minus}, D2 band at {coil_plus}".format(**pins), "in {} + {}, out {} + {}".format(*pins["contact_in"], *pins["contact_out"])]
             report, docs = P.outputs()
             if not all(report["checks"].values()) or not all(P.L.checks().values()):
                 raise ValueError("do not emit a failed configuration")
@@ -89,9 +94,11 @@ def with_design(relay=None, wire=None, *, files=False):
             return docs
         return P.calculate(), P.L.checks()
     finally:
+        P.D["relay"].clear()
         P.D["relay"].update(saved[0])
         P.W["awg"] = saved[1]
         P.STRANDS.update(saved[2])
+        parts["K1"].clear()
         parts["K1"].update(saved[3])
 
 
@@ -119,7 +126,7 @@ def direct_window():
     low, common = P.SERVO["MG996R"]["v"][0], P.feed_ohm() + 2 * P.bus_ohm()
     motor = 6.0 / P.SERVO["MG996R"]["stall_a_6v"]
     need = max(
-        low * (motor + common + P.path_ohm(c)) / motor + common * sum(hold[k] for k in P.bank(P.CH[c]["bank"]) if k != c)
+        low * (motor + common + P.path_ohm(c)) / motor + common * (P.static_a() + sum(hold[k] for k in P.bank(P.CH[c]["bank"]) if k != c))
         for c in P.CH if P.kind(c) == "MG996R"
     )
     return {

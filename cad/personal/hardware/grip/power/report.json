@@ -10,7 +10,7 @@
    "lead_need_mm": 228.9695,
    "tail_mm": 0,
    "hold_v": 5.1765,
-   "start_v": 4.8799,
+   "start_v": 4.8798,
    "start_v_with_ptc": 4.2186,
    "release_min_N": 12.0
   },
@@ -23,7 +23,7 @@
    "lead_need_mm": 266.6695,
    "tail_mm": 0,
    "hold_v": 5.1765,
-   "start_v": 4.8799,
+   "start_v": 4.8798,
    "start_v_with_ptc": 4.2186,
    "release_min_N": 12.0
   },
@@ -35,8 +35,8 @@
    "stall_a": 2.2229,
    "lead_need_mm": 309.6379,
    "tail_mm": 190,
-   "hold_v": 5.1716,
-   "start_v": 4.8653,
+   "hold_v": 5.1715,
+   "start_v": 4.8652,
    "start_v_with_ptc": 4.2077,
    "release_min_N": 12.0
   },
@@ -48,9 +48,9 @@
    "stall_a": 2.2229,
    "lead_need_mm": 262.6379,
    "tail_mm": 0,
-   "hold_v": 5.1759,
-   "start_v": 4.8779,
-   "start_v_with_ptc": 4.2172,
+   "hold_v": 5.1758,
+   "start_v": 4.8778,
+   "start_v_with_ptc": 4.2171,
    "release_min_N": 12.0
   },
   "thumb_flex": {
@@ -61,9 +61,9 @@
    "stall_a": 0.8447,
    "lead_need_mm": 221.8695,
    "tail_mm": 160,
-   "hold_v": 5.1749,
-   "start_v": 5.0889,
-   "start_v_with_ptc": 4.3742,
+   "hold_v": 5.1748,
+   "start_v": 5.0888,
+   "start_v_with_ptc": 4.3741,
    "release_min_N": 10.0
   },
   "index_side": {
@@ -74,8 +74,8 @@
    "stall_a": 0.8447,
    "lead_need_mm": 315.8695,
    "tail_mm": 180,
-   "hold_v": 5.1738,
-   "start_v": 5.0778,
+   "hold_v": 5.1737,
+   "start_v": 5.0777,
    "start_v_with_ptc": 4.3659,
    "release_min_N": 9.5625
   },
@@ -87,8 +87,8 @@
    "stall_a": 0.8447,
    "lead_need_mm": 268.8695,
    "tail_mm": 170,
-   "hold_v": 5.1738,
-   "start_v": 5.0778,
+   "hold_v": 5.1737,
+   "start_v": 5.0777,
    "start_v_with_ptc": 4.3659,
    "release_min_N": 9.5625
   },
@@ -100,9 +100,9 @@
    "stall_a": 0.8447,
    "lead_need_mm": 235.7379,
    "tail_mm": 170,
-   "hold_v": 5.1736,
-   "start_v": 5.0776,
-   "start_v_with_ptc": 4.3658,
+   "hold_v": 5.1735,
+   "start_v": 5.0775,
+   "start_v_with_ptc": 4.3657,
    "release_min_N": 9.5625
   },
   "little_side": {
@@ -113,9 +113,9 @@
    "stall_a": 0.8447,
    "lead_need_mm": 260.7379,
    "tail_mm": 160,
-   "hold_v": 5.1698,
-   "start_v": 5.0713,
-   "start_v_with_ptc": 4.3611,
+   "hold_v": 5.1697,
+   "start_v": 5.0712,
+   "start_v_with_ptc": 4.361,
    "release_min_N": 9.5625
   },
   "thumb_side": {
@@ -126,7 +126,7 @@
    "stall_a": 0.8447,
    "lead_need_mm": 362.8695,
    "tail_mm": 190,
-   "hold_v": 5.168,
+   "hold_v": 5.1679,
    "start_v": 5.078,
    "start_v_with_ptc": 4.3661,
    "release_min_N": 10.0
@@ -134,58 +134,58 @@
  },
  "banks": {
   "A": {
-   "hold_a": 2.6951,
-   "one_large_start_a": 4.2855,
-   "two_large_start_a": 5.8758,
-   "all_stalled_a": 6.98
+   "hold_a": 2.701,
+   "one_large_start_a": 4.2913,
+   "two_large_start_a": 5.8817,
+   "all_stalled_a": 6.9858
   },
   "B": {
-   "hold_a": 2.6951,
-   "one_large_start_a": 4.2855,
-   "two_large_start_a": 5.8758,
-   "all_stalled_a": 6.98
+   "hold_a": 2.701,
+   "one_large_start_a": 4.2913,
+   "two_large_start_a": 5.8817,
+   "all_stalled_a": 6.9858
   }
  },
  "brick": {
   "nominal hold, allowance removed": {
-   "rail_a": 2.7451,
-   "input_w": 19.0979,
-   "input_a": 1.6407
+   "rail_a": 2.7568,
+   "input_w": 19.1785,
+   "input_a": 1.6476
   },
   "all ten holding": {
-   "rail_a": 5.3903,
-   "input_w": 37.6054,
-   "input_a": 3.2307
+   "rail_a": 5.402,
+   "input_w": 37.6887,
+   "input_a": 3.2379
   },
   "holding, one large start": {
-   "rail_a": 6.9806,
-   "input_w": 49.039,
-   "input_a": 4.213
+   "rail_a": 6.9923,
+   "input_w": 49.1241,
+   "input_a": 4.2203
   },
   "holding, two large start": {
-   "rail_a": 8.5709,
-   "input_w": 60.7209,
-   "input_a": 5.2166
+   "rail_a": 8.5826,
+   "input_w": 60.8078,
+   "input_a": 5.224
   },
   "holding, two large start, brick at 12.0 V": {
-   "rail_a": 8.5709,
-   "input_w": 60.5345,
-   "input_a": 5.0445
+   "rail_a": 8.5826,
+   "input_w": 60.6208,
+   "input_a": 5.0517
   },
   "holding, two large and two small start": {
-   "rail_a": 9.3211,
-   "input_w": 66.3218,
-   "input_a": 5.6977
+   "rail_a": 9.3328,
+   "input_w": 66.4097,
+   "input_a": 5.7053
   },
   "holding, all four large start": {
-   "rail_a": 11.7516,
-   "input_w": 84.8991,
-   "input_a": 7.2937
+   "rail_a": 11.7633,
+   "input_w": 84.9903,
+   "input_a": 7.3016
   },
   "all ten stalled": {
-   "rail_a": 13.9599,
-   "input_w": 102.3944,
-   "input_a": 8.7968
+   "rail_a": 13.9716,
+   "input_w": 102.4889,
+   "input_a": 8.8049
   }
  },
  "fuses": {
@@ -243,8 +243,8 @@
   }
  },
  "one_regulator_instead": {
-  "hold_a": 5.3903,
-  "one_large_start_a": 6.9806,
+  "hold_a": 5.402,
+  "one_large_start_a": 6.9923,
   "rated_a": 6.0
  },
  "lead_protection_a2s": {
@@ -270,7 +270,23 @@
  "relay": {
   "coil_v_sealed": 10.44,
   "must_operate_v": 8.4,
-  "coil_ma": 43.6364
+  "coil_ma": 43.6364,
+  "pins": null
+ },
+ "bleeder": {
+  "bank_static_ma": 5.854,
+  "normal_w": 0.0324,
+  "regulator_shorted_to_12v_w": 0.1543,
+  "rated_w": 0.25
+ },
+ "empty_bank_discharge": {
+  "worst_start_v": 6.26,
+  "worst_end_v": 0.74,
+  "nominal_s": 1.666,
+  "worst_s": 2.5286,
+  "allowed_s": 2.9,
+  "divider_alone_nominal_s": 73.3042,
+  "room_for_regulator_uf": 176.27
  },
  "signal": {
   "high_v": 3.1519,
@@ -296,23 +312,24 @@
    "hold_a": 0.8547
   },
   "allowance 3 instead of 2, all holding": {
-   "rail_a": 8.0354,
-   "input_w": 56.7582,
-   "input_a": 4.8761
+   "rail_a": 8.0471,
+   "input_w": 56.8445,
+   "input_a": 4.8835
   }
  },
  "accept_on_real_parts": {
-  "MG996R start current, most A": 2.3245,
+  "MG996R start current, most A": 2.3242,
   "bank bus during a large start, least V": 5.2155,
-  "regulator output during a large start, least V": 5.2637,
+  "regulator output during a large start, least V": 5.2638,
   "one mated plug contact, most ohm": 0.0378,
   "MG90S hold average within one fuse group, most A": 0.5,
-  "MG996R hold with the small motors as estimated, most A": 1.535,
+  "MG996R hold with the small motors as estimated, most A": 1.5321,
   "servo signal high at its header, V available": 3.1519,
-  "bank reading error of the controller, V": 0.26
+  "bank reading error of the controller, V": 0.26,
+  "empty bank down to 0.74 V after the relay opens, most s": 2.9
  },
  "wire_m": {
-  "black": 2.52,
+  "black": 2.73,
   "blue": 1.25,
   "brown": 1.41,
   "green": 0.46,
@@ -374,6 +391,8 @@
   "small-motor groups stay below a header contact's 3 A": true,
   "input fuse carries the hold": true,
   "rail sense is in the ADC range at 5.5 V and safe at 12.4 V": true,
+  "an empty bank reads off inside the firmware's 3 s": true,
+  "bleeders stay within their rating, even with 12 V on a bank": true,
   "relay coil stays sealed": true,
   "PWM step is finer than the servo dead band": true
  },

@@ -12,7 +12,7 @@ F0-F6 holders,none,Newark,DigiKey,Keystone 3568 MINI fuse holder x7,8.26,9.17,po
 F0-F6 fuses,none,DigiKey,DigiKey,"Littelfuse 297 MINI, 7 fitted and 3 spare",4.10,4.70,power bom,https://www.digikey.com/en/products/detail/littelfuse-inc/0297003-U/3427703,
 C1 C2,none,unnamed,DigiKey,Panasonic EEU-FR1C102 1000 uF 16 V x2,1.78,2.00,power bom,https://www.digikey.com/en/products/detail/panasonic-electronic-components/EEU-FR1C102/2433532,Snapshots run from 0.63 to 1.08 each and disagree about stock
 D1 D2 Q1,none,unnamed,DigiKey,Two 1N4007 and one PN2222A,0.30,0.70,allowance,,
-R,none,unnamed,DigiKey,"26 resistors, 1 % metal film",1.50,3.00,allowance,,
+R,none,unnamed,DigiKey,"30 resistors, 1 % 1/4 W metal film",1.50,3.00,allowance,,
 P1-P10,part,unnamed,Skycraft,"0.1 inch header, 1 x 40, pack of ten strips",1.95,1.95,"page read 2026-12-29, 28 in stock",https://skycraftsurplus.com/products/pack-of-10-40-pin-1-x-40-header-connector.html,Real price in place of a 1.00 to 3.50 allowance. Contact current is not published
 B1,range,Skycraft,Skycraft,"Protoboard 120 x 80 mm, double sided",2.95,2.95,"page read 2026-12-29, 67 in stock",https://skycraftsurplus.com/products/4-11-16in-x-3-1-8in-12x-8cm-protoboard-double-sided.html,Same board. Drops the 5.45 alternative from the range
 W,none,BNTECHGO,BNTECHGO,"22 AWG silicone wire, 7 colours, 3.05 m each",12.48,12.48,page read 2026-12-29,https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/,"Brown for bank B. The page did not show stock"

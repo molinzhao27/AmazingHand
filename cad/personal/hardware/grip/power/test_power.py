@@ -2,6 +2,8 @@
 
 import csv
 import io
+import math
+import re
 import xml.etree.ElementTree as ET
 
 import power as p
@@ -161,3 +163,81 @@ def test_readme_quotes_the_current_numbers():
     want += [f"{R['brick'][k]['input_a']:.1f} A" for k in ("all ten holding", "holding, one large start", "holding, two large start")]
     want += [f"| {r['plug'][1:]} | {r['need_mm']} | {r['tail_mm'] or 'none'} |" for r in p.L.leads()]
     assert not [w for w in want if w not in text]
+    d = R["empty_bank_discharge"]
+    want += [f"{d['nominal_s']:.1f} s", f"{d['worst_s']:.1f} s", f"{d['allowed_s']:.1f} s", f"{R['bleeder']['bank_static_ma']:.1f} mA", f"The {len(R['checks'])} checks"]
+    assert not [w for w in want if w not in text]
+
+
+PARTS = {r["ref"]: r for r in csv.DictReader(io.StringIO(p.components_csv()))}
+
+
+def test_coil_diode_blocks_in_normal_use():
+    assert ("D2 cathode (band)", "K1 coil +") in WIRES and ("D2 anode", "K1 coil -") in WIRES
+    assert (PARTS["D2"]["end_1"], PARTS["D2"]["end_2"]) == ("K1 coil -", "K1 coil +")
+    assert "Band at K1 coil +" in PARTS["D2"]["orientation"] and "Band at K1 coil +" in PARTS["D1"]["orientation"]
+
+
+def test_q1_has_a_return_without_the_regulators():
+    seen, todo = set(), ["Q1 emitter"]
+    while todo:
+        n = todo.pop()
+        if n in seen or n.startswith(("U1", "U2")):
+            continue
+        seen.add(n)
+        todo += [b for a, b in WIRES if a == n] + [a for a, b in WIRES if b == n]
+    assert {"J0 sleeve", "GND bus", "A1 GND"} <= seen
+
+
+def test_each_bank_has_its_own_bleeder_ahead_of_the_fuses():
+    for bank, r in p.BLEED.items():
+        assert f"{r} bleeder 1k end 1" in reach(f"BANK {bank} bus", FUSES)
+        assert f"{r} bleeder 1k end 2" in reach("GND bus")
+    assert "GND bus" not in reach("BANK A bus") | reach("BANK B bus")
+
+
+def test_empty_bank_discharge_by_hand():
+    """1010 ohm beside 43k is 986.8. With 1200 uF, from 6.26 to 0.74 V."""
+    d = R["empty_bank_discharge"]
+    assert abs(d["worst_s"] - 986.8 * 1.2e-3 * math.log(6.26 / 0.74)) < 1e-3
+    assert abs(d["divider_alone_nominal_s"] - 43 * math.log(5.5)) < 1e-6
+
+
+def test_discharge_limits_are_the_firmware_ones():
+    src = (p.HERE.parent / "control/firmware/main/controller.h").read_text(encoding="utf-8")
+    ms = {k: int(v) for k, v in re.findall(r"\b([A-Z_]+_M[VS]) = (\d+)", src)}
+    b = p.D["bleeder"]
+    assert [ms[k] for k in ("RAIL_OFF_MV", "OFF_CONFIRM_MS", "OFF_LIMIT_MS")] == [round(1000 * b[k]) for k in ("firmware_off_v", "firmware_off_confirm_s", "firmware_off_limit_s")]
+
+
+def test_bleeders_and_dividers_are_in_the_power_budget():
+    bank = sum(R["channels"][c]["hold_a"] for c in p.bank("A"))
+    assert abs(R["banks"]["A"]["hold_a"] - bank - 5.665 * (1 / 990 + 1 / 43000)) < 1e-9
+    both = sum(v["hold_a"] for v in R["channels"].values()) + 2 * p.static_a()
+    assert abs(R["brick"]["all ten holding"]["rail_a"] - both) < 1e-9
+
+
+def test_resistor_kit_covers_every_fitted_part():
+    with (p.HERE / "bom.csv").open(encoding="utf-8", newline="") as f:
+        item = next(r["item"] for r in csv.DictReader(f) if r["ref"] == "R")
+    kit = {v: int(n) for v, n in re.findall(r"(\d+k?) x(\d+)", item)}
+    fitted = {}
+    for r in PARTS.values():
+        v = r["value"].split()[0]
+        if r["ref"].startswith("R"):
+            fitted[v] = fitted.get(v, 0) + 1
+    assert fitted == {"470": 10, "10k": 13, "33k": 2, "1k": 3}
+    assert {v: kit[v] - n for v, n in fitted.items()} == {"470": 0, "10k": 0, "33k": 0, "1k": 2}
+
+
+def test_sense_and_signal_resistors_are_the_right_way_round():
+    for b, g in (("A", 34), ("B", 35)):
+        assert (PARTS[f"RT{b}"]["value"], PARTS[f"RT{b}"]["end_1"], PARTS[f"RT{b}"]["end_2"]) == ("33k", f"BANK {b} bus", f"A1 GPIO{g}")
+        assert (PARTS[f"RG{b}"]["value"], PARTS[f"RG{b}"]["end_1"], PARTS[f"RG{b}"]["end_2"]) == ("10k", f"A1 GPIO{g}", "GND bus")
+    for c, d in p.CH.items():
+        assert PARTS[f"RS{d['lane']}"]["end_2"] == PARTS[f"RP{d['lane']}"]["end_1"] == f"P{d['lane']} SIG {c}"
+
+
+def test_this_relay_gets_no_g2rl_pin_numbers():
+    assert p.D["relay"]["pins"] is None
+    assert not [n for w in WIRES for n in w if n.startswith("K1 pin")]
+    assert "1 is +" not in p.svg()

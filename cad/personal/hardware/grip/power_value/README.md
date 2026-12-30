@@ -35,24 +35,24 @@ Ten separate channels, both 5.5 V banks, all seven fuses, 3.3 V control, the sea
 
 | Check | Present relay | G2RL-1A-E | Limit |
 |---|---:|---:|---:|
-| Brick current, full hold plus one large motor starting | 4.21 A | 4.32 A | 5 A |
+| Brick current, full hold plus one large motor starting | 4.22 A | 4.33 A | 5 A |
 | Lowest servo voltage while starting | 4.87 V | 4.87 V | 4.8 V |
 | Contact rating | 16 A at 30 V DC | 16 A at 24 V DC | above the 5 A fuse |
 | Coil voltage, worst case | 10.4 V | 10.4 V | at least 8.4 V |
 | Space on the board | 29 × 13 mm | 29 × 12.7 mm | 29 × 13.5 mm |
 
-Use the [board layout](installed/layout.svg), [wire schedule](installed/wires.csv), [connections](installed/wiring.svg), [pins](installed/pins.csv) and [calculation](installed/report.json). The panel drilling and connector positions are unchanged. The coil connects the same way. **The pin holes differ, so drill from the G2RL drawing.** Two large motors starting during a full hold still overload the brick, at 5.4 A (5.2 A now). Keep the one-move-at-a-time rule.
+Use the [board layout](installed/layout.svg), [wire schedule](installed/wires.csv), [small parts](installed/components.csv), [connections](installed/wiring.svg), [pins](installed/pins.csv) and [calculation](installed/report.json). The panel drilling and connector positions are unchanged. **The pin holes differ, so drill from the G2RL drawing:** coil 1 (+) and 8 (−), 12 V in on 3 and 6, out on 4 and 5. The coil has no polarity of its own, but D2's band must be at pin 1. These numbers are not for the G2R. See [relay pins and small parts](../power/README.md#relay-pins-and-small-parts). Two large motors starting during a full hold still overload the brick, at 5.4 A (5.2 A now). Keep the one-move-at-a-time rule.
 
 ## Test on arrival
 
-Motors unplugged for 1 to 4.
+No servo connected for 1 to 4.
 
 1. **Cord:** find the UL mark and check for a snug fit. Otherwise do not use it.
 2. **USB cable:** the computer must see the controller. A charge-only cable fails.
-3. **Relay:** meter the pins against the drawing first. Prove START, STOP, plug pull, USB pull and controller reset. None may restart by itself.
-4. **Relay contact:** at 4 A, at most 0.4 V across it. Then switch both regulators on 20 times and confirm it opens each time. Their switch-on surge is not published.
+3. **Relay, loose:** pins 1 to 8 read about 360 Ω. Pins 3 to 6 and 4 to 5 are joined. Pins 3 to 4 are open. Its working tests are steps 2 and 3 of the [power bring-up](../power/README.md#before-all-ten-motors). It cannot close with the shipped firmware, and that is intended.
+4. **Relay contact, during bring-up step 4:** with 4 A through it, at most 0.4 V across it. Then switch both regulators on 20 times and confirm it opens each time. Their switch-on surge is not published.
 5. **Plug strips:** no current rating is published. Pass 2.3 A through one mated servo plug. Reject it above 37 mΩ, or if it gets hot.
-6. Then follow the [power bring-up](../power/README.md#before-all-ten-motors) unchanged.
+6. Follow the [power bring-up](../power/README.md#before-all-ten-motors) in order from step 1. Never jumper the permit or a switch.
 
 ## Looked at and rejected
 
@@ -75,7 +75,7 @@ Motors unplugged for 1 to 4.
 - **Search snapshots, not confirmed live:** every DigiKey price, including the $18.60 brick and the relay. Relay snapshots ran from $2.93 to $4.06, and I used $4.06.
 - **Regulators:** the maker's site returned an error today. A snapshot shows $7.99 on sale, $9.99 regular. [RC Dude](https://rcdude.com/tempest-switching-bec-2-8s-6a.html) lists them at $9.99.
 - **Wire kit:** price read today, no stock shown.
-- **Still allowances:** resistors, diodes, heat shrink and ties. Skycraft's two sizes of heat shrink come to $2.88 before ties.
+- **Still allowances:** resistors (now 30, with four more 1k: two bleeders and two spares; allowance unchanged), diodes, heat shrink and ties. Skycraft's two sizes of heat shrink come to $2.88 before ties.
 
 ## Calculator
 
@@ -84,7 +84,7 @@ python value.py --price K1=3.10,PS1=19.40    # real cart prices
 python value.py --own CORD,USB --postage 5   # leave out what you have, add postage per seller
 python value.py --with wire20                # try an option
 python value.py --check                      # is totals.json current
-python -m pytest -q test_value.py            # 10 checks
+python -m pytest -q test_value.py            # 13 checks
 ```
 
 It runs the [power model](../power/power.py) with the new relay and does not edit it. A price for a multi-part row is for the whole row.

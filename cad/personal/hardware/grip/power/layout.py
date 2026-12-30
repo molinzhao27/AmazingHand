@@ -235,10 +235,16 @@ def svg():
     bus = {"BANK A bus": "#b91c1c", "BANK B bus": "#854625", "GND bus": "#111827"}
     for n, y in B["bus_y"].items():
         rect(*bt(5, y + 0.6), W["bus_mm"] * k2, 1.2 * k2, bus[n], bus[n])
+    link = [bt(54.5, 16), bt(63, 16), bt(63, B["bus_y"]["GND bus"])]
+    o.append(f'<polyline points="{" ".join("%.1f,%.1f" % p for p in link)}" fill="none" stroke="#111827" stroke-width="4" stroke-dasharray="9 5"/>')
     for n, q in B["parts"].items():
         x, y, a, b = q["box"]
         rect(*bt(x, y + b), a * k2, b * k2, "#fff", "#334155")
-        text(bt(x + a / 2, 0)[0], bt(0, y + b / 2)[1] + 4, q["label"], 12, 700, "middle")
+        sub = q.get("sub", [])
+        ty = bt(0, y + b / 2)[1] + 4 - 8 * len(sub)
+        text(bt(x + a / 2, 0)[0], ty, q["label"], 12, 700, "middle")
+        for i, s in enumerate(sub, 1):
+            text(bt(x + a / 2, 0)[0], ty + 16 * i, s, 11, 400, "middle")
     for c, q in LANES.items():
         x = B["header_x0"] + B["header_pitch"] * (q["lane"] - 1)
         rect(*bt(x - 3.81, B["header_y"] + 1.27), 7.62 * k2, 2.54 * k2, "#1f2937")
@@ -249,6 +255,7 @@ def svg():
     text(*bt(119, 31), "USB", 11, 700, "end")
     lx, y = 850, top + 6
     notes = [("Buses, under the board", 700)] + [(f"{n.replace(' bus', '')}: {c}", 400) for n, c in (("BANK A bus", "red, 3 x 22 AWG, to F1 F2 F3"), ("BANK B bus", "brown, 3 x 22 AWG, to F4 F5 F6"), ("GND bus", "black, 2 x 20 AWG offcuts, all returns"))]
+    notes += [("Dashed: GND12 to GND link, 3 x 22 AWG black,", 400), ("insulated, under both bank buses.", 400), ("RB1 bank A to GND, RB2 bank B to GND. Sleeve the leads.", 400)]
     notes += [("", 400), ("Lead needed, case to header", 700)] + [(f"{r['plug']} {r['channel'].replace('_', ' ')}: {r['need_mm']} mm" + (f", add {r['tail_mm']} mm tail" if r["tail_mm"] else ""), 400) for r in leads()]
     notes += [("", 400), ("Tails shown for 175 mm small and 300 mm large leads.", 400), ("Measure yours first, then use leads.csv.", 400), ("", 400), ("Board sits on 6 mm printed spacers.", 400), ("Tallest part 33.1 mm. Rack reserves 35 mm.", 400)]
     for s, wgt in notes:

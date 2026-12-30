@@ -70,6 +70,8 @@ def test_owned_parts_prices_and_postage():
 
 def test_totals_file_is_current():
     assert (V.HERE / "totals.json").read_text() == V.json.dumps(R, indent=1) + "\n"
+
+
 def test_drawings_match_the_order():
     docs=V.with_design(relay="G2RL-1A-E", files=True)
     assert all((V.HERE/"installed"/p).read_text()==body for p,body in docs.items())
@@ -78,3 +80,20 @@ def test_drawings_match_the_order():
     assert "brown" in docs["wires.csv"] and "purple" not in docs["wires.csv"]
     assert "G2RL" in docs["layout.svg"] and "G2RL" in docs["wiring.svg"]
     assert all(V.json.loads(docs["report.json"])["checks"].values())
+
+
+def test_installed_lists_name_the_g2rl_pins():
+    docs = V.with_design(relay="G2RL-1A-E", files=True)
+    ends = [(r["start"], r["end"]) for r in V.csv.DictReader(docs["wires.csv"].splitlines())]
+    for e in (("K1 contact in", "K1 pins 3 and 6, both"), ("K1 contact out", "K1 pins 4 and 5, both"), ("K1 coil +", "K1 pin 1"), ("K1 coil -", "K1 pin 8"),
+              ("D2 cathode (band)", "K1 coil +"), ("D2 anode", "K1 coil -"), ("GND12 bus", "GND bus")):
+        assert e in ends, e
+    assert "in: 3 and 6" in docs["wiring.svg"] and "1 is +, 8 is -" in docs["wiring.svg"]
+    assert "D2 band at 1" in docs["layout.svg"] and "in 3 + 6, out 4 + 5" in docs["layout.svg"]
+
+
+def test_g2rl_pins_stay_out_of_the_g2r_and_g5le_lists():
+    V.with_design(relay="G2RL-1A-E", files=True)
+    assert "pins" not in V.RELAYS["G5LE-1A4"] and V.P.D["relay"]["pins"] is None
+    for text in (V.P.wires_csv(), (V.HERE.parent / "power/wires.csv").read_text()):
+        assert "K1 pin" not in text

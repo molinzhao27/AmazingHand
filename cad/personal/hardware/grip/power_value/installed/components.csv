@@ -1,0 +1,34 @@
+ref,value,end_1,end_2,orientation,check_before_power
+RS1,470,A1 GPIO18,P1 SIG thumb_side,"no polarity, either way round, in series",470 ohm from the GPIO18 socket to P1 SIG thumb_side
+RP1,10k,P1 SIG thumb_side,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P1 SIG thumb_side to GND
+RS2,470,A1 GPIO23,P2 SIG index_side,"no polarity, either way round, in series",470 ohm from the GPIO23 socket to P2 SIG index_side
+RP2,10k,P2 SIG index_side,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P2 SIG index_side to GND
+RS3,470,A1 GPIO22,P3 SIG middle_side,"no polarity, either way round, in series",470 ohm from the GPIO22 socket to P3 SIG middle_side
+RP3,10k,P3 SIG middle_side,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P3 SIG middle_side to GND
+RS4,470,A1 GPIO27,P4 SIG thumb_flex,"no polarity, either way round, in series",470 ohm from the GPIO27 socket to P4 SIG thumb_flex
+RP4,10k,P4 SIG thumb_flex,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P4 SIG thumb_flex to GND
+RS5,470,A1 GPIO32,P5 SIG index_flex,"no polarity, either way round, in series",470 ohm from the GPIO32 socket to P5 SIG index_flex
+RP5,10k,P5 SIG index_flex,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P5 SIG index_flex to GND
+RS6,470,A1 GPIO33,P6 SIG middle_flex,"no polarity, either way round, in series",470 ohm from the GPIO33 socket to P6 SIG middle_flex
+RP6,10k,P6 SIG middle_flex,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P6 SIG middle_flex to GND
+RS7,470,A1 GPIO25,P7 SIG ring_flex,"no polarity, either way round, in series",470 ohm from the GPIO25 socket to P7 SIG ring_flex
+RP7,10k,P7 SIG ring_flex,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P7 SIG ring_flex to GND
+RS8,470,A1 GPIO26,P8 SIG little_flex,"no polarity, either way round, in series",470 ohm from the GPIO26 socket to P8 SIG little_flex
+RP8,10k,P8 SIG little_flex,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P8 SIG little_flex to GND
+RS9,470,A1 GPIO21,P9 SIG ring_side,"no polarity, either way round, in series",470 ohm from the GPIO21 socket to P9 SIG ring_side
+RP9,10k,P9 SIG ring_side,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P9 SIG ring_side to GND
+RS10,470,A1 GPIO19,P10 SIG little_side,"no polarity, either way round, in series",470 ohm from the GPIO19 socket to P10 SIG little_side
+RP10,10k,P10 SIG little_side,GND bus,"no polarity, either way round. Goes on the servo side of the 470",10k from P10 SIG little_side to GND
+RQ1,1k,A1 GPIO16,Q1 base,"no polarity, either way round, in series",1k from the GPIO16 socket to Q1 base
+RQ2,10k,Q1 base,GND12 bus,"no polarity, either way round. Goes on the base side of the 1k","10k from Q1 base to GND12, with Q1 out"
+RTA,33k,BANK A bus,A1 GPIO34,"the 33k MUST be on the bank side. Swapped, the pin gets over 4 V","33k from BANK A to the GPIO34 socket, with C1, C2, the bleeders, regulators, servos and A1 out"
+RGA,10k,A1 GPIO34,GND bus,the 10k MUST be on the GND side,"10k from the GPIO34 socket to GND, with C1, C2, the bleeders, regulators, servos and A1 out"
+RTB,33k,BANK B bus,A1 GPIO35,"the 33k MUST be on the bank side. Swapped, the pin gets over 4 V","33k from BANK B to the GPIO35 socket, with C1, C2, the bleeders, regulators, servos and A1 out"
+RGB,10k,A1 GPIO35,GND bus,the 10k MUST be on the GND side,"10k from the GPIO35 socket to GND, with C1, C2, the bleeders, regulators, servos and A1 out"
+RB1,1k 1/4 W,BANK A bus,GND bus,"no polarity, either way round. On the bus, ahead of the fuses","about 980 ohm from BANK A to GND once fitted, with the regulators out"
+RB2,1k 1/4 W,BANK B bus,GND bus,"no polarity, either way round. On the bus, ahead of the fuses","about 980 ohm from BANK B to GND once fitted, with the regulators out"
+C1,1000 uF 16 V,BANK A bus,GND bus,"POLARISED. Long lead to the bank, striped side to GND",look at the stripe
+C2,1000 uF 16 V,BANK B bus,GND bus,"POLARISED. Long lead to the bank, striped side to GND",look at the stripe
+D1,1N4007,K1 contact out,K1 coil +,POLARISED. Band at K1 coil +,"loose, before soldering: conducts only with the red probe on the plain end"
+D2,1N4007,K1 coil -,K1 coil +,"POLARISED. Band at K1 coil +, so it blocks in normal use","loose, before soldering. In place the coil hides it, so check the band by eye"
+Q1,PN2222A,"emitter GND12 bus, base RQ1 and RQ2",collector S1 STOP,"flat side facing you, legs down: emitter, base, collector",confirm the legs with a meter's transistor test or the maker's sheet. P2N2222A is reversed

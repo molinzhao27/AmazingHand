@@ -83,3 +83,10 @@ W81,A1 GPIO19 via 470,P10 SIG little_side,22,1,blue,80,under board
 W82,P10 V+ little_side,T10 V+ little_side,22,1,brown,160,tail
 W83,P10 GND little_side,T10 GND little_side,22,1,black,160,tail
 W84,P10 SIG little_side,T10 SIG little_side,22,1,white,160,tail
+W85,GND12 bus,GND bus,22,3,black,70,"under board, joins the two returns, never switched"
+W86,BANK A bus,RB1 bleeder 1k end 1,,,,,part's own lead
+W87,RB1 bleeder 1k end 2,GND bus,,,,,"part's own lead, sleeved"
+W88,BANK B bus,RB2 bleeder 1k end 1,,,,,part's own lead
+W89,RB2 bleeder 1k end 2,GND bus,,,,,"part's own lead, sleeved"
+W90,D2 cathode (band),K1 coil +,,,,,"part's own lead, at the relay"
+W91,D2 anode,K1 coil -,,,,,"part's own lead, at the relay"
