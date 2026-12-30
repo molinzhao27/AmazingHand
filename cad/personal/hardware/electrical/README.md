@@ -1,139 +1,160 @@
 # Desk hand power and wiring
 
-Low-voltage power, wiring and first power-up for the ten hand servos. Design only: nothing here has been bought, built or powered.
+Low-voltage power, wiring and first power-up for the hand servos. **Design only: nothing here has been bought, built or powered.**
+
+| Stage | What it is | Status |
+| --- | --- | --- |
+| A, B, C | [Bench panel](wiring_bench.svg): lab supply, one STS3215-C001, then two on the index trial | Can be built after a wiring review |
+| Ten servos | [Rack architecture](wiring_rack.svg) | **Not a build drawing.** Needs its own circuit board, mechanical force limiter and the bench results below |
 
 | File | Use |
 | --- | --- |
-| [wiring_rack.svg](wiring_rack.svg) | **Main plan.** Ten Feetech STS3215-C001 at 6.0 V |
-| [wiring_finger.svg](wiring_finger.svg) | Micro-servo option. Two SCS0009, index finger only |
-| [BRINGUP.md](BRINGUP.md) | First power-up steps, register values, stop rules |
-| [channels.csv](channels.csv) | Names, IDs, wire labels and a commissioning record per servo |
+| [BRINGUP.md](BRINGUP.md) | Power-up steps, register values, stop rules |
+| [channels.csv](channels.csv) | Names, IDs, wire labels and a check record per servo |
 | [design.json](design.json) | Every input number |
-| `electrical.py` | Builds the diagrams and checks everything. `report.json` holds the results |
+| `electrical.py` | Draws the diagrams and checks everything. Results go to `report.json` |
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
-$PY electrical.py           # rebuild after changing design.json
-$PY electrical.py --check   # verify only
+python electrical.py           # rebuild after changing design.json
+python electrical.py --check   # verify only
 ```
 
-![Rack wiring](wiring_rack.svg)
+## Two rules behind this design
 
-## How it works
+**1. A torque setting is not a current or force limit.** Feetech draws servo "torque" as output duty, and the register map defines load as the motor's PWM duty. Feetech's FAQ does suggest scaling stall torque by the setting, but only as a rough gripper rule with no tolerance. Actual current also depends on speed, reversal, temperature and firmware. So Max Torque is used only to make early motion gentle. It appears in no current, fuse or force figure here.
 
-- **Supply.** A sealed 7.5 V desktop supply feeds one 6.0 V regulator. If the regulator fails short, the servos see at most 7.9 V. That is over their 7.4 V limit but far less harmful than a 12 V supply would be. The output of this model is not tied to mains earth.
-- **Stop.** S1 cuts all servo power. It is an ordinary switch, not a safety-rated emergency stop. Mount it where you can reach it without passing the hand.
-- **One fuse per servo.** Each servo has its own 2 A fuse, power wire and return wire. No servo current passes through another servo's plug. Pulling a fuse isolates one servo.
-- **Return.** Every return wire runs unbroken to one bar. Nothing in the return is fused or switched.
+**2. A supply current limit is not a force limit either.** The motor driver trades voltage for current.
+<!-- force -->
+With an ideal motor driver, a servo held still on a 1 A supply trip could still reach about 76 % of stall torque. At the rack's highest channel trip it is about 83 %.
+<!-- /force -->
+Assume any powered servo can pull with its full stall force. Finger and tendon force need a mechanical limiter, such as a slip clutch or a weak link, plus a hand release. Neither is designed yet, and both are outside this folder.
+
+## Bench panel
+
+![Bench wiring](wiring_bench.svg)
+
+- **Supply.** An adjustable lab supply set to 6.0 V feeds the servos directly. There is no regulator, so there is no dropout and nothing that can fail short to a higher voltage. Its voltage cutoff is 6.8 V. The servo maximum is 7.4 V.
+- **Current trip.** Use the supply mode that switches off and stays off (often called OCP). A mode that holds the limit lets the voltage sag, and the servo may reset or restart over and over.
+- **Stop.** S1 cuts servo power. It is an ordinary switch, not a safety-rated emergency stop. Mount it where you can reach it without passing the hand.
+- **Fuses.** 1 A per servo and 3 A for the panel. On the bench the supply trips first, so the fuses only matter if someone connects a stronger source. A fuse will not stop a stalled servo quickly: at 135 % load it may hold for 30 minutes.
+- **Return.** Every return wire runs unbroken to one bar.
 - **Data.** The USB adapter carries data and ground only. Its V+ contact is left out and its power inputs stay empty.
-- **Torque cap.** Write Max Torque = 250 (25 %) to every servo. That is about the servo's rated torque, and it keeps ten stalled servos within the supply's reach. Without the cap, ten stalls would need 20 A, and a full stall could pull a tendon with about 160 N.
 
-## Numbers
+<!-- bench -->
+| Two servos at 6.0 V, from the data sheets | STS3215-C001 | SCS0009 |
+| --- | ---: | ---: |
+| Idle | 0.04 A | 0.01 A |
+| Moving, no load | 0.26 A | 0.30 A |
+| At rated load | 1.0 A | 0.8 A |
+| Both stalled, +10 % | 4.4 A | 2.2 A |
+| Stall pull, +10 %, 6.5 mm flexor spool | 274 N | 38 N |
+| Stall pull, +10 %, 3 mm side spool | 593 N | 83 N |
 
-<!-- numbers -->
-| At 6.0 V | Rack, 10 × STS3215-C001 | Finger, 2 × SCS0009 |
+At the 1.5 A trip a servo still sees about 5.4 V. After switch-off the bleed resistor brings the bus under 0.5 V in about 0.3 s. The panel alone draws about 36 mA.
+<!-- /bench -->
+
+Stall figures are here to size risk. **Never stall a servo to test them.**
+
+**Bench limits:** two servos at most, someone at S1 the whole time, nobody's fingers in the mechanism, and no other power source on J0.
+
+### Parts
+
+Prices and stock were not checked.
+
+| Ref | Part | Quantity |
+| --- | --- | ---: |
+| Servo | Feetech STS3215-C001, 7.4 V version, with the splined 25T horn. Buy one first | 1, then 2 |
+| Supply | Lab supply, 0 to 10 V, 2 A or more, floating output, with voltage cutoff and a current trip that stays off. Borrow if possible | 1 |
+| J0 | XT30 pair, labelled `BENCH 6.0 V ONLY` | 1 |
+| S1 | NKK S1A toggle (20 A at 30 V DC) or equal | 1 |
+| F0, F1, F6 | 32 V blade fuse holders with 3 A, 1 A and 1 A fuses | 3 + spares |
+| C1, R1, LED | 470 µF 16 V, 220 Ω 0.5 W, LED with 470 Ω | 1 each |
+| J1, J6 | 3-pin header that fits Molex 5264, such as 22-03-5035 (confirm before ordering) | 2 |
+| A1 | Waveshare Bus Servo Adapter (A), 25514. Not the arm's adapter | 1 |
+| U2 | Adafruit 2107 USB isolator | 1 |
+| Wire | Stranded copper: 18 AWG feed and return, 22 AWG for channels and data | 2 m each |
+| Tools | Multimeter, USB-C breakout, USB current meter, labels. An oscilloscope is needed before any rack design | 1 set |
+
+Mount everything on an insulating board, cover the 6 V joints, strain-relieve moving leads and label both ends of each wire as in [channels.csv](channels.csv).
+
+## Check the servo before powering it
+
+| Item | What the sources say | What to do |
 | --- | --- | --- |
-| Idle | 0.21 A | 0.01 A |
-| All moving, no load | 1.3 A | 0.3 A |
-| All at rated load | 5.0 A | 0.8 A |
-| All stalled at Max Torque 250 (upper bound) | 5.5 A | 0.6 A |
-| All stalled, no cap | 20 A | 2 A |
-| Torque at the cap (estimate) | 4.1 kg·cm | 0.6 kg·cm |
-| Tendon pull at the cap, 10 mm drum radius | 40 N | 6 N |
-| Tendon pull at full stall | 162 N | 23 N |
-| Voltage lost, fuse block to servo, at full stall | 0.54 V | 0.27 V |
-| Lowest servo voltage at full stall | 5.23 V | 5.50 V |
-| Tendon travel per position step, 10 mm drum radius | 0.015 mm | 0.051 mm |
+| Version | The photo in Feetech's sheet shows a label reading only "STS3215". The C001, C044 and C046 (7.4 V) and C018 (12 V) share the 25T, 5.9 mm spline and the plug | Match the order record and voltage. If the version is not certain, do not power it. The numbers here fit C001 only |
+| Plug numbering | One section of Feetech's sheet has pin 1 = ground, another has pin 1 = data. Waveshare uses pin 1 = data | Ignore pin numbers. V+ is the middle contact. Prove ground and data with a meter |
+| Voltage | The connection drawing in the same sheet says "DC6-9V" | Ignore it. The rated maximum is 7.4 V |
+| Built-in voltage trip | Above 7.4 V in edition A/0, above 8 V in A/1 | Do not rely on it |
+| Built-in current trip | Feetech: 2 A for 2 s. Register map default: about 3.3 A | Read it back. At 6 V a stall is about 2 A, so it may never act |
+| Horn | Two discs ship with it. Only one has the 25T spline. The other has a plain 6.05 mm hole | Pull tendons only from the splined one |
 
-The supply can feed about 6.2 A at 6 V in the worst case, so the bus limit is 6 A short term and 4.5 A sustained. The regulator keeps 0.50 V of spare headroom with the supply 5 % low. With S1 open and all servo plugs out, the bus falls below 1 V in about 0.9 s.
-<!-- /numbers -->
-
-Torque and current at the cap assume both scale with the setting. Measure them in step 5 of the bring-up.
-
-If the supply is overloaded it shuts off and retries by itself. Servos then restart with torque off, according to the register table. If measured current stays above 4.5 A, use a 7.5 V supply rated 10 A and change F0 to 10 A, the limit used here for 16 AWG.
-
-## Why STS3215-C001
-
-It covers one turn in 4096 steps (0.088°) with a magnetic sensor, against 1024 steps over 300° (0.293°) and a wearing potentiometer rated 100,000 cycles on the SCS0009. It also reports current, which the SCS0009 does not. The cost is 55 g each instead of 13 g, which is fine in a desk rack but not on the arm.
-
-- **Buy C001, not C018.** They look alike. C018 is the 12 V version. A 12 V supply would exceed the C001's 7.4 V limit.
-- **Buy original Feetech parts** from Feetech or a named distributor, and check the label.
-- Feetech's web page gives 19.5 kg·cm at 6 V. Both spec sheet editions give 16.5 kg·cm at 6 V and 19.5 at 7.4 V. This design uses the sheets.
+**After a fault the servo may start again by itself.** Feetech says the voltage trip clears when voltage returns, and that the next position command clears the overload and current trips. Control software must stop sending positions on any fault, and must not retry.
 
 ## Do not mix
 
-| Never | Why |
-| --- | --- |
-| Hand plug into the Talon arm, or the reverse | Same 5264-3P plug. The arm runs at 9 to 12.6 V, the hand servos stop at 7.4 V |
-| STS3215 and SCS0009 on one bus | Address 48 is the torque limit on STS and the settings lock on SCS. Byte order is also reversed |
-| Old repository demos on this hand | They use ID 1/2 for index and 3/4 for middle. Here ID 1 to 5 flex and 6 to 10 move sideways |
+- **Hand and Talon arm.** Same plug, higher voltage. Tag every hand plug `HAND 6 V`.
+- **STS3215 and SCS0009 on one bus.** Address 48 is the torque limit on STS and the settings lock on SCS. The overload settings sit at 34 to 36 on STS and 37 to 39 on SCS. Byte order is reversed.
+- **Older demos in this repository.** They use ID 1 and 2 for the index finger. Here ID 1 to 5 flex and 6 to 10 move sideways.
 
-The SCS0009 finger can use the same panel and adapter only while every rack servo is unplugged. To run both at once, build a second panel with a second adapter.
-
-## Parts
-
-Prices and stock were not checked. "Finger" is enough for the SCS0009 option and all early checks.
-
-| Ref | Part | Finger | Rack |
-| --- | --- | ---: | ---: |
-| Servo | Feetech SCS0009, 6 V | 2 | 0 |
-| Servo | Feetech STS3215-C001, 7.4 V version, with 25T horn | 0 | 10 |
-| Bench | Lab supply, 0 to 10 V, 3 A, with current limit and overvoltage cutoff. Borrow if possible | 1 | same one |
-| PS1 | Mean Well GST60A07-P1J, 7.5 V 6 A, plus a mains cord for your country | 0 | 1 |
-| J0 | XT30 pair, one half on the panel. A second plug half for the lab supply | 1 set | same one |
-| F0 | Inline ATO blade holder rated 10 A or more, 7.5 A fuse | 1 | same one |
-| S1 | NKK S1A toggle, 20 A at 30 V DC, or equal | 1 | same one |
-| U1 | Pololu D42V110F6 (#5673), 6 V regulator | 1 | same one |
-| F1 to F10 | 12-way ATO fuse block with return bar and cover, such as Blue Sea 5026 | 1 | same one |
-| Fuses | 2 A ATO, 32 V | 2 + spares | 10 + spares |
-| C1, LED | 1000 µF 16 V capacitor, LED, 470 Ω resistor | 1 each | same ones |
-| J1 to J10 | Molex 22-03-5035 header on a small strip near the servos | 2 | 10 |
-| A1 | Waveshare Bus Servo Adapter (A), 25514. Not the arm's adapter | 1 | same one |
-| A1 lead | Molex 50-37-5033 housing, two 08-70-1040 contacts | 1 | same one |
-| U2 | Adafruit 2107 USB isolator, 100 mA, or equal | 1 | same one |
-| Wire | Stranded copper: 16 AWG red and black, 22 AWG red, black and blue | 1 m, 2 m | 2 m, 8 m |
-| Tools | Multimeter, USB current meter, USB-C breakout, labels, ferrules or ring terminals | 1 set | same ones |
-
-Already owned and useful: the M2 × 6 screws fit the regulator and adapter holes, and the arm kit's spare M3 screws can hold the panel. The arm's supply, adapter and leads are not part of this build.
-
-## Building the panel
-
-1. Mount everything on an insulating board. Cover the bars and all 6 V joints.
-2. Cut the barrel plug off PS1's low-voltage lead and fit the XT30, with the socket (shrouded) half on the supply side. Find + with a meter first. This ends the supply's warranty. Leave the mains side alone.
-3. Keep the 16 AWG run from J0 to U1 under 0.5 m, and U1 to the fuse block under 0.15 m.
-4. Twist each P and N pair. Keep them under 0.6 m, and solder them straight to that servo's header pins.
-5. Join all D wires on the strip and run one D wire to A1. Run one ground wire from the return bar to A1.
-6. Fit C1 with its stripe to the return. Strain-relieve every lead that can move.
-7. Label both ends of every wire as in [channels.csv](channels.csv). Tag each servo plug `HAND 6 V`.
-
-Plug order on both servos is GND, V+, DATA. The adapter schematic counts the same pins the other way round. V+ is in the middle, so a reversed plug swaps ground and data. Check every contact with a meter.
+**SCS0009 is a second choice only.** Two can use the same bench panel once every STS3215 is unplugged, with a 1.0 A trip. Its sheet lists a 0.6 Ω winding but a 1.0 A stall, which do not agree, so expect short current spikes.
 
 ## USB and backfeed
 
-From the adapter schematic:
+- USB alone powers the adapter's logic, not servo V+.
+- With servo power off and USB in, the adapter can feed the servo through its data pin: about 0.3 mA at rest, and more in short pulses while sending. That can keep a servo half awake, so a power cycle may not reset it. For this reason **USB goes in last and comes out first**.
+- U2 keeps servo return current out of the computer. It is not a safety barrier, and A1 must draw less than its 100 mA.
 
-- USB alone powers the adapter's logic through a diode. Servo V+ comes only from the adapter's own power inputs, which stay empty here.
-- With servo power off and USB in, a 10 kΩ pull-up can push up to 0.33 mA into the servo data pins. This is why the port stays closed until servo power is on.
-- U2 stops servo return current from finding a path through the computer to the arm. A1 must draw less than its 100 mA.
+## What ten servos would need
+
+![Rack architecture](wiring_rack.svg)
+
+The bench panel does not scale up. Ten servos need a separate, engineered power unit:
+
+- **Hardware trip per servo.** A TI TPS259474L switch on each channel latches off on overcurrent and disconnects if the bus goes too high or too low. The power budget is the sum of these ten trips, not a sum of register settings.
+- **Two 6 V banks** of five servos, each with its own regulator and fuse, from a 12 V supply.
+- **No self-restart.** The supply retries by itself after an overload, and a collapsed bus clears the latched trips. K1 therefore drops out on any power loss or channel fault and waits for a START press.
+- **Earth.** This 12 V supply ties its negative output to mains earth. An earthed computer would then share servo return current, so U2 is required.
+
+<!-- rack -->
+| Check | Worst case | Part rating |
+| --- | --- | --- |
+| Ten servos at rated load | 5.0 A at 6 V | |
+| Ten stalled with no trips, +10 % | 22 A at 6 V | why trips are needed |
+| One channel trip, 3.32 kΩ | 0.85 to 1.15 A | servo rated 0.5 A |
+| Short burst let through | 2 × trip for 11 to 32 ms | set by 22 nF |
+| Bank, five channels at trip | 5.8 A | 13.5 A continuous, typical |
+| Bank, five in a burst together | 11.6 A | 13.5 A continuous, typical |
+| Supply, ten channels at trip | 6.9 A, 79 W | 15 A, 180 W |
+| Supply, ten in a burst together | 13.9 A, 159 W | 15 A, 180 W |
+| Channel off, voltage too high | 6.6 to 7.0 V | servo maximum 7.4 V |
+| Channel off, voltage too low | 4.8 to 5.2 V | servo firmware trips at 4 V |
+| Regulator failed short | up to 16.2 V in | channel switch rated 23 V |
+<!-- /rack -->
+
+**Not settled, and enough to stop a build:**
+
+- A hard start or reversal can reach 2.4 A or more in the motor. The switch opens at once above roughly twice its trip, which may be as low as 1.7 A. Slower motion or a higher trip may be needed. A higher trip means recalculating the whole budget and probably a third bank.
+- The switch blocks reverse current, so braking energy stays at the servo and can raise its voltage.
+- The regulator maker plots maximum current at 5 V and 8.4 V, not 6 V. The lower 8.4 V curve is used here. It is typical, at room temperature, in still air.
+- The 2 A channel fuses need servo leads of 26 AWG or thicker, which is not yet known.
+- K1, its fault logic, wire sizes ahead of the channel fuses, the circuit board, cooling and enclosure are not designed. S1 and K1 are not a safety-rated stop.
+- Signal quality with ten servos on one data line is unknown. The adapter's pull-up is a weak 10 kΩ.
+
+**Bench results needed first:** (1) current waveform of one servo starting, stopping and reversing at the intended speeds, by oscilloscope; (2) highest voltage at the servo while it stops and reverses; (3) current while lifting known weights; (4) failed messages in 10,000 reads; (5) temperature after 30 minutes of normal motion; (6) register values read from the real servos; (7) a working mechanical force limiter and tendon release.
 
 ## Assumptions and limits
 
-- **Unmeasured:** servo lead gauge (26 AWG assumed), contact resistance, regulator efficiency at 7.5 V in (93 % assumed), data quality at 1 Mbps over 0.6 m stubs, and temperatures.
-- **SCS0009 surge.** Its sheet lists a 0.6 Ω winding, which would allow about 10 A for an instant, yet a 1.0 A stall. One of those is probably wrong. The 2 A fuse would tolerate 10 A for about 80 ms.
-- **Tendon force** uses an assumed 10 mm drum radius. Even at the cap, the rack servo can pull about 40 N, more than the 15 N in the simulation. Set the final cap from what the printed parts survive.
-- **Register addresses** come from Waveshare's tables for the servo families. Read each value back before trusting it.
-- Wire limits follow the US small-conductor fuse limit (10 A for 16 AWG) and Molex's contact ratings. This is not a certified design.
-- The checker proves the drawn connections and the arithmetic. It cannot check the built panel.
+- **Not measured:** servo lead gauge (26 AWG assumed for voltage loss), contact resistance, and all waveforms and temperatures.
+- **Register addresses** come from Waveshare's table for its ST servos, not from a Feetech C001 document. Some boards have no current sensing at all. Read everything back.
+- Pull figures use the spool sizes in the [servo decision](../selection/DECISION.md): 6.5 mm for flexors and 3 mm for side motion. That note still names the SCS0009 as the first purchase. This pack follows the later choice of STS3215-C001.
+- The checker proves the drawn connections and the arithmetic. This is not a certified design.
 
 ## Sources
 
-Read directly unless marked.
-
-- STS3215-C001: [edition A/1, 2023](https://files.seeedstudio.com/products/Feetech/108090023_STS3215-C001_Datasheet.pdf), [edition A/0](https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf). A/1 raises idle current from 6 to 21 mA, which is used here. C018: [sheet](https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772519923113075854851.pdf)
-- [SCS0009 sheet A/0](https://pages.switch-science.com/comparison/files/feetech/serial-scs/SCS0009_datasheet.pdf)
-- Registers: [ST series](https://docs.waveshare.com/Memory_Map_Explanation/ST_Servo_Memory_Map_Explanation), [SC series](https://docs.waveshare.com/Memory_Map_Explanation/SC_Servo_Memory_Map_Explanation)
-- Adapter: [manual](https://docs.waveshare.com/Bus_Servo_Adapter_A), [schematic](https://files.waveshare.com/wiki/Bus-Servo-Adapter-(A)/Bus%20Servo%20Adapter%20(A)-Sch.pdf), [independent load test](https://robonine.com/testing-waveshare-serial-bus-servo-driver-boards-under-load/)
-- Arm servo: [Hiwonder HX-65HM](https://www.hiwonder.com/products/hx-65hm)
-- Supply: [Mean Well GST60A](https://www.meanwellaustralia.com.au/sites/default/files/2024-12/MEAN%20WELL%20GST60A%20DATA%20SHEET.pdf). Regulator: [Pololu D42V110F6](https://www.pololu.com/product/5673)
-- Fuses: [Littelfuse FKS](https://assets.rs-online.com/v1699472555/Datasheets/f24505588d0e19707e4a6c8b56c60a45.pdf). Contacts: [Molex 5264](https://www.farnell.com/datasheets/2697150.pdf). Switch: [NKK S series](https://www.nkkswitches.com/pdf/stoggleslowcap.pdf). Isolator: [Adafruit 2107](https://www.adafruit.com/product/2107)
-- Seen only as search summaries, so confirm before ordering: [Blue Sea 5026](https://www.bluesea.com/products/5026) (30 A per circuit, 100 A per block), [Molex 22-03-5035](https://www.molex.com/en-us/products/part-detail/22035035) (3 A), [XT30U](https://www.rotorama.com/assets/docs/b44c1efac18d74bc06d6cbcc02bbcd47/45426-1/manual-xt30u-en.pdf) (15 to 20 A), [US wire fuse limits](https://www.ecmag.com/section/codes-standards/sizing-conductors-part-xxi)
+- STS3215-C001 sheet: [edition A/1](https://files.seeedstudio.com/products/Feetech/108090023_STS3215-C001_Datasheet.pdf), [edition A/0](https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf). Other versions: [C018](https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772519923113075854851.pdf), [C044](https://akizukidenshi.com/goodsaffix/ST-3215-C044%20SEPC.pdf), [C046](https://akizukidenshi.com/goodsaffix/ST-3215-C046%20SEPC.pdf)
+- [SCS0009 sheet](https://pages.switch-science.com/comparison/files/feetech/serial-scs/SCS0009_datasheet.pdf)
+- Torque as duty, and the scaling rule: [Feetech Quick Start and FAQ](https://evelta.com/content/datasheets/Feetech-Quick-Start-tutorial.pdf)
+- Registers (Waveshare): [ST series](https://docs.waveshare.com/Memory_Map_Explanation/ST_Servo_Memory_Map_Explanation), [SC series](https://docs.waveshare.com/Memory_Map_Explanation/SC_Servo_Memory_Map_Explanation)
+- Adapter: [manual](https://docs.waveshare.com/Bus_Servo_Adapter_A), [schematic](https://files.waveshare.com/wiki/Bus-Servo-Adapter-(A)/Bus%20Servo%20Adapter%20(A)-Sch.pdf). Isolator: [Adafruit 2107](https://www.adafruit.com/product/2107)
+- Rack parts: [Mean Well GST220A](https://www.meanwell.com/Upload/PDF/GST220A/GST220A-SPEC.PDF), [Pololu D42V110F6](https://www.pololu.com/product/5673), [TI TPS25947](https://www.ti.com/lit/ds/symlink/tps25947.pdf)
+- Plug and wire limits: [Molex Mini-SPOX specification](https://static.chipdip.ru/lib/005/DOC030005159.pdf) (distributor copy), [5264 housing](https://www.farnell.com/datasheets/2697150.pdf). Fuses: [Littelfuse FKS](https://assets.rs-online.com/v1699472555/Datasheets/f24505588d0e19707e4a6c8b56c60a45.pdf). Switch: [NKK S series](https://www.nkkswitches.com/pdf/stoggleslowcap.pdf)

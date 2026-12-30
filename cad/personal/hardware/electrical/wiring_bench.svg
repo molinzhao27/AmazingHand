@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1240" width="1700" height="1240" font-family="Helvetica, Arial, sans-serif">
+<title>Bench panel for one or two hand servos</title><desc>Lab supply, stop, two fused channels, return and isolated data wiring</desc>
+<rect width="1700" height="1240" fill="#ffffff"/>
+<polyline points="266,702 266,745" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="566,702 566,745" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="566,745 100,745 100,880" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline data-net="DATA" points="266,702 266,745" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="DATA" points="566,702 566,745" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="DATA" points="566,745 100,745 100,880" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="850,235 850,260" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="1000,235 1000,260" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="1150,235 1150,260" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="260,260 330,260" fill="none" stroke="#ffffff" stroke-width="11"/>
+<polyline points="420,260 1350,260 1350,390 870,390 870,780" fill="none" stroke="#ffffff" stroke-width="11"/>
+<polyline points="334,702 334,780" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="634,702 634,780" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="300,880 300,796" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline data-net="RET" points="850,235 850,260" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="RET" points="1000,235 1000,260" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="RET" points="1150,235 1150,260" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="RET" points="260,260 330,260" fill="none" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+<polyline data-net="RET" points="420,260 1350,260 1350,390 870,390 870,780" fill="none" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+<polyline data-net="RET" points="334,702 334,780" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="RET" points="634,702 634,780" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="RET" points="300,880 300,796" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="850,160 850,185" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="1000,160 1000,185" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="1150,160 1150,185" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="740,160 1290,160 1290,350 450,350 450,420" fill="none" stroke="#ffffff" stroke-width="11"/>
+<polyline points="300,436 300,464" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="600,436 600,464" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline data-net="6V+" points="850,160 850,185" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="6V+" points="1000,160 1000,185" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="6V+" points="1150,160 1150,185" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="6V+" points="740,160 1290,160 1290,350 450,350 450,420" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linejoin="round"/>
+<polyline data-net="6V+" points="300,436 300,464" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="6V+" points="600,436 600,464" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="300,508 300,590" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline points="600,508 600,590" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline data-net="CH+" points="300,508 300,590" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+<polyline data-net="CH+" points="600,508 600,590" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="570,160 630,160" fill="none" stroke="#ffffff" stroke-width="11"/>
+<polyline data-net="IN+" points="570,160 630,160" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="260,160 330,160" fill="none" stroke="#ffffff" stroke-width="11"/>
+<polyline points="420,160 480,160" fill="none" stroke="#ffffff" stroke-width="11"/>
+<polyline data-net="SRC+" points="260,160 330,160" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/>
+<polyline data-net="SRC+" points="420,160 480,160" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="700,955 810,955" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline data-net="USB_HOST" points="700,955 810,955" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="390,955 500,955" fill="none" stroke="#ffffff" stroke-width="9"/>
+<polyline data-net="USB_ISO" points="390,955 500,955" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+<rect data-box="PSU" x="40" y="120" width="220" height="180" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<rect data-box="J0" x="330" y="120" width="90" height="180" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<rect data-box="F0" x="480" y="135" width="90" height="50" rx="6" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+<rect data-box="S1" x="630" y="125" width="110" height="70" rx="6" fill="#fee2e2" stroke="#475569" stroke-width="2"/>
+<rect data-box="C1" x="790" y="185" width="120" height="50" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<rect data-box="R1" x="940" y="185" width="120" height="50" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<rect data-box="LED" x="1090" y="185" width="120" height="50" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<rect data-bar="BUS+" x="180" y="420" width="540" height="16" fill="#b91c1c"/>
+<rect data-bar="BUS-" x="180" y="780" width="760" height="16" fill="#111827"/>
+<rect data-box="F1" x="258" y="464" width="84" height="44" rx="6" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+<rect data-box="SERVO1" x="215.0" y="590" width="170" height="112" rx="6" fill="#eff6ff" stroke="#475569" stroke-width="2"/>
+<rect data-box="F6" x="558" y="464" width="84" height="44" rx="6" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+<rect data-box="SERVO6" x="515.0" y="590" width="170" height="112" rx="6" fill="#eff6ff" stroke="#475569" stroke-width="2"/>
+<rect data-box="ADAPTER" x="60" y="880" width="330" height="130" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<rect data-box="ISO" x="500" y="905" width="200" height="100" rx="6" fill="#f5f3ff" stroke="#475569" stroke-width="2"/>
+<rect data-box="HOST" x="810" y="905" width="180" height="100" rx="6" fill="#f5f3ff" stroke="#475569" stroke-width="2"/>
+<rect data-box="STAGES" x="1010" y="440" width="640" height="250" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+<rect data-box="ARM" x="1070" y="880" width="580" height="130" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="2" stroke-dasharray="8 6"/>
+<circle data-pin="PSU+" cx="260" cy="160" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="J0+a" cx="330" cy="160" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="J0+b" cx="420" cy="160" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="F0a" cx="480" cy="160" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="F0b" cx="570" cy="160" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="S1a" cx="630" cy="160" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="S1b" cx="740" cy="160" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="PSU-" cx="260" cy="260" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle data-pin="J0-a" cx="330" cy="260" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle data-pin="J0-b" cx="420" cy="260" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle data-pin="C1+" cx="850" cy="185" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="C1-" cx="850" cy="235" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle cx="850" cy="160" r="6" fill="#b91c1c"/>
+<circle cx="850" cy="260" r="6" fill="#111827"/>
+<circle data-pin="R1+" cx="1000" cy="185" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="R1-" cx="1000" cy="235" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle cx="1000" cy="160" r="6" fill="#b91c1c"/>
+<circle cx="1000" cy="260" r="6" fill="#111827"/>
+<circle data-pin="LED+" cx="1150" cy="185" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="LED-" cx="1150" cy="235" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle cx="1150" cy="160" r="6" fill="#b91c1c"/>
+<circle cx="1150" cy="260" r="6" fill="#111827"/>
+<circle data-pin="F1a" cx="300" cy="464" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="F1b" cx="300" cy="508" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="SERVO1.V+" cx="300" cy="590" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="SERVO1.DATA" cx="266" cy="702" r="5" fill="#bfdbfe" stroke="#111827" stroke-width="2"/>
+<circle data-pin="SERVO1.GND" cx="334" cy="702" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle cx="266" cy="745" r="6" fill="#1d4ed8"/>
+<circle data-pin="F6a" cx="600" cy="464" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="F6b" cx="600" cy="508" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="SERVO6.V+" cx="600" cy="590" r="5" fill="#fecaca" stroke="#111827" stroke-width="2"/>
+<circle data-pin="SERVO6.DATA" cx="566" cy="702" r="5" fill="#bfdbfe" stroke="#111827" stroke-width="2"/>
+<circle data-pin="SERVO6.GND" cx="634" cy="702" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle cx="566" cy="745" r="6" fill="#1d4ed8"/>
+<circle data-pin="ADAPTER.DATA" cx="100" cy="880" r="5" fill="#bfdbfe" stroke="#111827" stroke-width="2"/>
+<circle data-pin="ADAPTER.V+" cx="200" cy="880" r="5" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+<circle data-pin="ADAPTER.GND" cx="300" cy="880" r="5" fill="#d1d5db" stroke="#111827" stroke-width="2"/>
+<circle data-pin="ADAPTER.USB" cx="390" cy="955" r="5" fill="#ddd6fe" stroke="#111827" stroke-width="2"/>
+<circle data-pin="ISO.HAND" cx="500" cy="955" r="5" fill="#ddd6fe" stroke="#111827" stroke-width="2"/>
+<circle data-pin="ISO.HOST" cx="700" cy="955" r="5" fill="#ddd6fe" stroke="#111827" stroke-width="2"/>
+<circle data-pin="HOST.USB" cx="810" cy="955" r="5" fill="#ddd6fe" stroke="#111827" stroke-width="2"/>
+<text x="40" y="46" font-size="26" text-anchor="start" font-weight="700" fill="#111827">Bench panel: one, then two STS3215-C001 at 6.0 V</text>
+<text x="40" y="74" font-size="16" text-anchor="start" font-weight="400" fill="#475569">Bench use only, attended, never more than two servos. Not a section of the ten-servo rack.</text>
+<line x1="1290" y1="41" x2="1320" y2="41" stroke="#b91c1c" stroke-width="5"/>
+<text x="1328" y="46" font-size="14" text-anchor="start" font-weight="400" fill="#111827">6.0 V servo bus</text>
+<line x1="1490" y1="41" x2="1520" y2="41" stroke="#111827" stroke-width="5"/>
+<text x="1528" y="46" font-size="14" text-anchor="start" font-weight="400" fill="#111827">return</text>
+<line x1="1290" y1="63" x2="1320" y2="63" stroke="#1d4ed8" stroke-width="5"/>
+<text x="1328" y="68" font-size="14" text-anchor="start" font-weight="400" fill="#111827">servo data</text>
+<line x1="1490" y1="63" x2="1520" y2="63" stroke="#7c3aed" stroke-width="5"/>
+<text x="1528" y="68" font-size="14" text-anchor="start" font-weight="400" fill="#111827">USB</text>
+<line x1="1290" y1="85" x2="1320" y2="85" stroke="#c2410c" stroke-width="5"/>
+<text x="1328" y="90" font-size="14" text-anchor="start" font-weight="400" fill="#111827">6.0 V feed</text>
+<text x="150.0" y="170" font-size="16" text-anchor="middle" font-weight="700" fill="#111827">Lab supply</text>
+<text x="150.0" y="190" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">6.0 V</text>
+<text x="150.0" y="210" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">voltage cutoff 6.8 V</text>
+<text x="150.0" y="230" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">current trip: see table</text>
+<text x="150.0" y="250" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">output floating</text>
+<text x="375.0" y="200" font-size="16" text-anchor="middle" font-weight="700" fill="#111827">J0</text>
+<text x="375.0" y="220" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">XT30</text>
+<text x="375.0" y="240" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">keyed</text>
+<text x="525.0" y="166" font-size="16" text-anchor="middle" font-weight="700" fill="#111827">F0: 3 A</text>
+<text x="685.0" y="155" font-size="16" text-anchor="middle" font-weight="700" fill="#111827">S1  STOP</text>
+<text x="685.0" y="175" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">20 A DC</text>
+<text x="850.0" y="205" font-size="14" text-anchor="middle" font-weight="700" fill="#111827">C1</text>
+<text x="850.0" y="223" font-size="13" text-anchor="middle" font-weight="400" fill="#111827">470 µF 16 V</text>
+<text x="1000.0" y="205" font-size="14" text-anchor="middle" font-weight="700" fill="#111827">R1 bleed</text>
+<text x="1000.0" y="223" font-size="13" text-anchor="middle" font-weight="400" fill="#111827">220 Ω 0.5 W</text>
+<text x="1150.0" y="205" font-size="14" text-anchor="middle" font-weight="700" fill="#111827">LED + 470 Ω</text>
+<text x="1150.0" y="223" font-size="13" text-anchor="middle" font-weight="400" fill="#111827">on = live</text>
+<text x="640" y="284" font-size="14" text-anchor="middle" font-weight="400" fill="#475569">18 AWG feed and return. Return is never switched or fused</text>
+<text x="295" y="150" font-size="18" text-anchor="middle" font-weight="700" fill="#111827">+</text>
+<text x="295" y="250" font-size="18" text-anchor="middle" font-weight="700" fill="#111827">−</text>
+<text x="300" y="408" font-size="14" text-anchor="middle" font-weight="400" fill="#475569">+6.0 V</text>
+<text x="500" y="816" font-size="14" text-anchor="middle" font-weight="400" fill="#475569">Return bar: single common point</text>
+<text x="300.0" y="492" font-size="16" text-anchor="middle" font-weight="700" fill="#111827">F1: 1 A</text>
+<text x="308" y="552" font-size="14" text-anchor="start" font-weight="400" fill="#b91c1c">1P</text>
+<text x="300.0" y="624" font-size="15" text-anchor="middle" font-weight="700" fill="#111827">ID 1  index_flex</text>
+<text x="300.0" y="643" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">STS3215-C001</text>
+<text x="300.0" y="662" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">HAND 6 V</text>
+<text x="300.0" y="681" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">plug J1</text>
+<text x="341" y="766" font-size="14" text-anchor="start" font-weight="400" fill="#111827">1N</text>
+<text x="260" y="726" font-size="14" text-anchor="end" font-weight="400" fill="#1d4ed8">1D</text>
+<text x="600.0" y="492" font-size="16" text-anchor="middle" font-weight="700" fill="#111827">F6: 1 A</text>
+<text x="608" y="552" font-size="14" text-anchor="start" font-weight="400" fill="#b91c1c">6P</text>
+<text x="600.0" y="624" font-size="15" text-anchor="middle" font-weight="700" fill="#111827">ID 6  index_side</text>
+<text x="600.0" y="643" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">STS3215-C001</text>
+<text x="600.0" y="662" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">HAND 6 V</text>
+<text x="600.0" y="681" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">plug J6</text>
+<text x="641" y="766" font-size="14" text-anchor="start" font-weight="400" fill="#111827">6N</text>
+<text x="560" y="726" font-size="14" text-anchor="end" font-weight="400" fill="#1d4ed8">6D</text>
+<text x="520" y="836" font-size="14" text-anchor="middle" font-weight="400" fill="#475569">Each P and N pair: 22 AWG, twisted, under 0.6 m</text>
+<text x="225.0" y="942" font-size="16" text-anchor="middle" font-weight="700" fill="#111827">A1 Bus Servo Adapter (A)</text>
+<text x="225.0" y="962" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">jumper B (USB)</text>
+<text x="225.0" y="982" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">power jack and screws: EMPTY</text>
+<text x="200" y="868" font-size="14" text-anchor="middle" font-weight="700" fill="#b91c1c">V+ : no wire</text>
+<text x="100" y="905" font-size="13" text-anchor="middle" font-weight="400" fill="#111827">DATA</text>
+<text x="300" y="905" font-size="13" text-anchor="middle" font-weight="400" fill="#111827">GND</text>
+<text x="600.0" y="939" font-size="15" text-anchor="middle" font-weight="700" fill="#111827">U2 USB isolator</text>
+<text x="600.0" y="958" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">Adafruit 2107</text>
+<text x="600.0" y="977" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">not a safety barrier</text>
+<text x="900.0" y="939" font-size="15" text-anchor="middle" font-weight="700" fill="#111827">Computer</text>
+<text x="900.0" y="958" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">USB in last,</text>
+<text x="900.0" y="977" font-size="14" text-anchor="middle" font-weight="400" fill="#111827">USB out first</text>
+<text x="1034" y="474" font-size="16" text-anchor="start" font-weight="700" fill="#111827">Stage</text>
+<text x="1410" y="474" font-size="16" text-anchor="start" font-weight="700" fill="#111827">Supply current trip</text>
+<text x="1034" y="504" font-size="16" text-anchor="start" font-weight="400" fill="#111827">A  Panel only</text>
+<text x="1410" y="504" font-size="16" text-anchor="start" font-weight="400" fill="#111827">0.2 A</text>
+<text x="1034" y="534" font-size="16" text-anchor="start" font-weight="400" fill="#111827">B  One STS3215, torque off</text>
+<text x="1410" y="534" font-size="16" text-anchor="start" font-weight="400" fill="#111827">0.3 A</text>
+<text x="1034" y="564" font-size="16" text-anchor="start" font-weight="400" fill="#111827">B  One STS3215, moving</text>
+<text x="1410" y="564" font-size="16" text-anchor="start" font-weight="400" fill="#111827">1.0 A</text>
+<text x="1034" y="594" font-size="16" text-anchor="start" font-weight="400" fill="#111827">C  Two STS3215, index trial</text>
+<text x="1410" y="594" font-size="16" text-anchor="start" font-weight="400" fill="#111827">1.5 A</text>
+<text x="1034" y="624" font-size="16" text-anchor="start" font-weight="400" fill="#111827">Option: two SCS0009 instead</text>
+<text x="1410" y="624" font-size="16" text-anchor="start" font-weight="400" fill="#111827">1.0 A</text>
+<text x="1034" y="672" font-size="15" text-anchor="start" font-weight="400" fill="#047857">Set the supply to trip off and stay off, not to hold a limit.</text>
+<text x="1360.0" y="920" font-size="16" text-anchor="middle" font-weight="700" fill="#111827">Talon arm: no connection of any kind</text>
+<text x="1360.0" y="940" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">Its servos use the same 3-pin plug at a higher voltage.</text>
+<text x="1360.0" y="960" font-size="15" text-anchor="middle" font-weight="400" fill="#111827">Tag every hand plug HAND 6 V.</text>
+<text x="60" y="1066" font-size="16" text-anchor="start" font-weight="400" fill="#111827">1. S1 is the stop. It removes power, but a geared servo may keep its tendon tight. Fit a hand release for every tendon.</text>
+<text x="60" y="1092" font-size="16" text-anchor="start" font-weight="400" fill="#111827">2. The supply trip and the fuses protect wiring. They do not limit finger force: a servo can still pull hard below the trip.</text>
+<text x="60" y="1118" font-size="16" text-anchor="start" font-weight="400" fill="#111827">3. Go by function, not pin number: Feetech numbers this plug both ways round. V+ is the middle contact. Prove each one with a meter.</text>
+<text x="60" y="1144" font-size="16" text-anchor="start" font-weight="400" fill="#111827">4. Power on: S1, supply, then USB. Power off: torque off, USB out, supply, S1. In trouble: S1 first, then USB out.</text>
+<text x="60" y="1170" font-size="16" text-anchor="start" font-weight="400" fill="#111827">5. Never mix servo families. SCS0009 uses the same plug with a different register map.</text>
+</svg>

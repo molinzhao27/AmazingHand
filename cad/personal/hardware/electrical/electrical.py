@@ -1,10 +1,12 @@
 """Build and check the hand's low-voltage electrical pack. Talks to no hardware.
 
-    python electrical.py          rewrite wiring_*.svg, report.json and the README number table
+    python electrical.py          rewrite wiring_*.svg, report.json and the README number tables
     python electrical.py --check  recompute everything, compare with the files on disk
 
-The checker reads the SVG files back and traces the drawn wires, so a diagram
-that merely looks right but is not connected right fails.
+The checker reads the SVG files back and traces the drawn wires, so a diagram that merely looks
+right but is not connected right fails. It cannot check a built panel.
+
+No servo register appears in any current or force figure: a torque setting is a duty setting, not a limit.
 """
 
 import csv
@@ -18,13 +20,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 D = json.loads((HERE / "design.json").read_text())
-NAMES = D["channels"]
-RACK, MICRO = "STS3215-C001", "SCS0009"
-DIAGRAMS = {
-    "wiring_rack.svg": (RACK, list(range(1, 11))),
-    "wiring_finger.svg": (MICRO, [1, 6]),
-}
-CHANNEL_COLUMNS = ["id", "name", "header", "fuse", "wire_plus", "wire_return", "wire_data"]
+B, R, NAMES = D["bench"], D["rack"], D["channels"]
+STS, SCS = "STS3215-C001", "SCS0009"
+TRIP = B["trip_a"]
+CHANNEL_COLUMNS = ["id", "name", "header", "fuse", "wire_plus", "wire_return", "wire_data", "first_used"]
 
 
 # ---------------------------------------------------------------- numbers
@@ -37,96 +36,129 @@ def ohm_per_m(awg):
 
 
 def loop_ohm(run):
-    r = D["runs"][run]
-    return 2 * r["one_way_m"] * ohm_per_m(r["awg"]) + r["extra_ohm"]
+    return 2 * run["one_way_m"] * ohm_per_m(run["awg"]) + run["extra_ohm"]
 
 
-def numbers():
-    s, reg, lim = D["supply"], D["regulator"], D["limits"]
-    out = {}
-    # Worst case: supply at its low tolerance, regulator at its high tolerance.
-    main = loop_ohm("inlet to regulator") + D["fuse_ohm"]["7.5"]
-    v_in = s["v"] * (1 - s["tolerance"]) - s["a"] * main
-    v_hi, v_lo = (reg["v"] * (1 + k * reg["tolerance"]) for k in (1, -1))
-    out["regulator_input_v_at_6a"] = v_in
-    out["regulator_headroom_v"] = v_in - v_hi - reg["dropout_v_at_6a"]
-    out["available_a_at_6v"] = s["a"] * v_in * reg["efficiency_assumed"] / v_hi
-    out["bus_v_range"] = [v_lo, v_hi]
-    out["input_a_sustained"] = lim["sustained_bus_a"] * v_hi / (reg["efficiency_assumed"] * v_in)
-    out["regulator_failed_short_v"] = s["v"] * (1 + s["tolerance"])
-    out["supply_overload_a"] = [s["a"] * p / 100 for p in s["overload_pct"]]
-    out["loads"] = {}
-    for name, m in D["servos"].items():
-        n = 10 if name == RACK else 2
-        stall = m["stall_a"] * (1 + m["tolerance"])
-        cap = lim["torque_cap"] / 1000
-        path = loop_ohm("fuse block to landing strip") + loop_ohm("servo lead") + D["fuse_ohm"]["2"]
-        shared = loop_ohm("regulator to fuse block")
-        peak = min(reg["v"] / m["winding_ohm"], 10.0)
-        i2t = 8.0  # A²s, 2 A blade fuse
-        rated_in = n * m["rated_a"] * v_hi / (reg["efficiency_assumed"] * v_in)
-        out["loads"][name] = {
-            "servos": n,
-            "idle_a": n * m["idle_a"],
-            "free_running_a": n * m["no_load_a"],
-            "rated_a": n * m["rated_a"],
-            "all_stalled_at_cap_a": n * stall * cap,
-            "all_stalled_uncapped_a": n * m["stall_a"],
-            "one_uncapped_stall_plus_rest_rated_a": stall + (n - 1) * m["rated_a"],
-            "supply_loading_at_rated": rated_in / s["a"],
-            "torque_at_cap_kgcm": m["stall_kgcm"] * cap,
-            "tendon_n_at_cap": m["stall_kgcm"] * cap * 0.0980665 / (D["tendon"]["drum_radius_mm"] / 1000),
-            "tendon_n_uncapped": m["stall_kgcm"] * 0.0980665 / (D["tendon"]["drum_radius_mm"] / 1000),
-            "channel_drop_at_stall_v": stall * path,
-            "servo_v_at_stall": v_lo - lim["bus_a"] * shared - stall * path,
-            "winding_limited_peak_a": peak,
-            "fuse_ride_through_ms_at_peak": 1000 * i2t / peak ** 2,
-            "tendon_mm_per_count": math.radians(m["deg_per_count"]) * D["tendon"]["drum_radius_mm"],
+def pull_n(kgcm, radius_mm):
+    return kgcm * 98.0665 / radius_mm
+
+
+def stall_share(m, volts, supply_a):
+    """Largest share of stall torque an ideal PWM bridge could make from a limited supply current.
+
+    The bridge trades voltage for current, so the winding can carry more than the supply delivers:
+    supply power = winding heat at standstill. Torque follows current above the no-load current.
+    """
+    winding_a = min(m["stall_a"], math.sqrt(volts * supply_a / m["winding_ohm"]))
+    return (winding_a - m["no_load_a"]) / (m["stall_a"] - m["no_load_a"])
+
+
+def bench_numbers():
+    m, runs, ohm = D["servos"][STS], B["runs"], D["fuse"]["cold_ohm"]
+    feed = loop_ohm(runs["feed"]) + ohm[str(B["main_fuse_a"])]
+    branch = loop_ohm(runs["channel"]) + loop_ohm(runs["servo lead"]) + ohm[str(B["channel_fuse_a"])]
+    rc = B["bleed_ohm"] * B["bulk_uf"] * 1e-6
+    servos = {}
+    for name, s in D["servos"].items():
+        high = s["stall_kgcm"] * (1 + s["tolerance"])
+        servos[name] = {
+            "two_idle_a": 2 * s["idle_a"], "two_no_load_a": 2 * s["no_load_a"], "two_rated_a": 2 * s["rated_a"],
+            "two_stall_max_a": 2 * s["stall_a"] * (1 + s["tolerance"]),
+            "winding_limit_a": B["supply_v"] / s["winding_ohm"],
+            "stall_pull_flexor_n": pull_n(high, D["spool_radius_mm"]["flexor"]),
+            "stall_pull_side_n": pull_n(high, D["spool_radius_mm"]["side"]),
         }
-    c, r = D["bulk_uf"] * 1e-6, D["led_ohm"]
-    out["bus_below_1v_after_s"] = r * c * math.log(v_hi)
-    out["data_backfeed_ma"] = 1000 * 3.3 / D["bus_pullup_ohm"]
-    return out
-
-
-def number_checks(n):
-    lim, wires = D["limits"], D["conductor_limit_a"]
-    rack, micro = n["loads"][RACK], n["loads"][MICRO]
-    fuse = D["channel_fuse_a"]
-    checks = {
-        "bus limit fits what the supply can feed": lim["bus_a"] <= n["available_a_at_6v"],
-        "bus limit fits the regulator": lim["bus_a"] <= D["regulator"]["continuous_a"],
-        "regulator keeps headroom at 6 A in": n["regulator_headroom_v"] > 0.2,
-        "bus stays inside every servo's range": all(
-            m["v_min"] < n["bus_v_range"][0] and n["bus_v_range"][1] < m["v_max"] for m in D["servos"].values()),
-        "all ten stalled at the torque cap fit the bus": rack["all_stalled_at_cap_a"] <= lim["bus_a"],
-        "all ten at rated load fit the bus limit": rack["rated_a"] <= lim["bus_a"],
-        "sustained limit loads the supply 80 % at most": n["input_a_sustained"] <= lim["input_loading"] * D["supply"]["a"],
-        "sustained limit loads the main fuse 75 % at most": n["input_a_sustained"]
-        <= lim["fuse_loading"] * D["main_fuse_a"],
-        "torque cap is close to rated torque": rack["torque_at_cap_kgcm"] <= 1.05 * D["servos"][RACK]["rated_kgcm"],
-        "torque cap still clears the simulated tendon cap": rack["tendon_n_at_cap"] > D["tendon"]["sim_tension_cap_n"],
-        "main fuse protects 16 AWG": D["main_fuse_a"] <= wires["16 AWG"],
-        "channel fuse protects the thinnest expected servo lead": fuse <= wires["26 AWG in 5264 contact"],
-        "channel fuse protects the 22 AWG run": fuse <= wires["22 AWG in 5264 contact"],
-        "rated servo current under 75 % of the channel fuse": all(
-            m["rated_a"] <= lim["fuse_loading"] * fuse for m in D["servos"].values()),
-        "short stall does not clear the channel fuse (110 % holds 100 h)": all(
-            m["stall_a"] * (1 + m["tolerance"]) <= 1.1 * fuse + 1e-9 for m in D["servos"].values()),
-        "weakest supply trip opens a channel fuse (over 200 %)": n["supply_overload_a"][0] > 2 * fuse,
-        "servo stays above 4.8 V at full stall": min(rack["servo_v_at_stall"], micro["servo_v_at_stall"])
-        > lim["undervoltage_v"],
-        "a shorted regulator stays below the supply's 10.2 V trip ceiling": n["regulator_failed_short_v"]
-        < D["supply"]["ovp_v"][1],
+    return {
+        "servos": servos,
+        "servo_v_at_one_moving_trip": B["supply_v"] - TRIP["one_moving"] * (feed + branch),
+        "servo_v_at_two_moving_trip": B["supply_v"] - TRIP["two_moving"] * (feed + branch),
+        "stall_share_possible_at_one_moving_trip": stall_share(m, B["supply_v"], TRIP["one_moving"]),
+        "bleed_to_half_volt_s": rc * math.log(B["supply_v"] / 0.5),
+        "bleed_w": B["supply_v"] ** 2 / B["bleed_ohm"],
+        "panel_idle_a": B["supply_v"] / B["bleed_ohm"] + (B["supply_v"] - 2.0) / B["led_ohm"],
+        "data_pullup_backfeed_ma": 1000 * 3.3 / B["adapter_pullup_ohm"],
     }
-    return checks
+
+
+def divider(kohm, volts):
+    """Lowest, nominal and highest trip voltage of a resistor divider on a comparator pin."""
+    k, t = kohm[0] / kohm[1], R["efuse"]["resistor_tolerance"]
+    return [volts[0] * (1 + k * (1 - t) / (1 + t)), volts[1] * (1 + k), volts[2] * (1 + k * (1 + t) / (1 - t))]
+
+
+def rack_numbers():
+    s, u, e, m = R["supply"], R["regulator"], R["efuse"], D["servos"][STS]
+    bank, total = max(len(v) for v in R["banks"].values()), len(NAMES)
+    v_hi, v_in = u["v"] * (1 + u["tolerance"]), s["v"] * (1 - s["tolerance"])
+    trip, burst = e["trip_a"][2], e["trip_a"][2] * e["blanking_ratio"]
+    watts = lambda amps: amps * v_hi / u["efficiency"]
+    return {
+        "bus_v": [u["v"] * (1 - u["tolerance"]), v_hi],
+        "all_rated_a": total * m["rated_a"],
+        "all_stalled_max_a_without_trips": total * m["stall_a"] * (1 + m["tolerance"]),
+        "bank_at_trip_a": bank * trip, "bank_in_blanking_a": bank * burst,
+        "total_at_trip_a": total * trip, "total_in_blanking_a": total * burst,
+        "input_w_at_trip": watts(total * trip), "input_w_in_blanking": watts(total * burst),
+        "input_a_at_trip": watts(total * trip) / v_in, "input_a_in_blanking": watts(total * burst) / v_in,
+        "bank_input_a_at_trip": watts(bank * trip) / v_in, "bank_input_a_in_blanking": watts(bank * burst) / v_in,
+        "blanking_ms": [dv * e["timer_nf"] / ua for dv, ua in zip(e["timer_dv"], e["timer_ua"])],
+        "fast_trip_min_a": e["trip_a"][0] * e["blanking_ratio"],
+        "overvoltage_off_v": divider(e["over_kohm"], e["rising_v"]),
+        "undervoltage_off_v": divider(e["under_kohm"], e["falling_v"]),
+        "undervoltage_on_v": divider(e["under_kohm"], e["rising_v"]),
+        "stall_share_possible_at_trip": stall_share(m, v_hi, trip),
+    }
+
+
+def number_checks(b, r):
+    sts, keep, contact = D["servos"][STS], D["fuse"]["continuous_fraction"], D["contact_limit_a"]
+    s, u, e = R["supply"], R["regulator"], R["efuse"]
+    return {
+        "bench: supply cutoff is at least 0.5 V under the servo maximum": all(
+            B["supply_cutoff_v"] <= m["v_max"] - 0.5 for m in D["servos"].values()),
+        "bench: supply cutoff is at least 0.5 V over the set voltage": B["supply_cutoff_v"] >= B["supply_v"] + 0.5,
+        "bench: no trip setting exceeds the main fuse's continuous rating":
+            max(TRIP.values()) <= keep * B["main_fuse_a"],
+        "bench: one-servo trip is under one published stall": TRIP["one_moving"] < sts["stall_a"] * (1 - sts["tolerance"]),
+        "bench: two-servo trip still covers both at rated load": TRIP["two_moving"] > 2 * sts["rated_a"],
+        "bench: channel fuse protects even a 28 AWG servo lead": B["channel_fuse_a"] <= contact["28"],
+        "bench: channel fuse carries rated current continuously": all(
+            m["rated_a"] <= keep * B["channel_fuse_a"] for m in D["servos"].values()),
+        "bench: servo stays 1 V above its firmware low-voltage trip":
+            b["servo_v_at_two_moving_trip"] > sts["firmware_low_v"] + 1,
+        "bench: bleed resistor takes the bus under 0.5 V within 1 s": b["bleed_to_half_volt_s"] < 1,
+        "bench: bleed resistor runs at half its rating or less": b["bleed_w"] <= B["bleed_w"] / 2,
+        "bench: panel alone stays under the panel trip": b["panel_idle_a"] < TRIP["panel"] / 2,
+        "rack: every servo is in exactly one bank": sorted(sum(R["banks"].values(), [])) == list(range(1, 11)),
+        "rack: rated servo current is under 75 % of the lowest trip": sts["rated_a"] <= 0.75 * e["trip_a"][0],
+        "rack: a bank regulator carries five channels at the highest trip": r["bank_at_trip_a"] <= 0.5 * u["continuous_a"],
+        "rack: a bank regulator carries five channels in blanking": r["bank_in_blanking_a"] <= u["continuous_a"],
+        "rack: supply carries ten channels at the highest trip": r["input_a_at_trip"] <= 0.5 * s["a"]
+        and r["input_w_at_trip"] <= 0.5 * s["w"],
+        "rack: supply carries ten channels in blanking": r["input_a_in_blanking"] <= s["a"]
+        and r["input_w_in_blanking"] <= s["w"],
+        "rack: fuses carry the steady load": r["input_a_at_trip"] <= keep * R["main_fuse_a"]
+        and r["bank_input_a_at_trip"] <= keep * R["bank_fuse_a"] and e["trip_a"][2] <= keep * R["channel_fuse_a"],
+        "rack: channel fuse protects a 26 AWG servo lead": R["channel_fuse_a"] <= contact["26"],
+        "rack: stop switch is rated above the main fuse": R["stop_switch_a"] > R["main_fuse_a"],
+        "rack: overvoltage switch-off sits between the bus and the servo maximum":
+            r["bus_v"][1] + 0.3 < r["overvoltage_off_v"][0] and r["overvoltage_off_v"][2] < sts["v_max"] - 0.3,
+        "rack: channel turns on at the lowest bus voltage": r["undervoltage_on_v"][2] < r["bus_v"][0],
+        "rack: channel turns off above the servo's firmware low-voltage trip":
+            r["undervoltage_off_v"][0] > sts["firmware_low_v"] + 0.5,
+        "rack: a shorted regulator stays inside the channel switch's input range": s["cutoff_v"][1] < e["input_max_v"],
+    }
 
 
 # ---------------------------------------------------------------- diagram
 
-COLOR = {"SRC+": "#c2410c", "IN+": "#c2410c", "SW+": "#c2410c", "6V+": "#b91c1c", "RET": "#111827",
-         "DATA": "#1d4ed8", "USB_HOST": "#7c3aed", "USB_ISO": "#7c3aed"}
-W, H = 1700, 1180
+COLOR = {"SRC+": "#c2410c", "IN+": "#c2410c", "SW+": "#c2410c", "RUN+": "#c2410c", "FA+": "#c2410c", "FB+": "#c2410c",
+         "6V+": "#b91c1c", "6VA+": "#b91c1c", "6VB+": "#b91c1c", "CH+": "#b91c1c",
+         "RET": "#111827", "DATA": "#1d4ed8", "USB_HOST": "#7c3aed", "USB_ISO": "#7c3aed"}
+W, H = 1700, 1240
+GREY, RED, BLUE, GREEN = "#475569", "#b91c1c", "#1d4ed8", "#047857"
+P_FILL, N_FILL, D_FILL, U_FILL = "#fecaca", "#d1d5db", "#bfdbfe", "#ddd6fe"
+FUSE_FILL = "#fef3c7"
 
 
 class Sheet:
@@ -172,33 +204,74 @@ class Sheet:
             *wires, *self.boxes, *self.pins, *self.texts, "</svg>", ""])
 
 
-def diagram(model, ids):
-    m, s = D["servos"][model], Sheet()
-    rack = model == RACK
-    title = ("Desk rack: ten STS3215-C001 at 6.0 V" if rack
-             else "One-finger option: two SCS0009 at 6.0 V, index only")
-    s.text(40, 46, title, 26, "start", 700)
-    s.text(40, 74, "Low voltage only. The mains side stays inside the sealed, certified desktop supply.", 16, "start",
-           fill="#475569")
+def data_side(s, top, lines):
+    """Adapter, USB isolator and computer. Returns nothing; the DATA bus must already reach (100, top)."""
+    s.box("ADAPTER", 60, top, 330, 130, lines, top=62)
+    s.pin("ADAPTER.DATA", 100, top, D_FILL)
+    s.pin("ADAPTER.V+", 200, top)
+    s.pin("ADAPTER.GND", 300, top, N_FILL)
+    s.text(200, top - 12, "V+ : no wire", 14, weight=700, fill=RED)
+    s.text(100, top + 25, "DATA", 13)
+    s.text(300, top + 25, "GND", 13)
+    y = top + 75
+    s.box("ISO", 500, y - 50, 200, 100, ["U2 USB isolator", "Adafruit 2107", "not a safety barrier"], fill="#f5f3ff", top=34, size=14)
+    s.box("HOST", 810, y - 50, 180, 100, ["Computer", "USB in last,", "USB out first"], fill="#f5f3ff", top=34, size=14)
+    for name, x in (("ADAPTER.USB", 390), ("ISO.HAND", 500), ("ISO.HOST", 700), ("HOST.USB", 810)):
+        s.pin(name, x, y, U_FILL)
+    s.wire("USB_ISO", [(390, y), (500, y)])
+    s.wire("USB_HOST", [(700, y), (810, y)])
 
-    # Source chain, + on y=160, return on y=260
-    s.box("PSU", 40, 120, 220, 180, ["PS1 desktop supply", D["supply"]["part"], "7.5 V, 6 A", "output floats from earth"],
-          top=70)
+
+def servo(s, i, cx, y, lines, bus_y, ret_y, w=132):
+    s.box(f"SERVO{i}", cx - w / 2, y, w, 112, lines, fill="#eff6ff", top=34, size=14)
+    s.pin(f"SERVO{i}.V+", cx, y, P_FILL)
+    s.pin(f"SERVO{i}.DATA", cx - 34, y + 112, D_FILL)
+    s.pin(f"SERVO{i}.GND", cx + 34, y + 112, N_FILL)
+    s.wire("DATA", [(cx - 34, y + 112), (cx - 34, bus_y)])
+    s.joint("DATA", cx - 34, bus_y)
+    s.wire("RET", [(cx + 34, y + 112), (cx + 34, ret_y)])
+    s.text(cx + 41, y + 176, f"{i}N", 14, "start")
+    s.text(cx - 40, y + 136, f"{i}D", 14, "end", fill=BLUE)
+
+
+def fuse(s, name, cx, y, amps):
+    s.box(name, cx - 42, y, 84, 44, [f"{name}: {amps:g} A"], fill=FUSE_FILL, top=28)
+    s.pin(f"{name}a", cx, y, P_FILL)
+    s.pin(f"{name}b", cx, y + 44, P_FILL)
+
+
+def legend(s, entries):
+    for i, (net, label) in enumerate(entries):
+        x, y = 1290 + (i % 2) * 200, 46 + (i // 2) * 22
+        s.texts.append(f'<line x1="{x}" y1="{y - 5}" x2="{x + 30}" y2="{y - 5}" stroke="{COLOR[net]}" stroke-width="5"/>')
+        s.text(x + 38, y, label, 14, "start")
+
+
+def notes(s, y, items):
+    for i, note in enumerate(items):
+        s.text(60, y + i * 26, f"{i + 1}. {note}", 16, "start")
+
+
+def bench_diagram():
+    s = Sheet()
+    s.text(40, 46, "Bench panel: one, then two STS3215-C001 at 6.0 V", 26, "start", 700)
+    s.text(40, 74, "Bench use only, attended, never more than two servos. Not a section of the ten-servo rack.", 16, "start", fill=GREY)
+    legend(s, [("6V+", "6.0 V servo bus"), ("RET", "return"), ("DATA", "servo data"), ("USB_HOST", "USB"), ("SRC+", "6.0 V feed")])
+
+    s.box("PSU", 40, 120, 220, 180, ["Lab supply", f"{B['supply_v']:.1f} V", f"voltage cutoff {B['supply_cutoff_v']} V", "current trip: see table",
+                                     "output floating"], top=50)
     s.box("J0", 330, 120, 90, 180, ["J0", "XT30", "keyed"], top=80)
-    s.box("F0", 480, 135, 90, 50, ["F0: 7.5 A"], fill="#fef3c7", top=31)
+    s.box("F0", 480, 135, 90, 50, [f"F0: {B['main_fuse_a']} A"], fill=FUSE_FILL, top=31)
     s.box("S1", 630, 125, 110, 70, ["S1  STOP", "20 A DC"], fill="#fee2e2", top=30)
-    s.box("REG", 810, 120, 190, 180, ["U1 regulator", D["regulator"]["part"], "6.0 V out"], top=75)
-    s.box("C1", 1060, 185, 100, 50, ["C1", "1000 µF 16 V"], top=20, size=13)
-    s.box("LED", 1200, 185, 100, 50, ["LED + 470 Ω", "on = live"], top=20, size=13)
-    plus = [("PSU+", 260), ("J0+a", 330), ("J0+b", 420), ("F0a", 480), ("F0b", 570), ("S1a", 630), ("S1b", 740),
-            ("REG_IN", 810), ("REG_OUT", 1000)]
-    for name, x in plus:
-        s.pin(name, x, 160, "#fecaca")
-    for name, x in [("PSU-", 260), ("J0-a", 330), ("J0-b", 420), ("REG_GND_IN", 810), ("REG_GND_OUT", 1000)]:
-        s.pin(name, x, 260, "#d1d5db")
-    for name, x in (("C1", 1110), ("LED", 1250)):
-        s.pin(f"{name}+", x, 185, "#fecaca")
-        s.pin(f"{name}-", x, 235, "#d1d5db")
+    for name, x in [("PSU+", 260), ("J0+a", 330), ("J0+b", 420), ("F0a", 480), ("F0b", 570), ("S1a", 630), ("S1b", 740)]:
+        s.pin(name, x, 160, P_FILL)
+    for name, x in [("PSU-", 260), ("J0-a", 330), ("J0-b", 420)]:
+        s.pin(name, x, 260, N_FILL)
+    for name, x, lines in [("C1", 850, ["C1", f"{B['bulk_uf']} µF 16 V"]), ("R1", 1000, ["R1 bleed", f"{B['bleed_ohm']} Ω {B['bleed_w']} W"]),
+                           ("LED", 1150, [f"LED + {B['led_ohm']} Ω", "on = live"])]:
+        s.box(name, x - 60, 185, 120, 50, lines, top=20, size=13)
+        s.pin(f"{name}+", x, 185, P_FILL)
+        s.pin(f"{name}-", x, 235, N_FILL)
         s.wire("6V+", [(x, 160), (x, 185)])
         s.wire("RET", [(x, 235), (x, 260)])
         s.joint("6V+", x, 160)
@@ -206,96 +279,128 @@ def diagram(model, ids):
     s.wire("SRC+", [(260, 160), (330, 160)], 5)
     s.wire("SRC+", [(420, 160), (480, 160)], 5)
     s.wire("IN+", [(570, 160), (630, 160)], 5)
-    s.wire("SW+", [(740, 160), (810, 160)], 5)
+    s.wire("6V+", [(740, 160), (1290, 160), (1290, 350), (450, 350), (450, 420)], 5)
     s.wire("RET", [(260, 260), (330, 260)], 5)
-    s.wire("RET", [(420, 260), (810, 260)], 5)
-    s.wire("6V+", [(1000, 160), (1400, 160), (1400, 420)], 5)
-    s.wire("RET", [(1000, 260), (1660, 260), (1660, 788)], 5)
-    s.text(615, 284, "16 AWG return, never switched or fused", 14, fill="#475569")
-    s.text(1410, 330, "16 AWG", 14, "start", fill="#475569")
-    s.text(1650, 640, "16 AWG", 14, "end", fill="#475569")
+    s.wire("RET", [(420, 260), (1350, 260), (1350, 390), (870, 390), (870, 780)], 5)
+    s.text(640, 284, "18 AWG feed and return. Return is never switched or fused", 14, fill=GREY)
+    s.text(295, 150, "+", 18, weight=700)
+    s.text(295, 250, "\u2212", 18, weight=700)
 
-    for x in (295, 1030):
-        s.text(x, 150, "+", 18, weight=700)
-        s.text(x, 250, "\u2212", 18, weight=700)
-
-    s.box("BENCH", 40, 325, 380, 66, ["First power-up: lab supply, not PS1",
-                                      "7.5 V, current limit 0.3 A rising to 3 A, OVP 8.0 V"],
-          fill="#ecfdf5", stroke="#047857", dash=True, top=28, size=14)
-    s.text(500, 352, "J0 takes one plug, so only one source can be connected.", 14, "start", fill="#047857")
-    s.text(1330, 60, "Colours", 15, "start", 700)
-    for i, (net, label) in enumerate([("SRC+", "7.5 V feed"), ("6V+", "6.0 V servo bus"), ("RET", "return"),
-                                      ("DATA", "servo data"), ("USB_HOST", "USB")]):
-        x, y = 1330 + (i % 2) * 180, 82 + (i // 2) * 22
-        s.texts.append(f'<line x1="{x}" y1="{y - 5}" x2="{x + 30}" y2="{y - 5}" stroke="{COLOR[net]}" stroke-width="5"/>')
-        s.text(x + 38, y, label, 14, "start")
-
-    # Distribution
-    x0, step = 80, 152
-    s.bar("BUS+", x0, 420, 1500, 16, "6V+")
-    s.bar("BUS-", 140, 780, 1530, 16, "RET")
-    s.text(500, 408, "+6.0 V bar of a 12-way blade fuse block", 14, fill="#475569")
-    s.text(860, 816, "Return bar of the same fuse block: single common point", 14, fill="#475569")
-    amps = f"{D['channel_fuse_a']:g} A"
-    left = []
-    for i in ids:
-        cx = x0 + 71 + (i - 1) * step
-        s.box(f"F{i}", cx - 42, 464, 84, 44, [f"F{i}: {amps}"], fill="#fef3c7", top=28)
-        s.box(f"SERVO{i}", cx - 66, 590, 132, 112, [f"ID {i}", NAMES[i - 1], model, f"plug J{i}"], fill="#eff6ff", top=34,
-              size=14)
-        s.pin(f"F{i}a", cx, 464, "#fecaca")
-        s.pin(f"F{i}b", cx, 508, "#fecaca")
-        s.pin(f"SERVO{i}.V+", cx, 590, "#fecaca")
-        s.pin(f"SERVO{i}.DATA", cx - 34, 702, "#bfdbfe")
-        s.pin(f"SERVO{i}.GND", cx + 34, 702, "#d1d5db")
+    s.bar("BUS+", 180, 420, 540, 16, "6V+")
+    s.bar("BUS-", 180, 780, 760, 16, "RET")
+    s.text(300, 408, "+6.0 V", 14, fill=GREY)
+    s.text(500, 816, "Return bar: single common point", 14, fill=GREY)
+    for i, cx in zip(B["channels"], (300, 600)):
+        fuse(s, f"F{i}", cx, 464, B["channel_fuse_a"])
         s.wire("6V+", [(cx, 436), (cx, 464)])
-        s.wire("6V+", [(cx, 508), (cx, 590)])
-        s.wire("DATA", [(cx - 34, 702), (cx - 34, 745)])
-        s.joint("DATA", cx - 34, 745)
-        s.wire("RET", [(cx + 34, 702), (cx + 34, 780)])
-        s.text(cx + 8, 552, f"{i}P", 14, "start", fill="#b91c1c")
-        s.text(cx + 41, 766, f"{i}N", 14, "start")
-        s.text(cx - 40, 726, f"{i}D", 14, "end", fill="#1d4ed8")
-        left.append(cx - 34)
-    s.text(860, 836, "Every P and N wire: 22 AWG, one twisted pair per servo", 14, fill="#475569")
-
-    # Data side
-    s.wire("DATA", [(max(left), 745), (100, 745), (100, 880)])
-    s.box("ADAPTER", 60, 880, 330, 150, ["A1 Bus Servo Adapter (A)", "jumper B (USB)", "DC jack and screw terminal: EMPTY"],
-          top=62)
-    s.pin("ADAPTER.DATA", 100, 880, "#bfdbfe")
-    s.pin("ADAPTER.V+", 200, 880, "#ffffff")
-    s.pin("ADAPTER.GND", 300, 880, "#d1d5db")
+        s.wire("CH+", [(cx, 508), (cx, 590)])
+        s.text(cx + 8, 552, f"{i}P", 14, "start", fill=RED)
+        servo(s, i, cx, 590, [f"ID {i}  {NAMES[i - 1]}", STS, "HAND 6 V", f"plug J{i}"], 745, 780, w=170)
+    s.text(520, 836, "Each P and N pair: 22 AWG, twisted, under 0.6 m", 14, fill=GREY)
+    s.wire("DATA", [(566, 745), (100, 745), (100, 880)])
     s.wire("RET", [(300, 880), (300, 796)])
-    s.text(200, 868, "V+ : no wire", 14, weight=700, fill="#b91c1c")
-    s.text(100, 905, "DATA", 13)
-    s.text(300, 905, "GND", 13)
-    s.box("ISO", 500, 900, 200, 110, ["U2 USB isolator", "100 mA side feeds A1", "breaks the USB ground"], fill="#f5f3ff",
-          top=40, size=14)
-    s.box("HOST", 810, 900, 180, 110, ["Computer", "separate USB port", "from the arm"], fill="#f5f3ff", top=40, size=14)
-    s.pin("ADAPTER.USB", 390, 955, "#ddd6fe")
-    s.pin("ISO.HAND", 500, 955, "#ddd6fe")
-    s.pin("ISO.HOST", 700, 955, "#ddd6fe")
-    s.pin("HOST.USB", 810, 955, "#ddd6fe")
-    s.wire("USB_ISO", [(390, 955), (500, 955)])
-    s.wire("USB_HOST", [(700, 955), (810, 955)])
-    s.box("ARM", 1120, 860, 540, 170,
-          ["Talon arm: no connection of any kind", "Its own supply, servo bus and USB adapter",
-           "DANGER: arm servos use the same 5264-3P plug", "at 9 to 12.6 V. A mix-up can destroy hand servos.",
-           "Tag every hand plug HAND 6 V."], fill="#fff1f2", stroke="#be123c", dash=True, top=36)
-    notes = [
-        f"S1 is the stop. Closing a program or unplugging USB leaves the servos holding their last goal. "
-        "S1 removes power but a geared servo may not let go.",
-        "Servo plug order is GND, V+, DATA. The adapter drawing numbers the same three pins from the other end, "
-        "so check each contact with a meter.",
-        f"Per servo at 6 V: {m['stall_a']:g} A stall, {m['rated_a']:g} A rated. Bus limit {D['limits']['bus_a']:g} A, {D['limits']['sustained_bus_a']:g} A sustained. "
-        f"Write Max Torque = {D['limits']['torque_cap']} before any load.",
-        ("Never put an SCS0009 on this bus: same plug, different register map." if rack
-         else "Unplug all rack servos first: same plug, different register map. F2 to F5 and F7 to F10 stay out."),
-    ]
-    for i, note in enumerate(notes):
-        s.text(60, 1072 + i * 26, f"{i + 1}. {note}", 16, "start")
-    return s.svg(title, "Supply, stop, regulator, fused distribution, return and isolated data wiring")
+    data_side(s, 880, ["A1 Bus Servo Adapter (A)", "jumper B (USB)", "power jack and screws: EMPTY"])
+
+    x, rows = 1010, [
+        ("Stage", "Supply current trip", 700),
+        ("A  Panel only", f"{TRIP['panel']} A", 400),
+        ("B  One STS3215, torque off", f"{TRIP['one_idle']} A", 400),
+        ("B  One STS3215, moving", f"{TRIP['one_moving']:.1f} A", 400),
+        ("C  Two STS3215, index trial", f"{TRIP['two_moving']} A", 400),
+        ("Option: two SCS0009 instead", f"{TRIP['two_scs']:.1f} A", 400)]
+    s.box("STAGES", x, 440, 640, 250, fill="#ecfdf5", stroke=GREEN)
+    for k, (a, b, weight) in enumerate(rows):
+        s.text(x + 24, 474 + k * 30, a, 16, "start", weight)
+        s.text(x + 400, 474 + k * 30, b, 16, "start", weight)
+    s.text(x + 24, 672, "Set the supply to trip off and stay off, not to hold a limit.", 15, "start", fill=GREEN)
+    s.box("ARM", 1070, 880, 580, 130, ["Talon arm: no connection of any kind", "Its servos use the same 3-pin plug at a higher voltage.",
+                                       "Tag every hand plug HAND 6 V."], fill="#fff1f2", stroke="#be123c", dash=True, top=40)
+    notes(s, 1066, [
+        "S1 is the stop. It removes power, but a geared servo may keep its tendon tight. Fit a hand release for every tendon.",
+        "The supply trip and the fuses protect wiring. They do not limit finger force: a servo can still pull hard below the trip.",
+        "Go by function, not pin number: Feetech numbers this plug both ways round. V+ is the middle contact. Prove each one with a meter.",
+        "Power on: S1, supply, then USB. Power off: torque off, USB out, supply, S1. In trouble: S1 first, then USB out.",
+        "Never mix servo families. SCS0009 uses the same plug with a different register map.",
+    ])
+    return s.svg("Bench panel for one or two hand servos", "Lab supply, stop, two fused channels, return and isolated data wiring")
+
+
+def rack_diagram():
+    s, e = Sheet(), R["efuse"]
+    s.text(40, 46, "Ten-servo rack: architecture only, not a build drawing", 26, "start", 700, RED)
+    s.text(40, 74, "Needs a designed circuit board, a mechanical force limiter and the bench results listed in the README.", 16, "start", fill=GREY)
+    legend(s, [("SRC+", "12 V"), ("6VA+", "6.0 V"), ("RET", "return"), ("DATA", "servo data"), ("USB_HOST", "USB")])
+
+    s.box("PSU", 40, 110, 200, 130, ["PS1 desktop supply", R["supply"]["part"], "12 V, 15 A", "\u2212 is mains earth"], top=40, size=14)
+    s.box("F0", 290, 125, 90, 50, [f"F0: {R['main_fuse_a']} A"], fill=FUSE_FILL, top=31)
+    s.box("S1", 430, 125, 100, 50, ["S1  STOP"], fill="#fee2e2", top=31)
+    s.box("K1", 580, 125, 110, 50, ["K1  RUN"], fill="#fee2e2", top=31)
+    s.box("CTRL", 40, 270, 600, 100, ["K1 run relay", "Closes only on a START press. Drops out if 12 V is lost, S1 opens",
+                                       "or any channel reports a fault, and stays out until the next START."], fill="#fff7ed", stroke="#c2410c",
+          dash=True, top=32, size=14)
+    chain = [("PSU+", 240), ("F0a", 290), ("F0b", 380), ("S1a", 430), ("S1b", 530), ("K1a", 580), ("K1b", 690)]
+    for name, x in chain:
+        s.pin(name, x, 150, P_FILL)
+    s.pin("PSU-", 240, 210, N_FILL)
+    s.wire("SRC+", [(240, 150), (290, 150)], 5)
+    s.wire("IN+", [(380, 150), (430, 150)], 5)
+    s.wire("SW+", [(530, 150), (580, 150)], 5)
+    s.wire("RUN+", [(690, 150), (800, 150)], 5)
+    s.wire("RUN+", [(760, 150), (760, 290), (800, 290)], 5)
+    s.joint("RUN+", 760, 150)
+    for bank, y in (("B", 150), ("A", 290)):
+        s.box(f"F{bank}", 800, y - 25, 90, 50, [f"F{bank}: {R['bank_fuse_a']} A"], fill=FUSE_FILL, top=31)
+        s.pin(f"F{bank}a", 800, y, P_FILL)
+        s.pin(f"F{bank}b", 890, y, P_FILL)
+        s.box(f"REG{bank}", 940, y - 40, 180, 120, [f"U1{bank} regulator", R["regulator"]["part"], "6.0 V out"], top=54, size=14)
+        s.pin(f"REG{bank}_IN", 940, y, P_FILL)
+        s.pin(f"REG{bank}_OUT", 1120, y, P_FILL)
+        s.pin(f"REG{bank}_GND_IN", 940, y + 60, N_FILL)
+        s.pin(f"REG{bank}_GND_OUT", 1120, y + 60, N_FILL)
+        s.wire(f"F{bank}+", [(890, y), (940, y)], 5)
+    s.wire("RET", [(240, 210), (940, 210)], 5)
+    s.wire("RET", [(720, 210), (720, 350), (940, 350)], 5)
+    s.joint("RET", 720, 210)
+    s.wire("RET", [(1120, 210), (1660, 210), (1660, 878)], 5)
+    s.wire("RET", [(1120, 350), (1660, 350)], 5)
+    s.joint("RET", 1660, 350)
+    s.wire("6VA+", [(1120, 290), (1170, 290), (1170, 400), (455, 400), (455, 440)], 5)
+    s.wire("6VB+", [(1120, 150), (1250, 150), (1250, 440)], 5)
+    s.text(1440, 236, "Return is never switched or fused", 14, fill=GREY)
+
+    s.bar("BUSA+", 80, 440, 750, 16, "6VA+")
+    s.bar("BUSB+", 845, 440, 750, 16, "6VB+")
+    s.bar("BUS-", 140, 870, 1530, 16, "RET")
+    s.text(250, 430, "Bank A, +6.0 V", 14, fill=GREY)
+    s.text(1440, 430, "Bank B, +6.0 V", 14, fill=GREY)
+    data_x = []
+    for bank, ids in R["banks"].items():
+        for i in ids:
+            cx = 151 + (i - 1) * 152
+            s.box(f"E{i}", cx - 58, 478, 116, 62, [f"E{i} switch", f"trips at {e['trip_a'][1]:.1f} A"], fill="#dcfce7", stroke=GREEN, top=27, size=13)
+            s.pin(f"E{i}a", cx, 478, P_FILL)
+            s.pin(f"E{i}b", cx, 540, P_FILL)
+            fuse(s, f"F{i}", cx, 564, R["channel_fuse_a"])
+            s.wire(f"6V{bank}+", [(cx, 456), (cx, 478)])
+            s.wire("CH+", [(cx, 540), (cx, 564)])
+            s.wire("CH+", [(cx, 608), (cx, 680)])
+            s.text(cx + 8, 650, f"{i}P", 14, "start", fill=RED)
+            servo(s, i, cx, 680, [f"ID {i}", NAMES[i - 1], STS, f"plug J{i}"], 835, 870)
+            data_x.append(cx - 34)
+    s.text(900, 908, "Return bar: single common point. Each P and N pair: 22 AWG, twisted", 14, fill=GREY)
+    s.wire("DATA", [(max(data_x), 835), (100, 835), (100, 960)])
+    s.wire("RET", [(300, 960), (300, 886)])
+    data_side(s, 960, ["A1 Bus Servo Adapter (A)", "jumper B (USB)", "power jack and screws: EMPTY"])
+    s.box("EFUSE", 1070, 950, 580, 150, [f"E1 to E10: {e['part']}, one per servo", "Latches off on overcurrent. Switches off over 6.8 V or under 5.0 V.",
+                                        "Blocks reverse current, so braking energy stays at the servo:", "size each channel's capacitor from bench measurements."],
+          fill="#dcfce7", stroke=GREEN, top=40, size=14)
+    notes(s, 1130, [
+        "The current budget is the sum of ten hardware trips. No servo setting and no staggered motion is counted.",
+        "Nothing here limits finger force or releases a tendon. Both need mechanical parts.",
+        "S1 and K1 are not a safety-rated emergency stop.",
+        "One data line for ten servos is unproven. If the signal is poor, split it into one line per bank.",
+    ])
+    return s.svg("Ten-servo rack architecture", "12 V supply, stop, run relay, two 6 V banks, ten protected channels, return and isolated data")
 
 
 # ---------------------------------------------------------------- reading the drawing back
@@ -363,26 +468,40 @@ def graph(pins, bars, wires, internal, cut=()):
     return find
 
 
-def drawing_checks(svg, ids):
+BENCH_PARTS = {"J0": ("J0+a", "J0+b"), "J0-": ("J0-a", "J0-b"), "F0": ("F0a", "F0b"), "S1": ("S1a", "S1b")}
+RACK_PARTS = {"F0": ("F0a", "F0b"), "S1": ("S1a", "S1b"), "K1": ("K1a", "K1b")}
+for _b in "AB":
+    RACK_PARTS |= {f"F{_b}": (f"F{_b}a", f"F{_b}b"), f"U1{_b}": (f"REG{_b}_IN", f"REG{_b}_OUT"),
+                   f"U1{_b}-": (f"REG{_b}_GND_IN", f"REG{_b}_GND_OUT")}
+DIAGRAMS = {
+    "wiring_bench.svg": (bench_diagram, B["channels"], BENCH_PARTS, ["F0", "S1"], ["F{}"], {}),
+    "wiring_rack.svg": (rack_diagram, list(range(1, 11)), RACK_PARTS, ["F0", "S1", "K1"], ["E{}", "F{}"], R["banks"]),
+}
+
+
+def drawing_checks(svg, ids, parts, series, per_channel, banks):
     pins, bars, boxes, wires, texts = read(svg)
-    chain = [("J0", "J0+a", "J0+b"), ("J0-", "J0-a", "J0-b"), ("F0", "F0a", "F0b"), ("S1", "S1a", "S1b"),
-             ("REG", "REG_IN", "REG_OUT"), ("REG-", "REG_GND_IN", "REG_GND_OUT")]
-    internal = chain + [(f"F{i}", f"F{i}a", f"F{i}b") for i in ids]
-    fed = lambda cut=(): [i for i in ids if (g := graph(pins, bars, wires, internal, cut))("PSU+")
-                          == g(f"SERVO{i}.V+")]
+    own = {k.format(i): (f"{k.format(i)}a", f"{k.format(i)}b") for i in ids for k in per_channel}
+    internal = [(name, a, b) for name, (a, b) in (parts | own).items()]
+    positive = [n for n in parts | own if not n.endswith("-")]
+
+    def fed(*cut):
+        g = graph(pins, bars, wires, internal, cut)
+        return [i for i in ids if g("PSU+") == g(f"SERVO{i}.V+")]
+
     g = graph(pins, bars, wires, internal)
+    bare = graph(pins, bars, wires, internal, positive)
     groups = {n: g(n) for n in ("PSU+", "PSU-", "ADAPTER.DATA", "ADAPTER.USB", "HOST.USB", "ADAPTER.V+")}
-    touched = [p for net, pts in wires for p in (pts[0], pts[-1])]
+    touched = [p for _, pts in wires for p in (pts[0], pts[-1])]
     loose = [p for p in pins if p != "ADAPTER.V+" and not any(math.dist(pins[p], t) < 1 for t in touched)]
 
-    crossing = []
+    crossing, overlap, spill, extents, covered = [], [], [], [], []
     for net, pts in wires:
         for a, b in segments(pts):
             for name, (x, y, w, h) in boxes.items():
                 if (max(a[0], b[0]) > x + 1 and min(a[0], b[0]) < x + w - 1
                         and max(a[1], b[1]) > y + 1 and min(a[1], b[1]) < y + h - 1):
                     crossing.append((net, name))
-    overlap = []
     flat = [(net, a, b) for net, pts in wires for a, b in segments(pts)]
     for i, (n1, a, b) in enumerate(flat):
         for n2, c, d in flat[i + 1:]:
@@ -391,7 +510,6 @@ def drawing_checks(svg, ids):
                     o = 1 - k
                     if min(max(a[o], b[o]), max(c[o], d[o])) - max(min(a[o], b[o]), min(c[o], d[o])) > 1:
                         overlap.append((n1, n2))
-    spill, extents = [], []
     for (x, y, size), anchor, weight, text in texts:
         w = len(text) * size * (0.58 if weight == "700" else 0.53)
         left = {"start": x, "middle": x - w / 2, "end": x - w}[anchor]
@@ -400,60 +518,86 @@ def drawing_checks(svg, ids):
         if left < lo or left + w > hi or y > H - 8:
             spill.append(text)
         extents.append((left, y - 0.75 * size, left + w, y + 0.2 * size, text))
+        lines = [(min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])) for _, a, b in flat]
+        solid = [] if inside else [(bx, by, bx + bw, by + bh) for bx, by, bw, bh in [*boxes.values(), *bars.values()]]
+        if any(left < c[2] and c[0] < left + w and y - 0.75 * size < c[3] and c[1] < y + 0.2 * size for c in lines + solid):
+            covered.append(text)
     clash = [(a[4], b[4]) for i, a in enumerate(extents) for b in extents[i + 1:]
              if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]]
-    return {
+    checks = {
         "every servo V+ is fed": fed() == ids,
-        "pulling F0 unpowers every servo": fed(("F0",)) == [],
-        "opening S1 unpowers every servo": fed(("S1",)) == [],
-        "each channel fuse unpowers only its own servo": all(
-            fed((f"F{i}",)) == [j for j in ids if j != i] for i in ids),
+        "each part in the main feed unpowers every servo": all(fed(p) == [] for p in series),
+        "each channel part unpowers only its own servo": all(
+            fed(k.format(i)) == [j for j in ids if j != i] for i in ids for k in per_channel),
+        "each bank fuse and regulator unpowers only its own bank": all(
+            fed(p) == [i for i in ids if i not in members] for b, members in banks.items() for p in (f"F{b}", f"U1{b}")),
         "every servo ground reaches the supply return": all(g(f"SERVO{i}.GND") == groups["PSU-"] for i in ids),
-        "no fuse or switch in the return": all(
-            graph(pins, bars, wires, internal, cut=[f"F{k}" for k in range(11)] + ["S1"])(f"SERVO{i}.GND")
-            == graph(pins, bars, wires, internal, cut=[f"F{k}" for k in range(11)] + ["S1"])("PSU-") for i in ids),
+        "no fuse, switch or relay in the return": all(bare(f"SERVO{i}.GND") == bare("PSU-") for i in ids),
         "every servo data pin reaches the adapter": all(g(f"SERVO{i}.DATA") == groups["ADAPTER.DATA"] for i in ids),
         "supply, return, data and both USB sides are separate": len(set(groups.values())) == len(groups),
         "adapter V+ has no wire": not any(math.dist(pins["ADAPTER.V+"], t) < 6 for t in touched),
         "adapter ground reaches the return bar": g("ADAPTER.GND") == groups["PSU-"],
-        "capacitor and LED sit on the switched 6 V bus": all(
-            g(f"{c}+") == g("REG_OUT") and g(f"{c}-") == groups["PSU-"] for c in ("C1", "LED")),
         "no unconnected pins": not loose,
         "no wire runs through a part": not crossing,
         "no two nets drawn on top of each other": not overlap,
         "text stays inside its box": not spill,
         "no text overlaps other text": not clash,
-    }, {"clash": clash, "loose": loose, "crossing": crossing, "overlap": overlap, "spill": spill}
+        "no text sits on a wire or part edge": not covered,
+    }
+    if "C1+" in pins:
+        after = graph(pins, bars, wires, internal, ("S1",))
+        checks["capacitor, bleed and LED sit after S1"] = all(
+            after(f"{c}+") == after("S1b") != after("S1a") and g(f"{c}-") == groups["PSU-"] for c in ("C1", "R1", "LED"))
+    return checks, {"clash": clash, "loose": loose, "crossing": crossing, "overlap": overlap, "spill": spill, "covered": covered}
 
 
 # ---------------------------------------------------------------- files
 
-def table(n):
-    r, f = n["loads"][RACK], n["loads"][MICRO]
-    row = lambda label, key, fmt: f"| {label} | {fmt.format(r[key])} | {fmt.format(f[key])} |"
+def bench_table(b):
+    s, c = b["servos"][STS], b["servos"][SCS]
+    row = lambda label, key, fmt: f"| {label} | {fmt.format(s[key])} | {fmt.format(c[key])} |"
     return "\n".join([
-        "| At 6.0 V | Rack, 10 × STS3215-C001 | Finger, 2 × SCS0009 |", "| --- | --- | --- |",
-        row("Idle", "idle_a", "{:.2f} A"),
-        row("All moving, no load", "free_running_a", "{:.1f} A"),
-        row("All at rated load", "rated_a", "{:.1f} A"),
-        row("All stalled at Max Torque 250 (upper bound)", "all_stalled_at_cap_a", "{:.1f} A"),
-        row("All stalled, no cap", "all_stalled_uncapped_a", "{:.0f} A"),
-        row("Torque at the cap (estimate)", "torque_at_cap_kgcm", "{:.1f} kg·cm"),
-        row("Tendon pull at the cap, 10 mm drum radius", "tendon_n_at_cap", "{:.0f} N"),
-        row("Tendon pull at full stall", "tendon_n_uncapped", "{:.0f} N"),
-        row("Voltage lost, fuse block to servo, at full stall", "channel_drop_at_stall_v", "{:.2f} V"),
-        row("Lowest servo voltage at full stall", "servo_v_at_stall", "{:.2f} V"),
-        row("Tendon travel per position step, 10 mm drum radius", "tendon_mm_per_count", "{:.3f} mm"),
+        "| Two servos at 6.0 V, from the data sheets | STS3215-C001 | SCS0009 |", "| --- | ---: | ---: |",
+        row("Idle", "two_idle_a", "{:.2f} A"),
+        row("Moving, no load", "two_no_load_a", "{:.2f} A"),
+        row("At rated load", "two_rated_a", "{:.1f} A"),
+        row("Both stalled, +10 %", "two_stall_max_a", "{:.1f} A"),
+        row("Stall pull, +10 %, 6.5 mm flexor spool", "stall_pull_flexor_n", "{:.0f} N"),
+        row("Stall pull, +10 %, 3 mm side spool", "stall_pull_side_n", "{:.0f} N"),
         "",
-        f"The supply can feed about {n['available_a_at_6v']:.1f} A at 6 V in the worst case, so the bus limit is "
-        f"{D['limits']['bus_a']:.0f} A short term and {D['limits']['sustained_bus_a']:.1f} A sustained. The regulator keeps {n['regulator_headroom_v']:.2f} V of spare headroom with "
-        f"the supply 5 % low. With S1 open and all servo plugs out, the bus falls below 1 V in about "
-        f"{n['bus_below_1v_after_s']:.1f} s.",
+        f"At the {TRIP['two_moving']} A trip a servo still sees about {b['servo_v_at_two_moving_trip']:.1f} V. After switch-off the bleed resistor "
+        f"brings the bus under 0.5 V in about {b['bleed_to_half_volt_s']:.1f} s. The panel alone draws about {1000 * b['panel_idle_a']:.0f} mA.",
     ])
 
 
+def rack_table(r):
+    s, u, e = R["supply"], R["regulator"], R["efuse"]
+    span = lambda v, d=1: f"{v[0]:.{d}f} to {v[-1]:.{d}f}"
+    return "\n".join([
+        "| Check | Worst case | Part rating |", "| --- | --- | --- |",
+        f"| Ten servos at rated load | {r['all_rated_a']:.1f} A at 6 V | |",
+        f"| Ten stalled with no trips, +10 % | {r['all_stalled_max_a_without_trips']:.0f} A at 6 V | why trips are needed |",
+        f"| One channel trip, {e['rilm_kohm']} kΩ | {span(e['trip_a'], 2)} A | servo rated {D['servos'][STS]['rated_a']} A |",
+        f"| Short burst let through | 2 × trip for {span(r['blanking_ms'], 0)} ms | set by {e['timer_nf']} nF |",
+        f"| Bank, five channels at trip | {r['bank_at_trip_a']:.1f} A | {u['continuous_a']} A continuous, typical |",
+        f"| Bank, five in a burst together | {r['bank_in_blanking_a']:.1f} A | {u['continuous_a']} A continuous, typical |",
+        f"| Supply, ten channels at trip | {r['input_a_at_trip']:.1f} A, {r['input_w_at_trip']:.0f} W | {s['a']:.0f} A, {s['w']} W |",
+        f"| Supply, ten in a burst together | {r['input_a_in_blanking']:.1f} A, {r['input_w_in_blanking']:.0f} W | {s['a']:.0f} A, {s['w']} W |",
+        f"| Channel off, voltage too high | {span(r['overvoltage_off_v'])} V | servo maximum {D['servos'][STS]['v_max']} V |",
+        f"| Channel off, voltage too low | {span(r['undervoltage_off_v'])} V | servo firmware trips at {D['servos'][STS]['firmware_low_v']:.0f} V |",
+        f"| Regulator failed short | up to {s['cutoff_v'][1]} V in | channel switch rated {e['input_max_v']} V |",
+    ])
+
+
+def force_line(b, r):
+    return (f"With an ideal motor driver, a servo held still on a {TRIP['one_moving']:.0f} A supply trip could still reach about "
+            f"{100 * b['stall_share_possible_at_one_moving_trip']:.0f} % of stall torque. At the rack's highest channel trip it is about "
+            f"{100 * r['stall_share_possible_at_trip']:.0f} %.")
+
+
 def channel_rows():
-    return [[str(i), n, f"J{i}", f"F{i}", f"{i}P", f"{i}N", f"{i}D"] for i, n in enumerate(NAMES, 1)]
+    return [[str(i), n, f"J{i}", f"F{i}", f"{i}P", f"{i}N", f"{i}D", "bench" if i in B["channels"] else "rack"]
+            for i, n in enumerate(NAMES, 1)]
 
 
 def rounded(x):
@@ -465,21 +609,22 @@ def rounded(x):
 
 
 def build():
-    n = numbers()
-    files = {name: diagram(*spec) for name, spec in DIAGRAMS.items()}
-    checks = {"numbers": number_checks(n)}
-    for name, (_, ids) in DIAGRAMS.items():
-        checks[name], detail = drawing_checks(files[name], ids)
+    b, r = bench_numbers(), rack_numbers()
+    files, checks = {}, {"numbers": number_checks(b, r)}
+    for name, (draw, *spec) in DIAGRAMS.items():
+        files[name] = draw()
+        checks[name], detail = drawing_checks(files[name], *spec)
         for k, v in detail.items():
             if v:
                 print(f"{name} {k}: {v}")
-    files["report.json"] = json.dumps({"numbers": rounded(n), "checks": checks}, indent=1, ensure_ascii=False) + "\n"
-    readme = HERE / "README.md"
-    if readme.exists():
-        text, count = re.subn(r"(<!-- numbers -->\n).*?(<!-- /numbers -->)",
-                              lambda k: k[1] + table(n) + "\n" + k[2], readme.read_text(), flags=re.S)
-        files["README.md"] = text
-        checks["readme"] = {"number table is present once": count == 1 and text.count(table(n)) == 1}
+    files["report.json"] = json.dumps({"status": "design only: nothing built, bought or powered", "bench": rounded(b), "rack": rounded(r),
+                                       "checks": checks}, indent=1, ensure_ascii=False) + "\n"
+    text, counts = (HERE / "README.md").read_text(), []
+    for tag, body in (("bench", bench_table(b)), ("rack", rack_table(r)), ("force", force_line(b, r))):
+        text, count = re.subn(rf"(<!-- {tag} -->\n).*?(<!-- /{tag} -->)", lambda k, body=body: k[1] + body + "\n" + k[2], text, flags=re.S)
+        counts.append(count)
+    files["README.md"] = text
+    checks["readme"] = {"each generated block is present once": counts == [1, 1, 1]}
     return files, checks
 
 
@@ -493,6 +638,12 @@ def main():
         text = (HERE / doc).read_text()
         links = [k for k in re.findall(r"\]\((?!https?:|#)([^)#]+)", text) if not (HERE / k).exists()]
         checks["files"][f"{doc} local links exist"] = not links
+    bringup = (HERE / "BRINGUP.md").read_text()
+    wanted = [f"{TRIP['panel']} A", f"{TRIP['one_idle']} A", f"{TRIP['one_moving']:.1f} A", f"{TRIP['two_moving']} A",
+              f"{B['supply_v']:.1f} V", f"{B['supply_cutoff_v']} V"]
+    checks["files"]["BRINGUP.md uses the supply settings in design.json"] = all(k in bringup for k in wanted)
+    checks["files"]["no home folder paths"] = not any(
+        re.search(r"/(Users|home)/\w", p.read_text()) for p in HERE.iterdir() if p.suffix in {".md", ".json", ".csv", ".svg", ".py"})
     if "--check" in sys.argv:
         for name, text in files.items():
             checks["files"][f"{name} matches a fresh build"] = (HERE / name).read_text() == text

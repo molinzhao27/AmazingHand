@@ -1,115 +1,137 @@
 {
- "numbers": {
-  "regulator_input_v_at_6a": 6.8762,
-  "regulator_headroom_v": 0.4962,
-  "available_a_at_6v": 6.2086,
-  "bus_v_range": [
+ "status": "design only: nothing built, bought or powered",
+ "bench": {
+  "servos": {
+   "STS3215-C001": {
+    "two_idle_a": 0.042,
+    "two_no_load_a": 0.26,
+    "two_rated_a": 1.0,
+    "two_stall_max_a": 4.4,
+    "winding_limit_a": 2.4,
+    "stall_pull_flexor_n": 273.8318,
+    "stall_pull_side_n": 593.3023
+   },
+   "SCS0009": {
+    "two_idle_a": 0.012,
+    "two_no_load_a": 0.3,
+    "two_rated_a": 0.8,
+    "two_stall_max_a": 2.2,
+    "winding_limit_a": 10.0,
+    "stall_pull_flexor_n": 38.1705,
+    "stall_pull_side_n": 82.7027
+   }
+  },
+  "servo_v_at_one_moving_trip": 5.608,
+  "servo_v_at_two_moving_trip": 5.4119,
+  "stall_share_possible_at_one_moving_trip": 0.7589,
+  "bleed_to_half_volt_s": 0.2569,
+  "bleed_w": 0.1636,
+  "panel_idle_a": 0.0358,
+  "data_pullup_backfeed_ma": 0.33
+ },
+ "rack": {
+  "bus_v": [
    5.82,
    6.18
   ],
-  "input_a_sustained": 4.3488,
-  "regulator_failed_short_v": 7.875,
-  "supply_overload_a": [
-   6.3,
-   9.0
+  "all_rated_a": 5.0,
+  "all_stalled_max_a_without_trips": 22.0,
+  "bank_at_trip_a": 5.75,
+  "bank_in_blanking_a": 11.5575,
+  "total_at_trip_a": 11.5,
+  "total_in_blanking_a": 23.115,
+  "input_w_at_trip": 78.9667,
+  "input_w_in_blanking": 158.723,
+  "input_a_at_trip": 6.9269,
+  "input_a_in_blanking": 13.9231,
+  "bank_input_a_at_trip": 3.4635,
+  "bank_input_a_in_blanking": 6.9615,
+  "blanking_ms": [
+   11.3168,
+   18.4556,
+   31.9183
   ],
-  "loads": {
-   "STS3215-C001": {
-    "servos": 10,
-    "idle_a": 0.21,
-    "free_running_a": 1.3,
-    "rated_a": 5.0,
-    "all_stalled_at_cap_a": 5.5,
-    "all_stalled_uncapped_a": 20.0,
-    "one_uncapped_stall_plus_rest_rated_a": 6.7,
-    "supply_loading_at_rated": 0.8053,
-    "torque_at_cap_kgcm": 4.125,
-    "tendon_n_at_cap": 40.4524,
-    "tendon_n_uncapped": 161.8097,
-    "channel_drop_at_stall_v": 0.5426,
-    "servo_v_at_stall": 5.2261,
-    "winding_limited_peak_a": 2.4,
-    "fuse_ride_through_ms_at_peak": 1388.8889,
-    "tendon_mm_per_count": 0.0154
-   },
-   "SCS0009": {
-    "servos": 2,
-    "idle_a": 0.012,
-    "free_running_a": 0.3,
-    "rated_a": 0.8,
-    "all_stalled_at_cap_a": 0.55,
-    "all_stalled_uncapped_a": 2.0,
-    "one_uncapped_stall_plus_rest_rated_a": 1.5,
-    "supply_loading_at_rated": 0.1289,
-    "torque_at_cap_kgcm": 0.575,
-    "tendon_n_at_cap": 5.6388,
-    "tendon_n_uncapped": 22.5553,
-    "channel_drop_at_stall_v": 0.2713,
-    "servo_v_at_stall": 5.4974,
-    "winding_limited_peak_a": 10.0,
-    "fuse_ride_through_ms_at_peak": 80.0,
-    "tendon_mm_per_count": 0.0511
-   }
-  },
-  "bus_below_1v_after_s": 0.856,
-  "data_backfeed_ma": 0.33
+  "fast_trip_min_a": 1.7085,
+  "overvoltage_off_v": [
+   6.5634,
+   6.768,
+   7.0124
+  ],
+  "undervoltage_off_v": [
+   4.8413,
+   4.9813,
+   5.1806
+  ],
+  "undervoltage_on_v": [
+   5.3227,
+   5.484,
+   5.6773
+  ],
+  "stall_share_possible_at_trip": 0.8321
  },
  "checks": {
   "numbers": {
-   "bus limit fits what the supply can feed": true,
-   "bus limit fits the regulator": true,
-   "regulator keeps headroom at 6 A in": true,
-   "bus stays inside every servo's range": true,
-   "all ten stalled at the torque cap fit the bus": true,
-   "all ten at rated load fit the bus limit": true,
-   "sustained limit loads the supply 80 % at most": true,
-   "sustained limit loads the main fuse 75 % at most": true,
-   "torque cap is close to rated torque": true,
-   "torque cap still clears the simulated tendon cap": true,
-   "main fuse protects 16 AWG": true,
-   "channel fuse protects the thinnest expected servo lead": true,
-   "channel fuse protects the 22 AWG run": true,
-   "rated servo current under 75 % of the channel fuse": true,
-   "short stall does not clear the channel fuse (110 % holds 100 h)": true,
-   "weakest supply trip opens a channel fuse (over 200 %)": true,
-   "servo stays above 4.8 V at full stall": true,
-   "a shorted regulator stays below the supply's 10.2 V trip ceiling": true
+   "bench: supply cutoff is at least 0.5 V under the servo maximum": true,
+   "bench: supply cutoff is at least 0.5 V over the set voltage": true,
+   "bench: no trip setting exceeds the main fuse's continuous rating": true,
+   "bench: one-servo trip is under one published stall": true,
+   "bench: two-servo trip still covers both at rated load": true,
+   "bench: channel fuse protects even a 28 AWG servo lead": true,
+   "bench: channel fuse carries rated current continuously": true,
+   "bench: servo stays 1 V above its firmware low-voltage trip": true,
+   "bench: bleed resistor takes the bus under 0.5 V within 1 s": true,
+   "bench: bleed resistor runs at half its rating or less": true,
+   "bench: panel alone stays under the panel trip": true,
+   "rack: every servo is in exactly one bank": true,
+   "rack: rated servo current is under 75 % of the lowest trip": true,
+   "rack: a bank regulator carries five channels at the highest trip": true,
+   "rack: a bank regulator carries five channels in blanking": true,
+   "rack: supply carries ten channels at the highest trip": true,
+   "rack: supply carries ten channels in blanking": true,
+   "rack: fuses carry the steady load": true,
+   "rack: channel fuse protects a 26 AWG servo lead": true,
+   "rack: stop switch is rated above the main fuse": true,
+   "rack: overvoltage switch-off sits between the bus and the servo maximum": true,
+   "rack: channel turns on at the lowest bus voltage": true,
+   "rack: channel turns off above the servo's firmware low-voltage trip": true,
+   "rack: a shorted regulator stays inside the channel switch's input range": true
+  },
+  "wiring_bench.svg": {
+   "every servo V+ is fed": true,
+   "each part in the main feed unpowers every servo": true,
+   "each channel part unpowers only its own servo": true,
+   "each bank fuse and regulator unpowers only its own bank": true,
+   "every servo ground reaches the supply return": true,
+   "no fuse, switch or relay in the return": true,
+   "every servo data pin reaches the adapter": true,
+   "supply, return, data and both USB sides are separate": true,
+   "adapter V+ has no wire": true,
+   "adapter ground reaches the return bar": true,
+   "no unconnected pins": true,
+   "no wire runs through a part": true,
+   "no two nets drawn on top of each other": true,
+   "text stays inside its box": true,
+   "no text overlaps other text": true,
+   "no text sits on a wire or part edge": true,
+   "capacitor, bleed and LED sit after S1": true
   },
   "wiring_rack.svg": {
    "every servo V+ is fed": true,
-   "pulling F0 unpowers every servo": true,
-   "opening S1 unpowers every servo": true,
-   "each channel fuse unpowers only its own servo": true,
+   "each part in the main feed unpowers every servo": true,
+   "each channel part unpowers only its own servo": true,
+   "each bank fuse and regulator unpowers only its own bank": true,
    "every servo ground reaches the supply return": true,
-   "no fuse or switch in the return": true,
+   "no fuse, switch or relay in the return": true,
    "every servo data pin reaches the adapter": true,
    "supply, return, data and both USB sides are separate": true,
    "adapter V+ has no wire": true,
    "adapter ground reaches the return bar": true,
-   "capacitor and LED sit on the switched 6 V bus": true,
    "no unconnected pins": true,
    "no wire runs through a part": true,
    "no two nets drawn on top of each other": true,
    "text stays inside its box": true,
-   "no text overlaps other text": true
-  },
-  "wiring_finger.svg": {
-   "every servo V+ is fed": true,
-   "pulling F0 unpowers every servo": true,
-   "opening S1 unpowers every servo": true,
-   "each channel fuse unpowers only its own servo": true,
-   "every servo ground reaches the supply return": true,
-   "no fuse or switch in the return": true,
-   "every servo data pin reaches the adapter": true,
-   "supply, return, data and both USB sides are separate": true,
-   "adapter V+ has no wire": true,
-   "adapter ground reaches the return bar": true,
-   "capacitor and LED sit on the switched 6 V bus": true,
-   "no unconnected pins": true,
-   "no wire runs through a part": true,
-   "no two nets drawn on top of each other": true,
-   "text stays inside its box": true,
-   "no text overlaps other text": true
+   "no text overlaps other text": true,
+   "no text sits on a wire or part edge": true
   }
  }
 }
