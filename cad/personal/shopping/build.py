@@ -59,6 +59,9 @@ def markdown(parts):
         "",
         "[Interactive checklist](index.html) · [CSV](shopping.csv) · [Build guide](../hardware/build_guide/hand_assembly.pdf) · [First print](../hardware/START.md)",
         "",
+        "For the proposed lower-cost drive system, see the [cost audit](budget/README.md) and [budget calculator](budget/index.html). "
+        "Keep these alternatives separate from the reference rack and electronics below.",
+        "",
         f"Start with the five packs in the first section. **{price('A')}** includes a full spool. "
         f"With PETG on hand, the other four cost **{no_spool}**. Reuse the trial parts if they pass inspection.",
         "",

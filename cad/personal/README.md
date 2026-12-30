@@ -2,6 +2,8 @@
 
 **[Current hardware · ten independent pulls](hardware/README.md)** · [Amazon shopping list](shopping/README.md) · [Interactive checklist](shopping/index.html) · [First print](hardware/START.md) · [Guide](hardware/build_guide/hand_assembly.pdf) · [3D bench](hardware/layout/ten_line_bench.glb)
 
+[Lower-cost electronics and desk drive study](shopping/budget/README.md) · [Adjust the parts budget](shopping/budget/index.html)
+
 The current right hand has four spreading knuckles, a swinging thumb, rounded line guides, an open palm frame and a separate desk stand. The design below documents the earlier five-pull assembly and the photo target. Use the new plates, line lengths and fit tests together.
 
 ## Photo target and earlier prototype

@@ -1,0 +1,138 @@
+source,row,item,mechanical_rows,old_pack_usd,decision
+shopping.csv,2,Smooth steel pins · Ø2 mm,2 13 14 15,9.99,Keep · one pack for the whole hand
+shopping.csv,3,M2 cup-point set screws,3 4 17 18 48,9.99,Keep · one pack for the whole hand
+shopping.csv,4,Pull line · 0.50 mm,5 36 86,6.98,Keep · one pack for the whole hand
+shopping.csv,5,Round return cord · 1 mm,6 21 22 23,9.99,Try a shorter 1 mm length first
+shopping.csv,6,White PETG · 1.75 mm,12 25 30 34 85,12.33,Exclude · filament
+shopping.csv,7,Thumb pivot · Ø3 × 10 mm,16,5.89,Keep · include the assortment
+shopping.csv,8,M2 socket-head screws and nuts,19 20 62 63,7.59,Keep · include the assortment
+shopping.csv,9,M3 button-head kit,29 53 54 55 60 61 64,8.49,Reuse · verify spare arm hardware
+shopping.csv,10,White seamless glove,26,14.13,Replace · one white pair
+shopping.csv,11,White foam · 3 mm,27,10.96,Replace · local 3 mm white EVA
+shopping.csv,12,White sewing thread,28,6.34,Reuse · thread and compatible adhesive
+shopping.csv,13,Foam-compatible adhesive,28,10.20,Reuse · thread and compatible adhesive
+shopping.csv,14,Straight 0.9 mm hex key,10,5.59,Check · 0.9 mm straight driver often missing
+shopping.csv,15,Spring scale · 0–10 N,9,9.99,Borrow · verify range before tests
+shopping.csv,16,Bench clamps,8,12.99,Borrow or check tool drawer
+shopping.csv,17,Digital caliper,11,26.99,Borrow or check tool drawer
+shopping.csv,18,Hand pin vise,11,8.29,Borrow or check tool drawer
+shopping.csv,19,1.6 mm drill,11,6.89,Borrow or check tool drawer
+shopping.csv,20,2.0 mm press-hole reamer,11,6.39,Borrow or check tool drawer
+shopping.csv,21,2.2 mm clearance reamer,11,8.89,Borrow or check tool drawer
+shopping.csv,22,1.8 mm punch stock,11,7.09,Borrow or check tool drawer
+shopping.csv,23,Fine threading wire,11,9.79,Borrow or check tool drawer
+shopping.csv,24,Press support stock,11,5.89,Borrow or check tool drawer
+shopping.csv,25,3 mm thumb reamer,11,6.89,Borrow or check tool drawer
+shopping.csv,26,3.2 mm thumb reamer,11,9.59,Borrow or check tool drawer
+shopping.csv,27,Metric L-keys,11,5.66,Borrow or check tool drawer
+shopping.csv,28,Thin 4 mm nut driver,11,6.98,Borrow or check tool drawer
+shopping.csv,29,Cord end stops,7 24,,Check workshop stock before testing
+shopping.csv,30,"Paper, backing and ruler",11,,Check workshop stock before testing
+shopping.csv,31,Finishing tools,11,,Check workshop stock before testing
+shopping.csv,32,Pad and tubing tools,28 35,,Check workshop stock before testing
+shopping.csv,33,Eye and line protection,9,,Keep · rated eye and line protection
+shopping.csv,34,Stepped extraction tool,11,,Check workshop stock before testing
+shopping.csv,35,Palm and wrist cleanup,35,,Check workshop stock before testing
+shopping.csv,36,"PTFE tubing · 1 mm inside, 2 mm outside",35 37,7.39,Keep · 5 m for the new desk route
+shopping.csv,37,M3 socket-head kit,31 32 33 50 51 52,9.99,Check spares and head fit · reserve mount hardware
+shopping.csv,38,Base board,38,44.99,Reuse · rigid offcut and clamps
+shopping.csv,39,Adhesive feet,41,,Delete · no elevated shelf
+shopping.csv,40,"M4×25 socket caps, nuts and washers",42 44 87,4.99,Delete · no elevated shelf
+shopping.csv,41,M4×65 socket caps,43 87,12.99,Delete · no elevated shelf
+shopping.csv,42,Board drill,38,6.79,Delete · no elevated shelf
+shopping.csv,43,M3×20 button-head top-up,70 87,7.39,Check spares and head fit · reserve mount hardware
+shopping.csv,44,Release cap screws,69,6.99,Replace · test ten overload links and manual release
+shopping.csv,45,Servo housing screws,47,5.89,Replace · use supplied horns and new drums if verified
+shopping.csv,46,Drum screws,49,6.99,Replace · use supplied horns and new drums if verified
+shopping.csv,47,Adapter mounting screws,56,8.99,Delete · no bus adapter tray
+shopping.csv,48,Cable ties,57,4.98,Check spares and head fit · reserve mount hardware
+shopping.csv,49,Release armatures,67,7.99,Replace · test ten overload links and manual release
+shopping.csv,50,"M4×25 socket caps, top-up",42,4.99,Delete · no elevated shelf
+shopping.csv,51,Ø3 × 12 mm steel pins,68,6.39,Replace · test ten overload links and manual release
+shopping.csv,52,Armature nuts,67,8.19,Replace · test ten overload links and manual release
+shopping.csv,53,Magnet for the release,66,,Replace · test ten overload links and manual release
+shopping.csv,54,Aluminium shelf,39,,Delete · no elevated shelf
+shopping.csv,55,Matched shelf spacers,40,,Delete · no elevated shelf
+shopping.csv,56,Compression springs for spread,59,,Replace · validate four compliant spread inserts
+shopping.csv,57,Spread shims,65,9.99,Replace · validate four compliant spread inserts
+shopping.csv,58,Additional PETG,71,12.33,Exclude · filament
+shopping.csv,59,Shelf drilling,39,,Delete · no elevated shelf
+shopping.csv,60,Manual bar stock,72 77,,Defer · optional fixture or tuning
+shopping.csv,61,Manual bar hardware,73 74 75,,Defer · optional fixture or tuning
+shopping.csv,62,Longer bar screws,76,,Defer · optional fixture or tuning
+shopping.csv,63,Finger synchroniser springs,79,,Defer · optional fixture or tuning
+shopping.csv,64,Little-finger spring,80,,Defer · optional fixture or tuning
+shopping.csv,65,Synchroniser anchors,81 82,,Defer · optional fixture or tuning
+shopping.csv,66,Optional return-force jig,11,,Defer · optional fixture or tuning
+shopping.csv,67,Optional blank back pad,27,,Defer · optional fixture or tuning
+shopping.csv,68,Return jig screws,11,,Defer · optional fixture or tuning
+shopping.csv,69,Return jig M3 hardware,11,,Defer · optional fixture or tuning
+shopping.csv,70,Return jig adjuster,11,,Defer · optional fixture or tuning
+shopping.csv,71,Return jig calibration,11,,Defer · optional fixture or tuning
+shopping.csv,72,Optional compression-resistant sleeves,78,,Defer · optional fixture or tuning
+shopping.csv,73,Sleeve keepers,78,,Defer · optional fixture or tuning
+shopping.csv,74,Sleeve end washers,78,,Defer · optional fixture or tuning
+shopping.csv,75,Sleeve shims,78,,Defer · optional fixture or tuning
+shopping.csv,76,Feetech STS3215-C001,45,47.99,Replace · test a large and a micro PWM servo first
+shopping.csv,77,Servo discs and centre screws,46,,Replace · use supplied horns and new drums if verified
+shopping.csv,78,Waveshare bus adapter (A),58 83,12.99,Replace · USB microcontroller
+shopping.csv,79,Single servo for later fit trial,45,26.36,Replace · test a large and a micro PWM servo first
+shopping.csv,80,USB isolator,83,,Defer · verify grounding and prevent backfeed
+shopping.csv,81,Adjustable bench supply,83,,Borrow · adjustable supply for testing
+shopping.csv,82,Bench power connector,83,,Replace · separate supply and fused harness
+shopping.csv,83,Cutoff switch,83,,Replace · accessible hold-to-run switch
+shopping.csv,84,Inline blade-fuse holders,83,,Keep function · size from the new wiring
+shopping.csv,85,Bench fuses,83,,Keep function · size from the new wiring
+shopping.csv,86,Panel capacitor,83,,Replace · separate supply and fused harness
+shopping.csv,87,Panel indicator and resistors,83,,Replace · separate supply and fused harness
+shopping.csv,88,Servo pin headers,83,,Replace · separate supply and fused harness
+shopping.csv,89,Feed wire,83,,Replace · separate supply and fused harness
+shopping.csv,90,Branch and data wire,83,,Replace · separate supply and fused harness
+shopping.csv,91,Assembly consumables,83,,Replace · separate supply and fused harness
+shopping.csv,92,Test instruments,83,,Borrow · verify range before tests
+shopping.csv,93,External supply candidate,84,,Replace · 12 V brick feeding one 5.5 V regulator
+distribution/bom.csv,2,Kycon KPJX-4S (rating to confirm) × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,3,blade fuse 32 V × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,4,SMBJ15A × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,5,NKK S1A × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,6,Omron G2R-1A-E DC12 × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,7,SS14 × 12,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,8,DMN3023L-7 × 13,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,9,resistor × 3,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,10,resistor × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,11,"momentary SPDT button, break-before-make × 1",,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,12,capacitor × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,13,resistor × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,14,BAT54C × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,15,resistor × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,16,TPS70950DBVR × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,17,capacitor × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,18,capacitor × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,19,resistor × 1,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,20,capacitor × 23,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,21,"2-pin, to A1 adapter × 1",,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,22,blade fuse 32 V × 2,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,23,capacitor × 2,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,24,Pololu 5673 D42V110F6 × 2,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,25,capacitor × 2,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,26,TPS3700DDCR × 22,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,27,resistor × 2,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,28,resistor × 46,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,29,resistor × 12,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,30,BSS84 × 2,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,31,resistor × 2,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,32,TPS259474LRPWR × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,33,capacitor × 20,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,34,resistor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,35,resistor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,36,capacitor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,37,capacitor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,38,capacitor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,39,resistor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,40,resistor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,41,resistor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,42,resistor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,43,resistor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,44,blade fuse 32 V × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,45,resistor × 10,,,Hold · omit entire STS3215 reference circuit
+distribution/bom.csv,46,"3-pin, fits Molex 5264 (confirm) × 10",,,Hold · omit entire STS3215 reference circuit

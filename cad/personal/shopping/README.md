@@ -2,6 +2,8 @@
 
 [Interactive checklist](index.html) · [CSV](shopping.csv) · [Build guide](../hardware/build_guide/hand_assembly.pdf) · [First print](../hardware/START.md)
 
+For the proposed lower-cost drive system, see the [cost audit](budget/README.md) and [budget calculator](budget/index.html). Keep these alternatives separate from the reference rack and electronics below.
+
 Start with the five packs in the first section. **$49.28** includes a full spool. With PETG on hand, the other four cost **$36.95**. Reuse the trial parts if they pass inspection.
 
 Hand plus wrist **$71.25**. Including the white cover **$112.88**. These are cumulative totals before tools, workshop supplies, desk hardware, taxes and shipping. Check the arm kit for eight M3×10 button heads and two M2×16 socket heads with matching nuts.
