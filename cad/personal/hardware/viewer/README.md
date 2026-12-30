@@ -2,7 +2,7 @@
 
 A static page for the ten-pull right hand. It sends nothing to a controller and models no force, friction or contact.
 
-- **19 joints** turns each hinge on its own, in degrees. **10 pulls** shows what the built hand can do, where one line moves all bends of a digit.
+- **19 joints** turns each hinge on its own, in degrees. **10 pulls** previews the reference geometry, where one line moves all bends of a digit. The distances refer to that reference routing and exclude the experimental splitter.
 - The glove is the approved cover. Its 42,502 vertices are bent with the weights in `out/slim.npz`, plus corrections taken from the eight fitted poses. Those poses come back within 0.002 mm. The only added geometry is the 1.5 mm rolled hem.
 - The bottle uses the axis, centre, diameter and mass in [`grip/target.json`](../grip/target.json). Its height, ribs and cap are illustrative.
 

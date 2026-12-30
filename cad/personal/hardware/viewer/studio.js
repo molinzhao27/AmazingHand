@@ -255,8 +255,8 @@ function chrome(){
   $('lines').hidden=mode!=='pulls'
   $('unit').textContent=mode==='joints'?'degrees':'mm from rest'
   $('inspector').innerHTML=mode==='joints'?
-    '<b>Kinematic only.</b> The built hand has ten pulls, so the bends of one digit move together there.':
-    'The built hand’s ten pulls. One bend pull moves all bends of a digit. The thumb’s second pull swings it.'
+    '<b>Kinematic only.</b> One bend line couples a digit’s joints in the ten-drive design.':
+    'Reference cable travel. One bend pull curls each digit. The thumb’s second pull swings it.'
   for(const el of all('[data-mode]'))el.ariaPressed=String(el.dataset.mode===mode)
   for(const el of all('[data-pose]'))el.ariaPressed=String(el.dataset.pose===posture)
   for(const el of all('[data-layer]'))el.ariaPressed=String(el.dataset.layer===layer)
