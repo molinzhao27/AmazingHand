@@ -10,11 +10,12 @@ Units: mm, N, N mm, degrees outside and radians for derivatives. No device comma
 
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import mujoco
 import numpy as np
-from scipy.interpolate import CubicSpline, PchipInterpolator
+from scipy.interpolate import CubicSpline, PchipInterpolator, RegularGridInterpolator
 
 HERE = Path(__file__).resolve().parent
 HW = HERE.parents[1]
@@ -22,6 +23,7 @@ sys.path[:0] = [p for p in (str(HW / "dynamics"), str(HW.parent)) if p not in sy
 
 import loaded  # noqa: E402
 from hardware.frames import ASM, ROOT, Kinematics  # noqa: E402
+from hardware.grip.distal import route  # noqa: E402
 from hardware.synchronizer import strap  # noqa: E402
 from hardware.wear import travel  # noqa: E402
 
@@ -71,12 +73,64 @@ def curve(v):
     return lambda q: p(np.clip(q, t[0, 0], t[-1, 0]))
 
 
+def _bare(name, new):
+    """The digit with no sheath turn, on the present or the grip/distal fingertip route."""
+    f = loaded.Loaded(name)
+    f.sleeve = 0.0  # the old desk fan. The new one is in the inputs
+    if new:
+        f.rims = route.rims(name)
+    loaded.Loaded.path.cache_clear()  # it may hold the rest path of the other route or fan
+    return f
+
+
+PIP_FREE = 12.0  # deg. Above this PIP angle each joint's leverage depends on that joint alone
+
+
+@lru_cache(maxsize=None)
+def main_line(name):
+    """Leverage and turn of the main line on the grip/distal route.
+
+    With the PIP nearly straight the line passes its guides without touching some of them, and the leverage of
+    every joint then depends on its neighbours. The table holds that difference: three arms, three turns, travel.
+    """
+    base = np.array(POSTURES["rest"]["angles_deg"][name][1:], float)
+    f = _bare(name, False)
+    dip = np.linspace(f.lo[2], f.hi[2], 81)
+    old = np.array([f.path(0.0, (*base[:2], g))[1][2] for g in dip])
+    f = _bare(name, True)
+    s0, _, w0 = f.path(0.0, tuple(base))
+    grid, arm, turn, cut = [], [], [], []
+    for j in range(3):
+        g = np.unique(np.r_[np.linspace(f.lo[j], f.hi[j], 81), np.arange(f.lo[j], PIP_FREE, 0.5)]) if j < 2 else dip
+        rows = [f.path(0.0, tuple(np.where(np.arange(3) == j, v, base))) for v in g]
+        grid.append(g)
+        arm.append(np.array([r[1][j] for r in rows]))
+        turn.append(np.array([r[2] - w0 for r in rows]))
+        cut.append(CubicSpline(np.radians(g), arm[j]))
+    pulled = [a.antiderivative() for a in cut]
+    turned = [CubicSpline(np.radians(g), t) for g, t in zip(grid, turn)]
+    lo = f.lo
+    axes = (np.r_[lo[0], np.arange(max(np.ceil(lo[0] + 0.5), 1), 9, 2), 12.0, 16.0, 21.0], np.r_[lo[1], np.arange(0, 7, 1.0), 8.0, 10.0, PIP_FREE],
+            np.r_[lo[2], np.arange(3, 31, 3.0), 36.0, 45.0, 55.0, 65.0, f.hi[2]])
+    miss = np.zeros([len(a) for a in axes] + [7])
+    r0 = np.radians(base)
+    for i, q0 in enumerate(axes[0]):
+        for k, q1 in enumerate(axes[1][:-1]):
+            for m, q2 in enumerate(axes[2]):
+                q = (q0, q1, q2)
+                r = np.radians(q)
+                s, a, w = f.path(0.0, q)
+                miss[i, k, m] = np.r_[a - [c(v) for c, v in zip(cut, r)], w - w0 - sum(t(v) for t, v in zip(turned, r)),
+                                      s0 - s - sum(p(v) - p(z) for p, v, z in zip(pulled, r, r0))]
+    near = RegularGridInterpolator(axes, miss)
+    top = [a[-1] for a in axes]
+    return old, dict(grid=grid, arm=arm, turn=turn, turn_at_rest=w0), lambda q: near(np.minimum(q, top))[0] if q[1] < PIP_FREE else np.zeros(7)
+
+
 class Finger:
     def __init__(self, name, inputs, mu=None):
         self.n, self.inputs = name, inputs
-        self.f = f = loaded.Loaded(name)
-        f.sleeve = 0.0  # the old desk fan. The new one is in the inputs
-        loaded.Loaded.path.cache_clear()  # its rest path was cached with the old fan's turn
+        self.f = f = _bare(name, True)
         x, e = inputs["fingers"][name], inputs["equalizer"]
         self.share = np.array([1 - e["assist_share"], e["assist_share"]])  # main, assist
         self.per_drum = e["multiplier"] * e["efficiency"]
@@ -87,26 +141,18 @@ class Finger:
         self.q["bottle"] = np.array(BOTTLE[name][1:], float)
         self.sheath = np.radians([x["main_sheath_turn_deg"], x["assist_sheath_turn_deg"]])
 
-        # The main line crosses each joint on its own, so three single-joint sweeps replace the
-        # 3-D path search. test_returns.py compares the sum with the full path.
-        base = self.q["rest"]
-        _, _, w0 = f.path(0.0, tuple(base))
-        self.arm, self.pulled, self.turn = [], [], []
+        # Main line: one sweep per joint through the rest pose, plus a table of what the sweeps miss
+        # near straight. test_returns.py compares the sum with the full 3-D path.
+        old, new, self.near = main_line(name)
         ratio = curve(x["dip_arm_ratio"])
+        w0 = new["turn_at_rest"]
+        self.arm, self.pulled, self.turn = [], [], []
         for j in range(3):
-            grid = np.linspace(self.lo[j], self.hi[j], 81)
-            a, w = [], []
-            for g in grid:
-                q = base.copy()
-                q[j] = g
-                _, lever, wrap = f.path(0.0, tuple(q))
-                a.append(lever[j])
-                w.append(wrap - w0)
-            a = np.array(a) * (ratio(grid) if j == 2 else 1.0)
-            arm = CubicSpline(np.radians(grid), a)
+            grid = new["grid"][j]
+            arm = CubicSpline(np.radians(grid), old * ratio(grid) if j == 2 else new["arm"][j])
             self.arm.append(arm)
             self.pulled.append(arm.antiderivative())  # travel is the integral of the arm, so energy is consistent
-            self.turn.append(CubicSpline(np.radians(grid), np.array(w)))
+            self.turn.append(CubicSpline(np.radians(grid), new["turn"][j]))
         self.w0 = w0
         fine = np.linspace(self.lo[0], self.hi[0], 81)
         self.assist = CubicSpline(np.radians(fine), curve(x["assist_arm_mm"])(fine))
@@ -139,7 +185,7 @@ class Finger:
 
     # ------------------------------------------------------------ lines
     def _pulls(self, r):
-        return np.array([sum(p(a) for p, a in zip(self.pulled, r)), self.assisted(r[0])])
+        return np.array([sum(p(a) for p, a in zip(self.pulled, r)) + self.near(np.degrees(r))[6], self.assisted(r[0])])
 
     def pulls(self, q):
         """Main and assist line drawn in at the hand, from the rest pose."""
@@ -149,8 +195,9 @@ class Finger:
         """Closing torque at each joint per newton of carriage pull at the desk."""
         mu = self.mu if mu is None else mu
         r = np.radians(q)
-        wrap = self.w0 + sum(t(a) for t, a in zip(self.turn, r))
-        out = self.share[0] * np.exp(-mu * (self.sheath[0] + wrap)) * np.array([a(v) for a, v in zip(self.arm, r)])
+        near = self.near(q)
+        wrap = self.w0 + sum(t(a) for t, a in zip(self.turn, r)) + near[3:6]
+        out = self.share[0] * np.exp(-mu * (self.sheath[0] + wrap)) * (np.array([a(v) for a, v in zip(self.arm, r)]) + near[:3])
         out[0] += self.share[1] * np.exp(-mu * (self.sheath[1] + self.assist_turn(r[0]))) * self.assist(r[0])
         return out
 

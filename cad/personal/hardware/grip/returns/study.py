@@ -1,6 +1,6 @@
 """How well the returns of law.json hold the wanted postures, and what throws them off. Writes report.json and motion.csv.
 
-    python check.py            about 15 s on four cores
+    python study.py            about 15 s on four cores
 
 "at the same travel" means the desk drive stands where it would for the nominal pose, and only the named thing changes.
 """
