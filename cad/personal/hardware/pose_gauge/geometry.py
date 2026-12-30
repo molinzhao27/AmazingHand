@@ -18,14 +18,13 @@ from hardware.parts import load_interfaces
 from hardware.wear import paths
 from hardware.frames import ASM, JOINT_LIMITS, LINKS, Kinematics
 from hardware.trials import trials as T
+from hardware.pose_gauge.projection import CAMERA, CARD_X, angles_from as angles_from
 from rig import apply
 
 HERE = Path(__file__).resolve().parent
 HW = HERE.parent
 POSES = {"straight": "Straight", "rest": "Rest", "fist": "Full curl"}  # key in postures.json: name on the sheet
-CARD_X = -13.0  # printed face of the card; clears the foot's flared root by 0.8
 BOARD = 2.0  # thickest backing board that still leaves 14 mm of clamp land
-CAMERA = 1000.0  # card to lens
 GAP = 2.0  # outline to finger, all round
 PIN_END = 6.0  # half of the 12 mm joint pins
 DOT = (-5.4, 16.0)  # ink dot on the flat thumb-side face of the last link: x, and distance past the DIP pin
@@ -36,13 +35,6 @@ SOURCES = {"travel": HW / "wear/travel.json", "postures": ASM / "postures.json",
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
-
-
-def angles_from(points):
-    """Joint angles from points MCP, PIP, DIP, dot given as (z, y) on the card. MCP is against the palm."""
-    d = np.diff(np.asarray(points, float), axis=0)
-    lean = np.degrees(np.arctan2(-d[:, 0], d[:, 1]))  # from straight up towards the palm side
-    return (np.r_[lean[0], np.diff(lean)] + 90) % 360 - 90
 
 
 class Scene:

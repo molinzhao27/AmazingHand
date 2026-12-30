@@ -1,6 +1,6 @@
 # Ten-drive power distribution
 
-Reference circuit for the ten STS3215-C001 desk rack: 12 V in, two 6 V banks, ten protected servo outputs, and a run latch that never restarts by itself. It fills in the "not designed" parts of the [electrical pack](../electrical/README.md).
+Reference circuit for the ten STS3215-C001 desk rack: 12 V in, two 6 V banks, ten protected servo outputs, and a proposed run latch intended to prevent unattended restarts. It fills in the "not designed" parts of the [electrical pack](../electrical/README.md).
 
 > **HOLD. Do not order boards, build or power this.** It is calculated and simulated only. It needs a review by a qualified electronics engineer who did not write it, then the bench tests below. The [two-servo bench panel](../electrical/README.md#bench-panel) is still the only stage to work towards.
 
@@ -53,16 +53,18 @@ If starts coincide and the supply sags, the rack shuts off and waits for START.
 
 ## Known weak points
 
+- The [switch datasheet](https://www.ti.com/lit/ds/symlink/tps25947.pdf) describes the separate power-good and fast-trip behaviours. Power-good observes the output voltage. A brief current fault can recover before that voltage falls. The shared OK circuit cannot conclusively detect or latch every trip. Verify fault timing, retained charge and retries on a dummy load before considering motors.
+
 - **One failure can hide.** If OK sticks high, an overload stops only its own servo. If a braking clamp fails open, the servo rail can pass 7.4 V during braking and nothing bounds it. The alarm stops the rack but cannot absorb that energy. Test both before every session.
 - **S1, K1 and the latch are not a safety-rated stop.** There is one OK line, one relay and one switch.
-- **Fast reversals can exceed the fast trip**, because motor voltage adds to supply voltage. The result is a stop, not damage, but slow ramps may be needed.
+- **Fast reversals can exceed the fast trip**, because motor voltage adds to supply voltage. The simplified model predicts a stop. Do not assume that hardware avoids damage or stays off.
 - **Assumed values:** regulator soft start and output capacitance, thermal trip time, ±20 % winding resistance, 26 AWG servo leads. The 4.8 W braking figure assumes the motor is never driven faster than 6 V would spin it.
 - **Not modelled:** wiring inductance, events under 20 µs, clamp switching noise, regulator loop behaviour and data-line quality.
 - **Not done:** board layout, enclosure, cooling, connector ratings, prices and stock. J0's rating and the 5264 fit need confirming. There is no independent SPICE run.
 
 ## Mechanical release
 
-Switching off does not release a tendon: a geared servo may hold it. That job belongs to the [release coupler](../release/README.md), one per line. It is also unbuilt and unrated, and it has no single release for all ten lines.
+Switching off does not release a tendon: a geared servo may hold it. That job belongs to the [release coupler](../release/README.md), one per line. It is also unbuilt and unrated, and the [manual bar](../relief/README.md) is only a mechanical concept. It may require two hands and cannot serve as an emergency stop.
 
 After it separates, a servo can run on into its end wall. If it then draws more than the trip current, the rack stops. **If a low PWM setting keeps the current under the trip, it can push there indefinitely.** Software limits and a person at STOP are still needed.
 
@@ -89,7 +91,7 @@ After it separates, a servo can run on into its end wall. If it then draws more 
 | [report.json](report.json) | All numbers and check results |
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
+PY=python
 $PY build.py            # rebuild, about 10 s
 $PY build.py --check    # verify the files on disk
 $PY -m pytest -q test_distribution.py

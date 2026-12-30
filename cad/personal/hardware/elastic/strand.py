@@ -165,13 +165,16 @@ def profile(L, sections):
     """[(y, width, layers)] of the strand, y = 0 at the head's face. A step in layers is two entries at the same y."""
     marks = np.cumsum(L)
     out = [(0.0, sections[0][1], sections[0][0])]
-    for m, (n0, w0), (n1, w1) in zip(marks, sections, [*sections[1:], (LAYERS[0], WIDTH[0])]):
+    # A slim two-layer strip needs its own threading tail. Stepping back up
+    # to three layers *before* its last mark changes the last working span.
+    tail_layers = min(LAYERS[0], sections[-1][0])
+    for m, (n0, w0), (n1, w1) in zip(marks, sections, [*sections[1:], (tail_layers, WIDTH[0])]):
         last = m == marks[-1]
         lead = m + LAND + TAIL if last else m  # after the last clamp the leader begins
         thick0 = area(w0, n0) >= area(w1, n1)
         a, b = (lead + LAND, lead + LAND + TAPER) if thick0 else (m - LAND - TAPER, m - LAND)
         out += [(a, w0, n0), (b, w1, n0), (b, w1, n1)]
-    out.append((marks[-1] + LEADER, WIDTH[0], LAYERS[0]))
+    out.append((marks[-1] + LEADER, WIDTH[0], tail_layers))
     return out, marks.tolist()
 
 

@@ -1,5 +1,7 @@
 # Return strand with a section per joint
 
+Start with [1 mm round elastic](../START.md) for the first fit. This folder records the early guide-centre trial. The largest original strips take the entire nominal sliced clearance and may jam. Use the [slimmer matched study](balanced/README.md) for the current rounded guides. The Kobra X supports single-material PETG and selected TPU grades per [Anycubic](https://store.anycubic.com/products/kobra-x/). Check [the TPU guide](https://wiki.anycubic.com/en/fdm-3d-printer/anycubic-kobra-x/tpu-printing-guide) for the feed path. No Shore grade guarantees the assumed force.
+
 One TPU strip per digit replaces the constant cord in the dorsal tunnel. Each span between clamps gets its own width,
 layer count and relaxed length, so it can meet both force targets in [spring_targets.csv](../dynamics/spring_targets.csv).
 
@@ -59,7 +61,7 @@ Needs a caliper, a small bag and weights to 900 g (the largest target is 8.0 N, 
 2. Stretch it ten times to 30 %. Then record the gap at 0 g, and every 50 to 100 g up and back down, 60 s after each change. Stop at 40 % stretch.
 3. Fill in a copy of `templates/coupons.csv` and run:
 
-       PY=/Users/molin/AmazingHand/.venv/bin/python
+       PY=python
        $PY tune.py design coupons.csv --digit index      # strand STL, marks and a 1:1 PDF in out/
        $PY slicing.py plates                             # slices everything in out/
 

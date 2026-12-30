@@ -1,7 +1,7 @@
 """Optional check cord cartridges for the middle, ring and little fingers. The index stays with cad.py.
 
     cd cad/personal
-    PY=/Users/molin/AmazingHand/.venv/bin/python
+    PY=python
     PYTHONPATH=. $PY hardware/synchronizer/fingers.py [name ...]   # stl/ and step/, about 20 s
     PYTHONPATH=. $PY hardware/synchronizer/check_fingers.py        # every check, fingers.json
 

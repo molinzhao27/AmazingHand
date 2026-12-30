@@ -1,95 +1,47 @@
-# Ten-line dynamics model
+# What one pull per motion can do
 
-MuJoCo model of the planned mechanism: 14 finger hinges, 5 side hinges, 10 pull-only lines.
-It is separate from `../../simulation/`, which stays the five-line baseline.
+The [MuJoCo model](trimmed.xml) uses **19 hinges and 10 pull-only inputs**. Bend and side are independent per digit. The finger joints on one bend line share its force. The five side joints use the actual [knuckle and thumb tables](../interfaces.json). The provisional geometry is retained for comparison only.
 
-**The side hinges are provisional until `../interfaces.json` exists.** Nothing here was measured on hardware.
+## Motion and calibration
+
+1. [The kinematic check](report.json) compares the skeleton and guide-centre travel with the hand model. In [the isolated-input study](acceptance.json), each of ten pulls moves one digit while the other nine inputs hold their settings. Fourteen scenario sets each use eleven targets. These are 164 solver trials in total. They do not prove mechanical decoupling in the presence of a glove.
+2. [The spring-calibrated sequence](trimmed.json) braids one bend line through each digit. Clear the thumb, fold the four fingers, bring the thumb outside, then reverse. The [moving replay](trajectory.json) sampled 103 configurations and found no overlapping hand solids in 2,793 close-pair checks. MuJoCo supplies poses and idealized tensions. A separate geometry check follows. The solver includes no contact response.
+3. The shorter bend paths through guide **centres** suit the ideal model. For physical stroke and the viewer use [taut paths around the rims](../wear/travel.json) and the [bench budget](../layout/budget.json). Reference motions are in mm relative to a pose. Loading these numbers into a servo could move it farther than intended.
+
+## Holding the shape under gravity
+
+[Loaded balance](loaded.py) uses the printed-part mass estimates, gravitational moments, changing moment arms, an assumed sliding coefficient of 0.12 and effective line stiffness of 2.5 N/mm. It holds each side angle fixed and balances the remaining joints against their stops. Six orientations put the palm, fingertips and thumb alternately up and down. Actual spring, braid and sleeve measurements must replace these assumed values.
+
+Worst **tip distance from target** in mm across the six orientations, rounded to 0.1 mm. The first columns use the [original return study](../elastic/README.md). The last two use [matched strips and check cords](../elastic/balanced/README.md). The thumb only changes strip.
+
+| Digit | Original rest | Add check cord at rest | Original fist | Matched rest | Matched fist |
+|---|---:|---:|---:|---:|---:|
+| Index | 18.9 | 3.4 | 6.5 | 2.9 | 2.8 |
+| Middle | 25.6 | 4.0 | 14.6 | 3.4 | 3.7 |
+| Ring | 24.2 | 2.5 | 14.3 | 2.4 | 3.0 |
+| Little | 19.3 | 2.2 | 12.6 | 1.4 | 1.2 |
+| Thumb | 3.1 | — | 3.0 | 3.0 | 2.4 |
+
+[Original cases](loaded.json) · [Matched cases](../elastic/balanced/screen.json) · [294 staged configurations](../elastic/balanced/replay.json)
+
+A single flexor can have almost the same length for a straighter knuckle and a more tightly bent middle joint. The internal check cord blocks that exchange until its spring starts to open. It helps at rest, but it can increase pull on an object and may stay slack for part of a fist. The final example uses an assumed 62 MPa linear material and two spring sizes. It caps the last part of curl to keep margin for a loose line. The 294 independently solved equilibria had no overlaps in 4,212 close-pair checks of the original outer solids. The smallest computed clearance to a loose-line pinch was 1.6 degrees.
+
+**Limitations.** The 1.0 mm round elastic recommended for first fit has unknown spring behaviour. None of the table entries predicts its performance. The balanced model uses the base mass distribution and external shapes, with separate internal cartridge checks. The side-angle constraint suppresses spread drift. Smooth sliding omits stiction, cloth, dynamic shock, changes in screw engagement, grip contact, cable snagging and some compliance. The palm calculation is separate. Read [the index gauge](../pose_gauge/README.md) before building the others.
+
+## Reproduce
+
+Use the project Python in `cad/personal` after [generating the solid models](../REBUILD.md).
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
-$PY check.py                          # writes hand10.xml and report.json, tests both, about 10 s
-$PY check.py --interfaces PATH        # same with another side-hinge file
-$PY check.py --set elastic_ea_n=40    # change any number in ASSUMED (model.py)
-$PY check.py --out DIR                # leave the files here alone
-$PY model.py                          # only writes hand10.xml
-$PY links.py                          # only after digit.py or mechanism.py changed
+python hardware/dynamics/links.py
+python hardware/dynamics/check.py
+python hardware/dynamics/balance.py
+python hardware/dynamics/acceptance.py
+python hardware/dynamics/trajectory.py --steps 16
+python hardware/dynamics/loaded.py
+python hardware/dynamics/trim.py --slice
+python hardware/dynamics/trim_replay.py --steps 16
+python hardware/elastic/qualification.py --slice
 ```
 
-`check.py` exits 1 if a check of the model fails. Findings about the mechanism never change the exit code.
-
-## Use the real side hinges
-
-1. Save the CAD result as `../interfaces.json` (`cad/personal/hardware/interfaces.json`). It is picked up by default.
-   The format is at the top of `interfaces.py`; `provisional_interfaces.json` is a complete example.
-2. Run `check.py`. The first line must no longer say `PROVISIONAL`.
-3. Commit the new `hand10.xml` and `report.json`. Both record the file's name and checksum.
-
-A file is refused if a digit is missing, 0 is outside the limits, the table does not cover the limits, side pull
-does not rise with outward angle, or the side spring cannot hold rest. Rows every 2 to 5 degrees with 0.001 mm
-resolution are enough. Moment arms come from the slope of the table, so rounding to 0.1 mm would spoil them.
-
-## Conventions
-
-- Controls 0 to 9: index, middle, ring, little, thumb `_flex`, then the same order `_side`. Unit: mm of line reeled
-  in from the calibrated rest pose, so all zeros is rest. The lowest command is slack in every pose.
-- Load the `rest` keyframe first. Joint 0 is a straight digit at its rest splay.
-- MCP angles are measured from the digit's own tab. Subtract 10 deg for the index and add 12 for the thumb to get
-  the angle against the palm.
-- When a side hinge moves, also add its `flex_pull` from the table to that digit's flexor command.
-
-## What is modelled
-
-| Part | Source |
-| --- | --- |
-| Finger hinges, stops, flexor guides, elastic path | `mechanism.py`, `digit.py`; torques agree to 1e-8 mm of arm |
-| Link mass and inertia | CAD solids and steel pins (`links.json`), 65 g for all digits |
-| Side hinge, both pull tables | interface file, matched by 1 to 3 equivalent guide spans, worst error 0.0001 mm |
-| Five dorsal cords, clamped at each joint | path from `digit.py`, stiffness **assumed** (20 N per unit strain) |
-| Five side return springs | **assumed**, 30 N·mm inward at rest. A pull-only side line needs one; the CAD has none yet |
-| Line stiffness, 15 N cap, 2 N resting flexor tension, damping | **assumed** |
-
-Cord preload is solved so that rest balances weight, palm down, at 2 N on each flexor.
-
-## Results with provisional side hinges
-
-| Question | Answer |
-| --- | --- |
-| Hinge positions against separate matrix maths, 300 random poses | within 1e-8 mm |
-| Does one command move another digit? | No (rigid palm, separate lines) |
-| Side command to its outer limit | reached with 1.0 to 1.9 mm of line for fingers, 3.8 mm for the thumb, under 6.5 N |
-| Side command, effect on its own finger joints | up to 1.1 deg, thumb 9 deg; under 0.3 deg after the flexor correction |
-| Flexor command, effect on its own side angle | up to 0.12 deg |
-| Flexor to `curl` | **not exact**: up to 7.3 deg off at one joint (middle MCP), fingertip up to 7.8 mm off |
-| Flexor to all hard stops | reached, 11 to 19 mm of line |
-| Release to the rest command, no friction | within 1 deg in 0.34 s or less, then exact |
-| Release with 1 mN·m dry friction per hinge | stops up to 4.5 deg from rest (fingers), 0.13 deg (side) |
-| 0.5 mm of lost line motion | 2.4 to 5.7 deg at a finger joint, 3.6 to 4.2 deg of splay, 4 to 6.5 mm at the tip |
-
-### Design problems it shows
-
-- **Rest needs power.** With every line slack the cords pull all digits straight, up to 36 deg from rest. With
-  no resting flexor tension (`hold_n=0`) the finger joints keep rest with slack lines, but only palm down. The side
-  hinges always drop to their inner limit.
-- **Turning the hand over breaks the rest pose.** The index MCP opens by 29 deg and the tip moves 29 mm, although the
-  line does not move: the joints of one finger trade angle with each other. Weight there is 4.3 N·mm and the cord
-  only resists with 6.7 N·mm per radian. Staying under 5 deg takes about 15 times the cord stiffness, and then
-  curling needs almost the full 15 N.
-- **Soft cord snaps.** At 8 N per unit strain, still stiffer than typical 1 mm silicone, a finger does not come back
-  to rest (16 deg off).
-- **One line can match `curl` only with cords matched joint by joint**, 1.3 to 3.3 N/mm at 4 N of line tension
-  (values in `report.json`, `cords`). One cord type at the present clamp spacing cannot do it.
-- **Side control is coarse.** The whole middle or ring splay is about 1 mm of line. A longer side arm helps directly.
-- A side limit of exactly 0 lets the spring hold rest against a stop with that line slack. The first bit of travel
-  then takes up slack, and the report says so under `lines_stay_tight`.
-
-## Limits
-
-- No collisions. Digits pass through each other and the palm; swept clearance needs the CAD.
-- No glove, side yoke, cable or servo mass, and no glove stiffness. More weight makes the sag worse.
-- Gear play stays hidden while a line is tight, and every line stayed above 1.7 N in all held poses. Sheath friction is not
-  hidden. `report.json` has an example (friction 0.1, 180 deg of bend): 0.16 to 0.41 mm lost. It is a formula, not
-  part of the simulation.
-- Settle times follow from the assumed damping and are not a speed rating.
-- The pull table has one angle, so a side line that also changes with finger curl is not covered.
-- `*_eq*` sites are fitted points. Do not read them as routing.
-- MuJoCo rounds numbers when it saves XML itself (0.005 deg after 0.5 s). Use the exported file.
+Keep each script in a separate Python process. The MuJoCo comparison uses virtual line springs, and the later fit uses actual rounded routes. A successful comparison can coexist with an inadequate travel or release budget.

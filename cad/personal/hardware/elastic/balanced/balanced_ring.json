@@ -1,0 +1,44 @@
+{
+ "status": "BENCH STUDY   /   Assumes 62 MPa, linear. Verify coupons before fitting.",
+ "digit": "ring",
+ "spans": [
+  {
+   "span": "mcp",
+   "layers": 4,
+   "width_mm": 0.92,
+   "mark_gap_mm": 31.7,
+   "laid_mm2": 0.7017,
+   "straight_extension_mm": 0.935,
+   "strain_at_stop": 0.217,
+   "rest_N": 3.397,
+   "fist_N": 8.084
+  },
+  {
+   "span": "pip",
+   "layers": 4,
+   "width_mm": 0.94,
+   "mark_gap_mm": 35.0,
+   "laid_mm2": 0.7177,
+   "straight_extension_mm": 0.401,
+   "strain_at_stop": 0.172,
+   "rest_N": 2.82,
+   "fist_N": 7.218
+  },
+  {
+   "span": "dip",
+   "layers": 2,
+   "width_mm": 0.7,
+   "mark_gap_mm": 17.9,
+   "laid_mm2": 0.2628,
+   "straight_extension_mm": 1.228,
+   "strain_at_stop": 0.292,
+   "rest_N": 2.008,
+   "fist_N": 4.894
+  }
+ ],
+ "marks_from_zero_mm": [
+  31.7,
+  66.7,
+  84.6
+ ]
+}

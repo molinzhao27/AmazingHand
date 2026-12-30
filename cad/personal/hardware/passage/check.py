@@ -194,7 +194,8 @@ def project_meshes(path):
             raise RuntimeError(f"{path.name} contains G-code")
         root = z.read("3D/3dmodel.model").decode()
         for item in re.findall(r"<item [^>]*transform=\"([^\"]+)\"", root):
-            if item.split() != "1 0 0 0 1 0 0 0 1 0 0 0".split():
+            # Some slicer builds lift a bed-aligned part by ~5e-8 mm.
+            if not np.allclose(np.asarray(item.split(), float), np.eye(4)[:, :3].ravel(), rtol=0, atol=1e-7):
                 raise RuntimeError("the plate was rearranged; update project_meshes")
         for file, t in re.findall(r'<component p:path="/([^"]+)"[^>]*transform="([^"]+)"', root):
             text = z.read(file).decode()

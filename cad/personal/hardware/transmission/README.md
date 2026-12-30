@@ -1,5 +1,7 @@
 # Stroke and force budget, ten desk lines
 
+**Earlier sizing study.** The current [routed calculations](../layout/README.md) include rounded lips, the actual short fixed sheaths and a 7.9 mm bend drum. Use those for travel. Keep this study for the assumptions and sensitivity cases only.
+
 **Calculated from CAD and assumed friction, stiffness and loads. Nothing here is measured.** Hand, rack and poses are those of commit `33573c5`. No servo settings: forces are line tension, and servo duty or PWM does not predict them.
 
 ## Decisions
@@ -83,7 +85,7 @@ Use a force scale, a ruler or caliper, and known weights. Start with **index_fle
 At any held pose, √(pull x pay-out) estimates the real finger tension. Use it to replace the assumed loads in `LOADS`.
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
+PY=python
 $PY budget.py                            # all three cases, writes budget.json
 $PY budget.py --check                    # inputs against the hand geometry, nothing written
 $PY budget.py --readings readings.csv    # use your measurements

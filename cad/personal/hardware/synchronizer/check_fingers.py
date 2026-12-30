@@ -1,6 +1,6 @@
 """Do the middle, ring and little check cord cartridges fit the finished hand, and do they slice?
 
-    cd cad/personal && export PYTHONPATH=. PY=/Users/molin/AmazingHand/.venv/bin/python
+    cd cad/personal && export PYTHONPATH=. PY=python
     $PY hardware/synchronizer/check_fingers.py            # fit, fingers.json
     $PY hardware/synchronizer/check_fingers.py --slice    # Kobra X, fingers_slicing.json. Can run alongside
 

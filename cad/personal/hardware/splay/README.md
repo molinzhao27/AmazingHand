@@ -1,5 +1,7 @@
 # Spread-line tension module
 
+The long 1.25 m sheath used for the sensitivity study below differs from the installed [short test rig](../layout/README.md). Use its [cut lengths and stroke table](../layout/lines.csv) for the bench. The four modules have the same geometry.
+
 One spring module per long finger, on the desk between the servo and the hand. The servo pulls a little too far on
 purpose, the finger lands on its own stop, and the spring takes up the rest. Four identical modules.
 **Checked in CAD, by calculation and in the slicer. Nothing has been printed, loaded or cycled.**

@@ -25,7 +25,7 @@ PETG, 0.4 mm nozzle, 0.16 mm layers, 4 walls, 40 % infill, 3 mm brim. The STLs a
 ## Build the index trial
 
 **Hardware:** four smooth 2 x 12 mm dowels (one spread pivot, three finger pins), four M2 x 4 and one M2 x 5 cup-point set
-screws, 0.5 mm braid, 1.0 to 1.2 mm elastic for spread, one [return strand](../elastic/README.md) for bend, two small clamps, a small spring scale.
+screws, 0.5 mm braid, 1.0 mm round elastic for both spread and bend on the first fit, two small clamps, a small spring scale.
 
 1. Follow [knuckle assembly](../knuckles/ASSEMBLY.md). Fit the base alone first, without the links.
 2. Lead the spread line, curl line and return-cord tail down through the three holes in the foot.
@@ -82,6 +82,6 @@ From `cad/personal`, with the project's Python environment:
 
 ```sh
 python -m hardware.trials.trials          # STL, trials.step, manifest.json
-python -m hardware.trials.check --slice   # all checks, report.json, plates/*.3mf without G-code (not in git)
+python -m hardware.trials.check --slice   # all checks, report.json, plates/*.3mf without G-code
 python -m hardware.trials.preview         # preview.png
 ```

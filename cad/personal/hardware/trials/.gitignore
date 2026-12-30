@@ -1,1 +1,2 @@
-/plates/
+/plates/*
+!/plates/*.3mf

@@ -1,2 +1,3 @@
-/plates/
+/plates/*
+!/plates/*.3mf
 __pycache__/

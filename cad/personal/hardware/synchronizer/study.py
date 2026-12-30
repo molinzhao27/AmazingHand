@@ -1,6 +1,6 @@
 """Does the check cord stop the fingertip drift, and what does it cost? Writes results.json, about 1 min.
 
-    /Users/molin/AmazingHand/.venv/bin/python study.py     # no hardware is driven
+    python study.py     # no hardware is driven
 """
 
 import json

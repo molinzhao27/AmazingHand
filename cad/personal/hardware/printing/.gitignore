@@ -1,1 +1,3 @@
-/plates/
+/plates/*
+!/plates/*.3mf
+/plates/bench_index_coupon.3mf

@@ -1,5 +1,11 @@
 # Personal right hand
 
+**[Current hardware · ten independent pulls](hardware/README.md)** · [First print](hardware/START.md) · [Guide](hardware/build_guide/hand_assembly.pdf) · [3D bench](hardware/layout/ten_line_bench.glb)
+
+The current right hand has four spreading knuckles, a swinging thumb, rounded line guides, an open palm frame and a separate desk stand. The design below documents the earlier five-pull assembly and the photo target. Use the new plates, line lengths and fit tests together.
+
+## Photo target and earlier prototype
+
 The fitted hand measures **199 mm from wrist crease to middle fingertip**. The target palm is about 92 mm across the knuckles and 33 mm deep. The open outline spans 156 mm including the thumb. These dimensions come from six iPhone views and the selected scale. Allow several millimetres of uncertainty, especially through the palm and around the thumb.
 
 | White stretch knit | Natural curve | Smooth white film |

@@ -2,7 +2,7 @@
   "scope": "Static balance at fixed side angles. Nominal CAD, sliced mass and trial strand secants. No glove, object, hinge friction or bench data.",
   "effective_N_per_mm": 2.5,
   "sliding_mu": 0.12,
-  "calibration": "Frictionless and pulling use trial strand forces and a desk setting fitted to minimize moment errors. Retuned fits independent two-point return forces for pulling. The optional cord uses index geometry scaled by joint radii. Check fit separately on each digit.",
+  "calibration": "Frictionless and pulling use trial strand forces and a desk setting fitted to minimize moment errors. Retuned fits independent two-point return forces for pulling. Optional check cords use each digit's guide radii and spring type. Verify spring and cord seating on each print.",
   "digits": {
     "index": {
       "frictionless": {
@@ -4171,7 +4171,7 @@
               "tip_error_mm": 0.806,
               "desk_N": 1.862,
               "check_N": 0.537,
-              "residual": 0.0
+              "residual": 9e-06
             },
             "fingers_up": {
               "angles_deg": [
@@ -4193,7 +4193,7 @@
               "tip_error_mm": 0.766,
               "desk_N": 1.833,
               "check_N": 0.404,
-              "residual": 0.0
+              "residual": 1e-06
             },
             "thumb_up": {
               "angles_deg": [
@@ -4215,7 +4215,7 @@
               "tip_error_mm": 0.109,
               "desk_N": 1.693,
               "check_N": 0.245,
-              "residual": 6.3e-05
+              "residual": 0.0
             }
           }
         },
@@ -4305,7 +4305,7 @@
               "tip_error_mm": 0.568,
               "desk_N": 2.809,
               "check_N": 0.171,
-              "residual": 4.1e-05
+              "residual": 0.0
             },
             "palm_up": {
               "angles_deg": [
@@ -4316,7 +4316,7 @@
               "tip_error_mm": 1.1,
               "desk_N": 2.753,
               "check_N": 0.268,
-              "residual": 4.4e-05
+              "residual": 0.0
             },
             "fingers_up": {
               "angles_deg": [
@@ -4349,7 +4349,7 @@
               "tip_error_mm": 0.846,
               "desk_N": 2.786,
               "check_N": 0.247,
-              "residual": 2e-06
+              "residual": 0.0
             },
             "thumb_down": {
               "angles_deg": [
@@ -4608,7 +4608,7 @@
               "tip_error_mm": 0.804,
               "desk_N": 2.329,
               "check_N": 0.418,
-              "residual": 0.0
+              "residual": 1e-06
             },
             "fingers_up": {
               "angles_deg": [
@@ -4619,7 +4619,7 @@
               "tip_error_mm": 0.441,
               "desk_N": 2.009,
               "check_N": 0.053,
-              "residual": 0.0
+              "residual": 1e-06
             },
             "fingers_down": {
               "angles_deg": [
@@ -5049,7 +5049,7 @@
               "tip_error_mm": 1.467,
               "desk_N": 2.324,
               "check_N": 0.495,
-              "residual": 0.0
+              "residual": 0.000194
             },
             "fingers_up": {
               "angles_deg": [
@@ -5060,7 +5060,7 @@
               "tip_error_mm": 0.034,
               "desk_N": 2.01,
               "check_N": 0.125,
-              "residual": 0.0
+              "residual": 1.8e-05
             },
             "fingers_down": {
               "angles_deg": [
@@ -5233,7 +5233,7 @@
               "tip_error_mm": 0.6,
               "desk_N": 3.927,
               "check_N": 0.089,
-              "residual": 0.0
+              "residual": 4.6e-05
             },
             "fingers_up": {
               "angles_deg": [
@@ -5255,7 +5255,7 @@
               "tip_error_mm": 0.142,
               "desk_N": 4.074,
               "check_N": 0.257,
-              "residual": 4.6e-05
+              "residual": 0.0
             },
             "thumb_up": {
               "angles_deg": [
@@ -5266,7 +5266,7 @@
               "tip_error_mm": 0.311,
               "desk_N": 3.97,
               "check_N": 0.067,
-              "residual": 6e-06
+              "residual": 7e-06
             },
             "thumb_down": {
               "angles_deg": [
@@ -5277,7 +5277,7 @@
               "tip_error_mm": 0.287,
               "desk_N": 3.955,
               "check_N": 0.015,
-              "residual": 3.4e-05
+              "residual": 0.0
             }
           }
         },

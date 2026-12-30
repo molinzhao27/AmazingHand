@@ -1,7 +1,8 @@
-# Check cord for the index finger
+# Optional check cords for four fingers
 
-A passive 0.5 mm braid that stops the index changing shape when the hand is turned over. No extra motor.
-**Calculated and checked in CAD only. Nothing has been printed, threaded, loaded or sliced.** The approved parts are untouched.
+A passive 0.5 mm braid limits drift when the hand turns over. It needs no extra motor. The original hand stays intact. Each [replacement plate](../layout/plates/) has a base and three links for one digit. Keep each set together. See [sliced results](../layout/printing.json) and the [six-orientation screen](../dynamics/README.md) for the current estimates with guide friction. The first table below uses the simpler, frictionless index study.
+
+**CAD and slicer checks only. Nothing has been printed, threaded or loaded.** Start with the standard index. Add an internal cord only if the links curl unevenly or the relaxed shape changes as the hand turns. Measure both release and object contact again.
 
 ![Outside, and cut at the cord](preview.png)
 
@@ -169,7 +170,7 @@ Go on only if the fingertip moves less than 5 mm and an object can still be wrap
 ## Files
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
+PY=python
 $PY study.py    # statics, MuJoCo cross-check, results.json, about 15 s
 $PY cad.py      # parts, collision checks, cad.json, about 20 s
 $PY render.py   # both pictures, after the other two

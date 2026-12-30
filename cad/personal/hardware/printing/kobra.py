@@ -47,7 +47,7 @@ def jobs():
             False,
         ),
         "stand": ([bench / "stand_upright.stl", bench / "stand_base.stl"], False),
-        **{k: slicer.JOBS[k] for k in ("coupon", "bench_index_coupon")},
+        "coupon": slicer.JOBS["coupon"],
     }
 
 

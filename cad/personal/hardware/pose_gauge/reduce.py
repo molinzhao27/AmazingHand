@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from hardware.pose_gauge import limits as L
-from hardware.pose_gauge.geometry import CAMERA, CARD_X, angles_from
+from hardware.pose_gauge.projection import CAMERA, CARD_X, angles_from
 
 HERE = Path(__file__).resolve().parent
 CARD, POINTS = ("A", "B", "C", "D"), ("mcp", "pip", "dip", "dot")
@@ -38,10 +38,13 @@ def photo_angles(pixels, card):
     """Angles from the palm line and the pin's distance from the crossing, from pixels of A B C D and the four points."""
     src = np.array([pixels[k] for k in CARD], float)
     dst = np.array([card["marks_zy"][k] for k in CARD], float)
-    a, b, c = src[1] - src[0], src[2] - src[0], src[3] - src[0]
-    if a[0] * b[1] - a[1] * b[0] <= 0 or b[0] * c[1] - b[1] * c[0] <= 0:
+    sides = np.roll(src, -1, axis=0) - src
+    dx, dy = sides.T
+    if np.any(dx * np.roll(dy, -1) - dy * np.roll(dx, -1) <= 0):
         raise ValueError("A B C D must run clockwise in an unmirrored photo, pixels counted down from the top left")
     seen = warp(homography(src, dst), [pixels[k] for k in POINTS])
+    if not np.isfinite(seen).all() or np.any(np.linalg.norm(np.diff(seen, axis=0), axis=1) < 1):
+        raise ValueError("Use four distinct joint and dot positions inside the gauge")
     return angles_from(seen), float(np.linalg.norm(seen[0] - card["knuckle_pin_zy"]))
 
 
@@ -64,7 +67,10 @@ def pulls(rows, gauge):
     runs, out = defaultdict(list), {}
     for r in rows:
         if any((r.get(f) or "").strip() for f in FIELDS):
-            runs[r["run"].strip()].append([float(r[f]) for f in FIELDS])
+            values = [float(r[f]) for f in FIELDS]
+            if not np.all(np.isfinite(values)) or values[1] <= 0 or values[3] < 0:
+                raise ValueError("Use finite readings, positive travel, and non-negative return pull")
+            runs[r["run"].strip()].append(values)
     for run, v in runs.items():
         a, full, n, c, zero = np.array(v).T
         if (a <= 0).any() or (n <= 0).any():
@@ -83,8 +89,8 @@ def pulls(rows, gauge):
             bad.append("finger does not return to zero")
         if s["easing_share"] < L.EASE_SHARE:
             bad.append("friction takes more than half of the pull at rest")
-        if n.max() > L.STOP_N:
-            bad.append(f"pull passed {L.STOP_N:g} N")
+        if max(a.max(), n.max(), c.max()) >= L.STOP_N:
+            bad.append(f"stop at {L.STOP_N:g} N on the line")
         out[run] = {**s, "problems": bad}
     if {"bare", "glove"} <= set(out) and abs(out["glove"]["full_mm"] - out["bare"]["full_mm"]) > L.GLOVE_MM:
         out["glove"]["problems"].append("glove changes the full-curl travel")
@@ -94,8 +100,12 @@ def pulls(rows, gauge):
 def photos(rows, gauge):
     shots = defaultdict(dict)
     for r in rows:
-        if (r["px"] or "").strip():
-            shots[r["photo"]][r["point"]] = float(r["px"]), float(r["py"])
+        if (r["px"] or "").strip() or (r["py"] or "").strip():
+            p = float(r["px"]), float(r["py"])
+            name, point = r["photo"], r["point"]
+            if not np.isfinite(p).all() or point in shots[name]:
+                raise ValueError(f"{name}: use one finite pixel pair for {point}")
+            shots[name][point] = p
     out = {}
     for name, px in shots.items():
         if missing := [k for k in CARD + POINTS if k not in px]:
@@ -125,7 +135,10 @@ def main():
     gauge = json.loads((HERE / "gauge.json").read_text())
     with open(sys.argv[2], newline="") as f:
         rows = list(csv.DictReader(f))
-    print(json.dumps((pulls if sys.argv[1] == "pulls" else photos)(rows, gauge), indent=1))
+    result = (pulls if sys.argv[1] == "pulls" else photos)(rows, gauge)
+    if not result:
+        raise SystemExit("No readings entered yet. Fill a copy of the template first.")
+    print(json.dumps(result, indent=1, allow_nan=False))
 
 
 if __name__ == "__main__":

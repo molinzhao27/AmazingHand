@@ -345,7 +345,7 @@
         "PETG"
       ],
       "resliced": {
-        "time": "1h 55m 55s",
+        "time": "1h 55m 56s",
         "grams_total": 40.63
       }
     },
@@ -435,7 +435,7 @@
       "seat",
       "seat_b"
     ],
-    "time": "2h 38m 10s",
+    "time": "2h 38m 12s",
     "grams_total": 48.5,
     "grams_support": 0.0,
     "grams_brim": 0.71,
@@ -526,7 +526,7 @@
       "hand_body",
       "hand_cap"
     ],
-    "time": "52m 58s",
+    "time": "52m 56s",
     "grams_total": 12.18,
     "grams_support": 0.0,
     "grams_brim": 0.27,
@@ -610,5 +610,369 @@
       }
     },
     "part_grams": 11.91
+  },
+  "index_check_cord": {
+    "parts": [
+      "index_base_trial",
+      "index_distal_trial",
+      "index_middle_trial",
+      "index_proximal_trial"
+    ],
+    "time": "52m 7s",
+    "grams_total": 11.86,
+    "grams_support": 0.0,
+    "grams_brim": 0.26,
+    "printed_xy_mm": [
+      [
+        89.2,
+        99.5
+      ],
+      [
+        171.3,
+        158.4
+      ]
+    ],
+    "smallest_part_gap_mm": 8.0,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {
+      "index_proximal_trial": [
+        {
+          "z_mm": 9.72,
+          "area_mm2": 1.06,
+          "reach_mm": 3.1,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ],
+      "index_middle_trial": [
+        {
+          "z_mm": 9.4,
+          "area_mm2": 1.43,
+          "reach_mm": 3.1,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ]
+    },
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "52m 9s",
+        "grams_total": 11.86
+      }
+    },
+    "part_grams": 11.6
+  },
+  "middle_check_cord": {
+    "parts": [
+      "middle_base_trial",
+      "middle_distal_trial",
+      "middle_middle_trial",
+      "middle_proximal_trial"
+    ],
+    "time": "1h 4m 1s",
+    "grams_total": 15.22,
+    "grams_support": 0.0,
+    "grams_brim": 0.28,
+    "printed_xy_mm": [
+      [
+        87.7,
+        96.9
+      ],
+      [
+        172.9,
+        161.0
+      ]
+    ],
+    "smallest_part_gap_mm": 8.0,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {
+      "middle_proximal_trial": [
+        {
+          "z_mm": 10.52,
+          "area_mm2": 1.63,
+          "reach_mm": 3.4,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ],
+      "middle_middle_trial": [
+        {
+          "z_mm": 9.88,
+          "area_mm2": 1.12,
+          "reach_mm": 3.1,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ]
+    },
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "1h 3m 58s",
+        "grams_total": 15.22
+      }
+    },
+    "part_grams": 14.94
+  },
+  "ring_check_cord": {
+    "parts": [
+      "ring_base_trial",
+      "ring_distal_trial",
+      "ring_middle_trial",
+      "ring_proximal_trial"
+    ],
+    "time": "55m 18s",
+    "grams_total": 12.6,
+    "grams_support": 0.0,
+    "grams_brim": 0.26,
+    "printed_xy_mm": [
+      [
+        89.2,
+        99.4
+      ],
+      [
+        171.3,
+        158.5
+      ]
+    ],
+    "smallest_part_gap_mm": 8.0,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {
+      "ring_proximal_trial": [
+        {
+          "z_mm": 9.72,
+          "area_mm2": 0.03,
+          "reach_mm": 3.1,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ],
+      "ring_middle_trial": [
+        {
+          "z_mm": 9.56,
+          "area_mm2": 1.51,
+          "reach_mm": 3.1,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ]
+    },
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "55m 23s",
+        "grams_total": 12.6
+      }
+    },
+    "part_grams": 12.34
+  },
+  "little_check_cord": {
+    "parts": [
+      "little_base_trial",
+      "little_distal_trial",
+      "little_middle_trial",
+      "little_proximal_trial"
+    ],
+    "time": "39m 46s",
+    "grams_total": 8.19,
+    "grams_support": 0.0,
+    "grams_brim": 0.22,
+    "printed_xy_mm": [
+      [
+        91.9,
+        104.9
+      ],
+      [
+        168.5,
+        152.9
+      ]
+    ],
+    "smallest_part_gap_mm": 8.0,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {
+      "little_proximal_trial": [
+        {
+          "z_mm": 8.92,
+          "area_mm2": 1.69,
+          "reach_mm": 2.7,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ],
+      "little_middle_trial": [
+        {
+          "z_mm": 8.92,
+          "area_mm2": 1.25,
+          "reach_mm": 2.6,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ]
+    },
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "39m 46s",
+        "grams_total": 8.19
+      }
+    },
+    "part_grams": 7.97
   }
 }

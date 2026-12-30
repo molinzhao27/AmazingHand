@@ -111,12 +111,12 @@ COUPONS = [(3, 0.70), (3, 1.10), (4, 0.70), (4, 0.90), (4, 0.90), (4, 1.10), (5,
 GAUGE = 110.0  # head to head; draw two marks 100 mm apart
 
 
-def coupon_files(folder):
+def coupon_files(folder, sections=COUPONS):
     import cadquery as cq
     import strand as S
 
     files = {}
-    for i, (n, w) in enumerate(COUPONS):
+    for i, (n, w) in enumerate(sections):
         f = folder / f"coupon{i + 1}_{n}layers_{round(w * 100)}.stl"
         cq.exporters.export(cq.Workplane(obj=S.solid([(0.0, w, n), (GAUGE, w, n)], second_head=True)), str(f), tolerance=0.01)
         files[f] = [(0.0, w, n), (GAUGE, w, n)]

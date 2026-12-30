@@ -18,3 +18,5 @@ shapely==2.2.0
 PyMuPDF==2.3
 reportlab==5.2.0
 clarabel==0.11.1
+ezdxf==1.4.5
+pytest==9.2.0

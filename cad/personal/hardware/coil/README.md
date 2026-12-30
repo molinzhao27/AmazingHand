@@ -116,7 +116,7 @@ Snaking and rubbing of the coils, cap screw grip, PETG creep, wear, friction in 
 - [report.json](report.json): all numbers
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
+PY=python
 $PY coil.py                        # 30 s
 $PY -m pytest -q test_coil.py      # 15 checks, 40 s
 $PY draw.py                        # preview.png

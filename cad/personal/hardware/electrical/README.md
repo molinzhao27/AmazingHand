@@ -1,5 +1,7 @@
 # Desk hand power and wiring
 
+**Keep the mechanical prototype unpowered.** This is the early bench and fault-sizing work. The 3.32 kΩ channel example and smaller radii below predate the current [ten-channel reference](../distribution/README.md) and [7.9 and 3.25 mm drums](../layout/README.md). Do not mix component choices from the two circuits or treat current as tendon force. See the [C001 manufacturer sheet](https://files.seeedstudio.com/products/Feetech/108090023_STS3215-C001_Datasheet.pdf) for the proposed drive.
+
 Low-voltage power, wiring and first power-up for the hand servos. **Design only: nothing here has been bought, built or powered.**
 
 | Stage | What it is | Status |

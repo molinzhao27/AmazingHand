@@ -110,7 +110,7 @@
       "full curl took 26.1 mm, expected 24.1",
       "finger does not return to zero",
       "friction takes more than half of the pull at rest",
-      "pull passed 8 N",
+      "stop at 8 N on the line",
       "glove changes the full-curl travel"
     ]
   }

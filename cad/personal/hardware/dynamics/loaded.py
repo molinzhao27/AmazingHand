@@ -222,7 +222,7 @@ def screen(name):
 
             row["free"] = {d: solve(d) for d in M.GRAVITY}
             if name != "thumb":
-                row["cord"] = {d: solve(d, cord=strap.fitted()) for d in M.GRAVITY}
+                row["cord"] = {d: solve(d, cord=strap.fitted_for(name)) for d in M.GRAVITY}
             if tag == "retuned" and label == "rest":
                 row["easing"] = solve("palm_down", -mu)
                 row["mu_sensitivity"] = {
@@ -256,7 +256,7 @@ def main():
                 scope="Static balance at fixed side angles. Nominal CAD, sliced mass and trial strand secants. No glove, object, hinge friction or bench data.",
                 effective_N_per_mm=STIFFNESS,
                 sliding_mu=MU,
-                calibration="Frictionless and pulling use trial strand forces and a desk setting fitted to minimize moment errors. Retuned fits independent two-point return forces for pulling. The optional cord uses index geometry scaled by joint radii. Check fit separately on each digit.",
+                calibration="Frictionless and pulling use trial strand forces and a desk setting fitted to minimize moment errors. Retuned fits independent two-point return forces for pulling. Optional check cords use each digit's guide radii and spring type. Verify spring and cord seating on each print.",
                 digits=rows,
             ),
         )

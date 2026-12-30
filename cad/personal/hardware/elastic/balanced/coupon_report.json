@@ -1,0 +1,169 @@
+{
+  "targets": {
+    "coupon1_2layers_70": {
+      "layers": 2,
+      "width_mm": 0.7,
+      "spans": [
+        "index_dip",
+        "middle_dip",
+        "ring_dip",
+        "little_dip"
+      ],
+      "max_fist_N": 5.293,
+      "max_average_strain": 0.316,
+      "area_mm2": 0.2628,
+      "target_slope_N": 16.2936
+    },
+    "coupon2_3layers_83": {
+      "layers": 3,
+      "width_mm": 0.83,
+      "spans": [
+        "thumb_ip"
+      ],
+      "max_fist_N": 3.711,
+      "max_average_strain": 0.239,
+      "area_mm2": 0.4723,
+      "target_slope_N": 29.2826
+    },
+    "coupon3_3layers_90": {
+      "layers": 3,
+      "width_mm": 0.9,
+      "spans": [
+        "index_mcp"
+      ],
+      "max_fist_N": 8.626,
+      "max_average_strain": 0.276,
+      "area_mm2": 0.5143,
+      "target_slope_N": 31.8866
+    },
+    "coupon4_4layers_88": {
+      "layers": 4,
+      "width_mm": 0.88,
+      "spans": [
+        "middle_mcp"
+      ],
+      "max_fist_N": 8.497,
+      "max_average_strain": 0.234,
+      "area_mm2": 0.6697,
+      "target_slope_N": 41.5214
+    },
+    "coupon5_4layers_92": {
+      "layers": 4,
+      "width_mm": 0.92,
+      "spans": [
+        "ring_mcp"
+      ],
+      "max_fist_N": 8.084,
+      "max_average_strain": 0.217,
+      "area_mm2": 0.7017,
+      "target_slope_N": 43.5054
+    },
+    "coupon6_4layers_93": {
+      "layers": 4,
+      "width_mm": 0.93,
+      "spans": [
+        "little_pip"
+      ],
+      "max_fist_N": 8.002,
+      "max_average_strain": 0.198,
+      "area_mm2": 0.7097,
+      "target_slope_N": 44.0014
+    },
+    "coupon7_4layers_94": {
+      "layers": 4,
+      "width_mm": 0.94,
+      "spans": [
+        "index_pip",
+        "middle_pip",
+        "ring_pip",
+        "little_mcp",
+        "thumb_mcp"
+      ],
+      "max_fist_N": 8.272,
+      "max_average_strain": 0.22,
+      "area_mm2": 0.7177,
+      "target_slope_N": 44.4974
+    }
+  },
+  "slicer": {
+    "time": "21m 21s",
+    "grams": 1.99,
+    "filament": "\"Anycubic TPU 95A @Anycubic Kobra X 0.4 nozzle\"",
+    "nozzle_c": "210",
+    "max_flow_mm3_s": "3.2",
+    "settings_not_taken": {},
+    "project_clean": true,
+    "strands": {
+      "coupon1_2layers_70": {
+        "length_mm": 110.0,
+        "constant_sections": {
+          "stations": 212,
+          "worst_error_pct": 0.0
+        },
+        "transitions_worst_mm2": 0.0,
+        "weakest_vs_thinner_side": null,
+        "thinnest_laid_mm2": 0.263
+      },
+      "coupon2_3layers_83": {
+        "length_mm": 110.0,
+        "constant_sections": {
+          "stations": 212,
+          "worst_error_pct": 0.0
+        },
+        "transitions_worst_mm2": 0.0,
+        "weakest_vs_thinner_side": null,
+        "thinnest_laid_mm2": 0.472
+      },
+      "coupon3_3layers_90": {
+        "length_mm": 110.0,
+        "constant_sections": {
+          "stations": 212,
+          "worst_error_pct": 0.0
+        },
+        "transitions_worst_mm2": 0.0,
+        "weakest_vs_thinner_side": null,
+        "thinnest_laid_mm2": 0.514
+      },
+      "coupon4_4layers_88": {
+        "length_mm": 110.0,
+        "constant_sections": {
+          "stations": 212,
+          "worst_error_pct": 0.0
+        },
+        "transitions_worst_mm2": 0.0,
+        "weakest_vs_thinner_side": null,
+        "thinnest_laid_mm2": 0.67
+      },
+      "coupon5_4layers_92": {
+        "length_mm": 110.0,
+        "constant_sections": {
+          "stations": 212,
+          "worst_error_pct": 0.0
+        },
+        "transitions_worst_mm2": 0.0,
+        "weakest_vs_thinner_side": null,
+        "thinnest_laid_mm2": 0.702
+      },
+      "coupon6_4layers_93": {
+        "length_mm": 110.0,
+        "constant_sections": {
+          "stations": 212,
+          "worst_error_pct": 0.0
+        },
+        "transitions_worst_mm2": 0.0,
+        "weakest_vs_thinner_side": null,
+        "thinnest_laid_mm2": 0.71
+      },
+      "coupon7_4layers_94": {
+        "length_mm": 110.0,
+        "constant_sections": {
+          "stations": 212,
+          "worst_error_pct": 0.0
+        },
+        "transitions_worst_mm2": 0.0,
+        "weakest_vs_thinner_side": null,
+        "thinnest_laid_mm2": 0.718
+      }
+    }
+  }
+}

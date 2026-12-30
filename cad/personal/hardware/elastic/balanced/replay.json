@@ -1,0 +1,235 @@
+{
+  "scope": "Independent static sliding states, continuous closure assumed, side angles prescribed, no object, glove, stiction, tolerance or transient loads. Rigid checks use the base outer envelopes.",
+  "margin_deg": "Angle left before nominal jaw space drops below 0.5 mm. A loose line could be caught beyond this angle.",
+  "intervals_per_stage": 16,
+  "fitted_backoff_mm": {
+    "index": 0.3,
+    "middle": 0.4,
+    "ring": 0.4
+  },
+  "extra_backoff_mm": {},
+  "checks": {
+    "poses": 294,
+    "rigid_booleans": 4212
+  },
+  "intersections": {},
+  "closest_digits": {
+    "index/middle": {
+      "mm": 4.07831,
+      "parts": "middle_base/index_base",
+      "at": "rest/palm_down"
+    },
+    "middle/ring": {
+      "mm": 2.51394,
+      "parts": "ring_base/middle_base",
+      "at": "fist/thumb_down"
+    },
+    "ring/little": {
+      "mm": 2.98898,
+      "parts": "little_base/ring_base",
+      "at": "fist/thumb_down"
+    },
+    "index/thumb": {
+      "mm": 7.9361,
+      "parts": "thumb_proximal/index_distal",
+      "at": "fist/palm_down"
+    },
+    "middle/thumb": {
+      "mm": 7.397,
+      "parts": "thumb_distal/middle_middle",
+      "at": "fist/fingers_up"
+    }
+  },
+  "by_digit": {
+    "index": {
+      "margin_deg": {
+        "at": [
+          "folded",
+          "fingers_up"
+        ],
+        "value": 1.656
+      },
+      "tip_error_mm": {
+        "at": [
+          "clear-folded@0.500",
+          "fingers_down"
+        ],
+        "value": 3.08
+      },
+      "check_N": {
+        "at": [
+          "rest",
+          "palm_up"
+        ],
+        "value": 1.496
+      },
+      "desk_N": {
+        "at": [
+          "folded",
+          "fingers_down"
+        ],
+        "value": 5.034
+      },
+      "residual": {
+        "at": [
+          "clear-folded@0.562",
+          "fingers_up"
+        ],
+        "value": 0.00029
+      },
+      "final_tip_error_mm": 2.818
+    },
+    "middle": {
+      "margin_deg": {
+        "at": [
+          "folded",
+          "palm_up"
+        ],
+        "value": 1.659
+      },
+      "tip_error_mm": {
+        "at": [
+          "clear-folded@0.500",
+          "fingers_down"
+        ],
+        "value": 4.763
+      },
+      "check_N": {
+        "at": [
+          "rest",
+          "palm_up"
+        ],
+        "value": 1.078
+      },
+      "desk_N": {
+        "at": [
+          "folded",
+          "fingers_down"
+        ],
+        "value": 5.661
+      },
+      "residual": {
+        "at": [
+          "clear-folded@0.875",
+          "fingers_up"
+        ],
+        "value": 0.0002
+      },
+      "final_tip_error_mm": 3.688
+    },
+    "ring": {
+      "margin_deg": {
+        "at": [
+          "folded",
+          "palm_up"
+        ],
+        "value": 1.599
+      },
+      "tip_error_mm": {
+        "at": [
+          "clear-folded@0.562",
+          "fingers_down"
+        ],
+        "value": 3.63
+      },
+      "check_N": {
+        "at": [
+          "clear-folded@0.062",
+          "palm_up"
+        ],
+        "value": 0.874
+      },
+      "desk_N": {
+        "at": [
+          "folded",
+          "fingers_down"
+        ],
+        "value": 4.864
+      },
+      "residual": {
+        "at": [
+          "folded",
+          "fingers_up"
+        ],
+        "value": 0.00041
+      },
+      "final_tip_error_mm": 3.036
+    },
+    "little": {
+      "margin_deg": {
+        "at": [
+          "folded",
+          "palm_up"
+        ],
+        "value": 2.595
+      },
+      "tip_error_mm": {
+        "at": [
+          "rest",
+          "palm_up"
+        ],
+        "value": 1.445
+      },
+      "check_N": {
+        "at": [
+          "rest",
+          "palm_up"
+        ],
+        "value": 0.583
+      },
+      "desk_N": {
+        "at": [
+          "folded",
+          "fingers_down"
+        ],
+        "value": 4.76
+      },
+      "residual": {
+        "at": [
+          "rest",
+          "palm_down"
+        ],
+        "value": 8e-05
+      },
+      "final_tip_error_mm": 1.168
+    },
+    "thumb": {
+      "margin_deg": {
+        "at": [
+          "fist",
+          "thumb_down"
+        ],
+        "value": 39.235
+      },
+      "tip_error_mm": {
+        "at": [
+          "rest",
+          "thumb_down"
+        ],
+        "value": 2.956
+      },
+      "check_N": {
+        "at": [
+          "rest",
+          "palm_down"
+        ],
+        "value": 0.0
+      },
+      "desk_N": {
+        "at": [
+          "fist",
+          "thumb_down"
+        ],
+        "value": 2.965
+      },
+      "residual": {
+        "at": [
+          "rest",
+          "palm_down"
+        ],
+        "value": 0.0
+      },
+      "final_tip_error_mm": 2.429
+    }
+  }
+}

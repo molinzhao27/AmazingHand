@@ -1,5 +1,7 @@
 # Thumb opposition hinge
 
+This section describes the isolated module. Use the assembled [motion sequence](../assembly/postures.json) for the current outside-thumb fist. The wider [thumb swing](../thumb_span/README.md) is a separate, unselected study.
+
 One extra joint at the thumb CMC. Pulling its line swings the thumb out so it can close **outside** a fist; elastic brings
 it back to the grip position. **CAD only: nothing here has been printed, loaded or cycled.**
 

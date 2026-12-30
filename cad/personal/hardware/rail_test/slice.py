@@ -1,6 +1,6 @@
 """Slice the three coupons together with the hand's Kobra X PETG settings and read back what the rail is made of.
 
-    python slice.py     writes slicing.json and plates/rail_test.3mf (git-ignored, no G-code inside)
+    python slice.py     writes slicing.json and plates/rail_test.3mf (no G-code inside)
 
 Needs Anycubic Slicer Next in /Applications. Offline, no printer connection.
 """

@@ -74,7 +74,7 @@ python -m pytest -q hardware/passage/test_passage.py    # 20 s
 python -m hardware.passage.draw                         # preview.png
 ```
 
-`--plates FOLDER` reads the projects from another checkout, since `printing/plates` is not in git. Without them the plates are
+`--plates FOLDER` reads an alternative set of projects. The eight current hand projects are included. Without them the plates are
 rebuilt from the STLs with the hand's own settings. The slicer runs offline through
 [check_slicing.py](../../printing/check_slicing.py), and G-code exists only in a temporary folder.
 The test fails if a hand STL changes after this report.

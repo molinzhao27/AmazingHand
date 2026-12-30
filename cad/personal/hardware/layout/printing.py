@@ -17,6 +17,13 @@ JOBS = {
     "spring_module": sorted((HW / "splay/stl").glob("*.stl")),
     "one_release": sorted((HW / "release/stl").glob("*.stl")),
     "first_shuttles": sorted((HW / "release/stl").glob("*_*.stl")),
+    **{
+        f"{digit}_check_cord": [
+            HW / f"synchronizer/stl/{digit}_{part}_trial.stl"
+            for part in ("base", "proximal", "middle", "distal")
+        ]
+        for digit in ("index", "middle", "ring", "little")
+    },
 }
 
 
@@ -53,7 +60,10 @@ def run(n):
 
 
 if __name__ == "__main__":
-    assert all(len(JOBS[k]) == v for k, v in zip(JOBS, [1, 2, 3, 1, 1, 5, 7, 4], strict=True))
+    assert all(
+        len(JOBS[k]) == v
+        for k, v in zip(JOBS, [1, 2, 3, 1, 1, 5, 7, 4, 4, 4, 4, 4], strict=True)
+    )
     OUT.mkdir(exist_ok=True)
     with ProcessPoolExecutor(3) as pool:
         projects = dict(zip(JOBS, pool.map(run, JOBS)))

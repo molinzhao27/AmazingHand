@@ -1,4 +1,12 @@
-# A personal right hand for Talon
+# Ten-motion right hand
+
+[Start with the index](cad/personal/hardware/START.md) · [Assembly PDF](cad/personal/hardware/build_guide/hand_assembly.pdf) · [Hardware and tests](cad/personal/hardware/README.md) · [Parts](cad/personal/hardware/bom.csv) · [3D bench](cad/personal/hardware/layout/ten_line_bench.glb)
+
+![Open palm frame and white glove](cad/personal/hardware/renders/pair.png)
+
+The current 199 mm design is a stand-alone, unpowered hand prototype. Each of the four long fingers bends and spreads independently. The thumb bends and opposes for an outside-thumb fist. Ten cable drives stay off the hand. Start with the three small Kobra X projects and a spring scale before ordering drives.
+
+## Earlier five-pull hand on Talon
 
 A 199 mm right hand with an open palm frame, an adjustable finger profile and a removable white glove. The short adapter keeps Talon’s pitch and roll. The arm is shown clamped to the **right** edge of the desk.
 

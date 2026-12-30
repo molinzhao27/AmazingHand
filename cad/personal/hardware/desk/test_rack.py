@@ -65,7 +65,10 @@ def test_both_keeper_halves_are_centred_on_every_shaft(kind, front):
 
 def test_flex_drum_covers_the_middle_stroke_without_overrunning():
     drum = load("drum_test/check.py")
-    room = drum.room("flex", drum.HALF["flex"], drum.MIDDLE_NEED)
+    need = drum.need_mm("middle_flex")
+    # The rounded exits have a longer path than the old centre-line fit.
+    assert need > drum.TAUT["middle_flex"]["stroke_mm"] > 26.0
+    room = drum.room("flex", drum.HALF["flex"], need)
     assert 34.0 <= room["line_mm"] <= 35.0
     assert room["left_after_losses_mm"] > 1.0
     assert room["line_mm_low_high"][1] <= drum.FULL_STROKE == 35.4

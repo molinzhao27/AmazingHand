@@ -1,6 +1,6 @@
 """Trial index parts with the check cord fitted. Writes step/, stl/ and cad.json, about 1 min.
 
-    /Users/molin/AmazingHand/.venv/bin/python cad.py
+    python cad.py
 
 Takes the approved index parts and only removes material, inside their outlines. Nothing in ../assembly changes.
 Frame: digits/digit.py (MCP pin at the origin, +Y to the tip, +Z back of the hand, +X towards the middle finger).
@@ -266,14 +266,20 @@ def main():
     (HERE / "step").mkdir(exist_ok=True)
     (HERE / "stl").mkdir(exist_ok=True)
     rep["mesh_closed"] = {}
-    for k in BONES:
-        mesh = Part(f"index_{k}_trial", "link", new[k], 0).mesh()
-        mesh = mesh[0] if isinstance(mesh, tuple) else mesh
-        rep["mesh_closed"][k] = bool(mesh.is_watertight)
-        low = mesh.copy()
-        low.apply_translation([0, 0, -low.bounds[0][2]])
-        low.export(HERE / f"stl/index_{k}_trial.stl")
+    # The straight finger frame puts the fork tips in midair. Match the
+    # sliced hand links on their flat sides, using the same rest frame.
     q = poses()["rest"]
+    place = K._loc(np.asarray(SPEC.frame, float))
+    parts = json.loads((HERE.parent / "assembly/hand_10.json").read_text())["parts"]
+    rep["print_sizes_mm"] = {}
+    for k in BONES:
+        shape = pose(new[k], q, bone_of(k)).moved(place)
+        mesh = Part(f"index_{k}_trial", "link", shape).mesh()
+        mesh.apply_transform(np.linalg.inv(np.array(parts[f"index_{k}"]["print_to_hand"])))
+        mesh.apply_translation([*-mesh.bounds.mean(0)[:2], -mesh.bounds[0, 2]])
+        rep["mesh_closed"][k] = bool(mesh.is_volume and mesh.body_count == 1)
+        rep["print_sizes_mm"][k] = mesh.extents.round(3).tolist()
+        mesh.export(HERE / f"stl/index_{k}_trial.stl")
     a = cq.Assembly(name="index_check_cord_rest")
     colour = dict(base="#64817f", spring="#cd8841", clamp_screw="#a8b6ba", knot="#c0392b")
     for k, s in new.items():

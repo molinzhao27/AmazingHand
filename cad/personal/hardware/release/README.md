@@ -114,7 +114,7 @@ The coupler adds no spring to the line. Its 0.2 to 0.3 mm of play is taken up by
 ## Rebuild and check
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
+PY=python
 $PY release.py                       # stl/, step/, release.json
 $PY force.py                         # force.json, setting.png
 $PY -m pytest -q test_release.py     # 31 checks
