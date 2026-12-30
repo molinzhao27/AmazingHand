@@ -74,9 +74,9 @@
  "rack_on_the_bench_sled_0": {
   "pass": true,
   "overlap_mm3": {},
-  "solids": 160,
+  "solids": 178,
   "lid_finger_press_mm3": 0.1632,
-  "rack_top_above_desk": 153.1
+  "rack_top_above_desk": 154.5
  },
  "hand_and_bottle_above_the_stand": {
   "pass": true,
@@ -105,9 +105,9 @@
   "gravity_off_axis_deg": 0.82,
   "hand_above_shelf_mm": 26.3,
   "balance_with_twice_the_bottle": {
-   "from_rear_edge_mm": 179.4,
-   "to_front_edge_mm": 70.6,
-   "sideways_mm": -23.7
+   "from_rear_edge_mm": 179.3,
+   "to_front_edge_mm": 70.7,
+   "sideways_mm": -23.6
   },
   "status": "Orientation and support geometry only. No test may start until the line holding method and release are checked.",
   "hand_turn_deg": 90,
@@ -132,7 +132,7 @@
   "overlap_mm3": {},
   "solids": 52,
   "lid_finger_press_mm3": 0,
-  "rack_top_above_desk": 152.9
+  "rack_top_above_desk": 151.6
  },
  "clamps": {
   "pass": true,

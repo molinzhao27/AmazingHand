@@ -1,4 +1,4 @@
-"""MuJoCo hand studio. Visual assets are attached to the original rigid bodies."""
+"""Personal right hand with the assembled 14-line revision on the 19 studio axes."""
 
 import json
 from pathlib import Path
@@ -58,6 +58,7 @@ PALETTE = {
     "pin": ".48 .56 .58 1",
     "carrier": ".16 .46 .45 1",
     "frame": ".075 .23 .25 1",
+    "foam": ".72 .77 .72 1",
 }
 
 
@@ -145,8 +146,10 @@ def guide(mount):
         )
 
 
-def export(dest=SCENE):
+def export(dest=SCENE, *, seated=False):
     import trimesh
+
+    from ..kit.assembly import make
 
     dest.mkdir(exist_ok=True, parents=True)
     root = ET.parse(BASE).getroot()
@@ -199,21 +202,16 @@ def export(dest=SCENE):
     )
     frames = rest_frames()
     glove(root, dest, frames)
-    manifest = json.loads((HW / "assembly/hand_10.json").read_text())["parts"]
-    for name, p in manifest.items():
-        b = p["bone"]
+    for name, (group, b, shape) in make(seated).items():
         fp = dest / (name + ".stl")
-        file = CACHE / "hardware/meshes" / (name + ".npz")
-        if not fp.exists() or fp.stat().st_mtime < file.stat().st_mtime:
-            with np.load(file) as f:
-                t, r, _ = frames[b]
-                vertices = (f["v"] * 0.001 - t) @ r
-                mesh = trimesh.Trimesh(vertices, f["f"], process=False)
-                if len(mesh.faces) > 7000:
-                    mesh = mesh.simplify_quadric_decimation(
-                        face_count=max(6200, len(mesh.faces) // 4)
-                    )
-                mesh.export(fp)
+        t, r, _ = frames[b]
+        vertices = (shape.vertices * 0.001 - t) @ r
+        mesh = trimesh.Trimesh(vertices, shape.faces, process=False)
+        if len(mesh.faces) > 7000:
+            mesh = mesh.simplify_quadric_decimation(
+                face_count=max(6200, len(mesh.faces) // 4)
+            )
+        mesh.export(fp)
         ET.SubElement(asset, "mesh", name=name, file=fp.name, inertia="shell")
         parent = mount if b == 0 else mount.find(f".//body[@name='{BONES[b]}']")
         assert parent is not None, (b, name)
@@ -224,7 +222,7 @@ def export(dest=SCENE):
             type="mesh",
             mesh=name,
             group="1",
-            rgba=PALETTE[p["group"]],
+            rgba=PALETTE[group],
         )
     guide(mount)
     ac = ET.SubElement(root, "actuator")
@@ -255,9 +253,9 @@ def export(dest=SCENE):
     return path
 
 
-def package(dest=BUNDLE):
+def package(dest=BUNDLE, *, seated=False):
     """A portable XML model. The viewer never needs to generate CAD on startup."""
-    source = export()
+    source = export(SCENE / ("seated" if seated else "free"), seated=seated)
     root = ET.parse(source)
     assets = [source] + [
         source.parent / el.attrib["file"] for el in root.iter() if "file" in el.attrib

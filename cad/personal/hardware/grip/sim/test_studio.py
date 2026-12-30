@@ -14,8 +14,16 @@ def hand():
 
 
 def test_bundle(hand):
-    assert hand.nskin == 1 and hand.nmesh >= 67
+    assert hand.nskin == 1 and hand.nmesh == 93
     assert hand.nq == hand.nu == hand.nv == 19
+    for part in (
+        "palm_core",
+        "palm_face",
+        "assist_sheath_clamp",
+        "pad_thumb_distal",
+        "index_splay_lock",
+    ):
+        assert hand.geom("cad_" + part).group[0] == 1
     assert hand.ntendon == 0
     assert (hand.geom_contype == 0).all()
     assert set(BONES[1:]) <= {hand.body(k).name for k in range(hand.nbody)}
