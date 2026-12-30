@@ -1,0 +1,52 @@
+{
+ "settings": {
+  "layer_height": "0.16",
+  "wall_loops": "4",
+  "sparse_infill_density": "40%",
+  "brim_type": "outer_only",
+  "brim_width": "3",
+  "enable_prime_tower": "0",
+  "support_on_build_plate_only": "1",
+  "printer": "Anycubic Kobra X 0.4 nozzle",
+  "filament": "Anycubic PETG @Anycubic Kobra X 0.4 nozzle"
+ },
+ "one_module": {
+  "parts": [
+   "cage",
+   "drawbar",
+   "housing",
+   "plug",
+   "wheel"
+  ],
+  "time": "1h 20m 7s",
+  "grams_total": 25.12,
+  "printed_xy_mm": [
+   [
+    70.9,
+    71.9
+   ],
+   [
+    189.0,
+    188.1
+   ]
+  ],
+  "slicer_warnings": [
+   "bed_temperature_too_high_than_filament"
+  ],
+  "overhangs_reaching_2mm_or_starting_in_air": {},
+  "checks": {
+   "part_count": true,
+   "petg_only": true,
+   "settings_applied": true,
+   "kobra_x_0.4": true,
+   "brim_printed": true,
+   "supports_as_planned": true,
+   "on_bed": true,
+   "placed_as_laid_out": true,
+   "brims_separate": true,
+   "no_unsupported_start_in_air": true,
+   "project_3mf_clean": true,
+   "project_3mf_reslices_the_same": true
+  }
+ }
+}

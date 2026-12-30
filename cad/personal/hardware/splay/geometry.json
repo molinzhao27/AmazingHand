@@ -1,0 +1,102 @@
+{
+ "index": {
+  "stops_deg": [
+   -0.5,
+   13.0
+  ],
+  "range_deg": [
+   0.0,
+   12.5
+  ],
+  "range_mm": 1.528,
+  "stroke_mm": 1.649,
+  "cord_stretch_mm": 1.698,
+  "cord_free_mm": 9.1,
+  "side_arm_mm": [
+   7.21,
+   6.59
+  ],
+  "cord_arm_mm": [
+   7.19,
+   7.16
+  ],
+  "gravity_Nmm": 6.9,
+  "curl_Nmm": 2.6,
+  "reach_mm": 108.3
+ },
+ "middle": {
+  "stops_deg": [
+   -0.5,
+   4.5
+  ],
+  "range_deg": [
+   0.0,
+   4.0
+  ],
+  "range_mm": 0.542,
+  "stroke_mm": 0.678,
+  "cord_stretch_mm": 0.682,
+  "cord_free_mm": 9.1,
+  "side_arm_mm": [
+   7.81,
+   7.7
+  ],
+  "cord_arm_mm": [
+   7.79,
+   7.82
+  ],
+  "gravity_Nmm": 9.7,
+  "curl_Nmm": 0.8,
+  "reach_mm": 116.7
+ },
+ "ring": {
+  "stops_deg": [
+   -0.5,
+   3.5
+  ],
+  "range_deg": [
+   0.0,
+   3.0
+  ],
+  "range_mm": 0.376,
+  "stroke_mm": 0.501,
+  "cord_stretch_mm": 0.504,
+  "cord_free_mm": 9.1,
+  "side_arm_mm": [
+   7.21,
+   7.14
+  ],
+  "cord_arm_mm": [
+   7.19,
+   7.22
+  ],
+  "gravity_Nmm": 7.3,
+  "curl_Nmm": 0.6,
+  "reach_mm": 107.9
+ },
+ "little": {
+  "stops_deg": [
+   -0.5,
+   12.5
+  ],
+  "range_deg": [
+   0.0,
+   12.0
+  ],
+  "range_mm": 1.409,
+  "stroke_mm": 1.525,
+  "cord_stretch_mm": 1.568,
+  "cord_free_mm": 9.1,
+  "side_arm_mm": [
+   6.91,
+   6.37
+  ],
+  "cord_arm_mm": [
+   6.89,
+   6.87
+  ],
+  "gravity_Nmm": 3.5,
+  "curl_Nmm": 2.5,
+  "reach_mm": 87.3
+ }
+}

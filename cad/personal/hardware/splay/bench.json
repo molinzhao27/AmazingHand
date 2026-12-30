@@ -1,0 +1,16 @@
+{
+ "_": "Bench readings. null = not measured, settings.py then uses its own assumption. See ASSEMBLY.md, Tune.",
+ "scale": {"gain": 1.0, "offset": 0.0},
+ "sheath_mu": null,
+ "line_EA_N": null,
+ "ptfe_MPa": null,
+ "squash_mm_per_N": null,
+ "finger_side": {"length_mm": 1250, "bend_deg": 180},
+ "servo_side": {"length_mm": 200, "bend_deg": 45},
+ "fingers": {
+  "index": {"return_rest_N": null, "return_full_N": null, "scale_at_spread_stop_N": null},
+  "middle": {"return_rest_N": null, "return_full_N": null, "scale_at_spread_stop_N": null},
+  "ring": {"return_rest_N": null, "return_full_N": null, "scale_at_spread_stop_N": null},
+  "little": {"return_rest_N": null, "return_full_N": null, "scale_at_spread_stop_N": null}
+ }
+}

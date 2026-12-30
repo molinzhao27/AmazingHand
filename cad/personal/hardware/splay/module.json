@@ -1,0 +1,135 @@
+{
+ "units": "mm, N",
+ "spring": {
+  "part": "Lee Spring LC 026E 14 M",
+  "od": 9.14,
+  "id": 7.82,
+  "wire": 0.66,
+  "free": 50.8,
+  "free_tol": 1.58,
+  "rate": 0.3678,
+  "rate_tol": 0.1,
+  "solid": 7.06,
+  "solid_tol": 0.05,
+  "load_at_solid": 15.57,
+  "url": "https://www.leespring.com/product/compression-spring-lc026e14m-music-wire"
+ },
+ "stroke_mm": 23.0,
+ "limits": {
+  "preload_wheel_home": {
+   "spring_mm": 31.5,
+   "nominal_N": 7.1,
+   "range_N": [
+    5.9,
+    8.4
+   ]
+  },
+  "drawbar_on_rear_wall_cage_on_front_wall": {
+   "spring_mm": 8.5,
+   "nominal_N": 15.6,
+   "range_N": [
+    13.5,
+    17.8
+   ]
+  },
+  "solid_length_max_mm": 7.41,
+  "left_before_solid_mm": 1.09
+ },
+ "envelope_mm": {
+  "length": 117.0,
+  "width": 22.0,
+  "height": 26.6,
+  "least_pitch": 22,
+  "rack_pitch": 28,
+  "axis_above_base": 10.6
+ },
+ "mount_holes_from_front_wall_mm": [
+  14.0,
+  79.0
+ ],
+ "print": {
+  "housing": {
+   "size_mm": [
+    22.0,
+    111.0,
+    19.1
+   ],
+   "cm3": 17.77,
+   "watertight": true
+  },
+  "cage": {
+   "size_mm": [
+    18.6,
+    56.0,
+    10.4
+   ],
+   "cm3": 2.95,
+   "watertight": true
+  },
+  "drawbar": {
+   "size_mm": [
+    16.8,
+    47.9,
+    8.5
+   ],
+   "cm3": 2.23,
+   "watertight": true
+  },
+  "wheel": {
+   "size_mm": [
+    11.6,
+    11.6,
+    5.1
+   ],
+   "cm3": 0.36,
+   "watertight": true
+  },
+  "plug": {
+   "size_mm": [
+    12.0,
+    21.0,
+    13.4
+   ],
+   "cm3": 1.84,
+   "watertight": true
+  }
+ },
+ "step": {
+  "housing": {
+   "solids": 1,
+   "all_valid": true,
+   "max_volume_diff_mm3": 1e-10,
+   "max_centre_diff_mm": 1.7e-13
+  },
+  "cage": {
+   "solids": 1,
+   "all_valid": true,
+   "max_volume_diff_mm3": 9.4e-11,
+   "max_centre_diff_mm": 6.4e-13
+  },
+  "drawbar": {
+   "solids": 1,
+   "all_valid": true,
+   "max_volume_diff_mm3": 6e-11,
+   "max_centre_diff_mm": 3.5e-13
+  },
+  "wheel": {
+   "solids": 1,
+   "all_valid": true,
+   "max_volume_diff_mm3": 2.8e-11,
+   "max_centre_diff_mm": 2.4e-13
+  },
+  "plug": {
+   "solids": 1,
+   "all_valid": true,
+   "max_volume_diff_mm3": 2.4e-11,
+   "max_centre_diff_mm": 1.2e-13
+  },
+  "module_at_rest": {
+   "solids": 23,
+   "all_valid": true,
+   "max_volume_diff_mm3": 1e-10,
+   "max_centre_diff_mm": 6.9e-13
+  }
+ }
+}

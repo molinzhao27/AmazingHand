@@ -1,0 +1,5 @@
+finger,stroke_mm,holds_stop_N,target_N,gap_mm,cage_travel_mm,reserve_mm,error_short_mm,error_long_mm,drum_motion_mm,drum_deg,in_budget_N,in_budget_spare_level_N,in_budget_spare_on_edge_N
+index,1.649,8.3,9.5,6.5,9.9,4.6,-4.4,3.8,19.6,345,7.7,0.9,-0.6
+middle,0.678,6.8,8.5,3.8,8.0,9.1,-5.6,8.5,14.8,262,7.7,2.7,0.9
+ring,0.501,6.2,8.5,3.8,7.9,9.3,-6.2,8.7,14.7,259,7.7,3.0,1.5
+little,1.525,7.4,8.5,3.8,8.9,8.3,-4.3,7.7,15.7,277,7.7,1.2,0.4
