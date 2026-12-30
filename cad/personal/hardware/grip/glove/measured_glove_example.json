@@ -1,0 +1,11 @@
+{
+ "_how": "Copy, fill in from one real glove lying flat and unstretched, then: python fit.py --glove my_glove.json",
+ "size": "S",
+ "palm_flat_width": 85,
+ "length": 240,
+ "cuff_flat_width": 85,
+ "thickness": 0.12,
+ "finger_flat_width_mid": {"index": 24.7, "middle": 25.5, "ring": 23.8, "little": 21.3, "thumb": 28.1},
+ "finger_flat_width_tip": {"index": 21.0, "middle": 21.7, "ring": 20.2, "little": 18.1, "thumb": 23.8},
+ "finger_length": {"index": 68, "middle": 76, "ring": 70, "little": 55, "thumb": 55}
+}

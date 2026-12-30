@@ -1,0 +1,85 @@
+{
+ "poses": 45,
+ "film_allowance_mm": 0.24,
+ "pieces": {
+  "wrap_index": {
+   "moving_part": 5.404,
+   "at": "clear>folded 1.00",
+   "bone": 2,
+   "line": 1.748,
+   "between_fillers": 18.199,
+   "own_joint_sweep": 4.516,
+   "past_outline_mm": {
+    "rest": -0.544,
+    "straight": -0.67,
+    "spread": -0.671,
+    "curl": 0.531,
+    "folded": 1.098,
+    "fist": 1.097
+   },
+   "gap_to_bottle_mm": 2.426,
+   "own_part_overlap_mm": 0.021
+  },
+  "wrap_thumb": {
+   "moving_part": 4.413,
+   "at": "rest>straight 1.00",
+   "bone": 15,
+   "line": 1.749,
+   "between_fillers": 12.6,
+   "own_joint_sweep": 3.728,
+   "past_outline_mm": {
+    "rest": -0.476,
+    "straight": -0.279,
+    "spread": -0.279,
+    "curl": 0.799,
+    "folded": -0.454,
+    "fist": 0.424
+   },
+   "gap_to_bottle_mm": 3.362,
+   "own_part_overlap_mm": 0.005
+  },
+  "patch_nuts": {
+   "moving_part": 5.2,
+   "at": "folded>fist 0.60",
+   "bone": 14,
+   "line": 10.976,
+   "between_fillers": 17.996,
+   "own_joint_sweep": 5.2,
+   "past_outline_mm": {
+    "rest": 1.105,
+    "straight": 1.22,
+    "spread": 1.221,
+    "curl": 0.416,
+    "folded": 1.472,
+    "fist": 1.0
+   },
+   "gap_to_bottle_mm": 24.259,
+   "own_part_overlap_mm": 0.0
+  },
+  "patch_heads": {
+   "moving_part": 4.818,
+   "at": "rest>straight 1.00",
+   "bone": 14,
+   "line": 3.324,
+   "between_fillers": 12.597,
+   "own_joint_sweep": 3.954,
+   "past_outline_mm": {
+    "rest": 0.911,
+    "straight": 0.793,
+    "spread": 0.766,
+    "curl": 1.843,
+    "folded": 1.283,
+    "fist": 1.719
+   },
+   "gap_to_bottle_mm": 19.755,
+   "own_part_overlap_mm": 0.0
+  }
+ },
+ "limits": {
+  "moving_part": 1.0,
+  "line": 1.0,
+  "between_fillers": 1.0,
+  "own_joint_sweep": 1.0
+ },
+ "passed": true
+}

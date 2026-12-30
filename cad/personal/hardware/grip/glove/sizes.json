@@ -1,0 +1,16 @@
+{
+ "units": "mm, flat widths and lengths of an unstretched glove",
+ "palm_flat_width": {"XS": 75, "S": 85, "M": 95, "L": 105, "XL": 115},
+ "palm_tolerance": 5,
+ "length": 240,
+ "thickness": {"palm": 0.114, "finger": 0.127},
+ "source": "https://cdn.shopify.com/s/files/1/0023/0981/6429/files/10000_Series.pdf",
+ "estimate": {
+  "note": "No maker publishes finger sizes. Flat width = share of palm width. Length = value at S plus step per size. Uncertain by about 10 %. Replace with a measured glove (measured_glove_example.json).",
+  "width_share": {"index": 0.29, "middle": 0.30, "ring": 0.28, "little": 0.25, "thumb": 0.33},
+  "tip_share": 0.85,
+  "length_at_S": {"index": 68, "middle": 76, "ring": 70, "little": 55, "thumb": 55},
+  "length_step": 3
+ },
+ "cuff_flat_width_share": 1.0
+}

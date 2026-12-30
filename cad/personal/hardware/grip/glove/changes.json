@@ -1,0 +1,26 @@
+{
+ "wrap_index": {
+  "bone": 1,
+  "op": "add",
+  "stl": "stl/wrap_index.stl",
+  "soft": true
+ },
+ "wrap_thumb": {
+  "bone": 14,
+  "op": "add",
+  "stl": "stl/wrap_thumb.stl",
+  "soft": true
+ },
+ "patch_nuts": {
+  "bone": 13,
+  "op": "add",
+  "stl": "stl/patch_nuts.stl",
+  "soft": true
+ },
+ "patch_heads": {
+  "bone": 13,
+  "op": "add",
+  "stl": "stl/patch_heads.stl",
+  "soft": true
+ }
+}

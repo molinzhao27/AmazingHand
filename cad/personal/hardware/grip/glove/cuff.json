@@ -1,0 +1,100 @@
+{
+ "heel_girth_mm": 153.2,
+ "fold_line_y": 1.5,
+ "band_y": [
+  2.0,
+  8.0
+ ],
+ "hem_mm": 48.3,
+ "band_loop_unstretched_mm": [
+  123,
+  139
+ ],
+ "exits_checked": 10,
+ "exits_wanted": 14,
+ "all_exits_known": false,
+ "exits": {
+  "index_flex": {
+   "xz_mm": [
+    -24,
+    0
+   ],
+   "room_to_band_mm": 3.2,
+   "ok": true
+  },
+  "middle_flex": {
+   "xz_mm": [
+    24,
+    7.2
+   ],
+   "room_to_band_mm": 2.81,
+   "ok": true
+  },
+  "ring_flex": {
+   "xz_mm": [
+    24,
+    3.6
+   ],
+   "room_to_band_mm": 3.2,
+   "ok": true
+  },
+  "little_flex": {
+   "xz_mm": [
+    24,
+    0
+   ],
+   "room_to_band_mm": 3.2,
+   "ok": true
+  },
+  "thumb_flex": {
+   "xz_mm": [
+    -24,
+    7.2
+   ],
+   "room_to_band_mm": 2.81,
+   "ok": true
+  },
+  "index_side": {
+   "xz_mm": [
+    -24,
+    -3.6
+   ],
+   "room_to_band_mm": 3.2,
+   "ok": true
+  },
+  "middle_side": {
+   "xz_mm": [
+    -24,
+    3.6
+   ],
+   "room_to_band_mm": 3.2,
+   "ok": true
+  },
+  "ring_side": {
+   "xz_mm": [
+    24,
+    -3.6
+   ],
+   "room_to_band_mm": 3.2,
+   "ok": true
+  },
+  "little_side": {
+   "xz_mm": [
+    24,
+    -7.2
+   ],
+   "room_to_band_mm": 2.81,
+   "ok": true
+  },
+  "thumb_side": {
+   "xz_mm": [
+    -24,
+    -7.2
+   ],
+   "room_to_band_mm": 2.81,
+   "ok": true
+  }
+ },
+ "rule": "An exit is clear if its centre is 3.3 mm or more inside the 57.0 x 25.8 mm heel outline and it leaves straight back.",
+ "passed": true
+}
