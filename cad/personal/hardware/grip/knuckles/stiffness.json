@@ -144,5 +144,21 @@
     "back": [0.533, 0.401]
    }
   }
+ },
+ "finer_mesh_deg_at_100_Nmm": {
+  "palm_0.70_mm": {
+   "index_open": 0.38,
+   "index_close": 0.159,
+   "middle_open": 0.358,
+   "middle_close": 0.111,
+   "ring_open": 0.372,
+   "ring_close": 0.121,
+   "little_open": 0.392,
+   "little_close": 0.16
+  },
+  "little_base_0.35_mm": {
+   "little_open": 0.196,
+   "little_close": 0.126
+  }
  }
 }

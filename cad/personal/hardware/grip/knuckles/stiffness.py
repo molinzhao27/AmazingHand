@@ -2,7 +2,7 @@
 
     cd cad/personal && export HAND_OUT=/path/to/out
     python -m hardware.grip.knuckles.stiffness           # about 1 min, two processes, writes stiffness.json
-    python -m hardware.grip.knuckles.stiffness --fine    # about 4 min, adds the finer-mesh comparison
+    python -m hardware.grip.knuckles.stiffness --fine    # about 5 min, adds the finer-mesh comparison
 
 Uses the voxel elements and PETG assumptions of ../../stiffness. The palm carries the real pair of forces:
 one at the lock thread or the rest stop, the opposite one at the dowel. The base is solved the same way,

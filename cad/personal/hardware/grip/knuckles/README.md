@@ -31,7 +31,8 @@ scope. The lock is manual. **Set it for the bottle test, back it out for spreadi
 | sideways give at the bottle fingertip, mm/N, before → after | 0.79 → 0.45 | 0.70 → 0.40 | 0.61 → 0.37 | 0.48 → 0.37 |
 
 Assumes printed PETG at 1.8 GPa. Contact, thread give, dowel bending and creep are not in the first two rows.
-Finer meshes and all inputs are in [stiffness.json](stiffness.json).
+A finer mesh moves the palm's share by at most 0.07° (19 %), so read these as ±20 %.
+Inputs and finer-mesh values are in [stiffness.json](stiffness.json).
 
 ## Fit
 
@@ -68,7 +69,7 @@ does not matter. All are in assembled rest position, mm. `*_splay_lock_seated.st
 cd cad/personal && export HAND_OUT=/path/to/out      # existing build cache, only read
 python -m hardware.grip.knuckles.design              # stl/, step/, changes.json, 10 s
 python -m hardware.grip.knuckles.check               # report.json, 1 to 2 min
-python -m hardware.grip.knuckles.stiffness           # stiffness.json, 1 min; then again with --fine, 4 min
+python -m hardware.grip.knuckles.stiffness           # stiffness.json, 1 min; then again with --fine, about 5 min
 python -m pytest -q hardware/grip/knuckles           # 20 s
 ```
 
