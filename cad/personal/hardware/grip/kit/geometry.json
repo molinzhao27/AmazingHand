@@ -1,0 +1,151 @@
+{
+  "step_count": 8,
+  "families": [
+    "knuckles",
+    "distal",
+    "assist",
+    "thumb",
+    "glove",
+    "contact_pads",
+    "pad"
+  ],
+  "reference_sha256": "cb7929d7a4519da4bfe5692c4d6a095cae79ffea68922a480ef9b5589c22154e",
+  "free": {
+    "positions": 65,
+    "solid_pairs": 1583,
+    "intersections": {},
+    "closest_fingers": {
+      "index/middle": {
+        "mm": 4.07506,
+        "parts": "middle_base/index_base",
+        "at": "straight_spread_03"
+      },
+      "middle/ring": {
+        "mm": 2.51394,
+        "parts": "ring_base/middle_base",
+        "at": "bottle"
+      },
+      "ring/little": {
+        "mm": 2.82932,
+        "parts": "little_base/ring_base",
+        "at": "straight_spread_03"
+      },
+      "index/thumb": {
+        "mm": 8.07631,
+        "parts": "thumb_proximal/index_middle",
+        "at": "fist"
+      },
+      "middle/thumb": {
+        "mm": 7.19591,
+        "parts": "thumb_distal/middle_middle",
+        "at": "fist"
+      }
+    },
+    "bottle_gap_mm": [
+      [
+        1.5474,
+        "little_proximal"
+      ],
+      [
+        2.4968,
+        "little_middle"
+      ],
+      [
+        2.4977,
+        "middle_middle"
+      ],
+      [
+        2.6443,
+        "little_distal"
+      ],
+      [
+        2.7309,
+        "ring_proximal"
+      ],
+      [
+        2.7632,
+        "middle_distal"
+      ],
+      [
+        2.7666,
+        "ring_middle"
+      ],
+      [
+        3.0204,
+        "index_distal"
+      ],
+      [
+        3.0591,
+        "ring_distal"
+      ],
+      [
+        3.0645,
+        "palm_core"
+      ]
+    ]
+  },
+  "locked": {
+    "positions": 17,
+    "solid_pairs": 503,
+    "intersections": {},
+    "closest_fingers": {
+      "index/middle": {
+        "mm": 4.0698,
+        "parts": "middle_base/index_base",
+        "at": "bottle"
+      },
+      "middle/ring": {
+        "mm": 2.47087,
+        "parts": "ring_base/middle_base",
+        "at": "bottle"
+      },
+      "ring/little": {
+        "mm": 3.05759,
+        "parts": "little_base/ring_base",
+        "at": "rest"
+      }
+    },
+    "bottle_gap_mm": [
+      [
+        1.5629,
+        "little_proximal"
+      ],
+      [
+        2.4318,
+        "little_middle"
+      ],
+      [
+        2.5294,
+        "little_distal"
+      ],
+      [
+        2.6249,
+        "ring_middle"
+      ],
+      [
+        2.6741,
+        "middle_middle"
+      ],
+      [
+        2.6806,
+        "ring_proximal"
+      ],
+      [
+        2.9096,
+        "ring_distal"
+      ],
+      [
+        2.9388,
+        "middle_distal"
+      ],
+      [
+        3.0645,
+        "palm_core"
+      ],
+      [
+        3.2108,
+        "index_distal"
+      ]
+    ]
+  }
+}

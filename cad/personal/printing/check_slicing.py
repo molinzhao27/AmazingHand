@@ -157,6 +157,11 @@ def add_blocker(src, dst, mesh):
         b.apply_translation([*(palm_shift(mesh) + (x, -5.4)), 7.5])
         boxes.append(b)
     box = trimesh.util.concatenate(boxes)
+    add_support_region(src, dst, box)
+
+
+def add_support_region(src, dst, box):
+    """Insert one support-blocker mesh in the plate coordinate system."""
     points = "".join('<vertex x="%.4f" y="%.4f" z="%.4f"/>' % tuple(v) for v in box.vertices)
     faces = "".join('<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(f) for f in box.faces)
     with zipfile.ZipFile(src) as a:
@@ -213,7 +218,7 @@ def clean_3mf(src, dst):
             "filament_type": cfg["filament_type"]}
 
 
-def job(name, files, supports, root, save):
+def job(name, files, supports, root, save, *, blocker=None):
     folder = root / name
     (folder / "in").mkdir(parents=True)
     meshes = layout(files, folder / "in")
@@ -223,6 +228,10 @@ def job(name, files, supports, root, save):
                               "--load-filament-ids", ",".join("1" * len(files)), "--arrange", "0",
                               "--export-3mf", f"{name}.3mf", *(str(folder / "in" / f"{n}.stl") for n in meshes)])
     plain = None
+    if blocker is not None:
+        blocker(folder / f"{name}.3mf", folder / "blocked.3mf", meshes)
+        (folder / "plate_1.gcode").unlink()
+        txt = run_slicer(folder, ["--export-3mf", f"{name}.3mf", str(folder / "blocked.3mf")])
     if "open_palm" in meshes:   # slice again with the blocker, and keep the plain slice to compare
         plain = overhangs(meshes["open_palm"], read_gcode(txt)[1])
         add_blocker(folder / f"{name}.3mf", folder / "blocked.3mf", meshes["open_palm"])

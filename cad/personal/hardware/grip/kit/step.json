@@ -1,0 +1,7 @@
+{
+  "rigid_solids": 74,
+  "frame": "rest, splay free",
+  "max_delta_mm3": 0.0021811398401041515,
+  "max_center_error_mm": 3.778991078327683e-05,
+  "max_relative_difference_to_mesh": 0.000649208057101188
+}

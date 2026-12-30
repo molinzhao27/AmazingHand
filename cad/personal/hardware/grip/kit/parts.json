@@ -1,0 +1,1676 @@
+{
+  "units": "mm",
+  "steel_envelope_g": 9.07,
+  "parts": {
+    "palm_10": {
+      "group": "frame",
+      "bone": 0,
+      "volume_mm3": 44896.0914,
+      "center_mm": [
+        -0.5375538,
+        35.5651559,
+        3.0966907
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/palm_14.stl",
+      "print_to_hand": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3978277
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          -0.0,
+          -0.1186666
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "palm_14"
+    },
+    "index_base": {
+      "group": "carrier",
+      "bone": 16,
+      "volume_mm3": 1901.0115,
+      "center_mm": [
+        -27.3389718,
+        86.0885343,
+        0.5144773
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/index_base.stl",
+      "print_to_hand": [
+        [
+          -0.9846578,
+          0.1726898,
+          -0.0250468,
+          -26.4471382
+        ],
+        [
+          0.1658854,
+          0.9709069,
+          0.1726898,
+          86.2033221
+        ],
+        [
+          0.0541398,
+          0.1658854,
+          -0.9846578,
+          5.2516027
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "carriers"
+    },
+    "index_pivot_pin": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -27.0450116,
+        79.6712156,
+        2.3419076
+      ],
+      "solids": 1
+    },
+    "index_return_clamp": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 7.3377,
+      "center_mm": [
+        -19.692917,
+        73.943251,
+        -4.3271172
+      ],
+      "solids": 1
+    },
+    "index_play_screw": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 9.3474,
+      "center_mm": [
+        -26.8126673,
+        75.9092165,
+        5.8623507
+      ],
+      "solids": 1
+    },
+    "middle_base": {
+      "group": "carrier",
+      "bone": 17,
+      "volume_mm3": 2627.7944,
+      "center_mm": [
+        -4.6700762,
+        88.0127673,
+        2.4981949
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/middle_base.stl",
+      "print_to_hand": [
+        [
+          -1.0,
+          -0.0,
+          -0.0,
+          -4.6401489
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          88.9449387
+        ],
+        [
+          -0.0,
+          -0.0,
+          -1.0,
+          8.0083799
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "carriers"
+    },
+    "middle_pivot_pin": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -4.6174597,
+        81.5586726,
+        4.53638
+      ],
+      "solids": 1
+    },
+    "middle_return_clamp": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 7.3377,
+      "center_mm": [
+        3.2442017,
+        74.5270099,
+        -0.85702
+      ],
+      "solids": 1
+    },
+    "middle_play_screw": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 9.3474,
+      "center_mm": [
+        -4.5904075,
+        78.4587907,
+        10.3782897
+      ],
+      "solids": 1
+    },
+    "ring_base": {
+      "group": "carrier",
+      "bone": 18,
+      "volume_mm3": 2168.998,
+      "center_mm": [
+        16.5770701,
+        83.6651234,
+        1.0106662
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/ring_base.stl",
+      "print_to_hand": [
+        [
+          -0.9990482,
+          0.0019787,
+          -0.0435745,
+          16.6394084
+        ],
+        [
+          0.0018943,
+          0.9999962,
+          0.0019787,
+          84.504478
+        ],
+        [
+          0.0435782,
+          0.0018943,
+          -0.9990482,
+          6.1086569
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "carriers"
+    },
+    "ring_pivot_pin": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        16.398803,
+        77.4421231,
+        3.4906745
+      ],
+      "solids": 1
+    },
+    "ring_return_clamp": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 7.3377,
+      "center_mm": [
+        8.6559688,
+        70.6864067,
+        -1.5835326
+      ],
+      "solids": 1
+    },
+    "ring_play_screw": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 9.3474,
+      "center_mm": [
+        16.4752619,
+        74.3354566,
+        8.4678426
+      ],
+      "solids": 1
+    },
+    "little_base": {
+      "group": "carrier",
+      "bone": 19,
+      "volume_mm3": 1632.9826,
+      "center_mm": [
+        35.4087527,
+        72.9990015,
+        -2.7324133
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/little_base.stl",
+      "print_to_hand": [
+        [
+          -0.9953962,
+          0.0093529,
+          -0.0953883,
+          35.5902131
+        ],
+        [
+          0.0084991,
+          0.9999201,
+          0.0093529,
+          73.7898218
+        ],
+        [
+          0.0954682,
+          0.0084991,
+          -0.9953962,
+          1.7023812
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "carriers"
+    },
+    "little_pivot_pin": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 31.4029,
+      "center_mm": [
+        35.0950142,
+        67.3309353,
+        -0.4707973
+      ],
+      "solids": 1
+    },
+    "little_return_clamp": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 7.3377,
+      "center_mm": [
+        27.1476422,
+        60.976134,
+        -4.1826352
+      ],
+      "solids": 1
+    },
+    "little_play_screw": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 9.3474,
+      "center_mm": [
+        35.2236538,
+        64.2034561,
+        4.0283037
+      ],
+      "solids": 1
+    },
+    "thumb_base": {
+      "group": "carrier",
+      "bone": 13,
+      "volume_mm3": 1971.4749,
+      "center_mm": [
+        -44.7697119,
+        58.408563,
+        -20.5616342
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/thumb_base.stl",
+      "print_to_hand": [
+        [
+          0.1005954,
+          -0.1869968,
+          -0.9771964,
+          -39.7986198
+        ],
+        [
+          0.4760829,
+          0.8714805,
+          -0.1177576,
+          60.8819635
+        ],
+        [
+          0.8736279,
+          -0.4533806,
+          0.1766929,
+          -22.4819031
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "carriers"
+    },
+    "thumb_carrier": {
+      "group": "carrier",
+      "bone": 13,
+      "volume_mm3": 6632.9754,
+      "center_mm": [
+        -40.9701732,
+        37.360589,
+        -12.7996429
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/thumb_carrier.stl",
+      "print_to_hand": [
+        [
+          0.1005954,
+          -0.9771964,
+          0.1869968,
+          -44.8744584
+        ],
+        [
+          0.4760829,
+          -0.1177576,
+          -0.8714805,
+          55.437866
+        ],
+        [
+          0.8736279,
+          0.1766929,
+          0.4533806,
+          -23.2162114
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "carriers"
+    },
+    "thumb_bolt0": {
+      "group": "steel",
+      "bone": 13,
+      "volume_mm3": 62.7147,
+      "center_mm": [
+        -43.5352206,
+        52.5319047,
+        -21.9654303
+      ],
+      "solids": 1
+    },
+    "thumb_nut0": {
+      "group": "steel",
+      "bone": 13,
+      "volume_mm3": 17.0448,
+      "center_mm": [
+        -52.0368952,
+        51.5074057,
+        -20.4281903
+      ],
+      "solids": 1
+    },
+    "thumb_bolt1": {
+      "group": "steel",
+      "bone": 13,
+      "volume_mm3": 62.7147,
+      "center_mm": [
+        -42.7505766,
+        56.2453512,
+        -15.151133
+      ],
+      "solids": 1
+    },
+    "thumb_nut1": {
+      "group": "steel",
+      "bone": 13,
+      "volume_mm3": 17.0448,
+      "center_mm": [
+        -51.2522512,
+        55.2208522,
+        -13.613893
+      ],
+      "solids": 1
+    },
+    "thumb_clamp_screw": {
+      "group": "steel",
+      "bone": 13,
+      "volume_mm3": 7.6422,
+      "center_mm": [
+        -43.7259709,
+        34.4128301,
+        -4.565551
+      ],
+      "solids": 1
+    },
+    "thumb_hinge_pin": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 70.6565,
+      "center_mm": [
+        -35.905133,
+        20.1108262,
+        -5.4527814
+      ],
+      "solids": 1
+    },
+    "index_link_clamp0": {
+      "group": "steel",
+      "bone": 1,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        -30.9498469,
+        117.6989809,
+        -3.7908858
+      ],
+      "solids": 1
+    },
+    "index_link_clamp1": {
+      "group": "steel",
+      "bone": 2,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        -32.6847373,
+        148.8286248,
+        -22.1792875
+      ],
+      "solids": 1
+    },
+    "index_link_clamp2": {
+      "group": "steel",
+      "bone": 3,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        -33.4931738,
+        160.6473267,
+        -37.7319472
+      ],
+      "solids": 1
+    },
+    "index_proximal": {
+      "group": "link",
+      "bone": 1,
+      "volume_mm3": 5346.6267,
+      "center_mm": [
+        -28.7268331,
+        114.8653287,
+        -6.4464535
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/index_proximal.stl",
+      "print_to_hand": [
+        [
+          0.9988184,
+          -0.0485191,
+          0.002767,
+          -28.7873755
+        ],
+        [
+          0.0453561,
+          0.9511243,
+          0.3054592,
+          112.7215864
+        ],
+        [
+          -0.0174524,
+          -0.3049728,
+          0.9522011,
+          -11.4825477
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "index_middle": {
+      "group": "link",
+      "bone": 2,
+      "volume_mm3": 2637.863,
+      "center_mm": [
+        -30.458195,
+        145.3239262,
+        -23.0971119
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/index_middle.stl",
+      "print_to_hand": [
+        [
+          0.9988184,
+          -0.0438501,
+          -0.0209506,
+          -30.3358112
+        ],
+        [
+          0.0453561,
+          0.6863022,
+          0.7259009,
+          141.1361064
+        ],
+        [
+          -0.0174524,
+          -0.7259935,
+          0.6874801,
+          -26.2561582
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "index_distal": {
+      "group": "link",
+      "bone": 3,
+      "volume_mm3": 1787.1003,
+      "center_mm": [
+        -31.3886719,
+        159.0124905,
+        -40.9087768
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/index_distal.stl",
+      "print_to_hand": [
+        [
+          0.9988184,
+          -0.0394785,
+          -0.028341,
+          -31.2166498
+        ],
+        [
+          0.0453561,
+          0.5478349,
+          0.8353561,
+          154.3160142
+        ],
+        [
+          -0.0174524,
+          -0.8356545,
+          0.5489782,
+          -42.4149059
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "index_pin0": {
+      "group": "pin",
+      "bone": 16,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -27.65971,
+        92.5496,
+        0.63102
+      ],
+      "solids": 1
+    },
+    "index_pin1": {
+      "group": "pin",
+      "bone": 1,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -29.8952342,
+        136.3031741,
+        -13.6015253
+      ],
+      "solids": 1
+    },
+    "index_pin2": {
+      "group": "pin",
+      "bone": 2,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -30.99796,
+        153.4850229,
+        -32.0586663
+      ],
+      "solids": 1
+    },
+    "middle_link_clamp0": {
+      "group": "steel",
+      "bone": 4,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        -7.0389926,
+        122.0147699,
+        -5.015759
+      ],
+      "solids": 1
+    },
+    "middle_link_clamp1": {
+      "group": "steel",
+      "bone": 5,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        -7.3160456,
+        153.7618962,
+        -27.9035273
+      ],
+      "solids": 1
+    },
+    "middle_link_clamp2": {
+      "group": "steel",
+      "bone": 6,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        -7.4079253,
+        164.2902669,
+        -45.8605264
+      ],
+      "solids": 1
+    },
+    "middle_proximal": {
+      "group": "link",
+      "bone": 4,
+      "volume_mm3": 7367.8226,
+      "center_mm": [
+        -4.8658466,
+        117.7509555,
+        -7.6396294
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/middle_proximal.stl",
+      "print_to_hand": [
+        [
+          0.9999619,
+          -0.0081299,
+          -0.0031713,
+          -4.9134789
+        ],
+        [
+          0.0087265,
+          0.931595,
+          0.3633932,
+          115.4791038
+        ],
+        [
+          0.0,
+          -0.363407,
+          0.9316305,
+          -13.3038339
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "middle_middle": {
+      "group": "link",
+      "bone": 5,
+      "volume_mm3": 3323.7756,
+      "center_mm": [
+        -5.1999732,
+        149.590216,
+        -28.3219339
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/middle_middle.stl",
+      "print_to_hand": [
+        [
+          0.9999619,
+          -0.005339,
+          -0.0069027,
+          -5.1700315
+        ],
+        [
+          0.0087265,
+          0.6117904,
+          0.7909717,
+          144.8771337
+        ],
+        [
+          0.0,
+          -0.7910019,
+          0.6118137,
+          -31.3657349
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "middle_distal": {
+      "group": "link",
+      "bone": 6,
+      "volume_mm3": 2166.2774,
+      "center_mm": [
+        -5.3062397,
+        162.036259,
+        -49.215795
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/middle_distal.stl",
+      "print_to_hand": [
+        [
+          0.9999619,
+          -0.0037251,
+          -0.0078915,
+          -5.2750892
+        ],
+        [
+          0.0087265,
+          0.4268579,
+          0.9042766,
+          156.9155625
+        ],
+        [
+          0.0,
+          -0.9043111,
+          0.4268741,
+          -50.1601417
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "middle_pin0": {
+      "group": "pin",
+      "bone": 17,
+      "volume_mm3": 43.9641,
+      "center_mm": [
+        -4.73265,
+        94.75817,
+        1.47238
+      ],
+      "solids": 1
+    },
+    "middle_pin1": {
+      "group": "pin",
+      "bone": 4,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -5.1368475,
+        141.0746175,
+        -17.2413921
+      ],
+      "solids": 1
+    },
+    "middle_pin2": {
+      "group": "pin",
+      "bone": 5,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -5.2804527,
+        157.5301413,
+        -39.0794412
+      ],
+      "solids": 1
+    },
+    "ring_link_clamp0": {
+      "group": "steel",
+      "bone": 7,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        19.7404172,
+        115.0395254,
+        -6.5348967
+      ],
+      "solids": 1
+    },
+    "ring_link_clamp1": {
+      "group": "steel",
+      "bone": 8,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        20.0919431,
+        143.7482544,
+        -28.3198065
+      ],
+      "solids": 1
+    },
+    "ring_link_clamp2": {
+      "group": "steel",
+      "bone": 9,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        19.7701777,
+        153.3175884,
+        -45.6242378
+      ],
+      "solids": 1
+    },
+    "ring_proximal": {
+      "group": "link",
+      "bone": 7,
+      "volume_mm3": 5816.5147,
+      "center_mm": [
+        17.3263783,
+        111.2094975,
+        -8.7060104
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/ring_proximal.stl",
+      "print_to_hand": [
+        [
+          0.9980198,
+          0.0254353,
+          0.057529,
+          17.0682394
+        ],
+        [
+          -0.0453198,
+          0.9250056,
+          0.377241,
+          108.9578035
+        ],
+        [
+          -0.0436194,
+          -0.3791012,
+          0.9243266,
+          -13.9367631
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "ring_middle": {
+      "group": "link",
+      "bone": 8,
+      "volume_mm3": 2747.1448,
+      "center_mm": [
+        17.8271609,
+        140.094394,
+        -28.6436638
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/ring_middle.stl",
+      "print_to_hand": [
+        [
+          0.9980198,
+          -0.0092554,
+          0.0622164,
+          17.5157265
+        ],
+        [
+          -0.0453198,
+          0.580108,
+          0.8132778,
+          135.4422216
+        ],
+        [
+          -0.0436194,
+          -0.814487,
+          0.5785398,
+          -31.2150278
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "ring_distal": {
+      "group": "link",
+      "bone": 9,
+      "volume_mm3": 1765.1886,
+      "center_mm": [
+        17.4747748,
+        150.9518225,
+        -47.9141121
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/ring_distal.stl",
+      "print_to_hand": [
+        [
+          0.9980198,
+          -0.0208627,
+          0.0593404,
+          17.2303095
+        ],
+        [
+          -0.0453198,
+          0.4157098,
+          0.9083675,
+          146.0240255
+        ],
+        [
+          -0.0436194,
+          -0.909258,
+          0.4139412,
+          -48.7397658
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "ring_pin0": {
+      "group": "pin",
+      "bone": 18,
+      "volume_mm3": 43.9641,
+      "center_mm": [
+        16.8272,
+        90.23586,
+        -0.0
+      ],
+      "solids": 1
+    },
+    "ring_pin1": {
+      "group": "pin",
+      "bone": 7,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        17.9593232,
+        132.3663769,
+        -17.8697091
+      ],
+      "solids": 1
+    },
+    "ring_pin2": {
+      "group": "pin",
+      "bone": 8,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        17.7127214,
+        147.0123008,
+        -38.7288757
+      ],
+      "solids": 1
+    },
+    "little_link_clamp0": {
+      "group": "steel",
+      "bone": 10,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        39.4374954,
+        98.9342893,
+        -9.1961542
+      ],
+      "solids": 1
+    },
+    "little_link_clamp1": {
+      "group": "steel",
+      "bone": 11,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        39.8803824,
+        120.3042688,
+        -26.2756806
+      ],
+      "solids": 1
+    },
+    "little_link_clamp2": {
+      "group": "steel",
+      "bone": 12,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        39.0217766,
+        126.1527967,
+        -41.0772006
+      ],
+      "solids": 1
+    },
+    "little_proximal": {
+      "group": "link",
+      "bone": 10,
+      "volume_mm3": 3392.9679,
+      "center_mm": [
+        36.8080053,
+        95.8385145,
+        -10.7472782
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/little_proximal.stl",
+      "print_to_hand": [
+        [
+          0.9906456,
+          0.051668,
+          0.1263003,
+          36.2466478
+        ],
+        [
+          -0.0971336,
+          0.9170711,
+          0.3867114,
+          93.7604466
+        ],
+        [
+          -0.0958458,
+          -0.3953619,
+          0.9135111,
+          -15.3523512
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "little_middle": {
+      "group": "link",
+      "bone": 11,
+      "volume_mm3": 1388.1205,
+      "center_mm": [
+        37.4779996,
+        117.3694018,
+        -26.3624881
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/little_middle.stl",
+      "print_to_hand": [
+        [
+          0.9906456,
+          -0.0315048,
+          0.1327735,
+          36.8750672
+        ],
+        [
+          -0.0971336,
+          0.520597,
+          0.8482593,
+          112.881473
+        ],
+        [
+          -0.0958458,
+          -0.8532211,
+          0.5126669,
+          -28.2350787
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "little_distal": {
+      "group": "link",
+      "bone": 12,
+      "volume_mm3": 1206.6532,
+      "center_mm": [
+        36.5765029,
+        123.830491,
+        -42.245158
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/little_distal.stl",
+      "print_to_hand": [
+        [
+          0.9906456,
+          -0.0658421,
+          0.1195248,
+          36.1518418
+        ],
+        [
+          -0.0971336,
+          0.2749683,
+          0.9565341,
+          119.1167005
+        ],
+        [
+          -0.0958458,
+          -0.9591961,
+          0.2660006,
+          -42.0292328
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "little_pin0": {
+      "group": "pin",
+      "bone": 19,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        35.96814,
+        79.40335,
+        -3.68095
+      ],
+      "solids": 1
+    },
+    "little_pin1": {
+      "group": "pin",
+      "bone": 10,
+      "volume_mm3": 31.4029,
+      "center_mm": [
+        37.7790795,
+        112.2418527,
+        -18.2431427
+      ],
+      "solids": 1
+    },
+    "little_pin2": {
+      "group": "pin",
+      "bone": 11,
+      "volume_mm3": 31.4029,
+      "center_mm": [
+        37.219122,
+        121.4947878,
+        -33.4080381
+      ],
+      "solids": 1
+    },
+    "thumb_link_clamp0": {
+      "group": "steel",
+      "bone": 14,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        -51.856955,
+        79.194013,
+        -33.4401612
+      ],
+      "solids": 1
+    },
+    "thumb_link_clamp1": {
+      "group": "steel",
+      "bone": 15,
+      "volume_mm3": 6.9407,
+      "center_mm": [
+        -52.063788,
+        99.0165442,
+        -44.2186196
+      ],
+      "solids": 1
+    },
+    "thumb_proximal": {
+      "group": "link",
+      "bone": 14,
+      "volume_mm3": 3562.5976,
+      "center_mm": [
+        -47.9888255,
+        78.6047502,
+        -31.1858925
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/thumb_proximal.stl",
+      "print_to_hand": [
+        [
+          0.1005954,
+          -0.1245762,
+          -0.9870974,
+          -42.62287
+        ],
+        [
+          0.4760829,
+          0.8771987,
+          -0.0621888,
+          78.5343303
+        ],
+        [
+          0.8736279,
+          -0.4636843,
+          0.1475508,
+          -31.7763451
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "thumb_distal": {
+      "group": "link",
+      "bone": 15,
+      "volume_mm3": 2346.6044,
+      "center_mm": [
+        -48.118478,
+        102.3959915,
+        -44.1328315
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/thumb_distal.stl",
+      "print_to_hand": [
+        [
+          0.1005954,
+          0.1076854,
+          -0.9890826,
+          -43.3719004
+        ],
+        [
+          0.4760829,
+          0.8677137,
+          0.1428919,
+          100.5397361
+        ],
+        [
+          0.8736279,
+          -0.4852596,
+          0.0360208,
+          -43.6819269
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "links"
+    },
+    "thumb_pin0": {
+      "group": "pin",
+      "bone": 13,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -46.0221035,
+        64.7698433,
+        -23.8839867
+      ],
+      "solids": 1
+    },
+    "thumb_pin1": {
+      "group": "pin",
+      "bone": 14,
+      "volume_mm3": 37.6835,
+      "center_mm": [
+        -49.6698202,
+        91.8120476,
+        -38.2005943
+      ],
+      "solids": 1
+    },
+    "index_splay_lock": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 13.1186,
+      "center_mm": [
+        -22.7134055,
+        78.3626774,
+        6.18882
+      ],
+      "solids": 1
+    },
+    "middle_splay_lock": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 13.1186,
+      "center_mm": [
+        0.1893387,
+        80.8005905,
+        10.3787353
+      ],
+      "solids": 1
+    },
+    "ring_splay_lock": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 13.1186,
+      "center_mm": [
+        12.3879329,
+        76.8234313,
+        8.6514899
+      ],
+      "solids": 1
+    },
+    "little_splay_lock": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 13.1186,
+      "center_mm": [
+        31.5846195,
+        66.8712964,
+        4.4025461
+      ],
+      "solids": 1
+    },
+    "assist_sheath_clamp": {
+      "group": "carrier",
+      "bone": 0,
+      "volume_mm3": 187.9307,
+      "center_mm": [
+        -0.0,
+        3.2000001,
+        -2.0735589
+      ],
+      "solids": 1,
+      "part_stl": "kit/print/assist_sheath_clamp.stl",
+      "print_to_hand": [
+        [
+          -1.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          3.2
+        ],
+        [
+          -0.0,
+          -0.0,
+          -1.0,
+          -0.9
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "plate": "carriers"
+    },
+    "assist_clamp_screw": {
+      "group": "steel",
+      "bone": 0,
+      "volume_mm3": 29.1877,
+      "center_mm": [
+        0.0,
+        3.2,
+        -2.8330859
+      ],
+      "solids": 1
+    },
+    "wrap_thumb": {
+      "group": "foam",
+      "bone": 14,
+      "volume_mm3": 1070.2192,
+      "center_mm": [
+        -47.3840052,
+        79.446564,
+        -30.7630707
+      ],
+      "solids": 1
+    },
+    "patch_nuts": {
+      "group": "foam",
+      "bone": 13,
+      "volume_mm3": 165.814,
+      "center_mm": [
+        -51.8363498,
+        53.2067093,
+        -16.9131736
+      ],
+      "solids": 1
+    },
+    "patch_heads": {
+      "group": "foam",
+      "bone": 13,
+      "volume_mm3": 165.2516,
+      "center_mm": [
+        -36.0727043,
+        55.6599274,
+        -20.0651858
+      ],
+      "solids": 1
+    },
+    "pad_index_proximal": {
+      "group": "foam",
+      "bone": 1,
+      "volume_mm3": 400.1972,
+      "center_mm": [
+        -29.7021969,
+        118.946669,
+        -15.5730477
+      ],
+      "solids": 1
+    },
+    "pad_index_middle": {
+      "group": "foam",
+      "bone": 2,
+      "volume_mm3": 311.0132,
+      "center_mm": [
+        -30.9348439,
+        140.880267,
+        -28.5833178
+      ],
+      "solids": 1
+    },
+    "pad_index_distal": {
+      "group": "foam",
+      "bone": 3,
+      "volume_mm3": 212.7076,
+      "center_mm": [
+        -31.3686498,
+        154.8435428,
+        -45.8988257
+      ],
+      "solids": 1
+    },
+    "pad_middle_proximal": {
+      "group": "foam",
+      "bone": 4,
+      "volume_mm3": 317.0592,
+      "center_mm": [
+        -5.3105662,
+        121.0514024,
+        -17.2330618
+      ],
+      "solids": 1
+    },
+    "pad_middle_middle": {
+      "group": "foam",
+      "bone": 5,
+      "volume_mm3": 297.3921,
+      "center_mm": [
+        -5.6552438,
+        144.9985973,
+        -34.0939725
+      ],
+      "solids": 1
+    },
+    "pad_middle_distal": {
+      "group": "foam",
+      "bone": 6,
+      "volume_mm3": 265.5509,
+      "center_mm": [
+        -5.2871961,
+        156.683024,
+        -53.3577556
+      ],
+      "solids": 1
+    },
+    "pad_ring_proximal": {
+      "group": "foam",
+      "bone": 7,
+      "volume_mm3": 185.3917,
+      "center_mm": [
+        17.0545434,
+        119.1818893,
+        -19.5794075
+      ],
+      "solids": 1
+    },
+    "pad_ring_middle": {
+      "group": "foam",
+      "bone": 8,
+      "volume_mm3": 259.8689,
+      "center_mm": [
+        16.8828947,
+        135.1565941,
+        -33.3170652
+      ],
+      "solids": 1
+    },
+    "pad_ring_distal": {
+      "group": "foam",
+      "bone": 9,
+      "volume_mm3": 197.5918,
+      "center_mm": [
+        17.0608047,
+        146.1204552,
+        -52.4131989
+      ],
+      "solids": 1
+    },
+    "pad_little_proximal": {
+      "group": "foam",
+      "bone": 10,
+      "volume_mm3": 41.5645,
+      "center_mm": [
+        36.4775571,
+        100.1349274,
+        -18.5765623
+      ],
+      "solids": 1
+    },
+    "pad_little_middle": {
+      "group": "foam",
+      "bone": 11,
+      "volume_mm3": 84.686,
+      "center_mm": [
+        36.4492547,
+        112.9475766,
+        -30.1747806
+      ],
+      "solids": 1
+    },
+    "pad_little_distal": {
+      "group": "foam",
+      "bone": 12,
+      "volume_mm3": 96.372,
+      "center_mm": [
+        35.7808922,
+        119.0974836,
+        -45.7714353
+      ],
+      "solids": 1
+    },
+    "pad_thumb_proximal": {
+      "group": "foam",
+      "bone": 14,
+      "volume_mm3": 186.291,
+      "center_mm": [
+        -48.0528078,
+        95.8553321,
+        -31.3567723
+      ],
+      "solids": 1
+    },
+    "pad_thumb_distal": {
+      "group": "foam",
+      "bone": 15,
+      "volume_mm3": 262.8975,
+      "center_mm": [
+        -46.2128592,
+        106.8940817,
+        -38.0789385
+      ],
+      "solids": 1
+    },
+    "wrap_index": {
+      "group": "foam",
+      "bone": 1,
+      "volume_mm3": 1366.1698,
+      "center_mm": [
+        -27.698888,
+        116.3282113,
+        -6.4973226
+      ],
+      "solids": 1
+    },
+    "palm_core": {
+      "group": "carrier",
+      "bone": 0,
+      "volume_mm3": 10427.3263,
+      "center_mm": [
+        5.184106,
+        49.1518483,
+        -12.2435821
+      ],
+      "solids": 1,
+      "part_stl": "pad/stl/palm_core_print.stl"
+    },
+    "palm_face": {
+      "group": "foam",
+      "bone": 0,
+      "volume_mm3": 9791.1765,
+      "center_mm": [
+        4.5080606,
+        47.1714838,
+        -14.9037257
+      ],
+      "solids": 1
+    }
+  },
+  "groups": {
+    "links": [
+      "index_proximal",
+      "index_middle",
+      "index_distal",
+      "middle_proximal",
+      "middle_middle",
+      "middle_distal",
+      "ring_proximal",
+      "ring_middle",
+      "ring_distal",
+      "little_proximal",
+      "little_middle",
+      "little_distal",
+      "thumb_proximal",
+      "thumb_distal"
+    ],
+    "carriers": [
+      "index_base",
+      "middle_base",
+      "ring_base",
+      "little_base",
+      "thumb_base",
+      "thumb_carrier",
+      "assist_sheath_clamp"
+    ],
+    "palm_14": [
+      "palm_14"
+    ]
+  }
+}

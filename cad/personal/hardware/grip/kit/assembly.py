@@ -28,9 +28,22 @@ POSES = {
         json.loads((HW / "assembly/postures.json").read_text()) | {"bottle": TARGET}
     ).items()
 }
-FAMILIES = ("knuckles", "distal", "assist", "glove", "contact_pads")
+FAMILIES = ("knuckles", "distal", "assist", "thumb", "glove", "contact_pads", "pad")
+BOOLEAN_SEQUENCE = (
+    ("assist", "subtract"),
+    ("assist", "union"),
+    ("knuckles", "union"),
+    ("knuckles", "subtract"),
+    ("thumb", "union"),
+    ("thumb", "subtract"),
+)
 FLEXIBLE = {"foam", "soft"}
-ADD_KIND = {"knuckles": "steel", "glove": "foam", "contact_pads": "foam", "pad": "foam"}
+ADD_KIND = {
+    "knuckles": "steel",
+    "glove": "foam",
+    "contact_pads": "foam",
+    "pad": "carrier",
+}
 
 
 @dataclass(frozen=True)
@@ -79,7 +92,7 @@ def changes(families=FAMILIES, seated=False):
 
 
 def assemble(ops):
-    """All complete parts first, then fuse additional features, finally cut shared bores."""
+    """Cut assist clearance before adding drilled eyelets, then cut the seat through its support."""
     parts = dict(original())
     operations = defaultdict(list)
     for change in ops:
@@ -102,14 +115,23 @@ def assemble(ops):
         group, bone, m = parts[target]
         if any(c.bone != bone for c, _ in features):
             raise ValueError((target, "feature on wrong bone"))
-        positive = [manifold(m), *[solid for c, solid in features if c.op == "union"]]
-        result = mf.Manifold.batch_boolean(positive, mf.OpType.Add)
-        for change, tool in features:
-            if change.op == "subtract":
-                prev = result.volume()
-                result = result - tool
-                if result.volume() > prev - 1e-4:
-                    raise ValueError((change.name, "empty cut"))
+        result = manifold(m)
+        # Use the same boolean order as the native STEP builder.
+        for family, op in BOOLEAN_SEQUENCE:
+            tools = [(c, s) for c, s in features if c.family == family and c.op == op]
+            if op == "union":
+                if tools:
+                    result = mf.Manifold.batch_boolean(
+                        [result] + [s for _, s in tools], mf.OpType.Add
+                    )
+            else:
+                for change, tool in tools:
+                    previous = result.volume()
+                    result = result - tool
+                    if result.volume() > previous - 1e-4:
+                        raise ValueError((change.name, "empty cut"))
+        if any((c.family, c.op) not in BOOLEAN_SEQUENCE for c, _ in features):
+            raise ValueError("unprocessed feature")
         if result.status() != mf.Error.NoError or len(result.decompose()) != 1:
             raise ValueError((target, "detached feature"))
         parts[target] = group, bone, mesh(result)
