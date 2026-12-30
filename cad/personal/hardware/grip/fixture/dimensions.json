@@ -1,0 +1,63 @@
+{
+ "status": "CAD and calculation only. Nothing built, loaded or measured.",
+ "pull_heading_deg": -17.74,
+ "load_N": 5.199,
+ "bottle_axis_above_desk": 93.5,
+ "bottle_centre_xy": [0.0, 94.5],
+ "plank": [300.0, 70.0, 6.0],
+ "marble": 16.0,
+ "sled_free_travel": 6.0,
+ "tracks": {
+  "track_thumb": {
+   "size": [55.0, 90.0, 12.0],
+   "corners_xy": [
+    [-175.6, 103.5],
+    [-123.2, 86.7],
+    [-95.8, 172.4],
+    [-148.2, 189.2]
+   ]
+  },
+  "track_little": {
+   "size": [46.5, 100.0, 12.0],
+   "corners_xy": [
+    [100.5, 9.8],
+    [144.8, -4.3],
+    [175.2, 90.9],
+    [131.0, 105.1]
+   ]
+  }
+ },
+ "pull_idler_xy": [285.7, 3.1],
+ "pull_arm": [128.5, 40.0, 12.0],
+ "pull_block_height": 49.5,
+ "slide_board": [376.0, 278.5, 6.0],
+ "riser": [376.0, 40.0, 18.5],
+ "slide_behind_desk_end": 59.5,
+ "weight_line_behind_desk_end": 63.0,
+ "clamp_pads_xy": [
+  [-179.0, -325.0],
+  [179.0, -325.0]
+ ],
+ "slack_travel": 40.0,
+ "weights_above_shelf": 15.0,
+ "seat_strip": [340.0, 42.0, 12.0],
+ "seat_block_height": 39.3,
+ "prints": {
+  "saddle": {
+   "print": 2,
+   "solid_g_each": 23.2
+  },
+  "post": {
+   "print": 2,
+   "solid_g_each": 19.8
+  },
+  "wheel": {
+   "print": 11,
+   "solid_g_each": 4.6
+  },
+  "fork": {
+   "print": 11,
+   "solid_g_each": 4.4
+  }
+ }
+}

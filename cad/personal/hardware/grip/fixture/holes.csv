@@ -1,0 +1,50 @@
+board,use,from_left_mm,from_near_edge_mm,diameter_mm,note
+sled plank,saddle -45,105.0,17.0,3.4,"countersink below, M3 x 16 up into the saddle"
+sled plank,saddle -45,105.0,53.0,3.4,"countersink below, M3 x 16 up into the saddle"
+sled plank,saddle 62,212.0,17.0,3.4,"countersink below, M3 x 16 up into the saddle"
+sled plank,saddle 62,212.0,53.0,3.4,"countersink below, M3 x 16 up into the saddle"
+sled plank,cap_stop,19.0,29.0,3.4,"M3 x 16 from below as a stud, post drops over it, nut on top"
+sled plank,cap_stop,19.0,41.0,3.4,"M3 x 16 from below as a stud, post drops over it, nut on top"
+sled plank,cap_stop,41.0,29.0,3.4,"M3 x 16 from below as a stud, post drops over it, nut on top"
+sled plank,cap_stop,41.0,41.0,3.4,"M3 x 16 from below as a stud, post drops over it, nut on top"
+sled plank,pull_post,258.0,29.0,3.4,"M3 x 16 from below as a stud, post drops over it, nut on top"
+sled plank,pull_post,258.0,41.0,3.4,"M3 x 16 from below as a stud, post drops over it, nut on top"
+sled plank,pull_post,280.0,29.0,3.4,"M3 x 16 from below as a stud, post drops over it, nut on top"
+sled plank,pull_post,280.0,41.0,3.4,"M3 x 16 from below as a stud, post drops over it, nut on top"
+sled plank,travel stop,28.0,59.0,15.0,loose round a 3 mm screw in the track
+sled plank,travel stop,290.0,35.0,15.0,loose round a 3 mm screw in the track
+track_thumb,"M3 stop screw, head below",48.0,69.0,3.4,countersink below
+track_little,"M3 stop screw, head below",18.5,50.0,3.4,countersink below
+riser,fork thumb_side,9.4,20.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork thumb_side,9.8,30.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork thumb_flex,49.2,20.3,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork thumb_flex,51.0,30.1,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork index_flex,86.7,20.4,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork index_flex,88.2,30.3,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork index_assist,124.2,20.4,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork index_assist,125.3,30.4,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork middle_assist,161.1,20.4,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork middle_assist,162.1,30.4,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork middle_flex,197.7,20.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork middle_flex,198.2,30.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork ring_assist,237.1,20.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork ring_assist,237.1,30.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork ring_flex,275.6,20.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork ring_flex,275.2,30.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork little_assist,314.0,20.5,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork little_assist,313.2,30.4,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork little_flex,352.5,20.4,2.5,"pilot 14 deep from above, M3 x 16"
+riser,fork little_flex,351.2,30.3,2.5,"pilot 14 deep from above, M3 x 16"
+slide,red pin,218.0,187.5,12.5,same pin holes in the base as the rack
+base,rear glide,131.0,15.0,2.3,8 x 3.5 counterbore below
+base,rear glide,149.0,15.0,2.3,8 x 3.5 counterbore below
+base,rear glide,251.0,15.0,2.3,8 x 3.5 counterbore below
+base,rear glide,269.0,15.0,2.3,8 x 3.5 counterbore below
+base,seat block,62.0,432.5,4.5,"countersink below, 4 x 30 up into the block"
+base,seat block,118.0,432.5,4.5,"countersink below, 4 x 30 up into the block"
+base,seat block,282.0,432.5,4.5,"countersink below, 4 x 30 up into the block"
+base,seat block,338.0,432.5,4.5,"countersink below, 4 x 30 up into the block"
+seat strip,breakout_left,26.0,31.0,2.5,"pilot 10 deep from above, 4 x 16 pan head"
+seat strip,breakout_left,98.0,31.0,2.5,"pilot 10 deep from above, 4 x 16 pan head"
+seat strip,breakout_right,195.6,31.0,2.5,"pilot 10 deep from above, 4 x 16 pan head"
+seat strip,breakout_right,314.0,31.0,2.5,"pilot 10 deep from above, 4 x 16 pan head"

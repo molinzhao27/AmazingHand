@@ -1,0 +1,142 @@
+{
+ "sled_clears_the_hand": {
+  "pass": true,
+  "gap_mm": {
+   "rest": [
+    25.85,
+    "thumb_distal/saddle_neck"
+   ],
+   "clear": [
+    13.97,
+    "thumb_distal/plank"
+   ],
+   "bottle": [
+    15.21,
+    "index_distal/saddle_neck"
+   ]
+  },
+  "sled_travel_mm": 6.0,
+  "hard_parts_to_bottle_mm": {
+   "rest": [
+    0.0,
+    "thumb_link_clamp1/bottle"
+   ],
+   "clear": [
+    2.17,
+    "little_distal/bottle"
+   ],
+   "bottle": [
+    1.98,
+    "little_proximal/bottle"
+   ]
+  }
+ },
+ "way_in": {
+  "pass": true,
+  "sled_mm": [
+   13.41,
+   "middle_distal/saddle_neck"
+  ],
+  "bottle_to_hard_parts_mm": [
+   2.17,
+   "little_distal/bottle"
+  ],
+  "thumb_not_swung_first_mm": [
+   0.0,
+   "thumb_link_clamp1/bottle"
+  ],
+  "bottle_to_cap_stop_mm": [
+   2.9,
+   "bottle/cap_stop"
+  ]
+ },
+ "no_overlap_slide_0": {
+  "pass": true,
+  "overlap_mm3": {},
+  "solids": 65
+ },
+ "no_overlap_slide_40": {
+  "pass": true,
+  "overlap_mm3": {},
+  "solids": 44
+ },
+ "bare_lines_clear": {
+  "pass": true,
+  "least_mm": {
+   "thumb_side": 40.0,
+   "thumb_flex": 40.0,
+   "index_flex": 40.0,
+   "index_assist": 40.0,
+   "middle_assist": 31.25,
+   "middle_flex": 13.39,
+   "ring_assist": 17.26,
+   "ring_flex": 40.0,
+   "little_assist": 40.0,
+   "little_flex": 40.0
+  },
+  "red_pin_axis_to_line_mm": 10.1,
+  "pin_flange_radius_mm": 9.0
+ },
+ "three_marbles_loaded": {
+  "pass": true,
+  "load_N_by_bottle_centre": {
+   "-35": [4.06, 1.41, 1.41],
+   "-10": [3.56, 1.65, 1.65],
+   "15": [3.07, 1.9, 1.9]
+  }
+ },
+ "marbles_stay_on_the_track": {
+  "pass": true,
+  "to_the_edge_mm": 8.5,
+  "marble_travel_mm": 3.0
+ },
+ "slide_holds_and_lets_go": {
+  "pass": true,
+  "weights_N": 61.6,
+  "rail_lip_N": 9.7,
+  "board_mpa": 2.13,
+  "hand_pull_to_load_N": 89.9,
+  "push_left_to_go_slack_N": 33.3
+ },
+ "everything_goes_slack": {
+  "pass": true,
+  "slack_after_landing_mm": 25.0,
+  "less_the_whole_finger_stroke_mm": {
+   "thumb_side": 19.7,
+   "thumb_flex": 18.4,
+   "index_flex": 18.0,
+   "index_assist": 22.8,
+   "middle_flex": 18.0,
+   "middle_assist": 22.8,
+   "ring_flex": 18.0,
+   "ring_assist": 22.8,
+   "little_flex": 18.0,
+   "little_assist": 22.8
+  }
+ },
+ "line_caps": {
+  "pass": true,
+  "highest_pull_N": {
+   "main": 7.67,
+   "assist": 4.77,
+   "thumb": 7.67
+  },
+  "caps_N": {
+   "main": 8.0,
+   "assist": 5.0,
+   "thumb": 8.0
+  }
+ },
+ "sled_correction_is_small": {
+  "pass": true,
+  "rolling_N": [0.034, 0.206],
+  "out_of_level_N": 0.036,
+  "share_of_load": 0.047,
+  "wheel_loss_share": 0.053,
+  "first_guess_g": [563, 582]
+ },
+ "plain_sliding_would_not_do": {
+  "pass": true,
+  "hidden_by_a_sled_without_marbles_N": 2.06
+ }
+}

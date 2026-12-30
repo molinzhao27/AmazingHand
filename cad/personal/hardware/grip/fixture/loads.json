@@ -1,0 +1,61 @@
+{
+ "status": "Calculated with guessed friction. Nothing measured.",
+ "stages_g": [
+  {
+   "stage": 1,
+   "name": "feel",
+   "main": 200,
+   "assist": 200,
+   "thumb": 200
+  },
+  {
+   "stage": 2,
+   "name": "half",
+   "main": 350,
+   "assist": 350,
+   "thumb": 350
+  },
+  {
+   "stage": 3,
+   "name": "planned split",
+   "main": 480,
+   "assist": 460,
+   "thumb": 600
+  },
+  {
+   "stage": 4,
+   "name": "at the caps",
+   "main": 740,
+   "assist": 460,
+   "thumb": 740
+  }
+ ],
+ "line_caps": {
+  "highest_pull_N": {
+   "main": 7.67,
+   "assist": 4.77,
+   "thumb": 7.67
+  },
+  "caps_N": {
+   "main": 8.0,
+   "assist": 5.0,
+   "thumb": 8.0
+  }
+ },
+ "sled_correction_is_small": {
+  "rolling_N": [
+   0.034,
+   0.206
+  ],
+  "out_of_level_N": 0.036,
+  "share_of_load": 0.047,
+  "wheel_loss_share": 0.053,
+  "first_guess_g": [
+   563,
+   582
+  ]
+ },
+ "plain_sliding_would_not_do": {
+  "hidden_by_a_sled_without_marbles_N": 2.06
+ }
+}
