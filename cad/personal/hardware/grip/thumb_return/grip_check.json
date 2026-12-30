@@ -1,0 +1,105 @@
+{
+ "scope": "Calculation on the study's assumed skin friction. Not a hold.",
+ "runs": [
+  {
+   "thumb_side_g": 650.0,
+   "cord": "study's assumed spring",
+   "friction": "likely",
+   "skin_friction": 1.2,
+   "seconds": 30.0,
+   "screen": true,
+   "max_travel_mm": 1.761,
+   "max_tilt_deg": 1.633,
+   "max_tip_n": 2.407,
+   "peak_seat_nmm": [
+    52.711,
+    52.288,
+    51.081,
+    44.2,
+    320.412
+   ],
+   "final_side_deg": [
+    -0.594,
+    -0.602,
+    -0.28,
+    -0.258,
+    36.251
+   ]
+  },
+  {
+   "thumb_side_g": 400.0,
+   "cord": "chosen",
+   "friction": "likely",
+   "skin_friction": 1.2,
+   "seconds": 30.0,
+   "screen": true,
+   "max_travel_mm": 1.761,
+   "max_tilt_deg": 1.633,
+   "max_tip_n": 2.407,
+   "peak_seat_nmm": [
+    52.663,
+    52.22,
+    51.08,
+    44.202,
+    329.464
+   ],
+   "final_side_deg": [
+    -0.595,
+    -0.602,
+    -0.28,
+    -0.259,
+    36.251
+   ]
+  },
+  {
+   "thumb_side_g": 650.0,
+   "cord": "study's assumed spring",
+   "friction": "bad",
+   "skin_friction": 1.4,
+   "seconds": 30.0,
+   "screen": false,
+   "max_travel_mm": 2.022,
+   "max_tilt_deg": 1.744,
+   "max_tip_n": 1.373,
+   "peak_seat_nmm": [
+    46.758,
+    51.012,
+    55.939,
+    42.454,
+    288.017
+   ],
+   "final_side_deg": [
+    -0.597,
+    -0.589,
+    -0.268,
+    -0.27,
+    36.251
+   ]
+  },
+  {
+   "thumb_side_g": 400.0,
+   "cord": "chosen",
+   "friction": "bad",
+   "skin_friction": 1.4,
+   "seconds": 30.0,
+   "screen": false,
+   "max_travel_mm": 2.022,
+   "max_tilt_deg": 1.743,
+   "max_tip_n": 1.373,
+   "peak_seat_nmm": [
+    46.757,
+    51.012,
+    55.939,
+    42.454,
+    290.109
+   ],
+   "final_side_deg": [
+    -0.596,
+    -0.589,
+    -0.268,
+    -0.269,
+    36.251
+   ]
+  }
+ ]
+}

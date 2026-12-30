@@ -1,0 +1,16 @@
+reading,value,question
+cord_long_mm,,Marks 100 mm apart under 122 g. How far apart under 165 g?
+cord_back_g,,Take weight off until the marks are 100 mm apart again. Grams still hanging? Leave 122 g on for a day first
+tails_g,,Grams hung on both tails while the clamp was tightened
+out_1_g,,"Bare, palm down: highest scale reading as the thumb reaches its seat"
+out_2_g,,"Bare, palm down: highest scale reading as the thumb reaches its seat"
+out_3_g,,"Bare, palm down: highest scale reading as the thumb reaches its seat"
+out_4_g,,"Bare, palm down: highest scale reading as the thumb reaches its seat"
+out_5_g,,"Bare, palm down: highest scale reading as the thumb reaches its seat"
+reached_seat,,Did it touch the seat every time? yes / no
+home_of_10,,Line let go at the seat: how many of 10 came fully home without a touch?
+home_with_coin,,"The same with one US cent (2.5 g) taped on the thumb's end joint, of 10"
+home_next_day_of_10,,Ten more after 24 hours at rest
+glove_out_g,,Glove on: highest scale reading as the thumb reaches its seat. Stop at 400 g
+glove_reached_seat,,yes / no
+glove_home_of_10,,Glove on: how many of 10 came fully home?

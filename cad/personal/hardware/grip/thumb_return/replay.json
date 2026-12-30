@@ -1,0 +1,1300 @@
+{
+ "scope": "Simulation with guessed friction. No contact, no glove cloth, nothing measured.",
+ "desk_cap_N": 3.95,
+ "runs": [
+  {
+   "case": "assumed spring",
+   "law": "assumed",
+   "friction": "likely",
+   "way_up": "bench, palm down",
+   "full_swing_deg": -0.0,
+   "fist_swing_deg": -0.0,
+   "end_deg": -0.0,
+   "home_after_s": 0.0,
+   "highest_desk_N": 3.95,
+   "all_poses_within_1p5_deg": false,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      -0.0,
+      3.96,
+      14.96
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      -0.0,
+      3.96,
+      14.96
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      -0.0,
+      26.95,
+      37.44
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      -0.0,
+      3.96,
+      14.96
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      -0.0,
+      3.96,
+      14.96
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "chosen cord",
+   "law": "cord",
+   "friction": "likely",
+   "way_up": "bench, palm down",
+   "full_swing_deg": 36.0,
+   "fist_swing_deg": 31.52,
+   "end_deg": -0.0,
+   "home_after_s": 0.181,
+   "highest_desk_N": 2.5,
+   "all_poses_within_1p5_deg": true,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      31.52,
+      26.06,
+      38.64
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "chosen cord",
+   "law": "cord",
+   "friction": "likely",
+   "way_up": "palm up",
+   "full_swing_deg": 36.0,
+   "fist_swing_deg": 31.59,
+   "end_deg": -0.0,
+   "home_after_s": 0.084,
+   "highest_desk_N": 3.95,
+   "all_poses_within_1p5_deg": true,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      36.0,
+      3.83,
+      14.85
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 24.0
+    },
+    "folded": {
+     "thumb_deg": [
+      36.0,
+      3.83,
+      14.85
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 5.33
+    },
+    "fist": {
+     "thumb_deg": [
+      31.59,
+      28.67,
+      36.37
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 5.33
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      36.0,
+      3.83,
+      14.85
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 5.33
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      36.0,
+      3.83,
+      14.85
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 24.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      3.12,
+      15.76
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 24.0
+    }
+   }
+  },
+  {
+   "case": "chosen cord",
+   "law": "cord",
+   "friction": "likely",
+   "way_up": "upright station",
+   "full_swing_deg": 36.0,
+   "fist_swing_deg": 31.55,
+   "end_deg": -0.0,
+   "home_after_s": 0.171,
+   "highest_desk_N": 2.64,
+   "all_poses_within_1p5_deg": true,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      36.0,
+      6.21,
+      12.79
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 18.18
+    },
+    "folded": {
+     "thumb_deg": [
+      36.0,
+      6.21,
+      12.79
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 1.87
+    },
+    "fist": {
+     "thumb_deg": [
+      31.55,
+      29.96,
+      35.16
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 1.87
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      36.0,
+      6.21,
+      12.79
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 1.87
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      36.0,
+      6.21,
+      12.79
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 18.18
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      6.37,
+      12.98
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 18.2
+    }
+   }
+  },
+  {
+   "case": "assumed spring",
+   "law": "assumed",
+   "friction": "bad",
+   "way_up": "bench, palm down",
+   "full_swing_deg": -0.0,
+   "fist_swing_deg": -0.0,
+   "end_deg": -0.0,
+   "home_after_s": 0.0,
+   "highest_desk_N": 3.95,
+   "all_poses_within_1p5_deg": false,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      -0.0,
+      3.96,
+      14.96
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      -0.0,
+      3.96,
+      14.96
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      -0.0,
+      26.95,
+      37.44
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      -0.0,
+      3.96,
+      14.96
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      -0.0,
+      3.96,
+      14.96
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "chosen cord",
+   "law": "cord",
+   "friction": "bad",
+   "way_up": "bench, palm down",
+   "full_swing_deg": 36.0,
+   "fist_swing_deg": 31.6,
+   "end_deg": 36.0,
+   "home_after_s": null,
+   "highest_desk_N": 3.5,
+   "all_poses_within_1p5_deg": false,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      31.6,
+      26.06,
+      38.64
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      36.0,
+      3.02,
+      15.56
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "chosen cord",
+   "law": "cord",
+   "friction": "bad",
+   "way_up": "palm up",
+   "full_swing_deg": 0.0,
+   "fist_swing_deg": 0.0,
+   "end_deg": -0.0,
+   "home_after_s": 0.0,
+   "highest_desk_N": 3.95,
+   "all_poses_within_1p5_deg": false,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      0.0,
+      3.08,
+      15.72
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 24.0
+    },
+    "folded": {
+     "thumb_deg": [
+      0.0,
+      3.08,
+      15.72
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 5.33
+    },
+    "fist": {
+     "thumb_deg": [
+      0.0,
+      27.26,
+      37.19
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 5.33
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      0.0,
+      3.08,
+      15.72
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 5.33
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      0.0,
+      3.08,
+      15.72
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 24.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      3.12,
+      15.76
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 24.0
+    }
+   }
+  },
+  {
+   "case": "chosen cord",
+   "law": "cord",
+   "friction": "bad",
+   "way_up": "upright station",
+   "full_swing_deg": 36.0,
+   "fist_swing_deg": 31.63,
+   "end_deg": 36.0,
+   "home_after_s": null,
+   "highest_desk_N": 3.37,
+   "all_poses_within_1p5_deg": false,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      36.0,
+      6.21,
+      12.79
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 18.18
+    },
+    "folded": {
+     "thumb_deg": [
+      36.0,
+      6.21,
+      12.79
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 1.87
+    },
+    "fist": {
+     "thumb_deg": [
+      31.63,
+      29.95,
+      35.16
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 1.87
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      36.0,
+      6.21,
+      12.79
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 1.87
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      36.0,
+      6.21,
+      12.79
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 18.18
+    },
+    "return": {
+     "thumb_deg": [
+      36.0,
+      6.25,
+      12.82
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 18.2
+    }
+   }
+  },
+  {
+   "case": "build guide, 2 N",
+   "law": "cord",
+   "friction": "likely",
+   "way_up": "bench, palm down",
+   "cord": 2.0,
+   "full_swing_deg": 29.74,
+   "fist_swing_deg": 31.64,
+   "end_deg": -0.0,
+   "home_after_s": 0.082,
+   "highest_desk_N": 3.95,
+   "all_poses_within_1p5_deg": false,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      29.74,
+      3.65,
+      15.93
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      29.74,
+      3.65,
+      15.93
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      31.64,
+      26.05,
+      38.63
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      31.64,
+      3.47,
+      15.83
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      31.64,
+      3.47,
+      15.83
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "build guide, 2 N",
+   "law": "cord",
+   "friction": "bad",
+   "way_up": "bench, palm down",
+   "cord": 2.0,
+   "full_swing_deg": 7.84,
+   "fist_swing_deg": 7.84,
+   "end_deg": -0.0,
+   "home_after_s": 0.049,
+   "highest_desk_N": 3.95,
+   "all_poses_within_1p5_deg": false,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      7.84,
+      4.35,
+      15.67
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      7.84,
+      4.35,
+      15.67
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      7.84,
+      27.16,
+      38.19
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      7.88,
+      4.36,
+      15.67
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      7.88,
+      4.36,
+      15.67
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "damping x 0.1",
+   "law": "cord",
+   "friction": "likely",
+   "way_up": "bench, palm down",
+   "damping": 0.1,
+   "full_swing_deg": 36.0,
+   "fist_swing_deg": 31.48,
+   "end_deg": -0.0,
+   "home_after_s": 0.111,
+   "highest_desk_N": 2.62,
+   "all_poses_within_1p5_deg": true,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      31.48,
+      26.07,
+      38.64
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "damping x 10",
+   "law": "cord",
+   "friction": "likely",
+   "way_up": "bench, palm down",
+   "damping": 10.0,
+   "full_swing_deg": 36.0,
+   "fist_swing_deg": 31.61,
+   "end_deg": -0.0,
+   "home_after_s": 1.426,
+   "highest_desk_N": 3.95,
+   "all_poses_within_1p5_deg": true,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      31.61,
+      26.06,
+      38.63
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "glove adds 8 N mm",
+   "law": "cord",
+   "friction": "likely",
+   "way_up": "bench, palm down",
+   "glove": 8.0,
+   "full_swing_deg": 36.0,
+   "fist_swing_deg": 31.54,
+   "end_deg": -0.0,
+   "home_after_s": 0.1,
+   "highest_desk_N": 3.6,
+   "all_poses_within_1p5_deg": true,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      31.54,
+      26.06,
+      38.64
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      36.0,
+      2.98,
+      15.51
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  },
+  {
+   "case": "glove adds 22 N mm",
+   "law": "cord",
+   "friction": "likely",
+   "way_up": "bench, palm down",
+   "glove": 22.0,
+   "full_swing_deg": 23.72,
+   "fist_swing_deg": 24.25,
+   "end_deg": -0.0,
+   "home_after_s": 0.059,
+   "highest_desk_N": 3.95,
+   "all_poses_within_1p5_deg": false,
+   "stages": {
+    "clear": {
+     "thumb_deg": [
+      23.72,
+      4.1,
+      16.12
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.514
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "folded": {
+     "thumb_deg": [
+      23.72,
+      4.1,
+      16.12
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "fist": {
+     "thumb_deg": [
+      24.25,
+      26.67,
+      38.8
+     ],
+     "thumb_wanted_deg": [
+      31.559,
+      26.061,
+      38.637
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "unfold_thumb": {
+     "thumb_deg": [
+      24.26,
+      4.07,
+      16.11
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "open_fingers": {
+     "thumb_deg": [
+      24.26,
+      4.07,
+      16.11
+     ],
+     "thumb_wanted_deg": [
+      36.0,
+      2.984,
+      15.515
+     ],
+     "worst_finger_off_deg": 0.0
+    },
+    "return": {
+     "thumb_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "thumb_wanted_deg": [
+      -0.0,
+      4.0,
+      15.0
+     ],
+     "worst_finger_off_deg": 0.0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+ "status": "Calculated. Nothing built, pulled or measured. No load rating and no permission to connect power.",
+ "limit": {
+  "desk_N": 4.0,
+  "hinge_torque_at_36_Nmm": {
+   "likely": 26.555,
+   "bad": 21.919
+  }
+ },
+ "assumed": {
+  "likely": {
+   "mu": 0.12,
+   "pin": 0.2,
+   "rim": 0.3,
+   "fade": 0.15,
+   "drag": 0.15
+  },
+  "bad": {
+   "mu": 0.21,
+   "pin": 0.3,
+   "rim": 0.6,
+   "fade": 0.3,
+   "drag": 0.3
+  }
+ },
+ "geometry": {
+  "cord_arm_mm": 5.3,
+  "strand_mm": 22.3,
+  "strand_longer_at_36": 1.15,
+  "line_arm_mm": [
+   7.703,
+   8.574
+  ],
+  "tube_turn_deg": 69.3,
+  "hinge_turn_deg": [
+   32.877,
+   52.851
+  ],
+  "bend_line_arm_mm": [
+   -1.495,
+   1.558
+  ],
+  "bend_line_at_rest_N": 1.2,
+  "moving_g": 16.771,
+  "gravity_any_way_up_Nmm": 7.288
+ },
+ "today": {
+  "budget": {
+   "likely": 6.85,
+   "bad": 10.15
+  },
+  "assumed_spring_true_leverage_no_gravity_no_friction": {
+   "likely": 6.146,
+   "bad": 7.446
+  },
+  "guide_2N_per_strand": {
+   "likely": {
+    "desk_N": 4.778,
+    "most_on_the_way_N": 4.778,
+    "homeward_Nmm": 9.296,
+    "homeward_all_lines_slack_Nmm": 9.296,
+    "homeward_bend_line_tight_Nmm": 11.089
+   },
+   "bad": {
+    "desk_N": 6.859,
+    "most_on_the_way_N": 6.859,
+    "homeward_Nmm": 4.613,
+    "homeward_all_lines_slack_Nmm": 4.613,
+    "homeward_bend_line_tight_Nmm": 5.449
+   }
+  }
+ },
+ "chosen": {
+  "cord_N_per_strand": 1.2,
+  "rise_at_most": 1.35,
+  "both_tails_g": 244.732,
+  "torque_rest_and_36_Nmm": [
+   12.72,
+   17.172
+  ]
+ },
+ "each_way_up": {
+  "bench, palm down": {
+   "likely": {
+    "desk_N": 2.65,
+    "most_on_the_way_N": 2.65,
+    "homeward_Nmm": 2.485,
+    "homeward_all_lines_slack_Nmm": 2.485,
+    "homeward_bend_line_tight_Nmm": 4.03
+   },
+   "bad": {
+    "desk_N": 3.849,
+    "most_on_the_way_N": 3.849,
+    "homeward_Nmm": -0.823,
+    "homeward_all_lines_slack_Nmm": -0.823,
+    "homeward_bend_line_tight_Nmm": -0.17
+   }
+  },
+  "palm up": {
+   "likely": {
+    "desk_N": 3.731,
+    "most_on_the_way_N": 3.731,
+    "homeward_Nmm": 12.383,
+    "homeward_all_lines_slack_Nmm": 14.253,
+    "homeward_bend_line_tight_Nmm": 12.383
+   },
+   "bad": {
+    "desk_N": 5.182,
+    "most_on_the_way_N": 5.182,
+    "homeward_Nmm": 7.345,
+    "homeward_all_lines_slack_Nmm": 9.214,
+    "homeward_bend_line_tight_Nmm": 7.345
+   }
+  },
+  "upright station": {
+   "likely": {
+    "desk_N": 2.424,
+    "most_on_the_way_N": 2.424,
+    "homeward_Nmm": 4.01,
+    "homeward_all_lines_slack_Nmm": 5.832,
+    "homeward_bend_line_tight_Nmm": 4.01
+   },
+   "bad": {
+    "desk_N": 3.57,
+    "most_on_the_way_N": 3.57,
+    "homeward_Nmm": -1.029,
+    "homeward_all_lines_slack_Nmm": 0.841,
+    "homeward_bend_line_tight_Nmm": -1.029
+   }
+  },
+  "fingers up": {
+   "likely": {
+    "desk_N": 2.344,
+    "most_on_the_way_N": 2.344,
+    "homeward_Nmm": 3.497,
+    "homeward_all_lines_slack_Nmm": 5.367,
+    "homeward_bend_line_tight_Nmm": 3.497
+   },
+   "bad": {
+    "desk_N": 3.471,
+    "most_on_the_way_N": 3.471,
+    "homeward_Nmm": -1.541,
+    "homeward_all_lines_slack_Nmm": 0.328,
+    "homeward_bend_line_tight_Nmm": -1.541
+   }
+  },
+  "fingers down": {
+   "likely": {
+    "desk_N": 4.037,
+    "most_on_the_way_N": 4.037,
+    "homeward_Nmm": 11.371,
+    "homeward_all_lines_slack_Nmm": 11.371,
+    "homeward_bend_line_tight_Nmm": 13.165
+   },
+   "bad": {
+    "desk_N": 5.56,
+    "most_on_the_way_N": 5.56,
+    "homeward_Nmm": 8.063,
+    "homeward_all_lines_slack_Nmm": 8.063,
+    "homeward_bend_line_tight_Nmm": 9.17
+   }
+  },
+  "thumb up": {
+   "likely": {
+    "desk_N": 2.657,
+    "most_on_the_way_N": 2.657,
+    "homeward_Nmm": 5.501,
+    "homeward_all_lines_slack_Nmm": 6.798,
+    "homeward_bend_line_tight_Nmm": 5.501
+   },
+   "bad": {
+    "desk_N": 3.857,
+    "most_on_the_way_N": 3.857,
+    "homeward_Nmm": 0.462,
+    "homeward_all_lines_slack_Nmm": 2.332,
+    "homeward_bend_line_tight_Nmm": 0.462
+   }
+  },
+  "thumb down": {
+   "likely": {
+    "desk_N": 3.725,
+    "most_on_the_way_N": 3.725,
+    "homeward_Nmm": 11.233,
+    "homeward_all_lines_slack_Nmm": 11.233,
+    "homeward_bend_line_tight_Nmm": 12.23
+   },
+   "bad": {
+    "desk_N": 5.174,
+    "most_on_the_way_N": 5.174,
+    "homeward_Nmm": 7.304,
+    "homeward_all_lines_slack_Nmm": 7.925,
+    "homeward_bend_line_tight_Nmm": 7.304
+   }
+  }
+ },
+ "window": {
+  "bench, palm down": {
+   "likely": {
+    "lowest_N": 1.03,
+    "highest_N": 1.705,
+    "works": true
+   },
+   "bad": {
+    "lowest_N": 1.47,
+    "highest_N": 1.24,
+    "works": false
+   }
+  },
+  "palm up": {
+   "likely": {
+    "lowest_N": 0.1,
+    "highest_N": 1.3,
+    "works": true
+   },
+   "bad": {
+    "lowest_N": 0.305,
+    "highest_N": 0.885,
+    "works": true
+   }
+  },
+  "upright station": {
+   "likely": {
+    "lowest_N": 0.905,
+    "highest_N": 1.79,
+    "works": true
+   },
+   "bad": {
+    "lowest_N": 1.49,
+    "highest_N": 1.31,
+    "works": false
+   }
+  },
+  "fingers up": {
+   "likely": {
+    "lowest_N": 0.955,
+    "highest_N": 1.82,
+    "works": true
+   },
+   "bad": {
+    "lowest_N": 1.565,
+    "highest_N": 1.34,
+    "works": false
+   }
+  },
+  "fingers down": {
+   "likely": {
+    "lowest_N": 0.1,
+    "highest_N": 1.185,
+    "works": true
+   },
+   "bad": {
+    "lowest_N": 0.165,
+    "highest_N": 0.785,
+    "works": true
+   }
+  },
+  "thumb up": {
+   "likely": {
+    "lowest_N": 0.755,
+    "highest_N": 1.705,
+    "works": true
+   },
+   "bad": {
+    "lowest_N": 1.28,
+    "highest_N": 1.235,
+    "works": false
+   }
+  },
+  "thumb down": {
+   "likely": {
+    "lowest_N": 0.1,
+    "highest_N": 1.3,
+    "works": true
+   },
+   "bad": {
+    "lowest_N": 0.31,
+    "highest_N": 0.885,
+    "works": true
+   }
+  }
+ },
+ "one_bad_value": {
+  "mu": {
+   "desk_N": 3.211,
+   "most_on_the_way_N": 3.211,
+   "homeward_Nmm": 2.485,
+   "homeward_all_lines_slack_Nmm": 2.485,
+   "homeward_bend_line_tight_Nmm": 4.03
+  },
+  "pin": {
+   "desk_N": 2.786,
+   "most_on_the_way_N": 2.786,
+   "homeward_Nmm": 2.156,
+   "homeward_all_lines_slack_Nmm": 2.156,
+   "homeward_bend_line_tight_Nmm": 3.67
+  },
+  "rim": {
+   "desk_N": 3.024,
+   "most_on_the_way_N": 3.024,
+   "homeward_Nmm": 2.476,
+   "homeward_all_lines_slack_Nmm": 2.476,
+   "homeward_bend_line_tight_Nmm": 3.32
+  },
+  "fade": {
+   "desk_N": 2.65,
+   "most_on_the_way_N": 2.65,
+   "homeward_Nmm": 0.682,
+   "homeward_all_lines_slack_Nmm": 0.682,
+   "homeward_bend_line_tight_Nmm": 2.043
+  },
+  "drag": {
+   "desk_N": 2.65,
+   "most_on_the_way_N": 2.65,
+   "homeward_Nmm": 1.284,
+   "homeward_all_lines_slack_Nmm": 1.284,
+   "homeward_bend_line_tight_Nmm": 2.708
+  },
+  "all of them": {
+   "desk_N": 3.849,
+   "most_on_the_way_N": 3.849,
+   "homeward_Nmm": -0.823,
+   "homeward_all_lines_slack_Nmm": -0.823,
+   "homeward_bend_line_tight_Nmm": -0.17
+  }
+ },
+ "materials": {
+  "silicone or soft rubber 40A": {
+   "E_MPa": 1.696,
+   "stretch_at_rest": 1.827,
+   "rise": 1.169,
+   "ok": true,
+   "bench_desk_N": {
+    "likely": 2.222,
+    "bad": 3.242
+   }
+  },
+  "silicone or soft rubber 50A": {
+   "E_MPa": 2.466,
+   "stretch_at_rest": 1.088,
+   "rise": 1.199,
+   "ok": true,
+   "bench_desk_N": {
+    "likely": 2.294,
+    "bad": 3.344
+   }
+  },
+  "silicone or soft rubber 60A": {
+   "E_MPa": 3.621,
+   "stretch_at_rest": 0.639,
+   "rise": 1.266,
+   "ok": true,
+   "bench_desk_N": {
+    "likely": 2.453,
+    "bad": 3.57
+   }
+  },
+  "silicone or soft rubber 70A": {
+   "E_MPa": 5.545,
+   "stretch_at_rest": 0.364,
+   "rise": 1.407,
+   "ok": false,
+   "bench_desk_N": {
+    "likely": 2.785,
+    "bad": 4.039
+   }
+  },
+  "TPU 85A": {
+   "stretch_at_rest": 0.122,
+   "rise": 1.897,
+   "ok": false,
+   "bench_desk_N": {
+    "likely": 3.943,
+    "bad": 5.678
+   }
+  },
+  "TPU 90A": {
+   "stretch_at_rest": 0.061,
+   "rise": 3.34,
+   "ok": false,
+   "bench_desk_N": {
+    "likely": 7.354,
+    "bad": 10.506
+   }
+  },
+  "TPU 95A": {
+   "stretch_at_rest": 0.051,
+   "rise": 3.956,
+   "ok": false,
+   "bench_desk_N": {
+    "likely": 8.811,
+    "bad": 12.566
+   }
+  }
+ },
+ "glove": {
+  "room_below_limit_at_full_swing": {
+   "likely": {
+    "with_this_cord_Nmm": 8.646,
+    "with_no_cord_Nmm": 29.088
+   },
+   "bad": {
+    "with_this_cord_Nmm": 0.785,
+    "with_no_cord_Nmm": 24.23
+   }
+  },
+  "estimated_glove_torque_Nmm": {
+   "S": {
+    "film joined up to 34 mm": {
+     "soft": 21.819,
+     "middle": 43.639,
+     "stiff": 121.729
+    },
+    "film joined up to 46 mm": {
+     "soft": 79.499,
+     "middle": 158.999,
+     "stiff": 443.523
+    },
+    "film joined up to 58 mm": {
+     "soft": 234.707,
+     "middle": 469.415,
+     "stiff": 1309.421
+    }
+   },
+   "M": {
+    "film joined up to 34 mm": {
+     "soft": 6.987,
+     "middle": 13.973,
+     "stiff": 38.977
+    },
+    "film joined up to 46 mm": {
+     "soft": 44.798,
+     "middle": 89.596,
+     "stiff": 249.926
+    },
+    "film joined up to 58 mm": {
+     "soft": 163.82,
+     "middle": 327.639,
+     "stiff": 913.941
+    }
+   },
+   "L": {
+    "film joined up to 34 mm": {
+     "soft": 0.0,
+     "middle": 0.0,
+     "stiff": 0.0
+    },
+    "film joined up to 46 mm": {
+     "soft": 17.097,
+     "middle": 34.194,
+     "stiff": 95.384
+    },
+    "film joined up to 58 mm": {
+     "soft": 100.163,
+     "middle": 200.326,
+     "stiff": 558.805
+    }
+   }
+  }
+ },
+ "upright": {
+  "never_more_than_g": 665.0,
+  "study_g": 650.0,
+  "most_N_if_forced_open": 7.774,
+  "likely": {
+   "torque_of_study_weight_Nmm": 43.987,
+   "assumed_spring_at_36_Nmm": 40.8,
+   "g_needed_assumed_spring_no_friction_no_weight": 602.911,
+   "g_needed_assumed_spring": 530.331,
+   "g_needed_guide_2N": 446.499,
+   "g_needed_this_setting": 237.815,
+   "left_on_the_seat_at_study_weight_Nmm": 26.917,
+   "homeward_all_lines_slack_Nmm": 5.832
+  },
+  "bad": {
+   "torque_of_study_weight_Nmm": 36.925,
+   "assumed_spring_at_36_Nmm": 40.8,
+   "g_needed_assumed_spring_no_friction_no_weight": 718.213,
+   "g_needed_assumed_spring": 631.752,
+   "g_needed_guide_2N": 634.709,
+   "g_needed_this_setting": 344.325,
+   "left_on_the_seat_at_study_weight_Nmm": 16.453,
+   "homeward_all_lines_slack_Nmm": 0.841
+  }
+ },
+ "travel": {
+  "likely": {
+   "finger_mm": 5.28,
+   "stretch_mm": 0.998,
+   "left_150_deg_servo_mm": 7.782,
+   "left_120_deg_servo_mm": 4.322
+  },
+  "bad": {
+   "finger_mm": 5.28,
+   "stretch_mm": 2.579,
+   "left_150_deg_servo_mm": 6.201,
+   "left_120_deg_servo_mm": 2.741
+  }
+ }
+}
