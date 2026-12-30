@@ -1,0 +1,48 @@
+{
+ "status": "CAD and calculation only. Nothing cut, printed, loaded or measured. Unpowered. No bottle load is authorised, 530 g least of all.",
+ "frame": "world frame of ../upright",
+ "slides_x0_x1_y0_y1_held": {
+  "main": [-138.0, 188.0, -336.8, -231.8],
+  "thumb": [-188.0, -151.0, -336.8, -231.8]
+ },
+ "lines": {
+  "main": [
+   "index_flex",
+   "thumb_flex",
+   "index_assist",
+   "little_assist",
+   "ring_assist",
+   "middle_assist",
+   "little_flex",
+   "ring_flex",
+   "middle_flex"
+  ],
+  "thumb": [
+   "thumb_side"
+  ]
+ },
+ "travel_mm": 42.8,
+ "pins_xy": {
+  "main": [0.0, -244.8],
+  "thumb": [-171.0, -244.8]
+ },
+ "handles": {
+  "green knob": "main pin only",
+  "red lever": "main pin, then thumb pin. No handle pulls the thumb pin alone"
+ },
+ "cord_slack_mm": {
+  "main": {
+   "set": 5.0,
+   "tolerance": 2.0
+  },
+  "thumb": {
+   "set": 35.0,
+   "tolerance": 5.0
+  }
+ },
+ "lever_lift_at_the_grip_mm": 80,
+ "thumb_return": "The thumb is pulled to its 36 deg seat by its own weight only. The return elastic must give way to that weight and must still open the slack line. Not modelled here",
+ "bottle_axis_xy": [-49.5, 213.1],
+ "plate_top_raised_lowered_z": [142.88, 139.88],
+ "weights": "weights.json"
+}

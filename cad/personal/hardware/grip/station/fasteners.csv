@@ -1,0 +1,21 @@
+item,quantity,where
+4x16 pan,4,stand base 4
+4x20 csk,7,bed 5 + bottle shelf 2
+4x25 csk,14,seat board 10 + bottle post left 2 + bottle post right 2
+4x30 csk,44,bed 12 + seat board 4 + sole 4 + bottle shelf 8 + bottle fence left 2 + bottle fence right 2 + bottle post left 2 + bottle post right 2 + weight catch upper 4 + weight catch lower 4
+4x50 csk,4,bed 4
+4x60 csk,5,beam 4 + red lever 1
+M3x12 button,20,fork 20
+M3x20 button,10,axle 10
+nail 3x30,2,bottle collar 2
+M6x20 bolt,2,"release pins. One cord looped round each shank, tight under the head"
+M6 washer,2,"one on top of the thumb cord, one spare"
+M5 washer,1,under the head of the hinge screw
+2 mm braided cord,1,"0.6 m, two pin cords of about 250 with knots"
+printed fork,10,same file as ../fixture/stl/fork.stl. Move them over if you have them
+printed wheel,10,same file as ../fixture/stl/wheel.stl
+PTFE tube 2 x 1,1,"3.1 m, cuts in ../upright/routes.csv"
+0.5 mm braid,10,"one line each, from the hand kit"
+500 ml bottle with sand,10,"weighed, cord included"
+clamp,2,opens to 24 plus the desk top
+index card,15,"ladder and go card, ../catch/gauges.pdf"

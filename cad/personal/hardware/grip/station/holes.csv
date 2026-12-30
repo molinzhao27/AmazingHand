@@ -1,0 +1,104 @@
+plate,use,from_left_mm,from_rear_or_bottom_mm,diameter_mm,note
+bed,4x30 into wedge,144.0,440.8,4.5,"through, countersink below"
+bed,4x30 into wedge,144.0,540.8,4.5,"through, countersink below"
+bed,4x30 into post,153.0,155.8,4.5,"through, countersink below"
+bed,4x30 into post,153.0,196.8,4.5,"through, countersink below"
+bed,4x50 into gantry leg,13.0,85.0,4.5,"through, countersink below"
+bed,4x50 into gantry leg,13.0,143.0,4.5,"through, countersink below"
+bed,4x30 into bottle leg,99.0,510.8,4.5,"through, countersink below"
+bed,4x30 into bottle leg,99.0,556.8,4.5,"through, countersink below"
+bed,4x30 into wedge,306.0,440.8,4.5,"through, countersink below"
+bed,4x30 into wedge,306.0,540.8,4.5,"through, countersink below"
+bed,4x30 into post,297.0,155.8,4.5,"through, countersink below"
+bed,4x30 into post,297.0,196.8,4.5,"through, countersink below"
+bed,4x50 into gantry leg,437.0,85.0,4.5,"through, countersink below"
+bed,4x50 into gantry leg,437.0,143.0,4.5,"through, countersink below"
+bed,4x30 into bottle leg,351.0,510.8,4.5,"through, countersink below"
+bed,4x30 into bottle leg,351.0,556.8,4.5,"through, countersink below"
+bed,4x20 into rail,80.5,15.8,4.5,"through, countersink below"
+bed,4x20 into rail,80.5,65.8,4.5,"through, countersink below"
+bed,4x20 into rail,80.5,115.8,4.5,"through, countersink below"
+bed,4x20 into thumb stop,64.5,139.8,4.5,"through, countersink below"
+bed,4x20 into thumb stop,64.5,153.8,4.5,"through, countersink below"
+seat_board,4x25 into block thumb side,16.7,37.0,4.5,"through, countersink below"
+seat_board,4x25 into block index flex,51.4,66.7,4.5,"through, countersink below"
+seat_board,4x25 into block thumb flex,65.2,36.4,4.5,"through, countersink below"
+seat_board,4x25 into block index assist,85.8,66.1,4.5,"through, countersink below"
+seat_board,4x25 into block little assist,102.8,36.0,4.5,"through, countersink below"
+seat_board,4x25 into block ring assist,122.2,66.0,4.5,"through, countersink below"
+seat_board,4x25 into block middle assist,145.2,36.2,4.5,"through, countersink below"
+seat_board,4x25 into block little flex,160.5,66.4,4.5,"through, countersink below"
+seat_board,4x25 into block ring flex,190.7,36.6,4.5,"through, countersink below"
+seat_board,4x25 into block middle flex,200.4,67.0,4.5,"through, countersink below"
+seat_board,4x30 into post,43.0,8.0,4.5,"through, countersink above"
+seat_board,4x30 into post,43.0,90.0,4.5,"through, countersink above"
+seat_board,4x30 into post,187.0,8.0,4.5,"through, countersink above"
+seat_board,4x30 into post,187.0,90.0,4.5,"through, countersink above"
+sole,4x30 into wedge,19.0,85.0,4.5,"through, countersink above"
+sole,4x30 into wedge,19.0,185.0,4.5,"through, countersink above"
+sole,4x30 into wedge,181.0,85.0,4.5,"through, countersink above"
+sole,4x30 into wedge,181.0,185.0,4.5,"through, countersink above"
+sole,stand base,48.0,111.0,2.5,pilot 10 deep from above
+sole,stand base,48.0,239.0,2.5,pilot 10 deep from above
+sole,stand base,152.0,111.0,2.5,pilot 10 deep from above
+sole,stand base,152.0,239.0,2.5,pilot 10 deep from above
+bottle_shelf,4x30 into bottle fence,43.5,42.9,4.5,"through, countersink below"
+bottle_shelf,4x30 into bottle fence,43.5,112.9,4.5,"through, countersink below"
+bottle_shelf,4x30 into bottle fence,147.5,42.9,4.5,"through, countersink below"
+bottle_shelf,4x30 into bottle fence,147.5,112.9,4.5,"through, countersink below"
+bottle_shelf,4x20 into bottle front stop,85.5,127.5,4.5,"through, countersink below"
+bottle_shelf,4x20 into bottle front stop,105.5,127.5,4.5,"through, countersink below"
+side_fence,4x30 into bottle fence rear,6.0,16.5,4.5,"through, countersink outside"
+side_fence,4x30 into bottle fence front,103.0,23.2,4.5,"through, countersink outside"
+collar_post,4x30 into bottle leg,30.0,30.0,4.5,"through, countersink outside"
+collar_post,4x30 into bottle leg,30.0,90.0,4.5,"through, countersink outside"
+bottle_shelf,4x30 into bottle leg,15.0,52.9,4.5,"through, countersink above"
+bottle_shelf,4x30 into bottle leg,15.0,98.9,4.5,"through, countersink above"
+collar_post,4x25 into bottle cleat,15.0,295.4,4.5,"through, countersink outside"
+collar_post,4x25 into bottle cleat,45.0,295.4,4.5,"through, countersink outside"
+collar,nail into bottle cleat,9.5,50.0,3.5,through
+bottle_shelf,4x30 into bottle leg,275.0,52.9,4.5,"through, countersink above"
+bottle_shelf,4x30 into bottle leg,275.0,98.9,4.5,"through, countersink above"
+collar,nail into bottle cleat,280.5,50.0,3.5,through
+thumb_slide,fork thumb side,22.2,17.8,2.5,pilot 8 deep from above
+thumb_slide,fork thumb side,26.5,26.9,2.5,pilot 8 deep from above
+main_slide,fork index flex,9.3,18.2,2.5,pilot 8 deep from above
+main_slide,fork index flex,12.9,27.5,2.5,pilot 8 deep from above
+main_slide,fork thumb flex,46.4,18.5,2.5,pilot 8 deep from above
+main_slide,fork thumb flex,49.3,28.1,2.5,pilot 8 deep from above
+main_slide,fork index assist,82.8,18.9,2.5,pilot 8 deep from above
+main_slide,fork index assist,84.3,28.8,2.5,pilot 8 deep from above
+main_slide,fork little assist,119.5,19.0,2.5,pilot 8 deep from above
+main_slide,fork little assist,120.0,29.0,2.5,pilot 8 deep from above
+main_slide,fork ring assist,156.2,19.0,2.5,pilot 8 deep from above
+main_slide,fork ring assist,155.6,29.0,2.5,pilot 8 deep from above
+main_slide,fork middle assist,193.0,18.8,2.5,pilot 8 deep from above
+main_slide,fork middle assist,191.3,28.7,2.5,pilot 8 deep from above
+main_slide,fork little flex,229.9,18.6,2.5,pilot 8 deep from above
+main_slide,fork little flex,227.4,28.3,2.5,pilot 8 deep from above
+main_slide,fork ring flex,267.0,18.3,2.5,pilot 8 deep from above
+main_slide,fork ring flex,263.6,27.7,2.5,pilot 8 deep from above
+main_slide,fork middle flex,304.0,17.9,2.5,pilot 8 deep from above
+main_slide,fork middle flex,299.9,27.0,2.5,pilot 8 deep from above
+beam,4x60 into gantry leg,19.0,37.0,4.5,"through, countersink above"
+beam,4x60 into gantry leg,19.0,75.0,4.5,"through, countersink above"
+beam,4x60 into gantry leg,435.0,37.0,4.5,"through, countersink above"
+beam,4x60 into gantry leg,435.0,75.0,4.5,"through, countersink above"
+red_lever,4x60 into beam,470.0,19.0,9.0,through
+weight_catch_upper,4x30 into weight catch side,19.0,25.0,4.5,"through, countersink above"
+weight_catch_lower,4x30 into weight catch side,19.0,25.0,4.5,"through, countersink below"
+weight_catch_upper,4x30 into weight catch side,19.0,75.0,4.5,"through, countersink above"
+weight_catch_lower,4x30 into weight catch side,19.0,75.0,4.5,"through, countersink below"
+weight_catch_upper,4x30 into weight catch side,485.0,25.0,4.5,"through, countersink above"
+weight_catch_lower,4x30 into weight catch side,485.0,25.0,4.5,"through, countersink below"
+weight_catch_upper,4x30 into weight catch side,485.0,75.0,4.5,"through, countersink above"
+weight_catch_lower,4x30 into weight catch side,485.0,75.0,4.5,"through, countersink below"
+bed,main pin,225.0,76.0,6.5,drill slide and bed together
+main_slide,main pin,138.0,92.0,6.5,drill slide and bed together
+beam,main pin cord,227.0,30.2,8.0,"through, round both edges"
+red_lever,main pin cord,290.0,19.0,8.0,"through, round both edges"
+bed,thumb pin,54.0,76.0,6.5,drill slide and bed together
+thumb_slide,thumb pin,17.0,92.0,6.5,drill slide and bed together
+beam,thumb pin cord,56.0,30.2,8.0,"through, round both edges"
+red_lever,thumb pin cord,119.0,19.0,8.0,"through, round both edges"
+collar,cap,95.5,50.0,64.0,hole saw

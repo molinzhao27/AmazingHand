@@ -1,0 +1,10 @@
+do_not_use,what,use_instead,why
+upright/bed.dxf,bed,A1,"holes for rail, thumb stop, second pin and gantry are missing"
+upright/slide.dxf,single slide 376 x 105,A2 + A3,lets go of the thumb together with the fingers
+upright/holes.csv,all holes,holes.csv,fork pilots were measured from the single slide
+upright/wood.csv,shelf 290 x 89 and legs 127.9,C1 + C10,too high under the lowering plate
+upright/wood.csv,everything else,cut.csv,"same pieces, already in this list"
+upright/README.md,four 4 x 20 guide screws,4 x 50,now reach the gantry legs as well
+upright/README.md,twenty M3 x 16 fork screws,M3 x 12,16 ends level with the underside of a 12 mm slide and scrapes in thinner ply
+catch/parts.csv,all wood,C1 to C12,"same pieces, already in this list"
+bench_fit/static.py,"shelf, legs",C1 + C10,first idea without a lowering plate

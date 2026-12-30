@@ -1,0 +1,7 @@
+{
+ "status": "No bottle load is authorised. Candidates are inputs for a screening calculation, not settings that hold anything.",
+ "stages": [
+  {"name": "no load, 200 g", "use": "setup and no-load tests", "grams": {"main": 200, "assist": 200, "thumb_flex": 200, "thumb_side": 200}},
+  {"name": "screening candidate", "use": "calculation only, from ../study/vertical.json", "grams": {"main": 360, "assist": 450, "thumb_flex": 300, "thumb_side": 650}}
+ ]
+}

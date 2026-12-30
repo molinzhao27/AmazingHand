@@ -1,0 +1,31 @@
+id,piece,quantity,length_mm,width_mm,thickness_mm,stock,from,note
+A1,bed,1,582.8,450.0,12,ply 12,changed,cut 36 x 43 out of both rear corners. New holes
+A2,main slide,1,326.0,105.0,12,ply 12,new,nine forks. Wax the underside and both ends
+A3,thumb slide,1,105.0,37.0,12,ply 12,new,one fork. Wax the underside and both long edges
+A4,rail between the slides,1,131.0,11.0,11.5,ply 12,new,"sand it 0.5 thinner than the slides, the index fork passes over it"
+A5,thumb stop,1,30.0,19.0,12,ply 12,new,
+A6,guide,2,110.0,36.0,12,ply 12,upright,
+A7,seat board,1,230.0,102.0,12,ply 12,upright,
+A8,tile strip,9,120,24.0,12,ply 12,upright,"glue stacks of 4, 3 and 2 layers, cut 3, 4 and 3 blocks off them"
+A9,sole,1,267.0,200.0,12,ply 12,upright,"a second sole, the flat bench keeps its own"
+B1,weight catch board,2,504.0,100.0,12,ply 12,upright,slots in the upper one
+C1,bottle shelf,1,290.0,140.0,12,ply 12,catch,the only shelf
+C2,collar,1,290,114,12,ply 12,catch,64 hole
+C3,collar post,2,365.0,60.0,12,ply 12,catch,
+C4,rear fence,1,85.0,23.3,12,ply 12,catch,
+C5,front fence,1,85.0,10.3,12,ply 12,catch,
+C6,front stop,1,40,18,11.5,ply 12,catch,sand to 11.5 thick
+D1,green knob,1,30.0,30.0,12.0,ply 12,new,3 hole in the middle. Paint it green
+C7,plate,1,83.0,83.0,6,ply 6,catch,wax the edges
+C8,puck,4,10,6,6,ply 6,catch,glue under the plate corners
+C9,reading strip,2,80,20,6,ply 6,catch,"glue on the collar, trim one"
+A10,seat board post,2,74.0,89,38,stud,upright,"top cut at 17.7 deg, short side 45.6"
+A11,wedge,2,250.0,80,38,stud,upright,"both from one 265 long piece, slanted cut from 0 to 80"
+B2,weight catch side,2,243.0,89,38,stud,upright,
+C10,bottle shelf leg,2,115.6,89,38,stud,catch,"139.9 - 0.3 - plate - puck - shelf, measured"
+D2,gantry leg,2,112.0,89,38,stud,new,stands on the guide
+D3,gantry beam,1,454.0,89,38,stud,new,lies flat
+T1,test bar,1,330.0,89,38,stud,new,leftover. Takes the ten lines while the hand is off
+D4,red lever,1,490.0,38.0,19.0,batten 19x38,new,paint it red
+C11,side fence,2,115.0,28.3,19.0,batten 19x38,catch,rip to height
+C12,cleat,2,60,19,19,batten 19x38,catch,split one 60 long piece
