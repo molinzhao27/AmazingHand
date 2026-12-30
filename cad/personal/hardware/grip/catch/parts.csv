@@ -1,0 +1,14 @@
+part,qty,material,size_mm,job
+Shelf,1,12 mm ply,290 x 140,replaces the 290 x 89 shelf
+Collar,1,12 mm ply,"290 x 114, 64 mm hole centred 95.5 from the operator's right end and 50 from the rear","stops the cap. Lifts off, two 3 mm nails into the cleats"
+Post,2,12 mm ply,365 x 60,"carries the collar, screwed to leg and shelf edge"
+Leg,2,38 x 89 stud,115.6 high,"cut to height, see README"
+Side fence,2,19 mm batten,115 x 28.3 high,beside the plate
+Rear fence,1,12 mm ply,85 x 23.3 high,"5 mm above the shelf, screwed between the side fences"
+Front fence,1,12 mm ply,85 x 10.3 high,"18 mm above the shelf, screwed between the side fences"
+Front stop,1,12 mm ply,"40 x 18, sanded to 11.5 high",stops the plate from following the ladder
+Reading strip,2,6 mm ply,"80 x 20, one trimmed","straight edges on the collar, 32 from the hole centre, for the stair gauge"
+Plate,1,6 mm ply,83 x 83,bottle stands on it
+Puck,4,6 mm ply,10 x 6,glued under the plate corners
+Cleat,2,19 x 19 batten,60 long,under the collar
+Ladder,1,index cards,sheet 2 of gauges.pdf,lowers the plate 3 mm

@@ -1,0 +1,21 @@
+reading,kind,value,question
+ladder_mm,number,,"Thickness of the ten stacked cards, caliper"
+plate_falls_empty,yes / no,,Empty plate drops onto all four pucks by itself?
+bottle_height_mm,number,,Bottle height with cap
+bottle_mass_g,number,,Filled bottle on a kitchen scale
+low_side_zero_mm,number,,"Fence, your right: widest stair step that fits, plate raised"
+low_front_zero_mm,number,,"Fence, front: widest stair step that fits, plate raised"
+top_side_zero_mm,number,,"Collar, your right: widest stair step that fits, plate raised"
+top_front_zero_mm,number,,"Collar, front: widest stair step that fits, plate raised"
+sheet_held_before,yes / no,,"Grip closed, plate still raised: is the paper under the bottle still held fast?"
+plate_lands,yes / no,,After lowering: press each plate corner with a pencil. Do all four stay put?
+sheet_free_start,yes / no,,Just after lowering: does the paper pull free?
+hold_s,number,,Seconds from lowering to the end reading
+sheet_free_end,yes / no,,After the hold: does the paper pull free?
+card_under_end_mm,number,,Thickest card that slides under the whole base after the hold
+low_side_end_mm,number,,"Fence, your right: widest stair step that fits, after the hold"
+low_front_end_mm,number,,"Fence, front: widest stair step that fits, after the hold"
+top_side_end_mm,number,,"Collar, your right: widest stair step that fits, after the hold"
+top_front_end_mm,number,,"Collar, front: widest stair step that fits, after the hold"
+sides_free,yes / no,,At the end: did a 1.5 mm card slide past the fence and collar all round?
+slack_falls,yes / no,,"Last: fingers slack, thumb still held. Did the bottle come down onto the plate?"

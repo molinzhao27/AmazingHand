@@ -1,0 +1,194 @@
+{
+ "no_overlap": {
+  "pass": true,
+  "overlap_mm3": {}
+ },
+ "loads_from_above": {
+  "pass": true,
+  "bottle_overlap_mm3": {},
+  "collar_over_cap_overlap_mm3": {}
+ },
+ "plate_lowers_level": {
+  "pass": true,
+  "drop_mm": 3.0,
+  "largest_step_mm": 0.3,
+  "pull_mm": 34.0
+ },
+ "no_foot_leaves_the_plate": {
+  "pass": true,
+  "foot_reaches_mm": 39.0,
+  "plate_to_mm": 41.5
+ },
+ "real_catch_is_3_mm": {
+  "pass": true,
+  "drop_mm": 3.0,
+  "same_height_as_static_py": true
+ },
+ "limits_against_the_catch": {
+  "pass": true,
+  "space_left_at_2_mm_and_5_deg": {
+   "wide ring": -1.24,
+   "narrow ring": -0.63,
+   "five feet": -0.81,
+   "five feet, one 1 mm long": -0.81,
+   "five feet, one 1.5 mm short": -0.81,
+   "five close feet": -0.28,
+   "four feet, one 1 mm long": -0.63,
+   "ring worn 1 mm on one side": -1.07
+  },
+  "tilt_that_touches_after_2_mm_slip": {
+   "wide ring": 2.1,
+   "narrow ring": 2.8,
+   "five feet": 2.6,
+   "five feet, one 1 mm long": 2.6,
+   "five feet, one 1.5 mm short": 2.6,
+   "five close feet": 3.7,
+   "four feet, one 1 mm long": 2.8,
+   "ring worn 1 mm on one side": 2.2
+  },
+  "note": "both limits together always touch the catch, so contact can never count as a hold"
+ },
+ "guards_stay_clear_within_limits": {
+  "pass": true,
+  "by_bottle_height": {
+   "184.0": {
+    "fence_mm": 10.0,
+    "fence_used_mm": 7.4,
+    "cap_mm": 17.0,
+    "cap_used_mm": 11.2,
+    "neck_ring_mm": 15.5,
+    "neck_used_mm": 9.6,
+    "most_lean_on_the_catch_deg": 10.6
+   },
+   "225.0": {
+    "fence_mm": 10.0,
+    "fence_used_mm": 7.4,
+    "cap_mm": 17.0,
+    "cap_used_mm": 14.7,
+    "neck_ring_mm": 15.5,
+    "neck_used_mm": 13.2,
+    "most_lean_on_the_catch_deg": 8.5
+   }
+  }
+ },
+ "lean_on_the_catch": {
+  "pass": true,
+  "deg": {
+   "184.0": 10.6,
+   "225.0": 8.5
+  }
+ },
+ "bare_shelf_would_not_do": {
+  "pass": true,
+  "by_base": {
+   "wide ring": {
+    "edge_from_axis_mm": 28.9,
+    "tips_at_deg": 18.8,
+    "energy_to_tip_mJ": 24.9,
+    "energy_of_3_mm_drop_mJ": 15.6,
+    "side_push_at_thumb_N": 1.45
+   },
+   "narrow ring": {
+    "edge_from_axis_mm": 22.0,
+    "tips_at_deg": 14.5,
+    "energy_to_tip_mJ": 14.5,
+    "energy_of_3_mm_drop_mJ": 15.6,
+    "side_push_at_thumb_N": 1.1
+   },
+   "five feet": {
+    "edge_from_axis_mm": 19.4,
+    "tips_at_deg": 12.9,
+    "energy_to_tip_mJ": 11.4,
+    "energy_of_3_mm_drop_mJ": 15.6,
+    "side_push_at_thumb_N": 0.97
+   },
+   "five feet, one 1 mm long": {
+    "edge_from_axis_mm": 7.4,
+    "tips_at_deg": 5.0,
+    "energy_to_tip_mJ": 1.7,
+    "energy_of_3_mm_drop_mJ": 15.6,
+    "side_push_at_thumb_N": 0.37
+   },
+   "five feet, one 1.5 mm short": {
+    "edge_from_axis_mm": 7.4,
+    "tips_at_deg": 5.0,
+    "energy_to_tip_mJ": 1.7,
+    "energy_of_3_mm_drop_mJ": 15.6,
+    "side_push_at_thumb_N": 0.37
+   },
+   "five close feet": {
+    "edge_from_axis_mm": 14.6,
+    "tips_at_deg": 9.7,
+    "energy_to_tip_mJ": 6.4,
+    "energy_of_3_mm_drop_mJ": 15.6,
+    "side_push_at_thumb_N": 0.73
+   },
+   "four feet, one 1 mm long": {
+    "edge_from_axis_mm": 0.0,
+    "tips_at_deg": 0.0,
+    "energy_to_tip_mJ": 0.0,
+    "energy_of_3_mm_drop_mJ": 15.6,
+    "side_push_at_thumb_N": 0.0
+   },
+   "ring worn 1 mm on one side": {
+    "edge_from_axis_mm": 26.9,
+    "tips_at_deg": 17.6,
+    "energy_to_tip_mJ": 21.7,
+    "energy_of_3_mm_drop_mJ": 15.6,
+    "side_push_at_thumb_N": 1.35
+   }
+  }
+ },
+ "leftover_lean_of_the_hand": {
+  "pass": true,
+  "deg": 0.82,
+  "across_a_58_mm_base_mm": 0.83,
+  "shim_under_left_wedge_mm": 2.3
+ },
+ "hand_clear_of_catch": {
+  "pass": true,
+  "closest": "collar",
+  "mm": 5.3,
+  "others_mm": {
+   "fence_rear": 9.7,
+   "fence_right": 10.3,
+   "fence_front": 16.0
+  }
+ },
+ "empty_hand_closing": {
+  "pass": true,
+  "closest": "fence_rear",
+  "mm": 9.7,
+  "note": "lines pulled with no bottle in the hand"
+ },
+ "bottle_path_open": {
+  "pass": true,
+  "room_with_foam_and_to_hard_parts_mm_by_thumb_deg": {
+   "0": [-32.2, -32.2],
+   "24": [-11.6, -8.1],
+   "30": [-4.6, -1.4],
+   "33": [-1.4, 1.8],
+   "36": [0.0, 2.2]
+  },
+  "straight_out_to_the_front_mm": {
+   "fingers straight": 1.3,
+   "fingers relaxed": -32.5
+  }
+ },
+ "diameters_that_go_in": {
+  "pass": true,
+  "room_to_hard_parts_mm": {
+   "60": 3.1,
+   "63": 2.9,
+   "65": 2.2,
+   "67": 1.4,
+   "70": 0.3
+  }
+ },
+ "slack_thumb_pushes_the_bottle": {
+  "pass": true,
+  "thumb_inside_bottle_mm": 32.2,
+  "note": "so the bottle must leave, or stay guarded, before the thumb is let go"
+ },
+ "all_pass": true
+}
