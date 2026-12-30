@@ -1,0 +1,535 @@
+{
+ "status": "HOLD: calculated and simulated only; nothing bought, built, measured or powered",
+ "numbers": {
+  "bus_v": [
+   5.82,
+   6.18
+  ],
+  "trip_a": [
+   1.103,
+   1.307,
+   1.493
+  ],
+  "fast_trip_a_typ_ratio": [
+   2.218,
+   2.628,
+   3.001
+  ],
+  "blanking_ms": [
+   11.317,
+   18.456,
+   31.918
+  ],
+  "servo_stall_a_max": 2.2,
+  "servo_ohmic_max_a": 2.472,
+  "ovlo_off_v": [
+   6.661,
+   6.768,
+   6.909
+  ],
+  "ovlo_on_v": [
+   6.059,
+   6.148,
+   6.305
+  ],
+  "enable_on_v": [
+   5.398,
+   5.484,
+   5.598
+  ],
+  "enable_off_v": [
+   4.91,
+   4.981,
+   5.108
+  ],
+  "bus_uv_v": [
+   5.176,
+   5.286,
+   5.37
+  ],
+  "bus_ov_v": [
+   6.482,
+   6.56,
+   6.638
+  ],
+  "bus_uv_ok_v": [
+   5.297,
+   5.36,
+   5.424
+  ],
+  "ch_uv_v": [
+   4.635,
+   4.734,
+   4.809
+  ],
+  "ch_ov_v": [
+   7.075,
+   7.16,
+   7.245
+  ],
+  "clamp_on_v": [
+   6.482,
+   6.56,
+   6.638
+  ],
+  "clamp_off_v": [
+   6.335,
+   6.47,
+   6.572
+  ],
+  "clamp_sink_min_a": 2.726,
+  "clamp_stuck_on_min_a": 2.402,
+  "regen_max_w": 4.774,
+  "regen_max_a_at_clamp": 0.736,
+  "bank_steady_a": 7.466,
+  "bank_burst_a": 12.36,
+  "bank_input_steady_a": 4.497,
+  "supply_steady_a": 8.994,
+  "supply_burst_a": 14.89,
+  "supply_rated_load_a": 3.012,
+  "efuse_w": 0.1,
+  "efuse_rise_c": 7.474,
+  "regulator_loss_w_at_max_trip": 5.126,
+  "regulator_loss_w_at_rated": 1.717,
+  "start_pulse_s": [
+   0.255,
+   0.762
+  ],
+  "run_gate_v_min": 4.13,
+  "regulator_short_peak_v": 7.12,
+  "energy_to_7v4_without_clamp_mj": 3.893,
+  "data_swap_fault_ma": 61.8,
+  "wires": {
+   "trunk": {
+    "a": 8.994,
+    "drop_v": 0.086,
+    "w_per_m": 0.772,
+    "i2t_to_160c": 57266.59,
+    "ms_at_10x_fuse": 2545.182
+   },
+   "bank": {
+    "a": 4.497,
+    "drop_v": 0.041,
+    "w_per_m": 0.307,
+    "i2t_to_160c": 22650.253,
+    "ms_at_10x_fuse": 4026.712
+   },
+   "channel": {
+    "a": 1.493,
+    "drop_v": 0.109,
+    "w_per_m": 0.136,
+    "i2t_to_160c": 1401.484,
+    "ms_at_10x_fuse": 3503.711
+   },
+   "servo lead (gauge assumed)": {
+    "a": 1.493,
+    "drop_v": 0.069,
+    "w_per_m": 0.344,
+    "i2t_to_160c": 219.246,
+    "ms_at_10x_fuse": 548.115
+   }
+  },
+  "servo_v_min_at_max_trip": 5.494
+ },
+ "simulation": {
+  "start": {
+   "case": "normal START",
+   "expected": "on",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {}
+  },
+  "no_press": {
+   "case": "12 V arrives, nobody presses START",
+   "expected": "never",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 0,
+   "a1_off_ms": {}
+  },
+  "held_at_power_up": {
+   "case": "START held or jammed before 12 V arrives",
+   "expected": "never",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 0,
+   "a1_off_ms": {}
+  },
+  "held_then_fault": {
+   "case": "START held down, then an overload",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 19.0,
+    "early gates, short blanking, low trip": 12.0,
+    "late gates, long blanking, high trip": 33.0
+   }
+  },
+  "brownout_2ms": {
+   "case": "12 V drops out for 2 ms",
+   "expected": "ride",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {}
+  },
+  "brownout_50ms": {
+   "case": "12 V drops out for 50 ms, servos idle",
+   "expected": "ride_or_off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {}
+  },
+  "brownout_loaded_50ms": {
+   "case": "12 V drops out for 50 ms, servo loaded",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 5.94,
+   "a1_off_ms": {
+    "typical": 3.0,
+    "early gates, short blanking, low trip": 3.0,
+    "late gates, long blanking, high trip": 3.0
+   }
+  },
+  "brownout_600ms": {
+   "case": "12 V lost for 0.6 s and returns",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 35.0,
+    "early gates, short blanking, low trip": 35.0,
+    "late gates, long blanking, high trip": 35.0
+   }
+  },
+  "stop_cycled": {
+   "case": "STOP opened, then closed again",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 35.0,
+    "early gates, short blanking, low trip": 35.0,
+    "late gates, long blanking, high trip": 35.0
+   }
+  },
+  "burst": {
+   "case": "published stall current for 10 ms",
+   "expected": "ride",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {}
+  },
+  "overload": {
+   "case": "1.8 A held on one servo",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 19.0,
+    "early gates, short blanking, low trip": 12.0,
+    "late gates, long blanking, high trip": 33.0
+   }
+  },
+  "short": {
+   "case": "0.1 ohm short on one servo",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 1.0,
+    "early gates, short blanking, low trip": 1.0,
+    "late gates, long blanking, high trip": 1.0
+   }
+  },
+  "start_into_short": {
+   "case": "START into a shorted servo",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 0.15,
+   "a1_off_ms": {}
+  },
+  "braking": {
+   "case": "largest possible braking power for 0.1 s",
+   "expected": "ride",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.59,
+   "a1_off_ms": {}
+  },
+  "regulator_short": {
+   "case": "bank A regulator fails to 12 V",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 27.0,
+    "early gates, short blanking, low trip": 27.0,
+    "late gates, long blanking, high trip": 27.0
+   }
+  },
+  "bus_spike": {
+   "case": "bank A at 8 V for 50 ms, then normal",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 27.0,
+    "early gates, short blanking, low trip": 27.0,
+    "late gates, long blanking, high trip": 27.0
+   }
+  },
+  "k1_welded_brownout": {
+   "case": "K1 welded shut, 12 V lost and returns",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 35.0,
+    "early gates, short blanking, low trip": 35.0,
+    "late gates, long blanking, high trip": 35.0
+   }
+  },
+  "q1_short_power_up": {
+   "case": "relay driver shorted at power-up",
+   "expected": "never",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 0,
+   "a1_off_ms": {}
+  },
+  "logic_rail_dead": {
+   "case": "5 V logic rail dead, START pressed",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {}
+  },
+  "clamp_stuck_on": {
+   "case": "braking clamp stuck on",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 3.35,
+   "a1_off_ms": {}
+  },
+  "clamp_open_braking": {
+   "case": "braking clamp failed open, then hard braking",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 38.35,
+   "a1_off_ms": {
+    "typical": 498.0,
+    "early gates, short blanking, low trip": 498.0,
+    "late gates, long blanking, high trip": 498.0
+   }
+  },
+  "ok_stuck_overload": {
+   "case": "OK line stuck high, overload",
+   "expected": "one_off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {}
+  },
+  "ok_stuck_brownout": {
+   "case": "OK line stuck high, 12 V lost and returns",
+   "expected": "off",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {
+    "typical": 35.0,
+    "early gates, short blanking, low trip": 35.0,
+    "late gates, long blanking, high trip": 35.0
+   }
+  },
+  "eFuse_only_brownout": {
+   "case": "eFuses alone: 12 V lost and returns",
+   "expected": "restarts",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {}
+  },
+  "eFuse_only_bus_spike": {
+   "case": "eFuses alone: bank at 8 V for 50 ms",
+   "expected": "restarts",
+   "pass": {
+    "typical": true,
+    "early gates, short blanking, low trip": true,
+    "late gates, long blanking, high trip": true
+   },
+   "peak_servo_v": 6.0,
+   "a1_off_ms": {}
+  }
+ },
+ "checks": {
+  "connections": {
+   "every pin is wired or deliberately open": true,
+   "no net has only one pin": true,
+   "TPS259474LRPWR: pin names match the maker's table": true,
+   "TPS3700DDCR: pin names match the maker's table": true,
+   "TPS70950DBVR: pin names match the maker's table": true,
+   "all ten servos are fed": true,
+   "F0, S1 and K1 each cut all ten": true,
+   "bank fuse or regulator cuts exactly its bank": true,
+   "each eFuse and channel fuse cuts exactly one servo": true,
+   "return has no fuse or switch in it": true,
+   "all 24 monitor outputs pull the one OK line": true,
+   "RUN drives the relay and both bank enables": true,
+   "START node reaches RUN only through the capacitor and diode": true,
+   "logic rail and OK pull-up are dead when K1 is open": true,
+   "R7B pins: 1 and 4 are plus, 2 and 3 are return": true,
+   "reversed input meets a diode at every path but F0 and the TVS": true,
+   "servo plus and data never share a net": true
+  },
+  "numbers": {
+   "lowest trip is at least twice the rated servo current": true,
+   "lowest fast trip (typical 2.01 ratio) covers the published stall current": true,
+   "highest trip is at most 75 % of the 2 A channel fuse": true,
+   "bank at five highest trips stays under the 7.5 A input fuse by 25 %": true,
+   "bank burst stays under the regulator's typical curve": true,
+   "supply covers ten highest trips": true,
+   "supply covers ten servos at the ohmic limit together": true,
+   "main fuse is loaded to 75 % or less at ten highest trips": true,
+   "relay contact covers the main fuse": true,
+   "clamp never fires from a healthy bus": true,
+   "clamp fires before the servo overvoltage alarm": true,
+   "servo overvoltage alarm sits under the 7.4 V maximum": true,
+   "channel overvoltage switch-off sits between bus and 7.4 V": true,
+   "bus alarms sit outside the healthy bus": true,
+   "servo low alarm is above the servo's own 4 V limit": true,
+   "servo low alarm stays under the voltage at full trip": true,
+   "clamp sinks at least 3 x the largest braking current": true,
+   "clamp resistor is rated for the largest braking power": true,
+   "a clamp stuck on always trips its channel": true,
+   "RUN holds the transistor gates above their 2.5 V rating point": true,
+   "START pulse outlasts relay, regulator and soft start by 3 x": true,
+   "START pulse ends within 1 s even if held": true,
+   "regulator short leaves the servo rail under 7.4 V (hand calculation, typical delay)": true,
+   "swapped servo plug current is 0.1 A or less through the data resistor": true
+  },
+  "ratings": {
+   "all 188 rated pins stay inside limits with 16.2 V in and a shorted regulator": true
+  },
+  "drawing": {
+   "every drawn part exists in the netlist": true
+  },
+  "simulation": {
+   "start: normal START": true,
+   "no_press: 12 V arrives, nobody presses START": true,
+   "held_at_power_up: START held or jammed before 12 V arrives": true,
+   "held_then_fault: START held down, then an overload": true,
+   "brownout_2ms: 12 V drops out for 2 ms": true,
+   "brownout_50ms: 12 V drops out for 50 ms, servos idle": true,
+   "brownout_loaded_50ms: 12 V drops out for 50 ms, servo loaded": true,
+   "brownout_600ms: 12 V lost for 0.6 s and returns": true,
+   "stop_cycled: STOP opened, then closed again": true,
+   "burst: published stall current for 10 ms": true,
+   "overload: 1.8 A held on one servo": true,
+   "short: 0.1 ohm short on one servo": true,
+   "start_into_short: START into a shorted servo": true,
+   "braking: largest possible braking power for 0.1 s": true,
+   "regulator_short: bank A regulator fails to 12 V": true,
+   "bus_spike: bank A at 8 V for 50 ms, then normal": true,
+   "k1_welded_brownout: K1 welded shut, 12 V lost and returns": true,
+   "q1_short_power_up: relay driver shorted at power-up": true,
+   "logic_rail_dead: 5 V logic rail dead, START pressed": true,
+   "clamp_stuck_on: braking clamp stuck on": true,
+   "clamp_open_braking: braking clamp failed open, then hard braking": true,
+   "ok_stuck_overload: OK line stuck high, overload": true,
+   "ok_stuck_brownout: OK line stuck high, 12 V lost and returns": true,
+   "eFuse_only_brownout: eFuses alone: 12 V lost and returns": true,
+   "eFuse_only_bus_spike: eFuses alone: bank at 8 V for 50 ms": true
+  }
+ }
+}

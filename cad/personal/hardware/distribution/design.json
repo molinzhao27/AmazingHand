@@ -1,0 +1,22 @@
+{
+  "status": "HOLD: calculated and simulated only; nothing bought, built, measured or powered",
+  "banks": {"A": [1, 2, 3, 4, 5], "B": [6, 7, 8, 9, 10]},
+  "supply": {"v": 12.0, "tol": 0.05, "a": 15.0, "ovp_max_v": 16.2, "main_fuse_a": 15, "bank_fuse_a": 7.5, "channel_fuse_a": 2},
+  "regulator": {"v": 6.0, "tol": 0.03, "efficiency": 0.90, "typical_a": 13.5, "soft_start_ms_assumed": 10, "cout_uf_assumed": 500},
+  "servo": {"stall_a": 2.0, "tol": 0.10, "rated_a": 0.5, "idle_a": 0.021, "winding_ohm": 2.5, "winding_tol_assumed": 0.20, "v_max": 7.4, "firmware_low_v": 4.0},
+  "efuse": {"ilm_k_ohm": 3334, "ilm_tol": [0.156, 0.142], "fast_ratio": 2.01, "ron_max": 0.045, "theta_ja": 74.5,
+            "vth_rise": [1.183, 1.2, 1.223], "vth_fall": [1.076, 1.09, 1.116], "en_clear_v": 0.45,
+            "timer_dv": [1.286, 1.51, 1.741], "timer_ua": [2.5, 1.8, 1.2], "dvdt_v_per_ms": 0.55, "thermal_trip_ms_assumed": 5},
+  "monitor": {"rise_v": [0.396, 0.400, 0.404], "fall_v": [0.387, 0.3945, 0.400], "leak_ua": 0.3},
+  "mosfet": {"vth": [0.8, 1.8], "vds": 30, "ciss_pf": 873},
+  "relay": {"coil_v": 12, "coil_ohm": 275, "operate": 0.70, "release": 0.15, "operate_ms": 15, "release_ms": 5, "contact_a": 16, "contact_v": 30},
+  "resistor_tol": 0.001,
+  "values": {
+    "ilm_k": 2.55, "itimer_nf": 22, "ch_uf": 470, "clamp_ohm": 2.2, "clamp_w": 5, "bleed_k": 1.0,
+    "ovlo_k": [46.4, 10], "en_k": [35.7, 10],
+    "bus_uv_k": [124, 10], "bus_ov_k": [154, 10], "ch_uv_k": [110, 10], "ch_ov_k": [169, 10], "clamp_k": [154, 10],
+    "start_div_k": [100, 82], "start_uf": 10, "start_bleed_k": 33, "run_bleed_k": 470, "ok_pull_k": 22, "ok_nf": 100
+  },
+  "wire": {"trunk": {"awg": 14, "one_way_m": 0.5, "fuse_a": 15}, "bank": {"awg": 16, "one_way_m": 0.3, "fuse_a": 7.5},
+           "channel": {"awg": 22, "one_way_m": 0.6, "fuse_a": 2}, "servo lead (gauge assumed)": {"awg": 26, "one_way_m": 0.15, "fuse_a": 2}}
+}
