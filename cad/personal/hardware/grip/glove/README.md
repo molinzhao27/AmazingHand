@@ -1,6 +1,6 @@
 # White exam glove for the right hand
 
-**Buy a size S textured latex exam glove, add four small foam pieces, and use a palm pad under it.** One box is a hundred skins, so a torn glove is a two-minute swap.
+**Start with one size S, fully textured white exam glove, 85 mm wide when flat.** Try a sample before ordering a box. Use the foam pieces below, the [finger pads](../contact_pads/README.md) and a removable palm pad. For the loaded prototype, substitute the index wrap on page 3 of the [contact templates](../contact_pads/templates_letter.pdf). The solid index wrap on the test card would overlap the pad.
 
 **Status:** calculated from CAD. No glove has been bought, worn or gripped with. Grip strength is unknown until the [test card](test_card.pdf) is filled in.
 
@@ -14,7 +14,7 @@
 | [AMMEX GPPFT42100](https://cdn.shopify.com/s/files/1/0402/4713/2328/files/Datasheet-GPPFT.pdf) | textured | ivory | about 0.10 / 0.13 mm | Easy to find |
 | [Ansell Micro-Touch Nitrile White](https://ansell.com/dk/en/products/micro-touch-nitrile-white) | fingers only | white | 0.07 / 0.11 mm | Latex-free. From search results, sheet not opened |
 
-I found no glove confirmed as pure white, latex-free and textured all over. **Do not use latex near anyone sensitive to it** ([FDA](https://www.fda.gov/medical-devices/personal-protective-equipment-infection-control/medical-gloves)). No maker's grip claim is used here.
+An alternative is [Ansell MICROFLEX TQ-601](https://www.ansell.com/gb/en/products/microflex-soft-white-nitrile-tq-601), a white nitrile glove with textured fingers. It has 0.12 mm film at the fingers. Repeat the grip and return checks for each material. **Do not use latex near anyone sensitive to it** ([FDA](https://www.fda.gov/medical-devices/personal-protective-equipment-infection-control/medical-gloves)). No maker's grip claim is used here.
 
 **Size:** the bare hand is 180 mm round the knuckles, 240 mm with the thumb.
 
@@ -49,11 +49,11 @@ Checked in 45 poses and over the full bend of each joint: at least 3.7 mm to any
 6. **Cuff:** about 48 mm is left over. Roll it **outward** until the roll sits 1.5 to 8 mm in front of the wrist face, then put the band on. Nothing goes over, between or behind the line exits. For a cleaner look later, cut the spare 10 mm past the fold and turn it over the band. Cut smoothly, a nick will run.
 7. To remove it, take the band off and peel from the wrist. The wrist fitting and lines stay in place. Replace the glove at the first nick or sticky patch.
 
-**Line exits:** the ten released ports pass with 2.8 mm to spare. The four new knuckle pulls had no position yet. They pass if each centre is at least 3.3 mm inside the 57 × 25.8 mm heel outline and the line leaves straight back. Check with `python cuff.py --exits exits.json`.
+The [cuff check](cuff.json) covers the original 10 line exits and the four new assist ports. Minimum radial clearance to the band is 2.81 mm in CAD with straight, seated tubes. Keep the rolled edge clear of the clamp screw.
 
 ## What to watch
 
-- **The glove fights the bend lines.** At the bottle pose it adds about 0.8 to 1.2 N per line if the film slides freely, 1.4 to 2.8 N if the finger crotches are pulled tight. With very stiff rubber it could reach 7.7 N. That comes out of the same line-force budget as the grip. Latex should be at the low end.
+- **The glove fights the bend lines.** At the bottle pose it adds about 0.8 to 1.2 N per line if the film slides freely, 1.4 to 2.8 N if the finger crotches are pulled tight. With very stiff rubber it could reach 7.7 N. That comes out of the same line-force budget as the grip. Leave a little film between adjacent fingers. Measure the added drag, which depends on material and fit.
 - **A full fist can nip the film** at the middle and end joints of the index, middle and ring fingers, and at the ring and little knuckles. No glove size cures that. Stay with the bottle grip until 20 slow bends leave no marks. At the bottle pose it can happen only if film gathers at a crease.
 - **Fingertips stay slightly loose** in size S: about 3 mm of flat fold on index and middle, 5 mm on the thumb. I added no caps.
 - **The film can also slip on the hand.** The card records whether it slid inside or outside.

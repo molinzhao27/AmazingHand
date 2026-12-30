@@ -3,7 +3,7 @@
     python cuff.py [--exits exits.json]     # a second. Writes cuff.json, exits 1 if a line would meet the cuff
 
 exits.json: {"name": [x, z] or [x, z, radius]} on the wrist face, hand frame, mm. Lines must leave straight back (-Y).
-Give all fourteen once the four extra knuckle pulls are placed. Until then the ten released ports are checked.
+The default checks all 14 ports, with the four auxiliary tubes seated on the lower bore wall.
 """
 import argparse
 import json
@@ -51,6 +51,8 @@ def main():
     ap.add_argument("--exits", type=Path)
     a = ap.parse_args()
     ports = json.loads((CAD / "hardware/assembly/hand_10.json").read_text())["wrist_ports_xz_mm"]
+    ports.update({n+"_assist": [x, -3.75, 1.15] for n, x in zip(
+        ("index","middle","ring","little"), (-6.1,-2.7,2.7,6.1), strict=True)})
     exits = json.loads(a.exits.read_text()) if a.exits else ports
     rows, per = check(exits), heel().length
     size = json.loads((HERE / "sizes.json").read_text())

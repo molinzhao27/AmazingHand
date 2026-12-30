@@ -33,8 +33,8 @@ class Interference:
     retains the press-fit and stop tests without testing a rigid group twice.
     """
 
-    def __init__(self):
-        self.parts = list(mesh_items())
+    def __init__(self, parts=None):
+        self.parts = list(mesh_items() if parts is None else parts)
         self.names = [p[0] for p in self.parts]
         self.kinds = [p[1] for p in self.parts]
         self.bones = [p[2] for p in self.parts]

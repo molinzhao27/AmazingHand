@@ -10,9 +10,9 @@
   123,
   139
  ],
- "exits_checked": 10,
+ "exits_checked": 14,
  "exits_wanted": 14,
- "all_exits_known": false,
+ "all_exits_known": true,
  "exits": {
   "index_flex": {
    "xz_mm": [
@@ -92,6 +92,38 @@
     -7.2
    ],
    "room_to_band_mm": 2.81,
+   "ok": true
+  },
+  "index_assist": {
+   "xz_mm": [
+    -6.1,
+    -3.75
+   ],
+   "room_to_band_mm": 8.0,
+   "ok": true
+  },
+  "middle_assist": {
+   "xz_mm": [
+    -2.7,
+    -3.75
+   ],
+   "room_to_band_mm": 8.0,
+   "ok": true
+  },
+  "ring_assist": {
+   "xz_mm": [
+    2.7,
+    -3.75
+   ],
+   "room_to_band_mm": 8.0,
+   "ok": true
+  },
+  "little_assist": {
+   "xz_mm": [
+    6.1,
+    -3.75
+   ],
+   "room_to_band_mm": 8.0,
    "ok": true
   }
  },
