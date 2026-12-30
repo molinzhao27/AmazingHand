@@ -47,8 +47,8 @@ PLATES = {  # name: (style, times to print, rows of parts from front to back)
     "06_small_drives": ("brim", 1, [["small_cradle"] * 5, ["small_guard"] * 5]),
     "07_drums": ("round", 1, [["large_drum"] * 3, ["small_drum"] * 5]),
     "08_beams": ("brim", 2, [["beam_a"], ["beam_b"], ["beam_c"]]),
-    "09_links": ("brim", 1, [["link_base"] * 5 + ["link_shuttle"] * 4, ["link_lid"] * 5 + ["link_shuttle"] * 4]),
-    "10_rails_ports": ("brim", 1, [["rail_left", "rail_right", "pull_pin", "glide", "glide"], ["port_single"] * 5 + ["link_shuttle"] * 2]),
+    "09_links": ("brim", 1, [["link_base", "link_lid", "link_shuttle", "link_shuttle"]]),
+    "10_rails_ports": ("brim", 1, [["rail_left", "rail_right", "pull_pin", "glide", "glide"], ["port_single"] * 5]),
 }
 SKIN = {"large_guard": 4.0, "small_guard": 4.0}  # thickness under the screw heads, GUARD_GRIP in rack.py
 GAP = 9.0

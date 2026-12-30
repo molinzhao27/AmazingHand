@@ -8,9 +8,9 @@
    "hold_a": 0.6326,
    "stall_a": 2.2229,
    "drop_mm": 267.5127,
-   "hold_v": 5.1653,
-   "start_v": 4.8252,
-   "start_v_with_ptc": 4.1789,
+   "hold_v": 5.1624,
+   "start_v": 4.8226,
+   "start_v_with_ptc": 4.1766,
    "release_min_N": 12.0
   },
   "middle_flex": {
@@ -20,9 +20,9 @@
    "hold_a": 0.6326,
    "stall_a": 2.2229,
    "drop_mm": 264.0555,
-   "hold_v": 5.1654,
-   "start_v": 4.8256,
-   "start_v_with_ptc": 4.1792,
+   "hold_v": 5.1626,
+   "start_v": 4.8231,
+   "start_v_with_ptc": 4.177,
    "release_min_N": 12.0
   },
   "ring_flex": {
@@ -32,9 +32,9 @@
    "hold_a": 0.6326,
    "stall_a": 2.2229,
    "drop_mm": 269.4523,
-   "hold_v": 5.1652,
-   "start_v": 4.825,
-   "start_v_with_ptc": 4.1787,
+   "hold_v": 5.1623,
+   "start_v": 4.8224,
+   "start_v_with_ptc": 4.1765,
    "release_min_N": 12.0
   },
   "little_flex": {
@@ -44,123 +44,123 @@
    "hold_a": 0.6326,
    "stall_a": 2.2229,
    "drop_mm": 282.8251,
-   "hold_v": 5.1646,
-   "start_v": 4.8234,
-   "start_v_with_ptc": 4.1775,
+   "hold_v": 5.1618,
+   "start_v": 4.8208,
+   "start_v_with_ptc": 4.1752,
    "release_min_N": 12.0
   },
   "thumb_flex": {
    "line_N": 8.0,
-   "torque_kgcm": 0.4201,
-   "torque_share_of_stall": 0.2124,
-   "hold_a": 0.3688,
+   "torque_kgcm": 0.5629,
+   "torque_share_of_stall": 0.2845,
+   "hold_a": 0.4907,
    "stall_a": 0.8447,
    "drop_mm": 223.1415,
-   "hold_v": 5.2162,
-   "start_v": 5.0938,
-   "start_v_with_ptc": 4.379,
+   "hold_v": 5.1802,
+   "start_v": 5.092,
+   "start_v_with_ptc": 4.3774,
    "release_min_N": 10.0
   },
   "index_side": {
    "line_N": 7.65,
-   "torque_kgcm": 0.4017,
-   "torque_share_of_stall": 0.2031,
-   "hold_a": 0.3531,
+   "torque_kgcm": 0.5383,
+   "torque_share_of_stall": 0.2721,
+   "hold_a": 0.4696,
    "stall_a": 0.8447,
    "drop_mm": 275.9428,
-   "hold_v": 5.2184,
-   "start_v": 5.0893,
-   "start_v_with_ptc": 4.3757,
+   "hold_v": 5.1833,
+   "start_v": 5.0875,
+   "start_v_with_ptc": 4.3741,
    "release_min_N": 9.5625
   },
   "middle_side": {
    "line_N": 7.65,
-   "torque_kgcm": 0.4017,
-   "torque_share_of_stall": 0.2031,
-   "hold_a": 0.3531,
+   "torque_kgcm": 0.5383,
+   "torque_share_of_stall": 0.2721,
+   "hold_a": 0.4696,
    "stall_a": 0.8447,
    "drop_mm": 247.2091,
-   "hold_v": 5.2195,
-   "start_v": 5.0917,
-   "start_v_with_ptc": 4.3774,
+   "hold_v": 5.1847,
+   "start_v": 5.0899,
+   "start_v_with_ptc": 4.3758,
    "release_min_N": 9.5625
   },
   "ring_side": {
    "line_N": 7.65,
-   "torque_kgcm": 0.4017,
-   "torque_share_of_stall": 0.2031,
-   "hold_a": 0.3531,
+   "torque_kgcm": 0.5383,
+   "torque_share_of_stall": 0.2721,
+   "hold_a": 0.4696,
    "stall_a": 0.8447,
    "drop_mm": 267.642,
-   "hold_v": 5.2187,
-   "start_v": 5.09,
-   "start_v_with_ptc": 4.3762,
+   "hold_v": 5.1837,
+   "start_v": 5.0882,
+   "start_v_with_ptc": 4.3746,
    "release_min_N": 9.5625
   },
   "little_side": {
    "line_N": 7.65,
-   "torque_kgcm": 0.4017,
-   "torque_share_of_stall": 0.2031,
-   "hold_a": 0.3531,
+   "torque_kgcm": 0.5383,
+   "torque_share_of_stall": 0.2721,
+   "hold_a": 0.4696,
    "stall_a": 0.8447,
    "drop_mm": 298.3428,
-   "hold_v": 5.2176,
-   "start_v": 5.0875,
-   "start_v_with_ptc": 4.3743,
+   "hold_v": 5.1822,
+   "start_v": 5.0857,
+   "start_v_with_ptc": 4.3728,
    "release_min_N": 9.5625
   },
   "thumb_side": {
    "line_N": 8.0,
-   "torque_kgcm": 0.4201,
-   "torque_share_of_stall": 0.2124,
-   "hold_a": 0.3688,
+   "torque_kgcm": 0.5629,
+   "torque_share_of_stall": 0.2845,
+   "hold_a": 0.4907,
    "stall_a": 0.8447,
    "drop_mm": 307.2062,
-   "hold_v": 5.2129,
-   "start_v": 5.0869,
-   "start_v_with_ptc": 4.3739,
+   "hold_v": 5.1758,
+   "start_v": 5.0851,
+   "start_v_with_ptc": 4.3724,
    "release_min_N": 10.0
   }
  },
  "banks": {
   "A": {
-   "hold_a": 2.3401,
-   "one_large_start_a": 3.9304,
-   "two_large_start_a": 5.5207,
+   "hold_a": 2.6951,
+   "one_large_start_a": 4.2855,
+   "two_large_start_a": 5.8758,
    "all_stalled_a": 6.98
   },
   "B": {
-   "hold_a": 2.3401,
-   "one_large_start_a": 3.9304,
-   "two_large_start_a": 5.5207,
+   "hold_a": 2.6951,
+   "one_large_start_a": 4.2855,
+   "two_large_start_a": 5.8758,
    "all_stalled_a": 6.98
   }
  },
  "brick": {
   "nominal hold, allowance removed": {
-   "rail_a": 2.3901,
-   "input_w": 15.929,
-   "input_a": 1.4121
+   "rail_a": 2.7451,
+   "input_w": 18.2955,
+   "input_a": 1.6154
   },
   "all ten holding": {
-   "rail_a": 4.6801,
-   "input_w": 31.1916,
-   "input_a": 2.7233
+   "rail_a": 5.3903,
+   "input_w": 35.9245,
+   "input_a": 3.1299
   },
   "holding, two large start": {
-   "rail_a": 7.8608,
-   "input_w": 52.39,
-   "input_a": 4.5445
+   "rail_a": 8.5709,
+   "input_w": 57.1228,
+   "input_a": 4.9511
   },
   "holding, two large and two small start": {
-   "rail_a": 8.8441,
-   "input_w": 58.9432,
-   "input_a": 5.1075
+   "rail_a": 9.3211,
+   "input_w": 62.1221,
+   "input_a": 5.3806
   },
   "holding, all four large start": {
-   "rail_a": 11.0415,
-   "input_w": 73.5883,
-   "input_a": 6.3657
+   "rail_a": 11.7516,
+   "input_w": 78.3211,
+   "input_a": 6.7723
   },
   "all ten stalled": {
    "rail_a": 13.9599,
@@ -192,7 +192,7 @@
     "ring_side"
    ],
    "rating_a": 2.0,
-   "hold_a": 1.0749,
+   "hold_a": 1.43,
    "stall_a": 2.5341
   },
   "F4": {
@@ -218,13 +218,13 @@
     "thumb_side"
    ],
    "rating_a": 2.0,
-   "hold_a": 1.0749,
+   "hold_a": 1.43,
    "stall_a": 2.5341
   }
  },
  "one_regulator_instead": {
-  "hold_a": 4.6801,
-  "one_large_start_a": 6.2705,
+  "hold_a": 5.3903,
+  "one_large_start_a": 6.9806,
   "rated_a": 6.0
  },
  "lead_protection_a2s": {
@@ -266,19 +266,19 @@
    "whole_servo_rise_30s_c": 1.0477
   },
   "MG90S": {
-   "copper_w": 0.8589,
-   "whole_servo_rise_30s_c": 3.8457
+   "copper_w": 1.5206,
+   "whole_servo_rise_30s_c": 6.8088
   }
  },
  "sensitivity": {
   "thumb line at 20 N": {
-   "torque_share_of_stall": 0.5309,
+   "torque_share_of_stall": 0.7113,
    "hold_a": 0.8547
   },
   "allowance 3 instead of 2, all holding": {
-   "rail_a": 6.9702,
-   "input_w": 46.4542,
-   "input_a": 4.0345
+   "rail_a": 8.0354,
+   "input_w": 53.5534,
+   "input_a": 4.6444
   }
  },
  "cost_usd": {

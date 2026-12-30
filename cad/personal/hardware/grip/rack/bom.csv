@@ -3,23 +3,24 @@ item,qty,use,source
 "MG90S, positional 180 degrees, with its two-arm horn and centre screw",6,"spreads, thumb bend, thumb opposition",budget
 M3x8 button head,32,"guards 20, link lids 12. Threads cut in the print. M3x10 also fits",M3 kit has 40
 M3x10 button head,16,MG996R ears. Use the screws supplied with the servo if they hold in the coupon,"M3 kit has 40, the hand needs 8"
-M3x12 button or cap head,24,"link trays 12, port blocks 12. M3x16 and M3x20 also fit",count of this length NOT confirmed
+M3x12 button or cap head,18,"link trays 6, port blocks 12. M3x16 and M3x20 also fit",count of this length NOT confirmed
 "M3x16 button head, head up to 1.65 high",20,"drive feet, heads below the sled. M3x20 also fits",M3 kit has 30
 M3x16 button head,6,"rails, heads below the base",M3 kit has 30
-M3x20 button head,24,"beams, heads below the base. M3x16 also fits without the top washer",M3 kit has 30
+M3x20 button head,30,"beams 24, heads below the base. Line hoods 6. M3x16 also fits the beams without the top washer","M3 kit has 30, no spare"
 M3x30 button or cap head,20,"equalizers to beams, also hold their lids. Same screws as in the equalizer list",count of this length NOT confirmed
 "M3 nut, 5.5 across flats",94,"feet 20, trays 12, ports 12, equalizers 20, beams 24, rails 6",M3 kit has 250
 "M3 washer, 7.0 OD x 0.5",90,"feet 20, ears 16, beams 48, rails 6",M3 kit has 250
-M2x6 socket head,12,two-arm horns to small drums. Low heads only if the horn sits below 14.4 mm,"M2 kit, 30 if it has this length"
+M2x6 socket head,20,"two-arm horns to small drums 12, spring covers 8. Low heads only if the horn sits below 14.4 mm","M2 kit, 30 if it has this length"
 M2x8 socket head with washer,12,"MG90S ears with up to 1 mm of shim, M2x10 above that. Use supplied screws if they hold","M2 kit, 30 if it has this length"
 M2x10 socket head,28,"round horns 16, link posts 12","M2 kit, 30 if it has this length"
 M2x12 socket head,4,glides to base,"M2 kit, 30 if it has this length"
+Lee Spring LC 026E 12 M compression spring,4,"spread lanes, see ../short_lanes",leespring.com
 M2 nut,20,"round horns 16, glides 4",M2 kit has 100
 M2x5 cup set screw,6,"keep a slack sheath in its port, snug only","M2 set screw kit has 20, the hand needs 4"
-"Flat board 400 x 455 x 12 for rack and power board, about 400 x 870 with a wrist stand",1,base,offcut
+"Plywood 400 x 711.1 x 12 for rack and power board, part of ../bench_fit",1,base,offcut
 Flat plywood 376 x 109.5 x 6,1,sled,offcut
 0.5 mm braid,10 lines,drum to link tray or equalizer,budget
 Break loop thread,samples,"UNSELECTED, six short lines only. Must be tested first",allowance
 "Equalizer unit, three standard and one mirrored",4,"../equalizer, not included here",other folder
-Small clamp,2,base to desk,tools
+"Clamp, opening at least 83 mm plus desktop thickness",2,base to desk,tools
 8 mm drill bit,1,34 counterbores under the base,tools

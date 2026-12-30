@@ -7,7 +7,7 @@
     "MG996R": {"stall_a_6v": 2.5, "stall_a_6v_other_source": 1.4, "stall_kgcm": {"4.8": 9.0, "6.0": 11.0}, "idle_a": 0.01, "v": [4.8, 6.0],
                "drum_mm": 14.0, "lead_awg": 26, "lead_m": 0.30, "mass_g": 55.0},
     "MG90S": {"stall_a_6v": 0.95, "stall_a_6v_other_source": 0.7, "stall_kgcm": {"4.8": 1.8, "6.0": 2.2}, "idle_a": 0.01, "v": [4.8, 6.0],
-              "drum_mm": 5.0, "lead_awg": 28, "lead_m": 0.175, "mass_g": 13.4}
+              "drum_mm": 6.75, "lead_awg": 28, "lead_m": 0.175, "mass_g": 13.4}
   },
   "radius_allowance_mm": 0.15,
   "hold_factor": 2.0,

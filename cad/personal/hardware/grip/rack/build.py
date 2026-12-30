@@ -2,12 +2,16 @@
 
 import csv
 import json
+import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import cadquery as cq
 import ezdxf
 
 import rack as r
+
+sys.path.append(str(r.HERE.parent / "short_lanes"))
+import spread  # noqa: E402
 
 BOM = [
     # item, qty, where, kit check. M3 kit = B0GV4K44W2 (shopping.csv: 40/40/40/30/30 of 6/8/10/16/20 mm, 250 nuts, 250 washers)
@@ -16,25 +20,26 @@ BOM = [
     ("MG90S, positional 180 degrees, with its two-arm horn and centre screw", 6, "spreads, thumb bend, thumb opposition", "budget"),
     ("M3x8 button head", 32, "guards 20, link lids 12. Threads cut in the print. M3x10 also fits", "M3 kit has 40"),
     ("M3x10 button head", 16, "MG996R ears. Use the screws supplied with the servo if they hold in the coupon", "M3 kit has 40, the hand needs 8"),
-    ("M3x12 button or cap head", 24, "link trays 12, port blocks 12. M3x16 and M3x20 also fit", "count of this length NOT confirmed"),
+    ("M3x12 button or cap head", 18, "link trays 6, port blocks 12. M3x16 and M3x20 also fit", "count of this length NOT confirmed"),
     ("M3x16 button head, head up to 1.65 high", 20, "drive feet, heads below the sled. M3x20 also fits", "M3 kit has 30"),
     ("M3x16 button head", 6, "rails, heads below the base", "M3 kit has 30"),
-    ("M3x20 button head", 24, "beams, heads below the base. M3x16 also fits without the top washer", "M3 kit has 30"),
+    ("M3x20 button head", 30, "beams 24, heads below the base. Line hoods 6. M3x16 also fits the beams without the top washer", "M3 kit has 30, no spare"),
     ("M3x30 button or cap head", 20, "equalizers to beams, also hold their lids. Same screws as in the equalizer list", "count of this length NOT confirmed"),
     ("M3 nut, 5.5 across flats", 94, "feet 20, trays 12, ports 12, equalizers 20, beams 24, rails 6", "M3 kit has 250"),
     ("M3 washer, 7.0 OD x 0.5", 90, "feet 20, ears 16, beams 48, rails 6", "M3 kit has 250"),
-    ("M2x6 socket head", 12, "two-arm horns to small drums. Low heads only if the horn sits below 14.4 mm", "M2 kit, 30 if it has this length"),
+    ("M2x6 socket head", 20, "two-arm horns to small drums 12, spring covers 8. Low heads only if the horn sits below 14.4 mm", "M2 kit, 30 if it has this length"),
     ("M2x8 socket head with washer", 12, "MG90S ears with up to 1 mm of shim, M2x10 above that. Use supplied screws if they hold", "M2 kit, 30 if it has this length"),
     ("M2x10 socket head", 28, "round horns 16, link posts 12", "M2 kit, 30 if it has this length"),
     ("M2x12 socket head", 4, "glides to base", "M2 kit, 30 if it has this length"),
+    (spread.SPRING["part"] + " compression spring", 4, "spread lanes, see ../short_lanes", "leespring.com"),
     ("M2 nut", 20, "round horns 16, glides 4", "M2 kit has 100"),
     ("M2x5 cup set screw", 6, "keep a slack sheath in its port, snug only", "M2 set screw kit has 20, the hand needs 4"),
-    ("Flat board 400 x 455 x 12 for rack and power board, about 400 x 870 with a wrist stand", 1, "base", "offcut"),
+    ("Plywood 400 x 711.1 x 12 for rack and power board, part of ../bench_fit", 1, "base", "offcut"),
     ("Flat plywood 376 x 109.5 x 6", 1, "sled", "offcut"),
     ("0.5 mm braid", "10 lines", "drum to link tray or equalizer", "budget"),
     ("Break loop thread", "samples", "UNSELECTED, six short lines only. Must be tested first", "allowance"),
     ("Equalizer unit, three standard and one mirrored", 4, "../equalizer, not included here", "other folder"),
-    ("Small clamp", 2, "base to desk", "tools"),
+    ("Clamp, opening at least 83 mm plus desktop thickness", 2, "base to desk", "tools"),
     ("8 mm drill bit", 1, "34 counterbores under the base", "tools"),
 ]
 
@@ -82,6 +87,12 @@ def placed(state=0.0, phi=0.0):
             for y in r.EQ_ROWS:
                 add(f"eq_spacer_{n}_{y:.0f}", "eq_spacer", "port", False, sp, cx, y, r.DECK_Z)
             continue  # its break pins are inside, the drum line runs bare
+        if q["channel"] in spread.SPREADS:
+            for part, s in made.setdefault("spread", spread.unit(hardware=False)).items():
+                add(f"{'shuttle_' if part in ('spread_shuttle', 'spread_cartridge', 'spread_puller', 'preload_ring') else ''}{part}_{n}", None, "shuttle" if part in ("spread_shuttle", "spread_cartridge") else "tray", False, s, q["x"], r.LINK_Y0, r.DECK_Z)
+            add(f"port_{n}", "port_single", "port", False, made["port_single"], q["x"], r.C_Y, r.DECK_Z)
+            continue
+        add(f"line_hood_{n}", None, "guard", False, made.setdefault("hood", spread.hood()), q["x"], r.LINK_Y0, r.DECK_Z)
         add(f"tray_{n}", "link_base", "tray", False, made["link_base"], q["x"], r.LINK_Y0, r.DECK_Z)
         add(f"tray_lid_{n}", "link_lid", "guard", False, made["link_lid"], q["x"], r.LINK_Y0 + r.TRAY[0], r.DECK_Z + 16.2)
         yh = r.LINK_Y0 + r.TRAY_IN[1] - 3
@@ -155,7 +166,7 @@ def main():
     for q in r.LANES:
         k, (sx, sy), d = q["kind"], r.shaft(q), r.DRUM[q["kind"]]
         row = dict(lane=q["lane"], channel=q["channel"], servo={"large": "MG996R", "small": "MG90S"}[k], drum_radius_mm=d["r"],
-                   shaft_xy=[sx, round(sy, 2)], drum_line_tangent_xyz=[q["x"], round(sy, 2), r.LINE_Z], line_direction=[0, 1, 0],
+                   shaft_xy=[sx, round(sy, 2)], drum_line_tangent_xyz=[sx + d["r"], round(sy, 2), r.LINE_Z], line_direction=[0, 1, 0],
                    guard_exit_y=round(sy + r.GUARD[k]["y"][1], 2), pull_rotation_from_above="clockwise")
         if q["channel"] in r.LONG:
             cx, m = r.eq_place(q)
@@ -172,12 +183,11 @@ def main():
                          tray_stroke=r.STROKE, loop_post_centres=r.LINK_CC),
         equalizer_bay=dict(lanes=[5, 6, 7, 8], rear_face_y=r.EQ_Y0, screw_rows_y=r.EQ_ROWS, release="inside the equalizer, no link in the drum line", clear_behind=r.EQ_BODY["keep_free_behind_rear_face"],
                            interface="equalizer_interface.json, copy of ../equalizer/interface.json"),
-        spread_preload=dict(lanes=[2, 3, 9, 10], designed=False,
-                            room=f"{r.STROKE:g} mm of tray slide against about 9 mm of line travel, plus {r.C_Y - r.PORT_D / 2 - r.LINK_Y0 - r.BAY_L:g} mm open between tray and port"),
+        spread_preload=dict(lanes=[2, 3, 9, 10], designed=True, source="../short_lanes", preload_N=spread.PRELOAD, rate_N_per_mm=spread.SPRING["rate"], take_up_limit_mm=spread.TAKE_UP),
         power_board=dict({k: list(v) for k, v in r.POWER.items()}, note="reserved space, mounting holes belong to ../power", sled_rear_edge_y_run=r.SLED_Y[0]),
         beam_slots=dict(rows_y=[*r.A_ROWS, *r.B_ROWS, *r.C_ROWS], screw_centres_from_lane_x=[[-r.SLOT_X[1], -r.SLOT_X[0]], list(r.SLOT_X)], width=r.M3),
         ports=[{k: (list(v) if isinstance(v, tuple) else round(v, 2) if isinstance(v, float) else v) for k, v in p.items()} for p in r.ports()],
-        wrist=dict(palm_face_y=r.WRIST_Y, hand_axis_z=r.LINE_Z, note="The bench stand holds the hand axis at 131 mm. It must be lowered 71 mm or the rack raised"),
+        wrist=dict(palm_face_y=r.WRIST_Y, hand_axis_z=r.LINE_Z, note="Raise the base on 71 mm blocks as in ../bench_fit. The hand axis is 143 mm above the desk."),
         sled=dict(size=[2 * r.SLED_X, r.SLED_Y[1] - r.SLED_Y[0], r.SLED_T], y_run=list(r.SLED_Y), slack_travel=r.SLACK, pin_xy_run=list(r.PIN_XY)),
         drums={k: dict(line_radius=d["r"], floor_radius=d["floor"], flange_radius=d["flange"], horn_screw_radii=r.SLOT[k], dead_wrap_deg=r.PRE_DEG) for k, d in r.DRUM.items()},
         servo_assumed=r.SERVO, horn_face_above_ear_underside_accepted=r.HORN_RANGE, shims=r.SHIMS,

@@ -1,4 +1,4 @@
-"""Printed desk drive rack for the bottle grip: 4 x MG996R (14 mm) and 6 x MG90S (5 mm). CadQuery, mm.
+"""Printed desk drive rack for the bottle grip: 4 x MG996R (14 mm) and 6 x MG90S (6.75 mm). CadQuery, mm.
 
 Rack frame: X across the lanes as in shopping/budget/motion.csv, +Y from the drives to the wrist, Z up.
 Y = 0 is the front face of the four large drives in the RUN position. Z = 0 is the top of the base board.
@@ -48,9 +48,10 @@ DECK_Z = LINE_Z - UNIT_H
 # ---- drums
 DRUM = {
     "large": dict(r=14.0, flange=15.75, low=2.6, top=2.6, bore=4.25, bore_top=10.0, half=17.75),
-    "small": dict(r=5.0, flange=9.2, low=5.6, top=1.5, bore=2.3, bore_top=5.0, half=14.5),
+    "small": dict(r=6.75, flange=9.2, low=5.6, top=1.5, bore=2.3, bore_top=6.5, half=14.5),  # why 6.75: ../short_lanes
 }
 GROOVE, RUN_GAP, PRE_DEG = 1.2, 0.45, 60.0
+SHAFT_DX = {"large": 14.0, "small": 5.0}  # shaft to lane centre. Small lines leave 1.75 mm beside the lane and run in
 KNOT_HOLE, KNOT_D, KNOT_T = 1.4, 3.6, 2.2
 SLOT = {"large": (6.0, 9.3), "small": (5.6, 7.7)}  # radii of the horn screws
 
@@ -63,7 +64,7 @@ for _k, _d in DRUM.items():
     _d["well"] = _d["flange"] + RUN_GAP
 GUARD = {  # module frame. low = underside, relief = raised underside over the servo case
     "large": dict(low=42.8, relief=46.6, y=(-28.0, 26.0), screws=[(-15, -23), (6, 21.8)], arm=0.0),
-    "small": dict(low=39.0, relief=43.4, y=(-22.5, 20.0), screws=[(-11.5, -17.8), (10, 16.2)], arm=12.0),
+    "small": dict(low=39.0, relief=43.4, y=(-22.5, 20.0), screws=[(-11.5, -17.8), (1.5, 16.2)], arm=12.0),
 }
 FEET = {"large": [(-14, -11.5), (14, 6.5)], "small": [(-11, -8.5), (11, 1.0)]}  # two on a diagonal
 GUARD_GRIP = 4.0
@@ -88,7 +89,7 @@ CBORE = (8.0, 3.5)  # under the base, for heads, washers and glide nuts. The boa
 RAIL_SCREWS = (-58.0, -12.0, 34.0)
 PIN_D, PIN_HOLE, PIN_XY = 12.0, 12.5, (30.0, -92.0)
 TIES = [(x, -100.0) for x in (-20.0, -12.0, 88.0, 96.0)]  # cable tie holes for the servo leads, clear of the glides
-BASE_XY = (-200.0, 200.0, -220.0, 235.0)
+BASE_XY = (-200.0, 200.0, -220.0, 491.1)
 POWER = dict(x=(-60.0, 60.0), y=(-210.0, -130.0), z=(0.0, 35.0))  # reserved for ../power, nothing of this rack enters it
 GLIDES = [(-32.0, -45.0), (76.0, -45.0)]  # clear of every foot screw over the whole slide
 
@@ -113,7 +114,8 @@ SLOT_X = (6.6, 12.6)  # screw centres either side of the lane, every unit fits
 BEAM_D = {"beam_a": 21.0, "beam_b": 19.0, "beam_c": 18.0}
 FOOT_X = (-2, -1, 1, 2)
 FAN = dict(straight_out=18.0, curve=300.0, straight_in=25.0, adapter_depth=17.5)  # as budget/motion.py
-WRIST_Y = PORT_FRONT + FAN["straight_out"] + FAN["curve"] + FAN["straight_in"] + FAN["adapter_depth"] - MAIN_STOP_Y
+FAN_START = EQ_Y0 + EQ["ports"]["main"]["xyz"][1]  # match bench_fit, 2.5 mm behind single ports
+WRIST_Y = FAN_START + FAN["straight_out"] + FAN["curve"] + FAN["straight_in"] + FAN["adapter_depth"] - MAIN_STOP_Y
 
 
 # ---------------------------------------------------------------- helpers
@@ -168,8 +170,8 @@ def drum(kind):
     s = join(cyl(0, 0, 0, d["low"], d["flange"]), cyl(0, 0, 0, d["h"], d["floor"]),
              cone(z1, z2, d["floor"], d["flange"]), cyl(0, 0, z2, d["h"], d["flange"]))
     s = s.cut(cyl(0, 0, -1, d["h"] + 1, d["bore"]))
-    kr = d["floor"] - 0.35 if kind == "large" else 5.4
-    s = cut(s, cyl(kr, 0, d["low"], d["h"] + 1, KNOT_HOLE / 2), cyl(kr if kind == "small" else kr - 0.4, 0, d["h"] - KNOT_T, d["h"] + 1, KNOT_D / 2))
+    kr = d["floor"] - 0.35
+    s = cut(s, cyl(kr, 0, d["low"], d["h"] + 1, KNOT_HOLE / 2), cyl(kr - 0.4, 0, d["h"] - KNOT_T, d["h"] + 1, KNOT_D / 2))
     a, b = SLOT[kind]
     if kind == "large":  # M2 through the drum and the round horn, nut below the horn
         for k in range(4):
@@ -429,7 +431,7 @@ def sled(state=0.0):
 
 
 def shaft(lane):
-    return lane["x"] - DRUM[lane["kind"]]["r"], SHAFT_Y[lane["kind"]]
+    return lane["x"] - SHAFT_DX[lane["kind"]], SHAFT_Y[lane["kind"]]
 
 
 def sled_holes():
@@ -491,9 +493,9 @@ PARTS = {
     "glide": (glide, None, 2, "flat"),
     "pull_pin": (pull_pin, (X, -90), 1, "flat side on the bed"),
     **{n: (lambda n=n: beam(n), (X, 90), 2, "on its side") for n in ("beam_a", "beam_b", "beam_c")},
-    "link_base": (link_base, None, 6, "flat"),
-    "link_lid": (link_lid, None, 6, "flat"),
-    "link_shuttle": (shuttle, None, 12, "flat"),
+    "link_base": (link_base, None, 2, "flat, thumb lanes. The spread lanes use ../short_lanes"),
+    "link_lid": (link_lid, None, 2, "flat"),
+    "link_shuttle": (shuttle, None, 4, "flat"),
     "gauge_eye": (gauge_eye, None, 1, "flat"),
     "port_single": (port_block, (X, 90), 6, "drive face on the bed"),
     "eq_spacer": (eq_spacer, None, 12, "flat, three under each equalizer"),

@@ -31,7 +31,7 @@
   "small": {
    "gap_mm": 0.45,
    "below_line_diameter": true,
-   "flange_cover_mm": 3.95
+   "flange_cover_mm": 2.2
   }
  },
  "fasteners": [
@@ -496,109 +496,109 @@
     "case": "nominal",
     "line": "thumb_side",
     "need_mm": 9.66,
-    "spare_mm": 1.86
+    "spare_mm": 6.2
    },
    {
     "case": "nominal",
     "line": "index_side",
-    "need_mm": 8.28,
-    "spare_mm": 3.24
+    "need_mm": 8.26,
+    "spare_mm": 7.59
    },
    {
     "case": "nominal",
     "line": "middle_side",
-    "need_mm": 7.24,
-    "spare_mm": 4.28
+    "need_mm": 7.22,
+    "spare_mm": 8.64
    },
    {
     "case": "nominal",
     "line": "thumb_flex",
     "need_mm": 9.6,
-    "spare_mm": 1.92
+    "spare_mm": 6.26
    },
    {
     "case": "nominal",
     "line": "ring_side",
-    "need_mm": 7.13,
-    "spare_mm": 4.39
+    "need_mm": 7.11,
+    "spare_mm": 8.75
    },
    {
     "case": "nominal",
     "line": "little_side",
-    "need_mm": 8.24,
-    "spare_mm": 3.28
+    "need_mm": 8.22,
+    "spare_mm": 7.63
    },
    {
     "case": "full_wrap",
     "line": "thumb_side",
     "need_mm": 9.69,
-    "spare_mm": 1.83
+    "spare_mm": 6.17
    },
    {
     "case": "full_wrap",
     "line": "index_side",
-    "need_mm": 8.28,
-    "spare_mm": 3.24
+    "need_mm": 8.26,
+    "spare_mm": 7.59
    },
    {
     "case": "full_wrap",
     "line": "middle_side",
-    "need_mm": 7.24,
-    "spare_mm": 4.28
+    "need_mm": 7.22,
+    "spare_mm": 8.64
    },
    {
     "case": "full_wrap",
     "line": "thumb_flex",
     "need_mm": 9.67,
-    "spare_mm": 1.85
+    "spare_mm": 6.18
    },
    {
     "case": "full_wrap",
     "line": "ring_side",
-    "need_mm": 7.13,
-    "spare_mm": 4.39
+    "need_mm": 7.11,
+    "spare_mm": 8.75
    },
    {
     "case": "full_wrap",
     "line": "little_side",
-    "need_mm": 8.24,
-    "spare_mm": 3.28
+    "need_mm": 8.22,
+    "spare_mm": 7.63
    },
    {
     "case": "adverse",
     "line": "thumb_side",
     "need_mm": 13.88,
-    "spare_mm": -2.36
+    "spare_mm": 1.98
    },
    {
     "case": "adverse",
     "line": "index_side",
-    "need_mm": 15.67,
-    "spare_mm": -4.15
+    "need_mm": 14.84,
+    "spare_mm": 1.02
    },
    {
     "case": "adverse",
     "line": "middle_side",
-    "need_mm": 9.45,
-    "spare_mm": 2.07
+    "need_mm": 9.43,
+    "spare_mm": 6.43
    },
    {
     "case": "adverse",
     "line": "thumb_flex",
     "need_mm": 12.19,
-    "spare_mm": -0.67
+    "spare_mm": 3.66
    },
    {
     "case": "adverse",
     "line": "ring_side",
-    "need_mm": 9.38,
-    "spare_mm": 2.14
+    "need_mm": 9.35,
+    "spare_mm": 6.5
    },
    {
     "case": "adverse",
     "line": "little_side",
-    "need_mm": 15.12,
-    "spare_mm": -3.6
+    "need_mm": 14.39,
+    "spare_mm": 1.46
    }
   ],
   "large_available_mm": 33.83,
@@ -626,85 +626,85 @@
  "tubes": [
   {
    "line": "thumb_side",
-   "cut_mm": 405.8,
+   "cut_mm": 403.3,
    "bend_radius_mm": 108.5,
    "turn_deg": 69.3
   },
   {
    "line": "index_side",
-   "cut_mm": 390.4,
+   "cut_mm": 387.9,
    "bend_radius_mm": 147.0,
    "turn_deg": 54.1
   },
   {
    "line": "middle_side",
-   "cut_mm": 379.1,
+   "cut_mm": 376.6,
    "bend_radius_mm": 226.9,
    "turn_deg": 36.6
   },
   {
    "line": "thumb_flex",
-   "cut_mm": 372.4,
+   "cut_mm": 369.9,
    "bend_radius_mm": 486.2,
    "turn_deg": 17.5
   },
   {
    "line": "index_flex",
-   "cut_mm": 371.3,
+   "cut_mm": 368.8,
    "bend_radius_mm": 1295.3,
    "turn_deg": 6.6
   },
   {
    "line": "index_assist",
-   "cut_mm": 382.4,
+   "cut_mm": 379.9,
    "bend_radius_mm": 1411.3,
    "turn_deg": 6.1
   },
   {
    "line": "middle_flex",
-   "cut_mm": 371.3,
+   "cut_mm": 368.8,
    "bend_radius_mm": 1274.9,
    "turn_deg": 6.7
   },
   {
    "line": "middle_assist",
-   "cut_mm": 382.9,
+   "cut_mm": 380.4,
    "bend_radius_mm": 783.6,
    "turn_deg": 10.9
   },
   {
    "line": "ring_flex",
-   "cut_mm": 375.4,
+   "cut_mm": 372.9,
    "bend_radius_mm": 318.5,
    "turn_deg": 26.5
   },
   {
    "line": "ring_assist",
-   "cut_mm": 387.1,
+   "cut_mm": 384.6,
    "bend_radius_mm": 302.8,
    "turn_deg": 27.8
   },
   {
    "line": "little_flex",
-   "cut_mm": 384.4,
+   "cut_mm": 381.9,
    "bend_radius_mm": 180.4,
    "turn_deg": 45.2
   },
   {
    "line": "little_assist",
-   "cut_mm": 395.3,
+   "cut_mm": 392.8,
    "bend_radius_mm": 182.8,
    "turn_deg": 44.6
   },
   {
    "line": "ring_side",
-   "cut_mm": 390.4,
+   "cut_mm": 387.9,
    "bend_radius_mm": 147.0,
    "turn_deg": 54.1
   },
   {
    "line": "little_side",
-   "cut_mm": 405.8,
+   "cut_mm": 403.3,
    "bend_radius_mm": 108.5,
    "turn_deg": 69.3
   }
@@ -715,7 +715,7 @@
    "ring_assist",
    "little_assist"
   ],
-  "total_tube_mm": 5394.0
+  "total_tube_mm": 5359.0
  },
  "loads": {
   "load on the right half, N": 65.4,
@@ -729,7 +729,7 @@
   "large cradle at 13.8 N on two columns only, MPa": 4.0,
   "large drive foot, rear screw pull, N": 14.6,
   "round horn, four M2, N each at 13.8 N": 6.4,
-  "two-arm horn, two M2, N each at 12 N": 4.5,
+  "two-arm horn, two M2, N each at 12 N": 6.1,
   "MG996R torque at 13.8 N, kgf cm": 1.99,
   "dead wrap leaves this share of the pull on the knot, friction 0.12": 0.88
  },
@@ -773,7 +773,7 @@
    "watertight": true,
    "min_z": -0.0,
    "fits_250": true,
-   "bed_cm2": 10.9,
+   "bed_cm2": 10.36,
    "flat_overhang_cm2": 0.44
   },
   "small_drum": {
@@ -932,10 +932,5 @@
   }
  },
  "failed": [],
- "known_misses": [
-  "travel thumb_side adverse: -2.36 mm",
-  "travel index_side adverse: -4.15 mm",
-  "travel thumb_flex adverse: -0.67 mm",
-  "travel little_side adverse: -3.6 mm"
- ]
+ "known_misses": []
 }

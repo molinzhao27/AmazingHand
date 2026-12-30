@@ -112,15 +112,9 @@ The thumb lanes keep the rack's own tray and only gain the drum, guard and hood.
 - Cartridge walls see under 1 MPa at 12 N by hand calculation. Knots, creep and wear are untested.
 - Servo sizes are still the rack's assumptions.
 
-## Changes for the parent
+## Rack integration
 
-Everything outside this folder is in [rack.patch](rack.patch). It applies cleanly to `d50953f`.
-
-1. `git apply cad/personal/hardware/grip/short_lanes/rack.patch`. It edits `rack/rack.py`, `rack/build.py`, `rack/check.py` and `power/design.json` (drum 5 to 6.75 mm).
-2. Run `build.py`, `check.py` and `render.py` in `rack/`, and `power.py` in `power/`.
-3. Rack README: drum size, spring and hood, screw totals, and drop open problems 1 and 3. Open problem 2, the break thread, stays.
-4. Budget: `motion.py` still uses 5 mm and the older spring. Set `MG90S` to 6.75, preload to 6.9 and rate to 0.473, then rebuild. `travel.py` here reads either version.
-5. Shopping list: replace the four LC 026E 14 M with LC 026E 12 M if this rack is the one being built.
+The [rack](../rack) and [power calculations](../power) use these dimensions. Use the rack print projects for all six small drives. Skip the drive_first project here when using the full rack set. Add four spread_lane_first plates and one hoods_rest plate. Use two of the extra hoods on the thumb trays. The other three are spares.
 
 ## Rebuild
 

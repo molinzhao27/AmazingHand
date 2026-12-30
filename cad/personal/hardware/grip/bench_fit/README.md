@@ -97,7 +97,7 @@ The turned hand cannot use this tube fan, because tubes would collide. Do not ti
 
 - The equalizer seats give each tube only 1.47 mm² to push on, against 2.01 mm² elsewhere. That is 8.2 MPa at 12 N, so check those tube ends for squash first.
 - Wood sag, creep, warp and screw strength are not modelled. The blocks see mostly weight.
-- The rack's own open problems remain, including short travel on four lines.
+- The rack's own open problems remain, including break-loop calibration and grip load limits. The [new drums](../short_lanes/README.md) recover the travel budget at 150° of real sweep.
 - Power board and wiring are untouched. The rear of the base keeps its free space.
 
 ## Rebuild

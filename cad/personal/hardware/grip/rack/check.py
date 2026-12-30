@@ -74,7 +74,11 @@ def line_paths():
     items = [(n, s, bb(s)) for n, s in items]
     for q in r.LANES:
         end = r.EQ_Y0 - 0.1 if q["channel"] in r.LONG else r.SEAT_Y
-        rod = r.ycyl(q["x"], r.LINE_Z, r.shaft(q)[1] + 1.5, end, 0.5)
+        y0, y1 = r.shaft(q)[1] + 1.5, r.LINK_Y0 + r.TRAY_IN[0]
+        rod = r.ycyl(q["x"], r.LINE_Z, y1 if q["kind"] == "small" else y0, end, 0.5)
+        if q["kind"] == "small":  # the line leaves the drum beside the lane and runs in to the tray
+            a, b = r.cq.Vector(r.shaft(q)[0] + r.DRUM["small"]["r"], y0, r.LINE_Z), r.cq.Vector(q["x"], y1, r.LINE_Z)
+            rod = rod.union(r.cq.Workplane(r.cq.Solid.makeCylinder(0.5, (b - a).Length, a, b - a)))
         kr = bb(rod)
         for n, s, ks in items:
             if n == f"drum_{q['lane']}" or n.startswith("shuttle"):
@@ -92,7 +96,7 @@ def line_paths():
             ax += [("equalizer rear", cx + m * x, 2.9) for x, y in r.EQ_SCREWS if y < 10]
         else:
             ax += [("bay", q["x"] + x, 2.9) for x, _ in r.BAY_HOLES] + [("lid", q["x"] + x, 2.9) for x, _ in r.TRAY_LID] + [("port", q["x"] + x, 2.9) for x in (-8, 8)]
-        near[q["channel"]] = round(min(abs(x - q["x"]) - h - 0.25 for _, x, h in ax), 2)
+        near[q["channel"]] = round(min(abs(x - (sx + r.DRUM[k]["r"] if n == "guard" else q["x"])) - h - 0.25 for n, x, h in ax), 2)
     hits += [[c, "screw", v] for c, v in near.items() if v < 1.0]
     print("line to nearest screw head, mm", near, flush=True)
     return "bare lines", hits
@@ -191,7 +195,7 @@ def routes():
     f = r.FAN
     t = np.linspace(0, 1, 1201)
     s = t * t * (3 - 2 * t)
-    y0 = r.PORT_FRONT + f["straight_out"]
+    y0 = r.FAN_START + f["straight_out"]
     pts, rows = {}, []
     for p in r.ports():
         x1, z1 = p["wrist"][0], r.LINE_Z + p["wrist"][1]
@@ -223,18 +227,10 @@ def leads():
 
 
 def stroke():
-    """Travel and torque with the budget's own rows, plus the longer straight lane used here."""
-    import csv
-    EA = {"nominal": 8000.0, "full_wrap": 8000.0, "adverse": 3000.0}
-    out = []
-    for row in csv.DictReader((r.PERSONAL / "shopping/budget/motion.csv").open()):
-        q = r.LANES[int(row["lane"]) - 1]
-        if q["channel"] in r.LONG:
-            continue  # now set by the equalizer, below
-        bare = r.SEAT_Y - r.shaft(q)[1]
-        F = float(row["force_N"])
-        need = float(row["need_mm"]) + F * (bare - 180.0) / EA[row["case"]]
-        out.append(dict(case=row["case"], line=q["channel"], need_mm=round(need, 2), spare_mm=round(float(row["available_mm"]) - need, 2)))
+    """Travel and torque. Short lines come from ../short_lanes/travel.json."""
+    short = json.loads((r.HERE.parent / "short_lanes/travel.json").read_text())
+    assert short["radius_mm"] == r.DRUM["small"]["r"]
+    out = [dict(case=q["case"], line=q["line"], need_mm=q["need_mm"], spare_mm=q["spare_150_mm"]) for q in short["rows"]]
     d = r.DRUM["large"]
     have = (d["r"] - 0.15) * radians(142) - 0.5
     ratio = r.EQ["ratio"]
@@ -271,7 +267,7 @@ def loads():
     a, b2 = (r.GUARD["large"]["y"][1] - y for y in (-11.5, 6.5))
     rows["large drive foot, rear screw pull, N"] = round(P * (r.LINE_Z - r.SLED_TOP) / (a + b2 * b2 / a), 1)
     rows["round horn, four M2, N each at 13.8 N"] = round(P * 14 / 7.6 / 4, 1)
-    rows["two-arm horn, two M2, N each at 12 N"] = round(F * 5 / 6.6 / 2, 1)
+    rows["two-arm horn, two M2, N each at 12 N"] = round(F * r.DRUM["small"]["r"] / 6.6 / 2, 1)
     rows["MG996R torque at 13.8 N, kgf cm"] = round(P * 1.415 / 9.80665, 2)
     rows["dead wrap leaves this share of the pull on the knot, friction 0.12"] = round(exp(-0.12 * radians(r.PRE_DEG)), 2)
     return rows

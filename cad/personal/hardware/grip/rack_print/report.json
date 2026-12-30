@@ -48,15 +48,15 @@
   "plates_make_exactly_the_quantities_in_rack_json": true
  },
  "everything": {
-  "time": "47 h 48 min",
-  "grams": 963.2
+  "time": "42 h 25 min",
+  "grams": 852.7
  },
  "stl_sha256_16": {
   "beam_a": "8460465f2e439ee6",
   "beam_b": "9aa66080c8a1b26b",
   "beam_c": "f5d0c2100ae361e3",
   "centre_plug_large": "ead8c736a862956d",
-  "centre_plug_small": "35a644cc12f2cb39",
+  "centre_plug_small": "19882addb1515794",
   "eq_spacer": "f0d1d8e9280b57f8",
   "fit_coupon": "9df5bc6d356d1f5f",
   "gauge_eye": "b5b5a8bdf0b97dbe",
@@ -77,9 +77,9 @@
   "shim_small_0p5": "124edd827e6f0450",
   "shim_small_1p0": "2dcfb2480250163c",
   "shim_small_1p5": "46e214ae1a706a86",
-  "small_cradle": "8dfeedbbb2ebf9eb",
-  "small_drum": "8456395f1198e8e1",
-  "small_guard": "b9859644d97c3063"
+  "small_cradle": "a9bfb0ba490a9a46",
+  "small_drum": "098a206628ab2025",
+  "small_guard": "7ddad5aaed763e51"
  },
  "plates": {
   "01_hole_coupon": {
@@ -130,8 +130,8 @@
     "centre_plug_large": 1,
     "centre_plug_small": 1
    },
-   "time_each": "40m 43s",
-   "grams_each": 9.67,
+   "time_each": "40m 0s",
+   "grams_each": 9.54,
    "size_mm": [
     101.0,
     31.0
@@ -175,7 +175,7 @@
      "layers_with_loose_pieces": [],
      "wall_left_out_mm3": 0.0,
      "round_holes_checked": 5,
-     "tightest_hole_smaller_by_mm": 0.03
+     "tightest_hole_smaller_by_mm": 0.02
     },
     "large_drum": {
      "loops_in_air_z_len_x_y": [],
@@ -294,8 +294,8 @@
     "port_single": 1,
     "gauge_eye": 1
    },
-   "time_each": "5h 27m 17s",
-   "grams_each": 104.5,
+   "time_each": "5h 24m 36s",
+   "grams_each": 103.31,
    "size_mm": [
     161.0,
     205.0
@@ -362,7 +362,7 @@
      "longest_bridge_mm": 5.9,
      "layers_with_loose_pieces": [],
      "wall_left_out_mm3": 0.0,
-     "round_holes_checked": 4,
+     "round_holes_checked": 3,
      "tightest_hole_smaller_by_mm": 0.02
     },
     "small_cradle": {
@@ -370,7 +370,7 @@
      "longest_bridge_mm": 18.1,
      "layers_with_loose_pieces": [],
      "wall_left_out_mm3": 0.0,
-     "round_holes_checked": 13,
+     "round_holes_checked": 12,
      "tightest_hole_smaller_by_mm": 0.02
     },
     "large_guard": {
@@ -446,8 +446,8 @@
     "small_cradle": 5,
     "small_guard": 5
    },
-   "time_each": "8h 24m 43s",
-   "grams_each": 158.89,
+   "time_each": "8h 10m 53s",
+   "grams_each": 152.98,
    "size_mm": [
     186.0,
     99.0
@@ -494,8 +494,8 @@
     "large_drum": 3,
     "small_drum": 5
    },
-   "time_each": "1h 39m 39s",
-   "grams_each": 26.91,
+   "time_each": "1h 35m 51s",
+   "grams_each": 26.4,
    "size_mm": [
     128.0,
     58.0
@@ -523,7 +523,7 @@
      "layers_with_loose_pieces": [],
      "wall_left_out_mm3": 0.0,
      "round_holes_checked": 5,
-     "tightest_hole_smaller_by_mm": 0.03
+     "tightest_hole_smaller_by_mm": 0.02
     },
     "large_drum": {
      "loops_in_air_z_len_x_y": [],
@@ -543,7 +543,7 @@
     "beam_b": 1,
     "beam_c": 1
    },
-   "time_each": "6h 55m 56s",
+   "time_each": "6h 55m 57s",
    "grams_each": 158.9,
    "size_mm": [
     185.0,
@@ -596,15 +596,15 @@
    "style": "brim",
    "times_to_print": 1,
    "parts": {
-    "link_base": 5,
-    "link_shuttle": 8,
-    "link_lid": 5
+    "link_base": 1,
+    "link_lid": 1,
+    "link_shuttle": 2
    },
-   "time_each": "6h 2m 50s",
-   "grams_each": 124.7,
+   "time_each": "1h 15m 44s",
+   "grams_each": 25.69,
    "size_mm": [
-    244.0,
-    242.0
+    103.0,
+    131.0
    ],
    "smallest_gap_mm": 9.0,
    "checks": {
@@ -657,13 +657,12 @@
     "rail_right": 1,
     "pull_pin": 1,
     "glide": 2,
-    "port_single": 5,
-    "link_shuttle": 2
+    "port_single": 5
    },
-   "time_each": "3h 33m 37s",
-   "grams_each": 73.9,
+   "time_each": "3h 18m 15s",
+   "grams_each": 70.14,
    "size_mm": [
-    196.0,
+    156.0,
     142.0
    ],
    "smallest_gap_mm": 9.0,
@@ -683,21 +682,13 @@
     "holes_open": true
    },
    "part_checks": {
-    "link_shuttle": {
-     "loops_in_air_z_len_x_y": [],
-     "longest_bridge_mm": 6.6,
-     "layers_with_loose_pieces": [],
-     "wall_left_out_mm3": 0.0,
-     "round_holes_checked": 3,
-     "tightest_hole_smaller_by_mm": 0.02
-    },
     "port_single": {
      "loops_in_air_z_len_x_y": [],
      "longest_bridge_mm": 12.3,
      "layers_with_loose_pieces": [],
      "wall_left_out_mm3": 3.89,
-     "round_holes_checked": 9,
-     "tightest_hole_smaller_by_mm": 0.03
+     "round_holes_checked": 10,
+     "tightest_hole_smaller_by_mm": 0.02
     },
     "glide": {
      "loops_in_air_z_len_x_y": [],

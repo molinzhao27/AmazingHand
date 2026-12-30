@@ -1,6 +1,6 @@
 # Desk drive rack for the bottle grip
 
-Four MG996R drives with 14 mm drums and six MG90S drives with 5 mm drums, on wood, in printed PETG mounts. No metal shelf. The whole drive row slides 40 mm toward the hand to slacken all ten lines at once.
+Four MG996R drives with 14 mm drums and six MG90S drives with 6.75 mm drums, on wood, in printed PETG mounts. No metal shelf. The whole drive row slides 40 mm toward the hand to slacken all ten lines at once.
 
 **CAD and hand calculation only. Nothing has been printed, assembled, pulled or powered. Servo sizes are partly assumed. Keep this unpowered.** The hand limits in [START.md](../../START.md) still apply: stop at 8 N on a line or 5 N at a fingertip.
 
@@ -12,7 +12,7 @@ Four MG996R drives with 14 mm drums and six MG90S drives with 5 mm drums, on woo
 
 | Measure | Assumed, large / small | Accept |
 |---|---|---|
-| Real rotation | 150° / 150° | at least **145° / 140°**. One published MG996R sheet says about 120°, which is not enough |
+| Real rotation | 150° / 150° | at least **145° / 150°**. One published MG996R sheet says about 120°, which is not enough |
 | Horn top face above the **underside of the ears** | 16.0 / 15.0 mm | 15.3–17.5 / 14.4–16.5. Shims make up the rest. See the next row if yours is lower |
 | Lowest screw or nut under the horn, to the case | 1.0 / 0.9 mm | at least 0.3 mm. Low heads (1.3 mm) make a small horn work down to 13.7 mm. A large one below 15.3 mm needs a new horn screw |
 | Shaft to front ear hole | 14.75 / 8.85 mm | ±0.7, the holes are slots |
@@ -37,7 +37,7 @@ PETG, 0.4 mm nozzle, 0.16 mm layers, 4 walls, 40% infill, no supports. STLs are 
 
 [drill.csv](drill.csv) has every hole measured from the left and motor edges. [base_drill.dxf](base_drill.dxf) and [sled_drill.dxf](sled_drill.dxf) are 1:1.
 
-- **Base:** 400 × 455 × 12 mm flat board, or about 400 × 870 with the wrist stand on the same board.
+- Use the [bench board layout](../bench_fit/README.md). The base is 400 × 711.1 × 12 mm, raised on four 71 mm blocks. Allow an 83 mm clamp opening plus the thickness of the desktop.
 - **Sled:** 376 × 109.5 × 6 mm flat plywood.
 - Counterbore the 34 small base holes **from below, 8 mm wide and 3.5 mm deep**. Screw heads then stay inside and the board lies flat.
 - Drill the 12.5 mm RUN pin hole through sled and base together, with the sled in its rails and its front edge 40 mm back from the rail stops. Slide it to the stops and drill the SLACK hole through the same sled hole.
@@ -57,18 +57,18 @@ The two dots beside the guard opening are the knot angle when released and after
 
 ## Screws
 
-Everything uses the two assortments already on the shopping list, plus the set screw kit: **142 M3 screws and 94 M3 nuts, 56 M2 screws and 20 M2 nuts**. Exact counts are in [bom.csv](bom.csv).
+Everything uses the two assortments already on the shopping list, plus the set screw kit: **142 M3 screws and 94 M3 nuts, 64 M2 screws and 20 M2 nuts**. Exact counts are in [bom.csv](bom.csv).
 
 | M3 length | Needed | In the [M3 kit](https://www.amazon.com/dp/B0GV4K44W2) | Use |
 |---|---:|---:|---|
 | 8 | 32 | 40 | guards, link lids |
 | 10 | 16 | 40, the hand takes 8 | MG996R ears |
-| 12 | 24 | not confirmed | link trays, port blocks. 16 or 20 mm also fits |
+| 12 | 18 | not confirmed | link trays, port blocks. 16 or 20 mm also fits |
 | 16 | 26 | 30 | drive feet, rails |
-| 20 | 24 | 30 | beams |
+| 20 | 30 | 30 | beams and hoods. No spare |
 | 30 | 20 | not confirmed | equalizers, five each |
 
-- The [M2 kit](https://www.amazon.com/dp/B082XRX17Z) has 30 of each length. This needs 12 × 6, 12 × 8, 28 × 10 and 4 × 12 mm. **No low-head M2×6 pack is needed** if the small horn sits at 14.4 mm or higher.
+- The [M2 kit](https://www.amazon.com/dp/B082XRX17Z) has 30 of each length. This needs 20 × 6, 12 × 8, 28 × 10 and 4 × 12 mm. **No low-head M2×6 pack is needed** if the small horn sits at 14.4 mm or higher.
 - Try the ear screws supplied with the servos first. That could save the 16 M3×10 and 12 M2×8.
 - Feet, guards and lids went from four screws to two on a diagonal. At 13.8 N of line pull a foot screw sees about 15 N.
 - I kept four screws on beams, large servo ears and large horns, and five on each equalizer. Those joints carry the line load.
@@ -78,7 +78,8 @@ Everything uses the two assortments already on the shopping list, plus the set s
 | Lanes | Path after the drum |
 |---|---|
 | 5–8, long fingers | Bare line straight into the [equalizer](../equalizer/), which has its own break pins. Two tubes leave each. Lane 5 is mirrored |
-| 1–4, 9, 10 | Guarded link tray, then a port block that holds the tube |
+| 1, 4 | Thumb link tray, then a single port block. |
+| 2, 3, 9, 10 | [Preloaded spring cartridge and line hood](../short_lanes/README.md), break link, then a single port block |
 
 - **Link tray:** two shuttles joined by a loop of thread around two M2 posts, 20 mm apart. Change the loop to change the strength. It has 53 mm of slide, more than any drum can pull. Notches are 9 mm apart.
 - **Gauge:** put `gauge_eye` on the line and hang a scale from it, on an isolated fixture and not on the hand.
@@ -86,7 +87,7 @@ Everything uses the two assortments already on the shopping list, plus the set s
 - **Equalizer:** three 2 mm `eq_spacer` strips bring its line port to the right height. Five M3×30 go through equalizer, spacer and beam.
 - **Changed interface:** copy the new `interface.json` over [equalizer_interface.json](equalizer_interface.json) and rebuild. The beams and drill files follow.
 
-Port positions are in [ports.csv](ports.csv), everything else in [rack.json](rack.json). Lines run 60 mm above the base. The [bench stand](../../bench/) holds the hand axis at 131 mm, so **the stand must come down 71 mm or the rack must go up**.
+Port positions are in [ports.csv](ports.csv). Use [the installed lengths](../bench_fit/lines.csv) for all 14 tubes. The deck and sole put the hand axis 143 mm over the desk, 60 mm over the rack base. The bench is for horizontal motion checks only.
 
 ## Slacken all lines
 
@@ -107,20 +108,18 @@ Without step 2 the pin could need up to about 76 N to pull. This is not an emerg
 | Bare lines | clear, at least 1.6 mm to any screw head |
 | Screw lengths and unit holes | all fit on paper |
 | Line kept in its groove | 0.45 mm gap for a 0.5 mm line |
-| Travel left, six short lines | 1.8–4.4 mm nominal and full wrap |
+| Travel left, six short lines | 6.20–8.75 mm nominal, 1.02–6.50 mm in the adverse case at 150°. Pull limits still apply |
 | Travel left, long lines | 2.9 mm reported by the equalizer's author. The drum radius is unchanged |
 | Fourteen tubes to the wrist | 5.4 m in total, closest pair 1.1 mm apart, tightest bend about 108 mm |
 | Highest line pull used | 13.8 N at a large drum if an equalizer pin breaks. Plastic stress stays at or below 4 MPa by hand calculation |
 
 ## Open problems
 
-1. **Thumb side, thumb bend, index side and little side run out of travel in the budget's worst case**, by 0.7–4.2 mm. The 5 mm drums cannot fix that.
-2. **No break thread has been chosen or tested.** At 7.65 N working pull it must break between 9.6 and 12 N every time. Thumb side is similar. The magnetic release is the fallback.
-3. **The four spread lines still need a preloaded spring insert.** The trays have about 40 mm of spare slide for one. None is designed.
-4. **Servo stall is not covered.** A stalled MG996R could pull about 63 N at 4.8 V, five times the loads used here.
-5. **Slack can still tangle a line.** Test 50 slack and re-tension cycles by hand.
-6. **Servo leads are too short for seven or eight lanes.** With slide and service loop they need 140–245 mm to reach the reserved 120 × 80 × 35 mm power space. Add tails of up to 70 mm to 175 mm leads. Tie them at the four holes in the sled.
-7. **Two screw lengths are unconfirmed.** I could not see how many M3×12 and M3×30 the M3 kit holds. Check the listing before buying.
+1. **No break thread has been chosen or tested.** At 7.65 N working pull it must break between 9.6 and 12 N every time. Thumb side is similar. The alternative magnetic release would need its own test. The cartridge spring runs out of travel and cannot limit a jam.
+2. **Servo stall is not covered.** A stalled MG996R could pull about 63 N at 4.8 V, five times the loads used here.
+3. **Slack can still tangle a line.** Test 50 slack and re-tension cycles by hand.
+4. **Servo leads are too short for seven or eight lanes.** With slide and service loop they need 140–245 mm to reach the reserved 120 × 80 × 35 mm power space. Add tails of up to 70 mm to 175 mm leads. Tie them at the four holes in the sled.
+5. **Two screw lengths are unconfirmed.** I could not see how many M3×12 and M3×30 the M3 kit holds. Check the listing before buying.
 
 ## Rebuild
 

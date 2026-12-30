@@ -14,13 +14,13 @@
    "lane": 1,
    "channel": "thumb_side",
    "servo": "MG90S",
-   "drum_radius_mm": 5.0,
+   "drum_radius_mm": 6.75,
    "shaft_xy": [
     -167.0,
     -85.4
    ],
    "drum_line_tangent_xyz": [
-    -162.0,
+    -160.25,
     -85.4,
     60.0
    ],
@@ -36,13 +36,13 @@
    "lane": 2,
    "channel": "index_side",
    "servo": "MG90S",
-   "drum_radius_mm": 5.0,
+   "drum_radius_mm": 6.75,
    "shaft_xy": [
     -131.0,
     -85.4
    ],
    "drum_line_tangent_xyz": [
-    -126.0,
+    -124.25,
     -85.4,
     60.0
    ],
@@ -58,13 +58,13 @@
    "lane": 3,
    "channel": "middle_side",
    "servo": "MG90S",
-   "drum_radius_mm": 5.0,
+   "drum_radius_mm": 6.75,
    "shaft_xy": [
     -95.0,
     -85.4
    ],
    "drum_line_tangent_xyz": [
-    -90.0,
+    -88.25,
     -85.4,
     60.0
    ],
@@ -80,13 +80,13 @@
    "lane": 4,
    "channel": "thumb_flex",
    "servo": "MG90S",
-   "drum_radius_mm": 5.0,
+   "drum_radius_mm": 6.75,
    "shaft_xy": [
     -59.0,
     -85.4
    ],
    "drum_line_tangent_xyz": [
-    -54.0,
+    -52.25,
     -85.4,
     60.0
    ],
@@ -222,13 +222,13 @@
    "lane": 9,
    "channel": "ring_side",
    "servo": "MG90S",
-   "drum_radius_mm": 5.0,
+   "drum_radius_mm": 6.75,
    "shaft_xy": [
     121.0,
     -85.4
    ],
    "drum_line_tangent_xyz": [
-    126.0,
+    127.75,
     -85.4,
     60.0
    ],
@@ -244,13 +244,13 @@
    "lane": 10,
    "channel": "little_side",
    "servo": "MG90S",
-   "drum_radius_mm": 5.0,
+   "drum_radius_mm": 6.75,
    "shaft_xy": [
     157.0,
     -85.4
    ],
    "drum_line_tangent_xyz": [
-    162.0,
+    163.75,
     -85.4,
     60.0
    ],
@@ -318,8 +318,11 @@
    9,
    10
   ],
-  "designed": false,
-  "room": "53 mm of tray slide against about 9 mm of line travel, plus 28 mm open between tray and port"
+  "designed": true,
+  "source": "../short_lanes",
+  "preload_N": 6.9,
+  "rate_N_per_mm": 0.473,
+  "take_up_limit_mm": 7.0
  },
  "power_board": {
   "x": [
@@ -556,9 +559,9 @@
   }
  ],
  "wrist": {
-  "palm_face_y": 576.0,
+  "palm_face_y": 573.5,
   "hand_axis_z": 60.0,
-  "note": "The bench stand holds the hand axis at 131 mm. It must be lowered 71 mm or the rack raised"
+  "note": "Raise the base on 71 mm blocks as in ../bench_fit. The hand axis is 143 mm above the desk."
  },
  "sled": {
   "size": [
@@ -588,8 +591,8 @@
    "dead_wrap_deg": 60.0
   },
   "small": {
-   "line_radius": 5.0,
-   "floor_radius": 4.75,
+   "line_radius": 6.75,
+   "floor_radius": 6.5,
    "flange_radius": 9.2,
    "horn_screw_radii": [
     5.6,
@@ -708,19 +711,19 @@
    "size_mm": [
     29.0,
     42.5,
-    21.47
+    19.72
    ],
-   "cm3": 17.559
+   "cm3": 15.861
   },
   "small_drum": {
    "quantity": 6,
    "print": "horn side on the bed",
    "size_mm": [
-    18.49,
-    18.49,
-    12.76
+    18.48,
+    18.48,
+    11.01
    ],
-   "cm3": 2.383
+   "cm3": 2.312
   },
   "shim_large_0p5": {
    "quantity": 8,
@@ -798,9 +801,9 @@
    "size_mm": [
     10.45,
     10.45,
-    24.77
+    23.02
    ],
-   "cm3": 0.793
+   "cm3": 0.766
   },
   "rail_left": {
    "quantity": 1,
@@ -873,8 +876,8 @@
    "cm3": 47.372
   },
   "link_base": {
-   "quantity": 6,
-   "print": "flat",
+   "quantity": 2,
+   "print": "flat, thumb lanes. The spread lanes use ../short_lanes",
    "size_mm": [
     24.8,
     126.0,
@@ -883,7 +886,7 @@
    "cm3": 17.361
   },
   "link_lid": {
-   "quantity": 6,
+   "quantity": 2,
    "print": "flat",
    "size_mm": [
     24.8,
@@ -893,7 +896,7 @@
    "cm3": 3.101
   },
   "link_shuttle": {
-   "quantity": 12,
+   "quantity": 4,
    "print": "flat",
    "size_mm": [
     10.8,

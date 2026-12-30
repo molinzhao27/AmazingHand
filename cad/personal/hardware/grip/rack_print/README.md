@@ -13,17 +13,17 @@ Measure the servos first, as the [rack README](../rack/README.md) says. If a rea
 | Project | Contents | Print | Time each | PETG each |
 |---|---|---:|---:|---:|
 | [01_hole_coupon](plates/01_hole_coupon.3mf) | rack fit coupon | 1 | 40 min | 11 g |
-| [02_horn_coupon](plates/02_horn_coupon.3mf) | one drum of each size, both centre plugs | 1 | 41 min | 10 g |
+| [02_horn_coupon](plates/02_horn_coupon.3mf) | one drum of each size, both centre plugs | 1 | 40 min | 10 g |
 | [03_shims_spacers](plates/03_shims_spacers.3mf) | all 60 shims, 12 equalizer spacers | 1 | 57 min | 11 g |
-| [04_first_drives](plates/04_first_drives.3mf) | cradle and guard of each size, one link tray with two shuttles, port block, gauge eye | 1 | 5 h 27 min | 105 g |
+| [04_first_drives](plates/04_first_drives.3mf) | cradle and guard of each size, one link tray with two shuttles, port block, gauge eye | 1 | 5 h 25 min | 103 g |
 | [05_large_drives](plates/05_large_drives.3mf) | 3 cradles, 3 guards | 1 | 6 h 30 min | 124 g |
-| [06_small_drives](plates/06_small_drives.3mf) | 5 cradles, 5 guards | 1 | 8 h 25 min | 159 g |
-| [07_drums](plates/07_drums.3mf) | 3 large, 5 small | 1 | 1 h 40 min | 27 g |
+| [06_small_drives](plates/06_small_drives.3mf) | 5 cradles, 5 guards | 1 | 8 h 11 min | 153 g |
+| [07_drums](plates/07_drums.3mf) | 3 large, 5 small | 1 | 1 h 36 min | 26 g |
 | [08_beams](plates/08_beams.3mf) | beams a, b and c | **2** | 6 h 56 min | 159 g |
-| [09_links](plates/09_links.3mf) | 5 trays, 5 lids, 8 shuttles | 1 | 6 h 3 min | 125 g |
-| [10_rails_ports](plates/10_rails_ports.3mf) | rails, glides, pin, 5 port blocks, 2 shuttles | 1 | 3 h 34 min | 74 g |
+| [09_links](plates/09_links.3mf) | second thumb tray, lid and 2 shuttles | 1 | 1 h 16 min | 26 g |
+| [10_rails_ports](plates/10_rails_ports.3mf) | rails, glides, pin, 5 port blocks | 1 | 3 h 18 min | 70 g |
 
-**Total: 47 h 48 min and 963 g over 11 prints.** That leaves almost nothing on a 1 kg spool. Allow 1.1 to 1.2 kg for failed prints and reprints, so have a second spool ready.
+**These 11 prints take 42 h 25 min and 853 g.** The [spread cartridges and hoods](../short_lanes/README.md) need four spread_lane_first projects and one hoods_rest, about 156 g extra. Skip drive_first when using these full rack plates. Have a second spool before the complete run.
 
 **Stop after 01 and 02.** Try real M2 and M3 screws, the line and the tube in 01, and the supplied horns and plugs in 02. Change `rack.py` if they do not fit. The parts of 02 and 04 count toward the rack if they are good. Print 05 to 10 only after one drive of each size turns freely.
 
