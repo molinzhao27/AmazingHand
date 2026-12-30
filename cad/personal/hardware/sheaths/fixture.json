@@ -1,0 +1,131 @@
+{
+ "status": "CAD only, nothing printed",
+ "line": "index_flex",
+ "out_of_plane_mm": 0.0,
+ "sheath_mm": 398.6,
+ "coil_first_cut_mm": 373,
+ "parts": {
+  "end_drive": {
+   "quantity": 1,
+   "size_mm": [
+    30.0,
+    14.0,
+    14.0
+   ]
+  },
+  "end_hand": {
+   "quantity": 1,
+   "size_mm": [
+    30.0,
+    14.0,
+    23.5
+   ]
+  },
+  "gate": {
+   "quantity": 2,
+   "size_mm": [
+    30.0,
+    14.0,
+    16.2
+   ]
+  }
+ },
+ "places": {
+  "end_drive": {
+   "x": 0.0,
+   "y": 0.0,
+   "turn_deg": 0.0,
+   "screws": [
+    [
+     -10.0,
+     1.0
+    ],
+    [
+     10.0,
+     1.0
+    ]
+   ]
+  },
+  "end_hand": {
+   "x": 142.3,
+   "y": 360.5,
+   "turn_deg": 0.0,
+   "screws": [
+    [
+     132.3,
+     354.8
+    ],
+    [
+     152.3,
+     354.8
+    ]
+   ]
+  },
+  "gate_rear": {
+   "x": 46.7,
+   "y": 137.9,
+   "turn_deg": 34.6,
+   "screws": [
+    [
+     43.4,
+     150.8
+    ],
+    [
+     59.9,
+     139.4
+    ]
+   ]
+  },
+  "gate_front": {
+   "x": 112.6,
+   "y": 232.1,
+   "turn_deg": 31.3,
+   "screws": [
+    [
+     108.6,
+     244.8
+    ],
+    [
+     125.7,
+     234.4
+    ]
+   ]
+  },
+  "end_hand_bare": {
+   "x": 0.0,
+   "y": 398.6,
+   "turn_deg": 0.0,
+   "screws": [
+    [
+     -10.0,
+     392.9
+    ],
+    [
+     10.0,
+     392.9
+    ]
+   ]
+  }
+ },
+ "slicing": {
+  "time": "1h 3m 54s",
+  "grams_total": 19.42,
+  "slicer_warnings": [
+   "bed_temperature_too_high_than_filament"
+  ],
+  "checks": {
+   "part_count": true,
+   "petg_only": true,
+   "settings_applied": true,
+   "kobra_x_0.4": true,
+   "brim_printed": true,
+   "supports_as_planned": true,
+   "on_bed": true,
+   "placed_as_laid_out": true,
+   "brims_separate": true,
+   "no_unsupported_start_in_air": true,
+   "project_3mf_clean": true,
+   "project_3mf_reslices_the_same": true
+  }
+ }
+}
