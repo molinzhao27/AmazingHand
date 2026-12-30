@@ -1,0 +1,36 @@
+"""Generate independent intermediate hand poses for the browser readback test."""
+import numpy as np
+from ..frames import PORTS, BUILD, Kinematics, write, interpolate
+from ..parts import load_interfaces
+from ..poses import presets, route, ROUTES
+from ..wear import paths
+from ..cords import length
+
+
+def main():
+    h = Kinematics(load_interfaces())
+    ps = presets(h)
+    base = {n:length(paths.solve(h,n,h.rest)[1]) for n in PORTS}
+    checks = []
+    rng = np.random.default_rng(34)
+    for k in ROUTES:
+        for _, _, t, p in route(ps,k,5):
+            if 0<t<1:
+                checks.append(p)
+    for i in range(24):
+        pose = {}
+        for n in h.specs:
+            end = ps["straight"] if rng.random() < .5 else ps["fist"]
+            q = interpolate(h.rest, end, rng.random())[n]
+            q[0] = rng.uniform(*h.interfaces[n]["limits"])
+            pose[n] = q
+        checks.append(pose)
+    refs = []
+    for p in checks:
+        pulls = {n:base[n]-length(paths.solve(h,n,p)[1]) for n in PORTS}
+        refs.append(dict(pose=p,pulls=pulls))
+    write(BUILD/"viewer"/"readback.json",refs)
+
+
+if __name__ == "__main__":
+    main()

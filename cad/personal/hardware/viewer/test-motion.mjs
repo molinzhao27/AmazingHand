@@ -40,3 +40,27 @@ for(const pose of Object.values(data.poses)){
 }
 if(!Number.isFinite(worst)||worst>1e-6)throw new Error('Mismatch between leaders, drums or shuttles')
 console.log('Drums and leaders matched',poses,'poses with worst error',worst,'mm')
+
+// A separate set of random slider positions and intermediate frames has
+// no cached exact pose in the browser. Check against independent SOCP solves.
+const refs=JSON.parse(readFileSync(new URL('../../out/hardware/viewer/readback.json',import.meta.url),'utf8'))
+let offset=0, sceneTime=performance.now(), rimError=0
+const worstBy={}
+for (const ref of refs) {
+  const {frames,lines}=rig.solve(ref.pose)
+  for(const [k,line] of Object.entries(lines)){
+    const error=Math.abs(rig.travel(k,line)-ref.pulls[k])
+    offset=Math.max(offset,error)
+    worstBy[k]=Math.max(worstBy[k]||0,error)
+    line.forEach((v,i)=>{
+      const [b,c0,c1,c2,a0,a1,a2,r]=data.rims[k][i]
+      const d=new T.Vector3(...v).applyMatrix4(frames[b].clone().invert()).sub(new T.Vector3(c0,c1,c2))
+      rimError=Math.max(rimError,d.length()-r,Math.abs(d.dot(new T.Vector3(a0,a1,a2))))
+    })
+  }
+}
+console.log(refs.length,'poses. Average ms', (performance.now()-sceneTime)/refs.length,'peak travel error',offset,'off guide',rimError)
+if(!Number.isFinite(offset+rimError)||offset>.02||rimError>.0001){
+  console.log(worstBy)
+  throw Error('Tensioned line solve disagrees with offline check')
+}

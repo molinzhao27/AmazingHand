@@ -147,7 +147,7 @@ function chrome(){
   $('stand').ariaPressed=String(bench&&!full)
   $('full').ariaPressed=String(full)
   $('hand').ariaLabel=full?'Ten desk motors connected to the right hand. Drag to rotate.':'Right robot hand. Drag to rotate.'
-  $('surface').textContent=full?'Ideal cable travel. Hold a slider to trace its line to the drum.':
+  $('surface').textContent=full?'Taut line travel · no stretch. Drag a slider to trace its drum.':
     layer==='liner'?'Removable palm pad · foam layers':''
   $('surface').hidden=!$('surface').textContent
   for(const button of all('[data-cam]')){

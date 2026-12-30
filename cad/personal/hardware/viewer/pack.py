@@ -13,11 +13,11 @@ import numpy as np
 import trimesh as tm
 
 from rig import NAMES, HERE
-from digits import digit
 from ..frames import BUILD, ROOT, ASM, LINKS, CARRIER, Kinematics, write
 from ..parts import load_interfaces
 from ..build import mesh_items
-from ..cords import routes
+from ..wear import paths
+from ..frames import PORTS
 from ..poses import presets, ROUTES
 
 PACK = BUILD / "viewer"
@@ -61,9 +61,8 @@ def mount():
 
 def mechanical(h, poses):
     spec = {}
-    tables = {}
+    rims = {}
     for n, d in h.specs.items():
-        dims = digit.Dims(d.lengths, d.widths)
         m = h.interfaces[n]
         spec[n] = dict(
             lengths=d.lengths,
@@ -73,17 +72,13 @@ def mechanical(h, poses):
             axis=m["axis"],
             pivot=m["pivot"],
             bounds=m["limits"],
-            angles=np.array(m["pull_mm"])[:, 0],
-            paths=m["paths"],
-            guides=[digit.flexor_guides(dims, j, 0) for j in range(dims.n)],
-            stop=digit.STOPPER_Y,
         )
-        for k in ["flex", "side"]:
-            name = n + "_" + k
-            tables[name] = routes(h, h.interfaces, h.rest)[name][:2]
+    for name in PORTS:
+        rims[name] = [[r.bone, *r.center, *r.axis, r.radius-paths.LINE]
+                      for r in paths.rounded(h, name)]
     return dict(
         digits=spec,
-        approach=tables,
+        rims=rims,
         poses=poses,
         arcs=ROUTES,
         neutral=h.neutral,
@@ -96,7 +91,8 @@ def pack():
     poses = presets(h)
     PACK.mkdir(exist_ok=True, parents=True)
     meta = mechanical(h, poses)
-    meta["postures"] = json.loads((ASM / "postures.json").read_text())
+    travel = json.loads((ROOT / "wear/travel.json").read_text())["lines"]
+    meta["pulls"] = {k:{n:v["poses"][k]["pull_mm"] for n,v in travel.items()} for k in poses}
     meta["parts"] = []
     meta["skins"] = {}
     meta["cables"] = {}
@@ -139,7 +135,10 @@ def pack():
             elif not np.array_equal(a["f"], faces):
                 raise ValueError("Skin topology mismatch")
             meta["skins"][k] = emit(a["v"])
-            meta["cables"][k] = routes(h, h.interfaces, p)
+            points = meta["cables"][k] = {}
+            for name in PORTS:
+                _, q, _ = paths.solve(h, name, p)
+                points[name] = q
     meta["length"] = geo.stat().st_size
     meta["revision"] = hashlib.sha256(geo.read_bytes()).hexdigest()[:12]
     meta["frames"] = {k: h.transforms(p) for k, p in poses.items()}
