@@ -1,0 +1,112 @@
+{
+  "units": "mm",
+  "status": "CAD only, nothing printed",
+  "frame": "hand: origin at the wrist, +Y to the fingers, +Z back of the hand, +X little finger",
+  "palm_source": {
+    "file": "hardware/assembly/hand_10.step",
+    "sha256_16": "fcc512ee18bf8fb6"
+  },
+  "new_parts": {
+    "index_knuckle_foot": {
+      "stl": "hardware/trials/stl/index_knuckle_foot.stl",
+      "sha256_16": "f17795b28b2892e7",
+      "plate": "knuckle",
+      "volume_mm3": 13451.2,
+      "bed_size_mm": [
+        58.0,
+        35.5,
+        30.34
+      ],
+      "print_to_hand": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -26.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          55.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          0.0,
+          4.25
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "thumb_heel": {
+      "stl": "hardware/trials/stl/thumb_heel.stl",
+      "sha256_16": "50a59d0599a8d074",
+      "plate": "thumb_heel",
+      "volume_mm3": 6092.9,
+      "bed_size_mm": [
+        29.85,
+        26.15,
+        29.0
+      ],
+      "print_to_hand": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -29.3246052
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -1.0,
+          0.0,
+          -0.174128
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "reused_parts": {
+    "index_splay_base": {
+      "stl": "hardware/assembly/stl/index_splay_base.stl",
+      "sha256_16": "fa593d0eb29f588c",
+      "plate": "knuckle"
+    },
+    "index_proximal": {
+      "stl": "assembly/stl/index_proximal.stl",
+      "sha256_16": "aec16d46fa245af1",
+      "plate": "finger"
+    },
+    "index_middle": {
+      "stl": "assembly/stl/index_middle.stl",
+      "sha256_16": "c07535e89d41570f",
+      "plate": "finger"
+    },
+    "index_distal": {
+      "stl": "assembly/stl/index_distal.stl",
+      "sha256_16": "1471a8dd12e170eb",
+      "plate": "finger"
+    },
+    "thumb_carrier": {
+      "stl": "hardware/assembly/stl/thumb_carrier.stl",
+      "sha256_16": "8e77dbf313440b62",
+      "plate": "thumb_carrier"
+    }
+  }
+}
