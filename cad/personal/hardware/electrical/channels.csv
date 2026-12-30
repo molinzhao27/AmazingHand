@@ -1,0 +1,11 @@
+id,name,header,fuse,wire_plus,wire_return,wire_data,part_checked,lead_awg,plug_pinout_ok,id_set,limits_read_back,idle_ma,move_ok,sign_off
+1,index_flex,J1,F1,1P,1N,1D,,,,,,,,
+2,middle_flex,J2,F2,2P,2N,2D,,,,,,,,
+3,ring_flex,J3,F3,3P,3N,3D,,,,,,,,
+4,little_flex,J4,F4,4P,4N,4D,,,,,,,,
+5,thumb_flex,J5,F5,5P,5N,5D,,,,,,,,
+6,index_side,J6,F6,6P,6N,6D,,,,,,,,
+7,middle_side,J7,F7,7P,7N,7D,,,,,,,,
+8,ring_side,J8,F8,8P,8N,8D,,,,,,,,
+9,little_side,J9,F9,9P,9N,9D,,,,,,,,
+10,thumb_side,J10,F10,10P,10N,10D,,,,,,,,

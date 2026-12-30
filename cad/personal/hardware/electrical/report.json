@@ -1,0 +1,115 @@
+{
+ "numbers": {
+  "regulator_input_v_at_6a": 6.8762,
+  "regulator_headroom_v": 0.4962,
+  "available_a_at_6v": 6.2086,
+  "bus_v_range": [
+   5.82,
+   6.18
+  ],
+  "input_a_sustained": 4.3488,
+  "regulator_failed_short_v": 7.875,
+  "supply_overload_a": [
+   6.3,
+   9.0
+  ],
+  "loads": {
+   "STS3215-C001": {
+    "servos": 10,
+    "idle_a": 0.21,
+    "free_running_a": 1.3,
+    "rated_a": 5.0,
+    "all_stalled_at_cap_a": 5.5,
+    "all_stalled_uncapped_a": 20.0,
+    "one_uncapped_stall_plus_rest_rated_a": 6.7,
+    "supply_loading_at_rated": 0.8053,
+    "torque_at_cap_kgcm": 4.125,
+    "tendon_n_at_cap": 40.4524,
+    "tendon_n_uncapped": 161.8097,
+    "channel_drop_at_stall_v": 0.5426,
+    "servo_v_at_stall": 5.2261,
+    "winding_limited_peak_a": 2.4,
+    "fuse_ride_through_ms_at_peak": 1388.8889,
+    "tendon_mm_per_count": 0.0154
+   },
+   "SCS0009": {
+    "servos": 2,
+    "idle_a": 0.012,
+    "free_running_a": 0.3,
+    "rated_a": 0.8,
+    "all_stalled_at_cap_a": 0.55,
+    "all_stalled_uncapped_a": 2.0,
+    "one_uncapped_stall_plus_rest_rated_a": 1.5,
+    "supply_loading_at_rated": 0.1289,
+    "torque_at_cap_kgcm": 0.575,
+    "tendon_n_at_cap": 5.6388,
+    "tendon_n_uncapped": 22.5553,
+    "channel_drop_at_stall_v": 0.2713,
+    "servo_v_at_stall": 5.4974,
+    "winding_limited_peak_a": 10.0,
+    "fuse_ride_through_ms_at_peak": 80.0,
+    "tendon_mm_per_count": 0.0511
+   }
+  },
+  "bus_below_1v_after_s": 0.856,
+  "data_backfeed_ma": 0.33
+ },
+ "checks": {
+  "numbers": {
+   "bus limit fits what the supply can feed": true,
+   "bus limit fits the regulator": true,
+   "regulator keeps headroom at 6 A in": true,
+   "bus stays inside every servo's range": true,
+   "all ten stalled at the torque cap fit the bus": true,
+   "all ten at rated load fit the bus limit": true,
+   "sustained limit loads the supply 80 % at most": true,
+   "sustained limit loads the main fuse 75 % at most": true,
+   "torque cap is close to rated torque": true,
+   "torque cap still clears the simulated tendon cap": true,
+   "main fuse protects 16 AWG": true,
+   "channel fuse protects the thinnest expected servo lead": true,
+   "channel fuse protects the 22 AWG run": true,
+   "rated servo current under 75 % of the channel fuse": true,
+   "short stall does not clear the channel fuse (110 % holds 100 h)": true,
+   "weakest supply trip opens a channel fuse (over 200 %)": true,
+   "servo stays above 4.8 V at full stall": true,
+   "a shorted regulator stays below the supply's 10.2 V trip ceiling": true
+  },
+  "wiring_rack.svg": {
+   "every servo V+ is fed": true,
+   "pulling F0 unpowers every servo": true,
+   "opening S1 unpowers every servo": true,
+   "each channel fuse unpowers only its own servo": true,
+   "every servo ground reaches the supply return": true,
+   "no fuse or switch in the return": true,
+   "every servo data pin reaches the adapter": true,
+   "supply, return, data and both USB sides are separate": true,
+   "adapter V+ has no wire": true,
+   "adapter ground reaches the return bar": true,
+   "capacitor and LED sit on the switched 6 V bus": true,
+   "no unconnected pins": true,
+   "no wire runs through a part": true,
+   "no two nets drawn on top of each other": true,
+   "text stays inside its box": true,
+   "no text overlaps other text": true
+  },
+  "wiring_finger.svg": {
+   "every servo V+ is fed": true,
+   "pulling F0 unpowers every servo": true,
+   "opening S1 unpowers every servo": true,
+   "each channel fuse unpowers only its own servo": true,
+   "every servo ground reaches the supply return": true,
+   "no fuse or switch in the return": true,
+   "every servo data pin reaches the adapter": true,
+   "supply, return, data and both USB sides are separate": true,
+   "adapter V+ has no wire": true,
+   "adapter ground reaches the return bar": true,
+   "capacitor and LED sit on the switched 6 V bus": true,
+   "no unconnected pins": true,
+   "no wire runs through a part": true,
+   "no two nets drawn on top of each other": true,
+   "text stays inside its box": true,
+   "no text overlaps other text": true
+  }
+ }
+}
