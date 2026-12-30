@@ -1,0 +1,662 @@
+{
+ "status": "pass",
+ "failures": [],
+ "scope": "CAD geometry only. Nothing printed, loaded or cycled. Bare parts, no glove or covers.",
+ "q": "degrees, positive outward, 0 = rest on the stop",
+ "knuckles": {
+  "index": {
+   "limits_deg": [0.0, 12.5],
+   "pivot_behind_mcp_mm": 12.4,
+   "gap_clevis_to_base_mm": {
+    "at_rest_stop": 0.015,
+    "mid_range": 0.104,
+    "at_spread_stop": 0.005
+   },
+   "gap_dowel_to_base_bore_mm": 0.1,
+   "stops_deg": [-0.5, 13.0],
+   "gap_clevis_to_phalanges_0_to_90_mm": 2.25,
+   "lines": {
+    "side_pull_rest_to_spread_mm": 1.53,
+    "side_arm_mm": [7.2, 6.64],
+    "return_cord_free_mm": 9.1,
+    "return_cord_travel_mm": 1.57,
+    "curl_line_change_over_spread_mm": 0.029,
+    "same_as_mcp_deg": 0.36,
+    "curl_line_spread_arm_max_mm": 0.261
+   },
+   "inside_rest_skin_mm": {
+    "fixed": 1.69,
+    "base": 1.82,
+    "pivot_pin": 4.21,
+    "return_clamp": 8.41,
+    "play_screw": 4.52
+   },
+   "inside_spread_skin_mm": {
+    "fixed": 2.39,
+    "base": 1.55
+   },
+   "heel_line_bend_at_entry_deg": {
+    "flex": 13.4,
+    "side": 12.0
+   },
+   "return_cord": {
+    "finger_g": 14.9,
+    "gravity_Nmm": 6.9,
+    "curl_line_at_10N_Nmm": 2.6,
+    "least_pull_N": 1.44
+   },
+   "overhangs_steeper_than_50deg": {
+    "base_dorsal_down": [
+     {
+      "mm2": 9.5,
+      "narrow_mm": 2.8,
+      "steepest_deg": 90,
+      "at": [-0.0, -8.4, 2.0]
+     },
+     {
+      "mm2": 4.6,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [-4.9, 0.0, -0.9]
+     },
+     {
+      "mm2": 4.6,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [4.9, 0.0, -0.9]
+     },
+     {
+      "mm2": 2.1,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [7.2, -11.3, -4.5]
+     },
+     {
+      "mm2": 1.7,
+      "narrow_mm": 0.84,
+      "steepest_deg": 89,
+      "at": [-7.2, -11.3, -4.3]
+     },
+     {
+      "mm2": 1.5,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [-0.0, -6.3, 2.9]
+     },
+     {
+      "mm2": 1.2,
+      "narrow_mm": 0.87,
+      "steepest_deg": 88,
+      "at": [-0.0, -7.2, -4.8]
+     },
+     {
+      "mm2": 1.1,
+      "narrow_mm": 0.96,
+      "steepest_deg": 83,
+      "at": [-0.0, -5.1, -4.8]
+     },
+     {
+      "mm2": 1.1,
+      "narrow_mm": 0.89,
+      "steepest_deg": 89,
+      "at": [-0.0, -6.1, -4.5]
+     },
+     {
+      "mm2": 1.0,
+      "narrow_mm": 0.77,
+      "steepest_deg": 88,
+      "at": [7.2, -12.7, -4.7]
+     }
+    ],
+    "clevis_wrist_down": [
+     {
+      "mm2": 13.0,
+      "narrow_mm": 1.37,
+      "steepest_deg": 80,
+      "at": [-19.5, 73.6, 3.5]
+     },
+     {
+      "mm2": 5.2,
+      "narrow_mm": 1.26,
+      "steepest_deg": 80,
+      "at": [-26.9, 79.9, 6.4]
+     },
+     {
+      "mm2": 5.0,
+      "narrow_mm": 1.01,
+      "steepest_deg": 80,
+      "at": [-26.8, 76.6, 6.2]
+     },
+     {
+      "mm2": 4.8,
+      "narrow_mm": 1.02,
+      "steepest_deg": 80,
+      "at": [-19.7, 74.6, -3.9]
+     },
+     {
+      "mm2": 4.7,
+      "narrow_mm": 1.25,
+      "steepest_deg": 80,
+      "at": [-27.1, 81.3, -1.7]
+     },
+     {
+      "mm2": 1.2,
+      "narrow_mm": 0.61,
+      "steepest_deg": 80,
+      "at": [-23.6, 73.2, 8.3]
+     }
+    ]
+   },
+   "print_cm3": {
+    "fixed": 2.84,
+    "base": 1.88
+   },
+   "bending_estimate": {
+    "tip_load_N": 5.0,
+    "MPa": {
+     "tongue_at_socket": 17.6,
+     "lower_plate_at_guide": 15.4,
+     "top_plate_at_wall": 11.6,
+     "top_plate_at_dowel": 8.6
+    }
+   }
+  },
+  "middle": {
+   "limits_deg": [0.0, 4.0],
+   "pivot_behind_mcp_mm": 13.2,
+   "gap_clevis_to_base_mm": {
+    "at_rest_stop": 0.015,
+    "mid_range": 0.062,
+    "at_spread_stop": 0.012
+   },
+   "gap_dowel_to_base_bore_mm": 0.1,
+   "stops_deg": [-0.5, 4.5],
+   "gap_clevis_to_phalanges_0_to_90_mm": 2.19,
+   "lines": {
+    "side_pull_rest_to_spread_mm": 0.54,
+    "side_arm_mm": [7.8, 7.72],
+    "return_cord_free_mm": 9.1,
+    "return_cord_travel_mm": 0.55,
+    "curl_line_change_over_spread_mm": 0.003,
+    "same_as_mcp_deg": 0.03,
+    "curl_line_spread_arm_max_mm": 0.083
+   },
+   "inside_rest_skin_mm": {
+    "fixed": 3.42,
+    "base": 3.34,
+    "pivot_pin": 6.67,
+    "return_clamp": 12.12,
+    "play_screw": 4.37
+   },
+   "inside_spread_skin_mm": {
+    "fixed": 3.12,
+    "base": 3.91
+   },
+   "heel_line_bend_at_entry_deg": {
+    "flex": 18.8,
+    "side": 12.2
+   },
+   "return_cord": {
+    "finger_g": 19.8,
+    "gravity_Nmm": 9.7,
+    "curl_line_at_10N_Nmm": 0.8,
+    "least_pull_N": 1.36
+   },
+   "overhangs_steeper_than_50deg": {
+    "base_dorsal_down": [
+     {
+      "mm2": 9.5,
+      "narrow_mm": 2.8,
+      "steepest_deg": 90,
+      "at": [-0.0, -8.8, 2.8]
+     },
+     {
+      "mm2": 5.4,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [-5.7, 0.0, -0.9]
+     },
+     {
+      "mm2": 5.4,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [5.7, 0.0, -0.9]
+     },
+     {
+      "mm2": 2.1,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [7.8, -12.1, -5.3]
+     },
+     {
+      "mm2": 1.7,
+      "narrow_mm": 0.84,
+      "steepest_deg": 89,
+      "at": [-7.8, -12.1, -5.1]
+     },
+     {
+      "mm2": 1.5,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [-0.0, -6.7, -5.3]
+     },
+     {
+      "mm2": 1.5,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [-0.0, -6.7, 3.8]
+     },
+     {
+      "mm2": 1.2,
+      "narrow_mm": 0.87,
+      "steepest_deg": 89,
+      "at": [0.0, -8.0, -5.6]
+     },
+     {
+      "mm2": 1.0,
+      "narrow_mm": 0.77,
+      "steepest_deg": 88,
+      "at": [7.8, -13.5, -5.6]
+     }
+    ],
+    "clevis_wrist_down": [
+     {
+      "mm2": 16.2,
+      "narrow_mm": 1.41,
+      "steepest_deg": 89,
+      "at": [3.2, 75.5, 8.0]
+     },
+     {
+      "mm2": 6.1,
+      "narrow_mm": 1.29,
+      "steepest_deg": 90,
+      "at": [-4.6, 82.5, 0.7]
+     },
+     {
+      "mm2": 5.4,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [-4.6, 82.5, 10.2]
+     },
+     {
+      "mm2": 5.1,
+      "narrow_mm": 1.03,
+      "steepest_deg": 89,
+      "at": [-4.6, 79.2, 10.6]
+     },
+     {
+      "mm2": 4.9,
+      "narrow_mm": 1.03,
+      "steepest_deg": 90,
+      "at": [3.2, 75.3, -0.5]
+     },
+     {
+      "mm2": 2.0,
+      "narrow_mm": 0.61,
+      "steepest_deg": 90,
+      "at": [-4.6, 76.1, 13.3]
+     }
+    ]
+   },
+   "print_cm3": {
+    "fixed": 3.43,
+    "base": 2.63
+   },
+   "bending_estimate": {
+    "tip_load_N": 5.0,
+    "MPa": {
+     "tongue_at_socket": 11.7,
+     "lower_plate_at_guide": 11.3,
+     "top_plate_at_wall": 9.5,
+     "top_plate_at_dowel": 8.4
+    }
+   }
+  },
+  "ring": {
+   "limits_deg": [0.0, 3.0],
+   "pivot_behind_mcp_mm": 12.8,
+   "gap_clevis_to_base_mm": {
+    "at_rest_stop": 0.015,
+    "mid_range": 0.052,
+    "at_spread_stop": 0.012
+   },
+   "gap_dowel_to_base_bore_mm": 0.1,
+   "stops_deg": [-0.5, 3.5],
+   "gap_clevis_to_phalanges_0_to_90_mm": 2.22,
+   "lines": {
+    "side_pull_rest_to_spread_mm": 0.38,
+    "side_arm_mm": [7.2, 7.15],
+    "return_cord_free_mm": 9.1,
+    "return_cord_travel_mm": 0.38,
+    "curl_line_change_over_spread_mm": 0.002,
+    "same_as_mcp_deg": 0.02,
+    "curl_line_spread_arm_max_mm": 0.062
+   },
+   "inside_rest_skin_mm": {
+    "fixed": 3.48,
+    "base": 3.6,
+    "pivot_pin": 6.44,
+    "return_clamp": 11.35,
+    "play_screw": 5.01
+   },
+   "inside_spread_skin_mm": {
+    "fixed": 3.33,
+    "base": 3.85
+   },
+   "heel_line_bend_at_entry_deg": {
+    "flex": 11.4,
+    "side": 4.8
+   },
+   "return_cord": {
+    "finger_g": 16.0,
+    "gravity_Nmm": 7.3,
+    "curl_line_at_10N_Nmm": 0.6,
+    "least_pull_N": 1.11
+   },
+   "overhangs_steeper_than_50deg": {
+    "base_dorsal_down": [
+     {
+      "mm2": 9.5,
+      "narrow_mm": 2.8,
+      "steepest_deg": 90,
+      "at": [0.0, -8.6, 2.4]
+     },
+     {
+      "mm2": 5.0,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [-5.3, 0.0, -0.9]
+     },
+     {
+      "mm2": 5.0,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [5.3, 0.0, -0.9]
+     },
+     {
+      "mm2": 2.1,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [-7.2, -11.7, -4.9]
+     },
+     {
+      "mm2": 1.7,
+      "narrow_mm": 0.84,
+      "steepest_deg": 89,
+      "at": [7.2, -11.7, -4.7]
+     },
+     {
+      "mm2": 1.5,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [-0.0, -6.5, 3.3]
+     },
+     {
+      "mm2": 1.3,
+      "narrow_mm": 1.08,
+      "steepest_deg": 89,
+      "at": [-0.0, -6.4, -4.9]
+     },
+     {
+      "mm2": 1.2,
+      "narrow_mm": 0.87,
+      "steepest_deg": 87,
+      "at": [0.0, -7.6, -5.2]
+     },
+     {
+      "mm2": 1.0,
+      "narrow_mm": 0.77,
+      "steepest_deg": 88,
+      "at": [-7.2, -13.1, -5.2]
+     }
+    ],
+    "clevis_wrist_down": [
+     {
+      "mm2": 14.6,
+      "narrow_mm": 1.41,
+      "steepest_deg": 90,
+      "at": [9.0, 71.7, 6.0]
+     },
+     {
+      "mm2": 5.5,
+      "narrow_mm": 1.29,
+      "steepest_deg": 90,
+      "at": [16.2, 78.4, -0.6]
+     },
+     {
+      "mm2": 5.4,
+      "narrow_mm": 1.29,
+      "steepest_deg": 90,
+      "at": [16.6, 78.3, 8.3]
+     },
+     {
+      "mm2": 5.1,
+      "narrow_mm": 1.03,
+      "steepest_deg": 90,
+      "at": [16.5, 75.1, 8.7]
+     },
+     {
+      "mm2": 4.9,
+      "narrow_mm": 1.03,
+      "steepest_deg": 90,
+      "at": [8.7, 71.4, -1.2]
+     },
+     {
+      "mm2": 1.8,
+      "narrow_mm": 0.61,
+      "steepest_deg": 87,
+      "at": [16.5, 71.9, 11.4]
+     }
+    ]
+   },
+   "print_cm3": {
+    "fixed": 3.11,
+    "base": 2.17
+   },
+   "bending_estimate": {
+    "tip_load_N": 5.0,
+    "MPa": {
+     "tongue_at_socket": 14.4,
+     "lower_plate_at_guide": 12.6,
+     "top_plate_at_wall": 9.7,
+     "top_plate_at_dowel": 8.6
+    }
+   }
+  },
+  "little": {
+   "limits_deg": [0.0, 12.0],
+   "pivot_behind_mcp_mm": 12.1,
+   "gap_clevis_to_base_mm": {
+    "at_rest_stop": 0.015,
+    "mid_range": 0.104,
+    "at_spread_stop": 0.006
+   },
+   "gap_dowel_to_base_bore_mm": 0.1,
+   "stops_deg": [-0.5, 12.5],
+   "gap_clevis_to_phalanges_0_to_90_mm": 2.25,
+   "lines": {
+    "side_pull_rest_to_spread_mm": 1.41,
+    "side_arm_mm": [6.9, 6.41],
+    "return_cord_free_mm": 9.1,
+    "return_cord_travel_mm": 1.45,
+    "curl_line_change_over_spread_mm": 0.026,
+    "same_as_mcp_deg": 0.37,
+    "curl_line_spread_arm_max_mm": 0.251
+   },
+   "inside_rest_skin_mm": {
+    "fixed": 2.29,
+    "base": 2.44,
+    "pivot_pin": 5.1,
+    "return_clamp": 11.19,
+    "play_screw": 3.5
+   },
+   "inside_spread_skin_mm": {
+    "fixed": 1.99,
+    "base": 1.41
+   },
+   "heel_line_bend_at_entry_deg": {
+    "flex": 7.6,
+    "side": 14.4
+   },
+   "return_cord": {
+    "finger_g": 9.8,
+    "gravity_Nmm": 3.5,
+    "curl_line_at_10N_Nmm": 2.5,
+    "least_pull_N": 0.94
+   },
+   "overhangs_steeper_than_50deg": {
+    "base_dorsal_down": [
+     {
+      "mm2": 9.5,
+      "narrow_mm": 2.8,
+      "steepest_deg": 90,
+      "at": [0.0, -8.2, 1.7]
+     },
+     {
+      "mm2": 4.4,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [-4.7, -0.0, -0.9]
+     },
+     {
+      "mm2": 4.4,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [4.7, -0.0, -0.9]
+     },
+     {
+      "mm2": 2.1,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [-6.9, -11.0, -4.2]
+     },
+     {
+      "mm2": 1.7,
+      "narrow_mm": 0.84,
+      "steepest_deg": 89,
+      "at": [6.9, -11.0, -4.0]
+     },
+     {
+      "mm2": 1.5,
+      "narrow_mm": 1.09,
+      "steepest_deg": 89,
+      "at": [0.0, -6.2, 2.6]
+     },
+     {
+      "mm2": 1.3,
+      "narrow_mm": 1.1,
+      "steepest_deg": 89,
+      "at": [0.0, -4.9, -4.5]
+     },
+     {
+      "mm2": 1.2,
+      "narrow_mm": 0.87,
+      "steepest_deg": 87,
+      "at": [-0.0, -6.9, -4.5]
+     },
+     {
+      "mm2": 1.0,
+      "narrow_mm": 0.77,
+      "steepest_deg": 88,
+      "at": [-6.9, -12.4, -4.4]
+     }
+    ],
+    "clevis_wrist_down": [
+     {
+      "mm2": 12.3,
+      "narrow_mm": 1.41,
+      "steepest_deg": 89,
+      "at": [27.8, 61.9, 2.6]
+     },
+     {
+      "mm2": 5.4,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [35.5, 68.2, 3.9]
+     },
+     {
+      "mm2": 5.1,
+      "narrow_mm": 1.03,
+      "steepest_deg": 89,
+      "at": [35.2, 64.9, 4.2]
+     },
+     {
+      "mm2": 4.9,
+      "narrow_mm": 1.03,
+      "steepest_deg": 89,
+      "at": [27.2, 61.7, -3.8]
+     },
+     {
+      "mm2": 4.4,
+      "narrow_mm": 1.29,
+      "steepest_deg": 89,
+      "at": [34.8, 68.3, -3.9]
+     },
+     {
+      "mm2": 1.2,
+      "narrow_mm": 0.61,
+      "steepest_deg": 84,
+      "at": [32.4, 62.1, 7.3]
+     }
+    ]
+   },
+   "print_cm3": {
+    "fixed": 2.68,
+    "base": 1.64
+   },
+   "bending_estimate": {
+    "tip_load_N": 5.0,
+    "MPa": {
+     "tongue_at_socket": 17.3,
+     "lower_plate_at_guide": 14.5,
+     "top_plate_at_wall": 9.9,
+     "top_plate_at_dowel": 7.3
+    }
+   }
+  }
+ },
+ "between_digits": {
+  "index-middle": {
+   "clevises": {
+    "gap_mm": 3.32,
+    "where": "fixed"
+   },
+   "fingers": {
+    "gap_mm": 6.93,
+    "where": "index middle 0 straight / middle middle 4 straight"
+   },
+   "knuckles": {
+    "gap_mm": 3.91,
+    "where": "index base 0 / middle base 4"
+   }
+  },
+  "middle-ring": {
+   "clevises": {
+    "gap_mm": 1.59,
+    "where": "fixed"
+   },
+   "knuckles": {
+    "gap_mm": 2.11,
+    "where": "middle fixed / ring base 0"
+   },
+   "fingers": {
+    "gap_mm": 5.39,
+    "where": "middle base 0 / ring pin0 0"
+   }
+  },
+  "ring-little": {
+   "clevises": {
+    "gap_mm": 3.64,
+    "where": "fixed"
+   },
+   "knuckles": {
+    "gap_mm": 1.31,
+    "where": "ring fixed / little base 0"
+   },
+   "fingers": {
+    "gap_mm": 4.65,
+    "where": "ring base 3 / little pin0 0"
+   }
+  }
+ }
+}

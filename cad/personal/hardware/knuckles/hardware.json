@@ -1,0 +1,40 @@
+{
+ "per_hand": [
+  {
+   "item": "steel dowel pin 2 mm, smooth, ISO 2338 or 8734",
+   "use": "spread pivot",
+   "count_by_length_mm": {
+    "10": 1,
+    "12": 3
+   }
+  },
+  {
+   "item": "M2 x 4 cup-point set screw",
+   "use": "pinches the return cord in the clevis",
+   "count": 4
+  },
+  {
+   "item": "M2 x 5 cup-point set screw",
+   "use": "takes up play over the tongue",
+   "count": 4
+  },
+  {
+   "item": "0.5 mm braided line",
+   "use": "spread pull, one per finger, knot or crimp up to 3.2 mm",
+   "count": 4
+  },
+  {
+   "item": "elastic cord 1.0 to 1.2 mm",
+   "use": "spread return, about 60 mm per finger to handle",
+   "count": 4
+  }
+ ],
+ "tools": ["0.9 mm hex key", "2.0 mm and 2.2 mm drill or reamer", "1.6 mm drill", "0.9 mm drift for removing the dowel"],
+ "printed": ["clevises are part of the palm print", "index base", "middle base", "ring base", "little base"],
+ "dowel_by_finger_mm": {
+  "index": 12,
+  "middle": 12,
+  "ring": 12,
+  "little": 10
+ }
+}
