@@ -47,8 +47,8 @@ PLATES = {  # name: (style, times to print, rows of parts from front to back)
     "06_small_drives": ("brim", 1, [["small_cradle"] * 5, ["small_guard"] * 5]),
     "07_drums": ("round", 1, [["large_drum"] * 3, ["small_drum"] * 5]),
     "08_beams": ("brim", 2, [["beam_a"], ["beam_b"], ["beam_c"]]),
-    "09_links": ("brim", 1, [["link_base"] * 5 + ["link_shuttle"], ["link_lid"] * 5 + ["link_shuttle"], ["link_shuttle"] * 8]),
-    "10_rails_ports": ("brim", 1, [["rail_left", "rail_right", "pull_pin", "glide", "glide"], ["port_single"] * 5]),
+    "09_links": ("brim", 1, [["link_base"] * 5 + ["link_shuttle"] * 4, ["link_lid"] * 5 + ["link_shuttle"] * 4]),
+    "10_rails_ports": ("brim", 1, [["rail_left", "rail_right", "pull_pin", "glide", "glide"], ["port_single"] * 5 + ["link_shuttle"] * 2]),
 }
 SKIN = {"large_guard": 4.0, "small_guard": 4.0}  # thickness under the screw heads, GUARD_GRIP in rack.py
 GAP = 9.0
@@ -119,8 +119,8 @@ def slice_plate(name, root):
 
 
 # ---------------------------------------------------------------- what the nozzle draws, against the part
-def paths(txt):
-    """{object: {z: [(points, width, feature)]}} without brim."""
+def paths(txt, only):
+    """{z: [(points, width, feature)]} of one object, without brim."""
     out, obj, kind, w, x, y, z, cur = {}, None, "", 0.42, 0.0, 0.0, 0.0, None
     for line in txt.splitlines():
         if line.startswith(";TYPE:"):
@@ -128,7 +128,7 @@ def paths(txt):
         elif line.startswith(";WIDTH:"):
             w = float(line[7:])
         elif line.startswith("EXCLUDE_OBJECT_START"):
-            obj, cur = re.search(r"NAME=(\S+?)\.stl", line)[1], None
+            obj, cur = re.search(r"NAME=(\S+?)\.stl", line)[1] == only, None
         elif line.startswith("EXCLUDE_OBJECT_END"):
             obj = None
         elif line[:3] in ("G0 ", "G1 "):
@@ -139,7 +139,7 @@ def paths(txt):
             if q.get("E", 0) > 0 and obj and kind not in ("Brim", "Custom"):
                 if cur is None:
                     cur = ([old], w, kind)
-                    out.setdefault(obj, {}).setdefault(round(z, 3), []).append(cur)
+                    out.setdefault(round(z, 3), []).append(cur)
                 cur[0].append((x, y))
             else:
                 cur = None
@@ -150,13 +150,13 @@ def geoms(g):
     return [q for q in getattr(g, "geoms", [g]) if not q.is_empty]
 
 
-def compare(file, layers):
+def compare(file, code):
     """One part: closed loops drawn over nothing, bridges, detached pieces, walls left out, and how open the holes are."""
-    mesh = trimesh.load(file)
+    mesh, layers = trimesh.load(file), paths(Path(code).read_text(errors="ignore"), Path(file).stem)
     zs = sorted(layers)
     mids = [(a + b) / 2 for a, b in zip([0, *zs], zs)]
     org, below = mesh.bounds[0, :2], None
-    loops, bridge, loose, lost, holes = [], 0.0, [], 0.0, {}
+    loops, bridge, loose, lost, holes, gone = [], 0.0, [], 0.0, {}, Polygon()
     for z, section in zip(zs, mesh.section_multiplane([0, 0, 0], [0, 0, 1], mids)):
         lines = [(LineString(c), w, k) for c, w, k in layers[z]]
         drawn = unary_union([ln.buffer(w / 2, quad_segs=3) for ln, w, _ in lines])
@@ -179,7 +179,8 @@ def compare(file, layers):
         if len(geoms(drawn.buffer(0.02))) > len(geoms(model)):
             loose.append(z)
         rim = model.difference(model.buffer(-0.5)).difference(drawn.buffer(0.05)).buffer(-0.04)
-        lost += sum(g.area for g in geoms(rim) if g.area > 0.12) * (cs.LAYER if z > cs.FIRST else cs.FIRST)
+        lost += sum(g.area for g in geoms(rim.intersection(gone)) if g.area > 0.12) * cs.LAYER  # missing on two layers running
+        gone = rim
         for p in geoms(model):
             for ring in map(Polygon, p.interiors):
                 size = shapely.maximum_inscribed_circle(ring, 0.02).length * 2
@@ -212,7 +213,7 @@ def report_plate(name, parts, txt, project, again, found):
         "project_has_no_gcode_or_personal_text": not (project["gcode_inside"] or project["personal_text_hits"] or project["printer_connection_fields_set"]),
         "no_loop_starts_in_air": not any(f["loops_in_air_z_len_x_y"] for f in found.values()),
         "no_loose_pieces": not any(f["layers_with_loose_pieces"] for f in found.values()),
-        "no_wall_left_out": not any(f["wall_left_out_mm3"] > 0.15 for s, f in found.items() if s not in CLOSED_WALL_OK),
+        "no_wall_left_out": not any(f["wall_left_out_mm3"] for s, f in found.items() if s not in CLOSED_WALL_OK),
         "holes_open": all(f["tightest_hole_smaller_by_mm"] <= 0.1 for f in found.values()),
     }
     return {"style": style, "times_to_print": copies, "parts": dict(Counter(s for s, _, _ in parts)),
@@ -249,8 +250,8 @@ def main():
         work = {}
         for name in names:  # one slicer at a time. The comparison runs beside it and starts no slicer
             parts, *rest = slice_plate(name, Path(tmp))
-            drawn, first = paths(rest[0]), {s: f for s, f, _ in reversed(parts)}
-            work[name] = rest, {s: pool.submit(compare, f, drawn[f.stem]) for s, f in first.items()}
+            work[name] = rest, {s: pool.submit(compare, f, Path(tmp) / name / "plate_1.gcode")
+                                for s, f in {s: f for s, f, _ in reversed(parts)}.items()}
             placed[name] = parts
         for name, (rest, jobs) in work.items():
             rows[name] = report_plate(name, placed[name], *rest, {s: j.result() for s, j in jobs.items()})

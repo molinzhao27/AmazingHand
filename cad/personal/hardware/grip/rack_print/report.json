@@ -1,0 +1,737 @@
+{
+ "status": "sliced only, nothing printed",
+ "all_checks_pass": true,
+ "slicer": "AnycubicSlicerNext 2.0.0.3",
+ "presets": [
+  "Anycubic Kobra X 0.4 nozzle",
+  "0.16mm Standard @Anycubic Kobra X 0.4 nozzle",
+  "Anycubic PETG @Anycubic Kobra X 0.4 nozzle"
+ ],
+ "styles": {
+  "brim": {
+   "layer_height": "0.16",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "brim_type": "outer_only",
+   "brim_width": "3",
+   "enable_prime_tower": "0",
+   "support_on_build_plate_only": "1",
+   "enable_support": "0",
+   "counterbore_hole_bridging": "partiallybridge"
+  },
+  "round": {
+   "layer_height": "0.16",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "brim_type": "no_brim",
+   "brim_width": "3",
+   "enable_prime_tower": "0",
+   "support_on_build_plate_only": "1",
+   "enable_support": "0",
+   "counterbore_hole_bridging": "partiallybridge"
+  },
+  "thin": {
+   "layer_height": "0.16",
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "brim_type": "no_brim",
+   "brim_width": "3",
+   "enable_prime_tower": "0",
+   "support_on_build_plate_only": "1",
+   "enable_support": "0",
+   "counterbore_hole_bridging": "partiallybridge",
+   "elefant_foot_compensation": "0",
+   "initial_layer_line_width": "0.42"
+  }
+ },
+ "counts": {
+  "plates_make_exactly_the_quantities_in_rack_json": true
+ },
+ "everything": {
+  "time": "47 h 48 min",
+  "grams": 963.2
+ },
+ "stl_sha256_16": {
+  "beam_a": "8460465f2e439ee6",
+  "beam_b": "9aa66080c8a1b26b",
+  "beam_c": "f5d0c2100ae361e3",
+  "centre_plug_large": "ead8c736a862956d",
+  "centre_plug_small": "35a644cc12f2cb39",
+  "eq_spacer": "f0d1d8e9280b57f8",
+  "fit_coupon": "9df5bc6d356d1f5f",
+  "gauge_eye": "b5b5a8bdf0b97dbe",
+  "glide": "b6c21fb2edd1a3bc",
+  "large_cradle": "d02c1a58e41728aa",
+  "large_drum": "968694a1f3de99e3",
+  "large_guard": "e0125bd0ea7dd1d9",
+  "link_base": "b8c31e7ddf08066e",
+  "link_lid": "8884745adc50314d",
+  "link_shuttle": "4b9145ff4e8f9208",
+  "port_single": "e3a97e345761bc9e",
+  "pull_pin": "5ff939cbef76f18e",
+  "rail_left": "b9f654d888659932",
+  "rail_right": "5f1319d6fe660d81",
+  "shim_large_0p5": "4c2124522177ab90",
+  "shim_large_1p0": "c0e5e9f3bfe7cc4d",
+  "shim_large_1p5": "c3e3b43a5eee10dc",
+  "shim_small_0p5": "124edd827e6f0450",
+  "shim_small_1p0": "2dcfb2480250163c",
+  "shim_small_1p5": "46e214ae1a706a86",
+  "small_cradle": "8dfeedbbb2ebf9eb",
+  "small_drum": "8456395f1198e8e1",
+  "small_guard": "b9859644d97c3063"
+ },
+ "plates": {
+  "01_hole_coupon": {
+   "style": "brim",
+   "times_to_print": 1,
+   "parts": {
+    "fit_coupon": 1
+   },
+   "time_each": "40m 29s",
+   "grams_each": 11.17,
+   "size_mm": [
+    79.0,
+    21.0
+   ],
+   "smallest_gap_mm": null,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "fit_coupon": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 20,
+     "tightest_hole_smaller_by_mm": 0.03
+    }
+   }
+  },
+  "02_horn_coupon": {
+   "style": "round",
+   "times_to_print": 1,
+   "parts": {
+    "large_drum": 1,
+    "small_drum": 1,
+    "centre_plug_large": 1,
+    "centre_plug_small": 1
+   },
+   "time_each": "40m 43s",
+   "grams_each": 9.67,
+   "size_mm": [
+    101.0,
+    31.0
+   ],
+   "smallest_gap_mm": 9.2,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "centre_plug_small": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "centre_plug_large": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "small_drum": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 1.4,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 5,
+     "tightest_hole_smaller_by_mm": 0.03
+    },
+    "large_drum": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 7,
+     "tightest_hole_smaller_by_mm": 0.03
+    }
+   }
+  },
+  "03_shims_spacers": {
+   "style": "thin",
+   "times_to_print": 1,
+   "parts": {
+    "shim_large_0p5": 8,
+    "shim_large_1p0": 8,
+    "shim_large_1p5": 8,
+    "shim_small_0p5": 12,
+    "shim_small_1p0": 12,
+    "shim_small_1p5": 12,
+    "eq_spacer": 12
+   },
+   "time_each": "57m 19s",
+   "grams_each": 11.15,
+   "size_mm": [
+    245.0,
+    128.0
+   ],
+   "smallest_gap_mm": 9.0,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "eq_spacer": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 2,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "shim_small_1p5": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 1,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "shim_small_1p0": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 1,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "shim_small_0p5": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 1,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "shim_large_1p5": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "shim_large_1p0": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "shim_large_0p5": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    }
+   }
+  },
+  "04_first_drives": {
+   "style": "brim",
+   "times_to_print": 1,
+   "parts": {
+    "large_cradle": 1,
+    "large_guard": 1,
+    "small_cradle": 1,
+    "small_guard": 1,
+    "link_base": 1,
+    "link_lid": 1,
+    "link_shuttle": 2,
+    "port_single": 1,
+    "gauge_eye": 1
+   },
+   "time_each": "5h 27m 17s",
+   "grams_each": 104.5,
+   "size_mm": [
+    161.0,
+    205.0
+   ],
+   "smallest_gap_mm": 9.0,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "gauge_eye": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 2,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "port_single": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 12.3,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 3.89,
+     "round_holes_checked": 8,
+     "tightest_hole_smaller_by_mm": 0.03
+    },
+    "link_shuttle": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 6.6,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 3,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "link_lid": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 2,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "link_base": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 4,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "small_guard": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 5.9,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 4,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "small_cradle": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 18.1,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 13,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "large_guard": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 5.9,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 3,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "large_cradle": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 21.3,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 8,
+     "tightest_hole_smaller_by_mm": 0.02
+    }
+   }
+  },
+  "05_large_drives": {
+   "style": "brim",
+   "times_to_print": 1,
+   "parts": {
+    "large_cradle": 3,
+    "large_guard": 3
+   },
+   "time_each": "6h 30m 9s",
+   "grams_each": 124.48,
+   "size_mm": [
+    130.0,
+    133.0
+   ],
+   "smallest_gap_mm": 9.0,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "large_guard": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 5.9,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 3,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "large_cradle": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 21.3,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 8,
+     "tightest_hole_smaller_by_mm": 0.02
+    }
+   }
+  },
+  "06_small_drives": {
+   "style": "brim",
+   "times_to_print": 1,
+   "parts": {
+    "small_cradle": 5,
+    "small_guard": 5
+   },
+   "time_each": "8h 24m 43s",
+   "grams_each": 158.89,
+   "size_mm": [
+    186.0,
+    99.0
+   ],
+   "smallest_gap_mm": 9.0,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "small_guard": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 5.9,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 3,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "small_cradle": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 18.1,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 9,
+     "tightest_hole_smaller_by_mm": 0.02
+    }
+   }
+  },
+  "07_drums": {
+   "style": "round",
+   "times_to_print": 1,
+   "parts": {
+    "large_drum": 3,
+    "small_drum": 5
+   },
+   "time_each": "1h 39m 39s",
+   "grams_each": 26.91,
+   "size_mm": [
+    128.0,
+    58.0
+   ],
+   "smallest_gap_mm": 9.0,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "small_drum": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 1.4,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 5,
+     "tightest_hole_smaller_by_mm": 0.03
+    },
+    "large_drum": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 7,
+     "tightest_hole_smaller_by_mm": 0.03
+    }
+   }
+  },
+  "08_beams": {
+   "style": "brim",
+   "times_to_print": 2,
+   "parts": {
+    "beam_a": 1,
+    "beam_b": 1,
+    "beam_c": 1
+   },
+   "time_each": "6h 55m 56s",
+   "grams_each": 158.9,
+   "size_mm": [
+    185.0,
+    171.0
+   ],
+   "smallest_gap_mm": 9.0,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "beam_c": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 6.2,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "beam_b": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 6.5,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "beam_a": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 7.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    }
+   }
+  },
+  "09_links": {
+   "style": "brim",
+   "times_to_print": 1,
+   "parts": {
+    "link_base": 5,
+    "link_shuttle": 8,
+    "link_lid": 5
+   },
+   "time_each": "6h 2m 50s",
+   "grams_each": 124.7,
+   "size_mm": [
+    244.0,
+    242.0
+   ],
+   "smallest_gap_mm": 9.0,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "link_shuttle": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 6.6,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 3,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "link_lid": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 2,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "link_base": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 4,
+     "tightest_hole_smaller_by_mm": 0.02
+    }
+   }
+  },
+  "10_rails_ports": {
+   "style": "brim",
+   "times_to_print": 1,
+   "parts": {
+    "rail_left": 1,
+    "rail_right": 1,
+    "pull_pin": 1,
+    "glide": 2,
+    "port_single": 5,
+    "link_shuttle": 2
+   },
+   "time_each": "3h 33m 37s",
+   "grams_each": 73.9,
+   "size_mm": [
+    196.0,
+    142.0
+   ],
+   "smallest_gap_mm": 9.0,
+   "checks": {
+    "every_part_sliced_once": true,
+    "kobra_x_petg": true,
+    "settings_applied": true,
+    "settings_kept_in_project": true,
+    "no_supports": true,
+    "on_bed": true,
+    "brim_as_planned": true,
+    "brims_apart": true,
+    "project_has_no_gcode_or_personal_text": true,
+    "no_loop_starts_in_air": true,
+    "no_loose_pieces": true,
+    "no_wall_left_out": true,
+    "holes_open": true
+   },
+   "part_checks": {
+    "link_shuttle": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 6.6,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 3,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "port_single": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 12.3,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 3.89,
+     "round_holes_checked": 9,
+     "tightest_hole_smaller_by_mm": 0.03
+    },
+    "glide": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 4,
+     "tightest_hole_smaller_by_mm": 0.02
+    },
+    "pull_pin": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 0.0,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "rail_right": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 3.6,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    },
+    "rail_left": {
+     "loops_in_air_z_len_x_y": [],
+     "longest_bridge_mm": 3.6,
+     "layers_with_loose_pieces": [],
+     "wall_left_out_mm3": 0.0,
+     "round_holes_checked": 0,
+     "tightest_hole_smaller_by_mm": 0.0
+    }
+   }
+  }
+ }
+}
