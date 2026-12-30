@@ -1,0 +1,31 @@
+{
+ "thumb_carrier": {
+  "bone": 13,
+  "op": "replace",
+  "stl": "stl/thumb_carrier.stl"
+ },
+ "thumb_seat_support": {
+  "bone": 0,
+  "op": "union",
+  "target": "palm_10",
+  "stl": "stl/thumb_seat_support.stl"
+ },
+ "thumb_seat_trough": {
+  "bone": 0,
+  "op": "subtract",
+  "target": "palm_10",
+  "stl": "stl/thumb_seat_trough.stl"
+ },
+ "thumb_seat_rim_inboard": {
+  "bone": 0,
+  "op": "subtract",
+  "target": "palm_10",
+  "stl": "stl/thumb_seat_rim_inboard.stl"
+ },
+ "thumb_seat_rim_outboard": {
+  "bone": 0,
+  "op": "subtract",
+  "target": "palm_10",
+  "stl": "stl/thumb_seat_rim_outboard.stl"
+ }
+}

@@ -1,0 +1,1105 @@
+{
+ "motion": {
+  "ok": true,
+  "poses": 95,
+  "overlaps": {},
+  "closest_mm": {
+   "thumb_carrier/thumb_hinge_pin": [
+    0.1,
+    "grip clear-body 1.00"
+   ],
+   "palm_10/index_base": [
+    0.005,
+    "spread straight-spread 1.00"
+   ],
+   "palm_10/middle_base": [
+    0.012,
+    "spread straight-spread 1.00"
+   ],
+   "palm_10/ring_base": [
+    0.012,
+    "spread straight-spread 1.00"
+   ],
+   "palm_10/little_base": [
+    0.006,
+    "spread straight-spread 1.00"
+   ],
+   "palm_10/thumb_carrier": [
+    0.025,
+    "fist rest-clear 1.00"
+   ],
+   "palm_10/index_proximal": [
+    2.247,
+    "spread rest-straight 0.50"
+   ],
+   "palm_10/middle_proximal": [
+    2.188,
+    "spread rest-straight 0.20"
+   ],
+   "palm_10/ring_proximal": [
+    2.218,
+    "grip clear-body 0.80"
+   ],
+   "palm_10/little_proximal": [
+    2.248,
+    "spread rest-straight 0.10"
+   ]
+  },
+  "hinge": {
+   "overlap_at_deg": [],
+   "overlap_mm3_past_stops": {
+    "-1.0": 1.203,
+    "36.2": 0.0,
+    "36.3": 0.496,
+    "36.5": 2.484,
+    "37.0": 7.465
+   },
+   "gap_at_half_travel_mm": 0.3,
+   "rest_gap_mm": 0.029,
+   "rest_gap_before_mm": 0.029
+  },
+  "fitted_overlap_mm3": {
+   "thumb_hinge_pin": 0.0,
+   "thumb_base": 0.0,
+   "thumb_bolt0": 0.0,
+   "thumb_bolt1": 0.0,
+   "thumb_nut0": 0.0,
+   "thumb_nut1": 0.0,
+   "thumb_clamp_screw": 0.0
+  }
+ },
+ "cords": {
+  "ok": true,
+  "worst_air_mm": {
+   "thumb_side/thumb_carrier": [
+    0.242,
+    "grip clear-body 1.00"
+   ],
+   "middle_side/palm_10": [
+    0.369,
+    "spread rest-straight 0.00"
+   ],
+   "index_side/palm_10": [
+    0.399,
+    "grip clear-body 1.00"
+   ],
+   "thumb_side/palm_10": [
+    0.423,
+    "grip clear-body 1.00"
+   ],
+   "index_flex/palm_10": [
+    0.449,
+    "grip clear-body 1.00"
+   ],
+   "middle_flex/palm_10": [
+    0.532,
+    "spread rest-straight 0.00"
+   ],
+   "thumb_flex/thumb_carrier": [
+    0.594,
+    "grip clear-body 1.00"
+   ],
+   "thumb_flex/palm_10": [
+    0.6,
+    "grip clear-body 1.00"
+   ]
+  },
+  "less_air_than_before_new_old_mm": {
+   "thumb_side/palm_10": [
+    0.423,
+    0.6
+   ]
+  },
+  "cut_by_plastic": {},
+  "elastic_overlap_mm3": {
+   "thumb_carrier at 0": 0.0,
+   "palm_10 at 0": 0.0,
+   "thumb_carrier at 18": 0.0,
+   "palm_10 at 18": 0.0,
+   "thumb_carrier at 36": 0.0,
+   "palm_10 at 36": 0.0
+  },
+  "elastic_overlap_before_mm3": {
+   "thumb_carrier at 0": 0.0,
+   "palm_10 at 0": 0.0,
+   "thumb_carrier at 18": 0.0,
+   "palm_10 at 18": 0.0,
+   "thumb_carrier at 36": 0.0,
+   "palm_10 at 36": 0.0
+  }
+ },
+ "cover": {
+  "ok": true,
+  "depth_below_skin_mm": {
+   "rest": {
+    "support": 1.89,
+    "carrier_new_plastic": 2.36,
+    "carrier": 1.19,
+    "carrier_before": 1.19
+   },
+   "straight": {
+    "support": 1.89,
+    "carrier_new_plastic": 2.36,
+    "carrier": 1.19,
+    "carrier_before": 1.19
+   },
+   "spread": {
+    "support": 1.89,
+    "carrier_new_plastic": 2.36,
+    "carrier": 1.19,
+    "carrier_before": 1.19
+   },
+   "curl": {
+    "support": 1.9,
+    "carrier_new_plastic": 2.36,
+    "carrier": 0.27,
+    "carrier_before": 0.27
+   },
+   "clear": {
+    "support": 1.71,
+    "carrier_new_plastic": 0.6,
+    "carrier": 0.27,
+    "carrier_before": 0.27
+   },
+   "folded": {
+    "support": 1.71,
+    "carrier_new_plastic": 0.6,
+    "carrier": 0.27,
+    "carrier_before": 0.27
+   },
+   "fist": {
+    "support": 1.75,
+    "carrier_new_plastic": 0.71,
+    "carrier": 0.32,
+    "carrier_before": 0.32
+   },
+   "point": {
+    "support": 1.71,
+    "carrier_new_plastic": 0.6,
+    "carrier": 0.27,
+    "carrier_before": 0.27
+   }
+  },
+  "closing_lip_depth_mm": {
+   "rest": 1.89,
+   "straight": 1.89,
+   "spread": 1.89,
+   "curl": 1.89,
+   "clear": 1.95,
+   "folded": 1.95,
+   "fist": 1.92,
+   "point": 1.95
+  },
+  "shallowest_new_carrier_point_mm": [
+   -3.6,
+   11.4,
+   -9.6
+  ],
+  "foam_gap_mm": {
+   "carrier": 2.265,
+   "carrier_before": 2.551,
+   "support": 1.904
+  },
+  "size_with_glove": "unchanged, all new plastic lies under the approved 199 mm surface"
+ },
+ "build": {
+  "ok": true,
+  "assembly_hits_mm3": {
+   "carrier into fork": {},
+   "dowel from outer side": {},
+   "12 mm jaw, outer side": {},
+   "6 mm jaw, inner side": {},
+   "elastic from behind": {},
+   "line stopper from the palm": {},
+   "elastic clamp driver": {},
+   "driver on thumb_nut0": {},
+   "driver on thumb_bolt0": {},
+   "driver on thumb_nut1": {},
+   "driver on thumb_bolt1": {}
+  },
+  "closed_single_solid": {
+   "palm_10_with_seat.stl": true,
+   "thumb_carrier.stl": true,
+   "thumb_seat_rim_inboard.stl": true,
+   "thumb_seat_rim_outboard.stl": true,
+   "thumb_seat_support.stl": true,
+   "thumb_seat_trough.stl": true
+  },
+  "changes_json_against_merged_palm_mm3": 0.143,
+  "print": {
+   "thumb_carrier": {
+    "size_mm": [
+     24.1,
+     19.4,
+     45.7
+    ],
+    "bed_mm2": 76,
+    "steeper_than_45_mm2": 207
+   },
+   "palm_10_with_seat": {
+    "size_mm": [
+     87.7,
+     30.9,
+     87.1
+    ],
+    "bed_mm2": 1148,
+    "steeper_than_45_mm2": 849
+   },
+   "thumb_carrier before": {
+    "size_mm": [
+     22.7,
+     19.4,
+     45.7
+    ],
+    "bed_mm2": 76,
+    "steeper_than_45_mm2": 201
+   },
+   "palm_10 before": {
+    "size_mm": [
+     87.7,
+     28.6,
+     87.1
+    ],
+    "bed_mm2": 1148,
+    "steeper_than_45_mm2": 778
+   }
+  },
+  "volume_mm3": {
+   "palm_10_with_seat.stl": 44184.4,
+   "thumb_carrier.stl": 6633.0,
+   "thumb_seat_rim_inboard.stl": 53.2,
+   "thumb_seat_rim_outboard.stl": 53.2,
+   "thumb_seat_support.stl": 1987.8,
+   "thumb_seat_trough.stl": 656.9,
+   "thumb_carrier before": 6434.1,
+   "palm_10 before": 43045.9
+  }
+ },
+ "loads": {
+  "ok": true,
+  "flexor_N_per_N_of_push": 2.73,
+  "flexor_arm_at_mcp_mm": 3.95,
+  "contact_area_mm2": {
+   "outboard": 31.2,
+   "inboard": 36.2
+  },
+  "cases": {
+   "0.65 Nm, bottle on proximal link": {
+    "bottle_push_N": 10.6,
+    "flexor_N": 28.9,
+    "about_dowel_Nmm": 650.0,
+    "outboard": {
+     "N": 63.6,
+     "peak_MPa": 10.97,
+     "loaded_mm2": 13.2,
+     "centre_x_r_mm": [
+      -3.91,
+      10.37
+     ]
+    },
+    "inboard": {
+     "N": 8.5,
+     "peak_MPa": 4.46,
+     "loaded_mm2": 5.3,
+     "centre_x_r_mm": [
+      -0.42,
+      8.39
+     ]
+    },
+    "bore": {
+     "N": 35.0,
+     "peak_MPa": 20.16,
+     "loaded_mm2": 5.9,
+     "ear_N": [
+      24.2,
+      10.8
+     ],
+     "ear_MPa": 2.99
+    },
+    "ear_inboard": {
+     "N": 16.7,
+     "peak_MPa": 13.02,
+     "loaded_mm2": 3.9
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.67,
+     "swing_deg": 0.499,
+     "twist_deg": 1.444
+    }
+   },
+   "0.65 Nm, bottle on proximal link, no flexor pull": {
+    "bottle_push_N": 11.0,
+    "flexor_N": 0.0,
+    "about_dowel_Nmm": 650.0,
+    "outboard": {
+     "N": 76.0,
+     "peak_MPa": 13.54,
+     "loaded_mm2": 12.5,
+     "centre_x_r_mm": [
+      -5.41,
+      9.14
+     ]
+    },
+    "inboard": {
+     "N": 4.7,
+     "peak_MPa": 4.62,
+     "loaded_mm2": 2.7,
+     "centre_x_r_mm": [
+      -0.55,
+      8.08
+     ]
+    },
+    "bore": {
+     "N": 71.4,
+     "peak_MPa": 33.13,
+     "loaded_mm2": 6.6,
+     "ear_N": [
+      50.4,
+      21.0
+     ],
+     "ear_MPa": 6.22
+    },
+    "ear_inboard": {
+     "N": 25.2,
+     "peak_MPa": 14.65,
+     "loaded_mm2": 5.6
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.99,
+     "swing_deg": 0.413,
+     "twist_deg": 1.618
+    }
+   },
+   "0.65 Nm, bottle on distal link": {
+    "bottle_push_N": 10.7,
+    "flexor_N": 29.1,
+    "about_dowel_Nmm": 650.0,
+    "outboard": {
+     "N": 64.7,
+     "peak_MPa": 11.06,
+     "loaded_mm2": 13.4,
+     "centre_x_r_mm": [
+      -3.86,
+      10.4
+     ]
+    },
+    "inboard": {
+     "N": 7.0,
+     "peak_MPa": 4.18,
+     "loaded_mm2": 4.6,
+     "centre_x_r_mm": [
+      -0.43,
+      8.25
+     ]
+    },
+    "bore": {
+     "N": 34.4,
+     "peak_MPa": 19.93,
+     "loaded_mm2": 5.9,
+     "ear_N": [
+      23.8,
+      10.7
+     ],
+     "ear_MPa": 2.94
+    },
+    "ear_inboard": {
+     "N": 17.8,
+     "peak_MPa": 13.36,
+     "loaded_mm2": 4.0
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.67,
+     "swing_deg": 0.498,
+     "twist_deg": 1.452
+    }
+   },
+   "0.65 Nm, friction 0.3 down": {
+    "bottle_push_N": 8.4,
+    "flexor_N": 23.0,
+    "about_dowel_Nmm": 650.0,
+    "outboard": {
+     "N": 51.4,
+     "peak_MPa": 14.86,
+     "loaded_mm2": 8.2,
+     "centre_x_r_mm": [
+      -2.14,
+      11.4
+     ]
+    },
+    "inboard": {
+     "N": 16.2,
+     "peak_MPa": 1.12,
+     "loaded_mm2": 34.6,
+     "centre_x_r_mm": [
+      1.89,
+      9.0
+     ]
+    },
+    "bore": {
+     "N": 35.9,
+     "peak_MPa": 14.02,
+     "loaded_mm2": 7.0,
+     "ear_N": [
+      20.0,
+      16.3
+     ],
+     "ear_MPa": 2.46
+    },
+    "ear_inboard": {
+     "N": 11.1,
+     "peak_MPa": 8.86,
+     "loaded_mm2": 2.9
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.47,
+     "swing_deg": 0.629,
+     "twist_deg": 1.304
+    }
+   },
+   "0.65 Nm, friction 0.3 up": {
+    "bottle_push_N": 14.3,
+    "flexor_N": 38.9,
+    "about_dowel_Nmm": 650.0,
+    "outboard": {
+     "N": 91.1,
+     "peak_MPa": 25.6,
+     "loaded_mm2": 8.8,
+     "centre_x_r_mm": [
+      -6.35,
+      8.1
+     ]
+    },
+    "bore": {
+     "N": 43.7,
+     "peak_MPa": 34.1,
+     "loaded_mm2": 4.9,
+     "ear_N": [
+      32.9,
+      12.8
+     ],
+     "ear_MPa": 4.06
+    },
+    "ear_inboard": {
+     "N": 27.2,
+     "peak_MPa": 22.45,
+     "loaded_mm2": 4.1
+    },
+    "thumb_moves": {
+     "at_pad_mm": 3.04,
+     "swing_deg": -0.782,
+     "twist_deg": 2.74
+    }
+   },
+   "0.65 Nm, friction 0.3 around": {
+    "bottle_push_N": 10.3,
+    "flexor_N": 28.0,
+    "about_dowel_Nmm": 650.0,
+    "outboard": {
+     "N": 62.1,
+     "peak_MPa": 10.87,
+     "loaded_mm2": 12.9,
+     "centre_x_r_mm": [
+      -3.76,
+      10.48
+     ]
+    },
+    "inboard": {
+     "N": 9.4,
+     "peak_MPa": 4.4,
+     "loaded_mm2": 5.7,
+     "centre_x_r_mm": [
+      -0.41,
+      8.53
+     ]
+    },
+    "bore": {
+     "N": 38.1,
+     "peak_MPa": 20.77,
+     "loaded_mm2": 6.4,
+     "ear_N": [
+      26.3,
+      11.9
+     ],
+     "ear_MPa": 3.24
+    },
+    "ear_inboard": {
+     "N": 16.8,
+     "peak_MPa": 13.0,
+     "loaded_mm2": 3.8
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.67,
+     "swing_deg": 0.516,
+     "twist_deg": 1.433
+    }
+   },
+   "0.65 Nm, friction 0.3 back": {
+    "bottle_push_N": 10.9,
+    "flexor_N": 29.8,
+    "about_dowel_Nmm": 650.0,
+    "outboard": {
+     "N": 65.2,
+     "peak_MPa": 11.05,
+     "loaded_mm2": 13.5,
+     "centre_x_r_mm": [
+      -4.07,
+      10.25
+     ]
+    },
+    "inboard": {
+     "N": 7.6,
+     "peak_MPa": 4.49,
+     "loaded_mm2": 4.6,
+     "centre_x_r_mm": [
+      -0.43,
+      8.25
+     ]
+    },
+    "bore": {
+     "N": 31.7,
+     "peak_MPa": 19.41,
+     "loaded_mm2": 5.6,
+     "ear_N": [
+      22.0,
+      9.8
+     ],
+     "ear_MPa": 2.72
+    },
+    "ear_inboard": {
+     "N": 16.5,
+     "peak_MPa": 13.05,
+     "loaded_mm2": 3.8
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.68,
+     "swing_deg": 0.48,
+     "twist_deg": 1.456
+    }
+   },
+   "0.85 Nm, bottle on proximal link": {
+    "bottle_push_N": 13.9,
+    "flexor_N": 37.8,
+    "about_dowel_Nmm": 850.0,
+    "outboard": {
+     "N": 83.9,
+     "peak_MPa": 12.68,
+     "loaded_mm2": 14.9,
+     "centre_x_r_mm": [
+      -3.93,
+      10.27
+     ]
+    },
+    "inboard": {
+     "N": 10.8,
+     "peak_MPa": 4.74,
+     "loaded_mm2": 6.0,
+     "centre_x_r_mm": [
+      -0.41,
+      8.65
+     ]
+    },
+    "bore": {
+     "N": 46.1,
+     "peak_MPa": 22.99,
+     "loaded_mm2": 6.7,
+     "ear_N": [
+      31.3,
+      14.9
+     ],
+     "ear_MPa": 3.87
+    },
+    "ear_inboard": {
+     "N": 22.3,
+     "peak_MPa": 14.58,
+     "loaded_mm2": 4.7
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.75,
+     "swing_deg": 0.533,
+     "twist_deg": 1.481
+    }
+   },
+   "0.85 Nm, bottle on proximal link, no flexor pull": {
+    "bottle_push_N": 14.4,
+    "flexor_N": 0.0,
+    "about_dowel_Nmm": 850.0,
+    "outboard": {
+     "N": 100.5,
+     "peak_MPa": 16.46,
+     "loaded_mm2": 13.8,
+     "centre_x_r_mm": [
+      -5.38,
+      9.09
+     ]
+    },
+    "inboard": {
+     "N": 5.4,
+     "peak_MPa": 4.87,
+     "loaded_mm2": 2.9,
+     "centre_x_r_mm": [
+      -0.55,
+      8.23
+     ]
+    },
+    "bore": {
+     "N": 93.7,
+     "peak_MPa": 38.61,
+     "loaded_mm2": 7.3,
+     "ear_N": [
+      65.3,
+      28.4
+     ],
+     "ear_MPa": 8.06
+    },
+    "ear_inboard": {
+     "N": 33.8,
+     "peak_MPa": 16.11,
+     "loaded_mm2": 6.5
+    },
+    "thumb_moves": {
+     "at_pad_mm": 2.12,
+     "swing_deg": 0.438,
+     "twist_deg": 1.689
+    }
+   },
+   "0.85 Nm, bottle on distal link": {
+    "bottle_push_N": 14.0,
+    "flexor_N": 38.0,
+    "about_dowel_Nmm": 850.0,
+    "outboard": {
+     "N": 85.4,
+     "peak_MPa": 12.78,
+     "loaded_mm2": 15.0,
+     "centre_x_r_mm": [
+      -3.87,
+      10.31
+     ]
+    },
+    "inboard": {
+     "N": 8.8,
+     "peak_MPa": 4.45,
+     "loaded_mm2": 5.4,
+     "centre_x_r_mm": [
+      -0.43,
+      8.48
+     ]
+    },
+    "bore": {
+     "N": 45.4,
+     "peak_MPa": 22.7,
+     "loaded_mm2": 6.8,
+     "ear_N": [
+      30.8,
+      14.8
+     ],
+     "ear_MPa": 3.8
+    },
+    "ear_inboard": {
+     "N": 23.8,
+     "peak_MPa": 14.96,
+     "loaded_mm2": 4.9
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.74,
+     "swing_deg": 0.532,
+     "twist_deg": 1.489
+    }
+   },
+   "0.85 Nm, friction 0.3 down": {
+    "bottle_push_N": 11.0,
+    "flexor_N": 30.0,
+    "about_dowel_Nmm": 850.0,
+    "outboard": {
+     "N": 67.8,
+     "peak_MPa": 17.07,
+     "loaded_mm2": 9.5,
+     "centre_x_r_mm": [
+      -2.22,
+      11.28
+     ]
+    },
+    "inboard": {
+     "N": 20.0,
+     "peak_MPa": 1.16,
+     "loaded_mm2": 36.2,
+     "centre_x_r_mm": [
+      2.1,
+      9.54
+     ]
+    },
+    "bore": {
+     "N": 46.4,
+     "peak_MPa": 15.91,
+     "loaded_mm2": 7.8,
+     "ear_N": [
+      25.6,
+      21.2
+     ],
+     "ear_MPa": 3.16
+    },
+    "ear_inboard": {
+     "N": 15.4,
+     "peak_MPa": 10.33,
+     "loaded_mm2": 3.5
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.54,
+     "swing_deg": 0.661,
+     "twist_deg": 1.345
+    }
+   },
+   "0.85 Nm, friction 0.3 up": {
+    "bottle_push_N": 18.7,
+    "flexor_N": 50.9,
+    "about_dowel_Nmm": 850.0,
+    "outboard": {
+     "N": 119.4,
+     "peak_MPa": 31.43,
+     "loaded_mm2": 9.4,
+     "centre_x_r_mm": [
+      -6.29,
+      8.08
+     ]
+    },
+    "bore": {
+     "N": 57.4,
+     "peak_MPa": 41.26,
+     "loaded_mm2": 5.6,
+     "ear_N": [
+      43.5,
+      17.0
+     ],
+     "ear_MPa": 5.36
+    },
+    "ear_inboard": {
+     "N": 35.7,
+     "peak_MPa": 25.67,
+     "loaded_mm2": 4.7
+    },
+    "thumb_moves": {
+     "at_pad_mm": 3.45,
+     "swing_deg": -0.966,
+     "twist_deg": 3.018
+    }
+   },
+   "0.85 Nm, friction 0.3 around": {
+    "bottle_push_N": 13.4,
+    "flexor_N": 36.6,
+    "about_dowel_Nmm": 850.0,
+    "outboard": {
+     "N": 82.0,
+     "peak_MPa": 12.57,
+     "loaded_mm2": 14.7,
+     "centre_x_r_mm": [
+      -3.79,
+      10.38
+     ]
+    },
+    "inboard": {
+     "N": 11.9,
+     "peak_MPa": 4.67,
+     "loaded_mm2": 6.6,
+     "centre_x_r_mm": [
+      -0.4,
+      8.79
+     ]
+    },
+    "bore": {
+     "N": 50.2,
+     "peak_MPa": 23.66,
+     "loaded_mm2": 7.1,
+     "ear_N": [
+      33.9,
+      16.4
+     ],
+     "ear_MPa": 4.18
+    },
+    "ear_inboard": {
+     "N": 22.6,
+     "peak_MPa": 14.57,
+     "loaded_mm2": 4.6
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.74,
+     "swing_deg": 0.55,
+     "twist_deg": 1.47
+    }
+   },
+   "0.85 Nm, friction 0.3 back": {
+    "bottle_push_N": 14.3,
+    "flexor_N": 39.0,
+    "about_dowel_Nmm": 850.0,
+    "outboard": {
+     "N": 86.0,
+     "peak_MPa": 12.77,
+     "loaded_mm2": 15.2,
+     "centre_x_r_mm": [
+      -4.07,
+      10.16
+     ]
+    },
+    "inboard": {
+     "N": 9.6,
+     "peak_MPa": 4.8,
+     "loaded_mm2": 5.5,
+     "centre_x_r_mm": [
+      -0.43,
+      8.48
+     ]
+    },
+    "bore": {
+     "N": 41.8,
+     "peak_MPa": 22.19,
+     "loaded_mm2": 6.6,
+     "ear_N": [
+      28.5,
+      13.4
+     ],
+     "ear_MPa": 3.52
+    },
+    "ear_inboard": {
+     "N": 22.1,
+     "peak_MPa": 14.58,
+     "loaded_mm2": 4.7
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.75,
+     "swing_deg": 0.513,
+     "twist_deg": 1.494
+    }
+   },
+   "0.85 Nm plus 20 N on the opposition line": {
+    "bottle_push_N": 13.9,
+    "flexor_N": 37.8,
+    "about_dowel_Nmm": 999.0,
+    "outboard": {
+     "N": 82.7,
+     "peak_MPa": 13.38,
+     "loaded_mm2": 14.2,
+     "centre_x_r_mm": [
+      -3.34,
+      10.67
+     ]
+    },
+    "inboard": {
+     "N": 26.1,
+     "peak_MPa": 5.41,
+     "loaded_mm2": 11.4,
+     "centre_x_r_mm": [
+      -0.21,
+      9.24
+     ]
+    },
+    "bore": {
+     "N": 40.1,
+     "peak_MPa": 18.33,
+     "loaded_mm2": 7.1,
+     "ear_N": [
+      24.9,
+      15.5
+     ],
+     "ear_MPa": 3.08
+    },
+    "ear_inboard": {
+     "N": 19.9,
+     "peak_MPa": 13.51,
+     "loaded_mm2": 4.3
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.66,
+     "swing_deg": 0.584,
+     "twist_deg": 1.409
+    }
+   }
+  },
+  "with_shim_ring": {
+   "0.85 Nm, bottle on proximal link": {
+    "bottle_push_N": 13.9,
+    "flexor_N": 37.8,
+    "about_dowel_Nmm": 850.0,
+    "outboard": {
+     "N": 88.1,
+     "peak_MPa": 11.21,
+     "loaded_mm2": 17.7,
+     "centre_x_r_mm": [
+      -3.58,
+      10.37
+     ]
+    },
+    "inboard": {
+     "N": 3.3,
+     "peak_MPa": 3.14,
+     "loaded_mm2": 2.7,
+     "centre_x_r_mm": [
+      -0.31,
+      12.28
+     ]
+    },
+    "bore": {
+     "N": 43.2,
+     "peak_MPa": 17.99,
+     "loaded_mm2": 6.3,
+     "ear_N": [
+      28.6,
+      14.7
+     ],
+     "ear_MPa": 3.53
+    },
+    "ear_inboard": {
+     "N": 27.6,
+     "peak_MPa": 7.93,
+     "loaded_mm2": 6.7
+    },
+    "thumb_moves": {
+     "at_pad_mm": 1.25,
+     "swing_deg": 0.6,
+     "twist_deg": 0.702
+    }
+   }
+  }
+ },
+ "palm": {
+  "ok": true,
+  "cells": 32144,
+  "residual": 6.720062033790934e-13,
+  "0.85 Nm, bottle on proximal link": {
+   "across_layers_MPa": 13.66,
+   "across_layers_near_loads_MPa": 13.66,
+   "layer_shear_MPa": 6.55,
+   "largest_tension_MPa": 14.54,
+   "peak_at_mm": [
+    2.5,
+    -4.0,
+    4.1
+   ],
+   "largest_movement_mm": 0.205
+  },
+  "0.85 Nm, bottle on proximal link, no flexor pull": {
+   "across_layers_MPa": 16.82,
+   "across_layers_near_loads_MPa": 16.82,
+   "layer_shear_MPa": 10.58,
+   "largest_tension_MPa": 17.74,
+   "peak_at_mm": [
+    2.6,
+    -4.3,
+    2.4
+   ],
+   "largest_movement_mm": 0.233
+  },
+  "0.85 Nm, friction 0.3 up": {
+   "across_layers_MPa": 19.62,
+   "across_layers_near_loads_MPa": 26.03,
+   "layer_shear_MPa": 22.24,
+   "largest_tension_MPa": 20.92,
+   "peak_at_mm": [
+    2.5,
+    -4.0,
+    4.1
+   ],
+   "largest_movement_mm": 0.417
+  },
+  "0.85 Nm plus 20 N on the opposition line": {
+   "across_layers_MPa": 12.52,
+   "across_layers_near_loads_MPa": 12.52,
+   "layer_shear_MPa": 5.92,
+   "largest_tension_MPa": 13.37,
+   "peak_at_mm": [
+    2.5,
+    -4.0,
+    4.1
+   ],
+   "largest_movement_mm": 0.203
+  },
+  "0.85 Nm about the dowel only": {
+   "across_layers_MPa": 6.51,
+   "across_layers_near_loads_MPa": 7.26,
+   "layer_shear_MPa": 3.61,
+   "largest_tension_MPa": 7.71,
+   "peak_at_mm": [
+    -4.0,
+    -0.1,
+    1.3
+   ],
+   "largest_movement_mm": 0.061
+  }
+ },
+ "carrier": {
+  "ok": true,
+  "cells": 21936,
+  "residual": 8.433566323260111e-13,
+  "0.85 Nm, bottle on proximal link": {
+   "across_layers_MPa": 13.85,
+   "across_layers_near_loads_MPa": 14.96,
+   "layer_shear_MPa": 4.79,
+   "largest_tension_MPa": 15.32,
+   "peak_at_mm": [
+    2.3,
+    3.1,
+    4.2
+   ],
+   "largest_movement_mm": 0.203
+  },
+  "0.85 Nm, bottle on proximal link, no flexor pull": {
+   "across_layers_MPa": 26.92,
+   "across_layers_near_loads_MPa": 31.18,
+   "layer_shear_MPa": 7.51,
+   "largest_tension_MPa": 27.34,
+   "peak_at_mm": [
+    2.2,
+    2.4,
+    4.3
+   ],
+   "largest_movement_mm": 0.313
+  },
+  "0.85 Nm, friction 0.3 up": {
+   "across_layers_MPa": 23.47,
+   "across_layers_near_loads_MPa": 23.47,
+   "layer_shear_MPa": 7.13,
+   "largest_tension_MPa": 23.81,
+   "peak_at_mm": [
+    2.2,
+    2.4,
+    4.3
+   ],
+   "largest_movement_mm": 0.331
+  },
+  "0.85 Nm plus 20 N on the opposition line": {
+   "across_layers_MPa": 12.23,
+   "across_layers_near_loads_MPa": 13.03,
+   "layer_shear_MPa": 3.9,
+   "largest_tension_MPa": 13.55,
+   "peak_at_mm": [
+    2.3,
+    3.1,
+    4.2
+   ],
+   "largest_movement_mm": 0.194
+  }
+ },
+ "load_for_comparison_on_present_palm": {
+  "ok": true,
+  "cells": 29166,
+  "residual": 1.3406466997433168e-12,
+  "0.85 Nm about the dowel only": {
+   "across_layers_MPa": 26.48,
+   "across_layers_near_loads_MPa": 26.48,
+   "layer_shear_MPa": 17.87,
+   "largest_tension_MPa": 42.88,
+   "peak_at_mm": [
+    2.8,
+    -9.5,
+    0.3
+   ],
+   "largest_movement_mm": 0.475
+  }
+ },
+ "stl_sha256": {
+  "ok": true,
+  "palm_10_with_seat.stl": "aaea2ea4bfdabeea89e109949ed187eb96d8d2e6dbb61849640fe60f9d062f9f",
+  "thumb_carrier.stl": "875fd052a852686e30793e45e838db892ea85fb7a4f1fe91f6eadbbf5e84f329",
+  "thumb_seat_rim_inboard.stl": "3cad5499f0404000b4119be80f0994a1bc11efd9ab71ecba8a0c10e807a5caf1",
+  "thumb_seat_rim_outboard.stl": "2b8c374f836e8ef75d56232a69da6b53a4f44bd0c9dc566d5789a98f4c478b52",
+  "thumb_seat_support.stl": "d2e77b80ef9a2a3a8ea858b1af296e6ced2785718ba97e20361cb45968c3975d",
+  "thumb_seat_trough.stl": "f6c7032aaf6c45f8e04f2dd471ef620c6425f0e18dba6c220fb2ca8d73cc810d"
+ }
+}
