@@ -1,0 +1,3188 @@
+{
+ "status": "sliced only, nothing printed or threaded",
+ "assumed_bad_print_mm": {
+  "walls_thicker_each_side": 0.1,
+  "ceilings_lower": 0.32
+ },
+ "voxel_mm": 0.04,
+ "plates": {
+  "links": {
+   "project": "saved project",
+   "beads": 38114,
+   "settings": {
+    "layer_height": "0.16",
+    "wall_generator": "classic",
+    "wall_loops": "4",
+    "outer_wall_line_width": "0.42",
+    "enable_support": "0",
+    "xy_hole_compensation": "0",
+    "filament_flow_ratio": "0.96",
+    "filament_shrink": "100%",
+    "bridge_flow": "1",
+    "elefant_foot_compensation": "0.1"
+   },
+   "plastic_over_slicer_width": [
+    0.959,
+    0.96,
+    0.96
+   ]
+  },
+  "carriers": {
+   "project": "saved project",
+   "beads": 21346,
+   "settings": {
+    "layer_height": "0.16",
+    "wall_generator": "classic",
+    "wall_loops": "4",
+    "outer_wall_line_width": "0.42",
+    "enable_support": "0",
+    "xy_hole_compensation": "0",
+    "filament_flow_ratio": "0.96",
+    "filament_shrink": "100%",
+    "bridge_flow": "1",
+    "elefant_foot_compensation": "0.1"
+   },
+   "plastic_over_slicer_width": [
+    0.96,
+    0.96,
+    0.96
+   ]
+  },
+  "palm_10": {
+   "project": "saved project",
+   "beads": 54777,
+   "settings": {
+    "layer_height": "0.16",
+    "wall_generator": "classic",
+    "wall_loops": "4",
+    "outer_wall_line_width": "0.42",
+    "enable_support": "1",
+    "xy_hole_compensation": "0",
+    "filament_flow_ratio": "0.96",
+    "filament_shrink": "100%",
+    "bridge_flow": "1",
+    "elefant_foot_compensation": "0.1"
+   },
+   "plastic_over_slicer_width": [
+    0.96,
+    0.96,
+    0.96
+   ]
+  }
+ },
+ "stl_sha256_16": {
+  "index_distal": "b812182e0ff0337b",
+  "index_middle": "32f9e25322263097",
+  "index_proximal": "453dacc5efbba7e7",
+  "index_splay_base": "d4fd1f30152ea057",
+  "little_distal": "c7d23a2eea84001c",
+  "little_middle": "2c43ffac81a3ad0f",
+  "little_proximal": "eadc0766b6994681",
+  "little_splay_base": "d20a8166c2777024",
+  "middle_distal": "91f3e02a7e7609f8",
+  "middle_middle": "79f52a06fd736241",
+  "middle_proximal": "a75065315a38700d",
+  "middle_splay_base": "b37d76d01e57a02c",
+  "palm_10": "a01fade44cfd672d",
+  "ring_distal": "901f6b74c71bf0a5",
+  "ring_middle": "4a67e547078504c9",
+  "ring_proximal": "f7ddd5e5c82adb6c",
+  "ring_splay_base": "c12d988a79a1b83f",
+  "thumb_base": "f1d14cea7ba3eed1",
+  "thumb_carrier": "8e77dbf313440b62",
+  "thumb_distal": "e432f2480a4fb7b1",
+  "thumb_proximal": "5e8fcd2113040851"
+ },
+ "passages": [
+  {
+   "passage": "index proximal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 6.0,
+   "length_mm": 42.4,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 37.8,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.06,
+    "area_mm2": 0.05,
+    "z_mm": 1.48
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index proximal bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 37.4,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 36.9,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.26
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.09,
+    "area_mm2": 0.51,
+    "z_mm": 0.2
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.0,
+     16.5,
+     6.5
+    ],
+    "fork": [
+     26.0,
+     14.0,
+     11.2,
+     8.8
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index proximal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 15.0,
+   "length_mm": 42.4,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 11.9,
+    "bead": "Outer wall",
+    "z_mm": 9.8,
+    "share_on_plastic": 0.35
+   },
+   "bead_90pct_over_air": {
+    "mm": 2.0,
+    "bead": "Overhang wall",
+    "z_mm": 9.8,
+    "share_on_plastic": 0.01
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.28,
+    "area_mm2": 0.19,
+    "z_mm": 9.8
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "index middle bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 6.8,
+   "length_mm": 21.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 16.8,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.13,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index middle bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 18.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 15.4,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.13,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.5,
+     16.2,
+     6.2
+    ],
+    "fork": [
+     26.0,
+     14.0,
+     11.5,
+     8.5
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index middle return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 6.8,
+   "length_mm": 21.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 6.1,
+    "bead": "Outer wall",
+    "z_mm": 9.32,
+    "share_on_plastic": 0.34
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.5,
+    "bead": "Overhang wall",
+    "z_mm": 9.32,
+    "share_on_plastic": 0.01
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.4,
+    "area_mm2": 0.22,
+    "z_mm": 7.72
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "index distal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 5.4,
+   "length_mm": 7.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.4,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.3
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.0,
+    "area_mm2": 0.0,
+    "z_mm": 0.0
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index distal bend line, over the lip",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 3.2,
+   "length_mm": 4.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.2,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.32
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.1,
+    "area_mm2": 0.52,
+    "z_mm": 0.2
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.68,
+    "sliced": 0.68
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     33.2,
+     17.8,
+     9.0
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index distal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.51,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 4.7,
+   "length_mm": 9.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.4,
+    "bead": "Outer wall",
+    "z_mm": 8.84,
+    "share_on_plastic": 0.33
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 9.0,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.23,
+    "area_mm2": 0.2,
+    "z_mm": 7.24
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "middle proximal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 6.8,
+   "length_mm": 46.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 40.6,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.11,
+    "area_mm2": 0.02,
+    "z_mm": 1.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle proximal bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 39.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 39.6,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.11,
+    "area_mm2": 0.02,
+    "z_mm": 1.16
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.0,
+     16.8,
+     6.2
+    ],
+    "fork": [
+     26.0,
+     14.0,
+     11.2,
+     8.8
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle proximal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 18.7,
+   "length_mm": 46.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 4.4,
+    "bead": "Outer wall",
+    "z_mm": 11.24,
+    "share_on_plastic": 0.35
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.3,
+    "bead": "Overhang wall",
+    "z_mm": 11.4,
+    "share_on_plastic": 0.01
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.25,
+    "area_mm2": 0.11,
+    "z_mm": 10.76
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "middle middle bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 7.3,
+   "length_mm": 23.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 18.2,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle middle bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 19.3,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 16.7,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.5,
+     16.0,
+     6.5
+    ],
+    "fork": [
+     26.0,
+     14.0,
+     11.2,
+     8.8
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle middle return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 17.8,
+   "length_mm": 23.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 4.2,
+    "bead": "Outer wall",
+    "z_mm": 10.12,
+    "share_on_plastic": 0.35
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.2,
+    "bead": "Overhang wall",
+    "z_mm": 10.28,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.48,
+    "area_mm2": 0.29,
+    "z_mm": 8.68
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "middle distal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 5.5,
+   "length_mm": 7.4,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.2,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.29
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.07,
+    "area_mm2": 0.02,
+    "z_mm": 2.44
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle distal bend line, over the lip",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 3.1,
+   "length_mm": 4.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.1,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.31
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.18,
+    "area_mm2": 0.28,
+    "z_mm": 0.2
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.68,
+    "sliced": 0.68
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     32.2,
+     18.5,
+     9.2
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle distal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 7.9,
+   "length_mm": 9.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.5,
+    "bead": "Outer wall",
+    "z_mm": 9.48,
+    "share_on_plastic": 0.34
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 9.48,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.2,
+    "area_mm2": 0.18,
+    "z_mm": 7.88
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "ring proximal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 6.4,
+   "length_mm": 42.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 37.1,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.11,
+    "area_mm2": 0.02,
+    "z_mm": 1.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring proximal bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 36.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 36.1,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.26
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.11,
+    "area_mm2": 0.02,
+    "z_mm": 1.16
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.0,
+     16.8,
+     6.2
+    ],
+    "fork": [
+     26.0,
+     14.0,
+     11.2,
+     8.8
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring proximal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 12.8,
+   "length_mm": 42.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 4.6,
+    "bead": "Outer wall",
+    "z_mm": 10.12,
+    "share_on_plastic": 0.39
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.2,
+    "bead": "Overhang wall",
+    "z_mm": 10.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.26,
+    "area_mm2": 0.21,
+    "z_mm": 9.96
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "ring middle bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 6.8,
+   "length_mm": 21.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 17.0,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.13,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring middle bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 18.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 15.5,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.13,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.0,
+     16.8,
+     6.2
+    ],
+    "fork": [
+     26.0,
+     14.2,
+     11.5,
+     8.2
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring middle return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 14.1,
+   "length_mm": 21.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 7.3,
+    "bead": "Outer wall",
+    "z_mm": 9.48,
+    "share_on_plastic": 0.34
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.6,
+    "bead": "Overhang wall",
+    "z_mm": 9.48,
+    "share_on_plastic": 0.01
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.47,
+    "area_mm2": 0.3,
+    "z_mm": 7.88
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "ring distal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.51,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 5.0,
+   "length_mm": 7.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.0,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.29
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.06,
+    "area_mm2": 0.03,
+    "z_mm": 2.28
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring distal bend line, over the lip",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.51,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 2.8,
+   "length_mm": 4.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.9,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.31
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.18,
+    "area_mm2": 0.31,
+    "z_mm": 0.2
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.52,
+    "sliced": 0.52
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     30.5,
+     18.8,
+     10.8
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring distal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 4.6,
+   "length_mm": 9.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.4,
+    "bead": "Outer wall",
+    "z_mm": 9.0,
+    "share_on_plastic": 0.32
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 9.0,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.23,
+    "area_mm2": 0.2,
+    "z_mm": 7.4
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "little proximal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 5.6,
+   "length_mm": 32.5,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 28.3,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.1,
+    "area_mm2": 0.02,
+    "z_mm": 1.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little proximal bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 28.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 27.4,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.26
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.18,
+    "area_mm2": 0.07,
+    "z_mm": 0.2
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.0,
+     16.5,
+     6.5
+    ],
+    "fork": [
+     26.0,
+     14.0,
+     11.2,
+     8.8
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little proximal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 9.9,
+   "length_mm": 32.5,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 5.1,
+    "bead": "Outer wall",
+    "z_mm": 8.84,
+    "share_on_plastic": 0.33
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.3,
+    "bead": "Overhang wall",
+    "z_mm": 9.16,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.29,
+    "area_mm2": 0.16,
+    "z_mm": 7.56
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "little middle bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 6.2,
+   "length_mm": 14.3,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 10.1,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.12,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little middle bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 11.4,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 8.7,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.12,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.0,
+     17.0,
+     6.0
+    ],
+    "fork": [
+     26.0,
+     14.0,
+     11.5,
+     8.5
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little middle return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.56,
+   "fits_sliced_mm": 1.56,
+   "fits_bad_print_mm": 1.21,
+   "tightest_at_mm": 4.6,
+   "length_mm": 14.3,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.3,
+    "bead": "Bridge",
+    "z_mm": 8.68,
+    "share_on_plastic": 0.02
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.1,
+    "bead": "Bridge",
+    "z_mm": 8.68,
+    "share_on_plastic": 0.02
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.49,
+    "area_mm2": 0.46,
+    "z_mm": 7.24
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little distal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 5.0,
+   "length_mm": 6.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.3,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.31
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.03,
+    "z_mm": 2.44
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little distal bend line, over the lip",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 3.0,
+   "length_mm": 4.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.1,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.32
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.03,
+    "z_mm": 2.44
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.68,
+    "sliced": 0.68
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     31.8,
+     19.8,
+     8.5
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little distal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 7.6,
+   "length_mm": 9.4,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.4,
+    "bead": "Outer wall",
+    "z_mm": 8.2,
+    "share_on_plastic": 0.35
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Overhang wall",
+    "z_mm": 8.2,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.5,
+    "area_mm2": 0.51,
+    "z_mm": 6.44
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "thumb proximal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 4.7,
+   "length_mm": 27.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 23.2,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.05,
+    "area_mm2": 0.04,
+    "z_mm": 1.32
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb proximal bend line, over both lips",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 2.2,
+   "length_mm": 24.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 22.9,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.26
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.18,
+    "area_mm2": 0.25,
+    "z_mm": 0.2
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.84,
+    "sliced": 0.84
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     37.2,
+     16.5,
+     6.2
+    ],
+    "fork": [
+     26.0,
+     13.8,
+     11.0,
+     9.2
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb proximal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 10.3,
+   "length_mm": 27.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 8.0,
+    "bead": "Outer wall",
+    "z_mm": 9.8,
+    "share_on_plastic": 0.34
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.5,
+    "bead": "Overhang wall",
+    "z_mm": 9.8,
+    "share_on_plastic": 0.01
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.26,
+    "area_mm2": 0.2,
+    "z_mm": 9.8
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "thumb distal bend line, straight",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 6.4,
+   "length_mm": 7.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.7,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.31
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.12,
+    "area_mm2": 0.04,
+    "z_mm": 2.44
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb distal bend line, over the lip",
+   "plate": "links",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 3.3,
+   "length_mm": 4.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.2,
+    "bead": "Outer wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.3
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 2.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.19,
+    "area_mm2": 0.17,
+    "z_mm": 0.2
+   },
+   "wall_under_bore_mm": {
+    "drawn": 0.68,
+    "sliced": 0.32
+   },
+   "lip_turn_per_layer_corner_deg": {
+    "tongue": [
+     32.8,
+     27.2
+    ]
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb distal return tunnel",
+   "plate": "links",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.15,
+   "tightest_at_mm": 6.4,
+   "length_mm": 9.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.7,
+    "bead": "Outer wall",
+    "z_mm": 9.32,
+    "share_on_plastic": 0.34
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.0,
+    "bead": "Overhang wall",
+    "z_mm": 9.32,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.17,
+    "area_mm2": 0.13,
+    "z_mm": 7.72
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "index base bend line, straight",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.53,
+   "fits_bad_print_mm": 1.18,
+   "tightest_at_mm": 1.8,
+   "length_mm": 4.3,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.6,
+    "bead": "Outer wall",
+    "z_mm": 10.28,
+    "share_on_plastic": 0.23
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.44,
+    "area_mm2": 0.35,
+    "z_mm": 8.52
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index base bend line, over the lip",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.53,
+   "fits_bad_print_mm": 1.18,
+   "tightest_at_mm": 1.8,
+   "length_mm": 3.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.9,
+    "bead": "Outer wall",
+    "z_mm": 10.6,
+    "share_on_plastic": 0.31
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.3,
+    "bead": "Overhang wall",
+    "z_mm": 10.76,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.44,
+    "area_mm2": 0.35,
+    "z_mm": 8.52
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index base side line",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.3,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.11,
+   "fits_sliced_mm": 1.12,
+   "fits_bad_print_mm": 0.76,
+   "tightest_at_mm": 1.4,
+   "length_mm": 4.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.0,
+    "bead": "Inner wall",
+    "z_mm": 8.68,
+    "share_on_plastic": 0.44
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.5,
+    "bead": "Gap infill",
+    "z_mm": 10.12,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.24,
+    "area_mm2": 0.1,
+    "z_mm": 8.84
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index base return cord",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.52,
+   "fits_sliced_mm": 1.51,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 2.0,
+   "length_mm": 4.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.4,
+    "bead": "Overhang wall",
+    "z_mm": 10.28,
+    "share_on_plastic": 0.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.4,
+    "bead": "Overhang wall",
+    "z_mm": 10.28,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.62,
+    "area_mm2": 0.76,
+    "z_mm": 10.28
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "index base return tunnel",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.51,
+   "fits_sliced_mm": 1.5,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 1.2,
+   "length_mm": 4.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.3,
+    "bead": "Outer wall",
+    "z_mm": 2.92,
+    "share_on_plastic": 0.07
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Outer wall",
+    "z_mm": 2.92,
+    "share_on_plastic": 0.08
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.45,
+    "area_mm2": 0.25,
+    "z_mm": 1.16
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "middle base bend line, straight",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.56,
+   "fits_sliced_mm": 1.56,
+   "fits_bad_print_mm": 1.21,
+   "tightest_at_mm": 1.5,
+   "length_mm": 4.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.4,
+    "bead": "Outer wall",
+    "z_mm": 12.04,
+    "share_on_plastic": 0.26
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.3,
+    "bead": "Overhang wall",
+    "z_mm": 12.04,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.0,
+    "area_mm2": 0.0,
+    "z_mm": 0.0
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle base bend line, over the lip",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.56,
+   "fits_sliced_mm": 1.56,
+   "fits_bad_print_mm": 1.21,
+   "tightest_at_mm": 1.5,
+   "length_mm": 3.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.6,
+    "bead": "Outer wall",
+    "z_mm": 12.36,
+    "share_on_plastic": 0.16
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.3,
+    "bead": "Top surface",
+    "z_mm": 12.84,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.06,
+    "area_mm2": 0.07,
+    "z_mm": 12.68
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle base side line",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.3,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.16,
+   "fits_sliced_mm": 1.15,
+   "fits_bad_print_mm": 0.81,
+   "tightest_at_mm": 1.2,
+   "length_mm": 4.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.6,
+    "bead": "Gap infill",
+    "z_mm": 11.88,
+    "share_on_plastic": 0.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.4,
+    "bead": "Gap infill",
+    "z_mm": 11.88,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.11,
+    "area_mm2": 0.02,
+    "z_mm": 10.44
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle base return cord",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.56,
+   "fits_sliced_mm": 1.56,
+   "fits_bad_print_mm": 1.21,
+   "tightest_at_mm": 1.2,
+   "length_mm": 4.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.5,
+    "bead": "Gap infill",
+    "z_mm": 12.04,
+    "share_on_plastic": 0.01
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.5,
+    "bead": "Overhang wall",
+    "z_mm": 12.04,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.11,
+    "area_mm2": 0.03,
+    "z_mm": 12.2
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle base return tunnel",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.53,
+   "fits_bad_print_mm": 1.18,
+   "tightest_at_mm": 1.1,
+   "length_mm": 4.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.3,
+    "bead": "Outer wall",
+    "z_mm": 2.92,
+    "share_on_plastic": 0.07
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Outer wall",
+    "z_mm": 2.92,
+    "share_on_plastic": 0.09
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.46,
+    "area_mm2": 0.25,
+    "z_mm": 1.16
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "ring base bend line, straight",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.54,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 1.8,
+   "length_mm": 4.5,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.3,
+    "bead": "Outer wall",
+    "z_mm": 11.08,
+    "share_on_plastic": 0.23
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.0,
+    "area_mm2": 0.0,
+    "z_mm": 0.0
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring base bend line, over the lip",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 1.8,
+   "length_mm": 3.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.1,
+    "bead": "Outer wall",
+    "z_mm": 11.4,
+    "share_on_plastic": 0.45
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.6,
+    "bead": "Overhang wall",
+    "z_mm": 11.56,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.06,
+    "area_mm2": 0.03,
+    "z_mm": 11.72
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring base side line",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.3,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.12,
+   "fits_sliced_mm": 1.12,
+   "fits_bad_print_mm": 0.77,
+   "tightest_at_mm": 1.3,
+   "length_mm": 4.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.6,
+    "bead": "Outer wall",
+    "z_mm": 10.92,
+    "share_on_plastic": 0.27
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.15,
+    "area_mm2": 0.04,
+    "z_mm": 11.08
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring base return cord",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.54,
+   "fits_bad_print_mm": 1.18,
+   "tightest_at_mm": 1.3,
+   "length_mm": 4.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.5,
+    "bead": "Outer wall",
+    "z_mm": 11.08,
+    "share_on_plastic": 0.33
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.31,
+    "area_mm2": 0.12,
+    "z_mm": 10.28
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "ring base return tunnel",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.49,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 1.7,
+   "length_mm": 4.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.3,
+    "bead": "Outer wall",
+    "z_mm": 2.92,
+    "share_on_plastic": 0.07
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Outer wall",
+    "z_mm": 2.92,
+    "share_on_plastic": 0.09
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.44,
+    "area_mm2": 0.24,
+    "z_mm": 1.16
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "little base bend line, straight",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.53,
+   "fits_bad_print_mm": 1.17,
+   "tightest_at_mm": 1.6,
+   "length_mm": 4.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.4,
+    "bead": "Gap infill",
+    "z_mm": 7.88,
+    "share_on_plastic": 0.47
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.19,
+    "area_mm2": 0.09,
+    "z_mm": 7.72
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little base bend line, over the lip",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.53,
+   "fits_bad_print_mm": 1.17,
+   "tightest_at_mm": 1.6,
+   "length_mm": 3.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.1,
+    "bead": "Outer wall",
+    "z_mm": 9.96,
+    "share_on_plastic": 0.41
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.5,
+    "bead": "Overhang wall",
+    "z_mm": 10.12,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.19,
+    "area_mm2": 0.09,
+    "z_mm": 7.72
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little base side line",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.3,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.12,
+   "fits_sliced_mm": 1.12,
+   "fits_bad_print_mm": 0.77,
+   "tightest_at_mm": 1.3,
+   "length_mm": 4.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.8,
+    "bead": "Gap infill",
+    "z_mm": 9.48,
+    "share_on_plastic": 0.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.7,
+    "bead": "Gap infill",
+    "z_mm": 9.48,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.34,
+    "area_mm2": 0.14,
+    "z_mm": 9.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little base return cord",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.53,
+   "fits_bad_print_mm": 1.17,
+   "tightest_at_mm": 1.3,
+   "length_mm": 4.0,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.6,
+    "bead": "Outer wall",
+    "z_mm": 9.64,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.29,
+    "area_mm2": 0.15,
+    "z_mm": 9.32
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "little base return tunnel",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.5,
+   "fits_sliced_mm": 1.49,
+   "fits_bad_print_mm": 1.16,
+   "tightest_at_mm": 1.6,
+   "length_mm": 4.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.3,
+    "bead": "Outer wall",
+    "z_mm": 2.92,
+    "share_on_plastic": 0.08
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.9,
+    "bead": "Outer wall",
+    "z_mm": 2.92,
+    "share_on_plastic": 0.08
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.46,
+    "area_mm2": 0.25,
+    "z_mm": 1.16
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "thumb carrier bend line",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.59,
+   "fits_sliced_mm": 1.58,
+   "fits_bad_print_mm": 1.37,
+   "tightest_at_mm": 12.4,
+   "length_mm": 27.4,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.3,
+    "bead": "Overhang wall",
+    "z_mm": 22.44,
+    "share_on_plastic": 0.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 2.3,
+    "bead": "Overhang wall",
+    "z_mm": 22.44,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.48,
+    "area_mm2": 0.28,
+    "z_mm": 15.88
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb carrier side line",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.57,
+   "fits_sliced_mm": 1.57,
+   "fits_bad_print_mm": 1.31,
+   "tightest_at_mm": 5.1,
+   "length_mm": 7.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.5,
+    "bead": "Overhang wall",
+    "z_mm": 30.92,
+    "share_on_plastic": 0.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.5,
+    "bead": "Overhang wall",
+    "z_mm": 30.92,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.39,
+    "area_mm2": 0.48,
+    "z_mm": 37.0
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb base bend line, straight",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 1.6,
+   "length_mm": 12.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 9.6,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.06,
+    "area_mm2": 0.03,
+    "z_mm": 1.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb base bend line, over the lip",
+   "plate": "carriers",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 1.6,
+   "length_mm": 13.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 9.6,
+    "bead": "Outer wall",
+    "z_mm": 2.6,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.09,
+    "area_mm2": 0.51,
+    "z_mm": 0.2
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb base return tunnel",
+   "plate": "carriers",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "flat",
+   "fits_drawing_in_layers_mm": 1.53,
+   "fits_sliced_mm": 1.52,
+   "fits_bad_print_mm": 1.18,
+   "tightest_at_mm": 1.1,
+   "length_mm": 10.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 7.2,
+    "bead": "Outer wall",
+    "z_mm": 9.96,
+    "share_on_plastic": 0.2
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.24,
+    "area_mm2": 0.21,
+    "z_mm": 10.12
+   },
+   "verdict": "open, no reserve"
+  },
+  {
+   "passage": "index palm knuckle bend line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.6,
+   "fits_sliced_mm": 1.59,
+   "fits_bad_print_mm": 1.39,
+   "tightest_at_mm": 5.8,
+   "length_mm": 12.2,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.6,
+    "bead": "Gap infill",
+    "z_mm": 78.6,
+    "share_on_plastic": 0.08
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.4,
+    "bead": "Gap infill",
+    "z_mm": 78.6,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.49,
+    "area_mm2": 0.28,
+    "z_mm": 78.76
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index palm knuckle side line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.3,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.2,
+   "fits_sliced_mm": 1.18,
+   "fits_bad_print_mm": 0.99,
+   "tightest_at_mm": 1.9,
+   "length_mm": 7.3,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "Gap infill",
+    "z_mm": 71.56,
+    "share_on_plastic": 0.63
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.57,
+    "area_mm2": 0.78,
+    "z_mm": 75.08
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "index palm knuckle return cord",
+   "plate": "palm_10",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.59,
+   "fits_sliced_mm": 1.59,
+   "fits_bad_print_mm": 1.39,
+   "tightest_at_mm": 1.5,
+   "length_mm": 6.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.3,
+    "bead": "Outer wall",
+    "z_mm": 72.36,
+    "share_on_plastic": 0.04
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.3,
+    "bead": "Overhang wall",
+    "z_mm": 75.08,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.48,
+    "area_mm2": 0.45,
+    "z_mm": 74.76
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle palm knuckle bend line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.62,
+   "fits_sliced_mm": 1.61,
+   "fits_bad_print_mm": 1.45,
+   "tightest_at_mm": 3.4,
+   "length_mm": 11.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.48,
+    "area_mm2": 0.25,
+    "z_mm": 78.6
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle palm knuckle side line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.3,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.21,
+   "fits_sliced_mm": 1.2,
+   "fits_bad_print_mm": 1.05,
+   "tightest_at_mm": 1.4,
+   "length_mm": 6.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.1,
+    "bead": "Outer wall",
+    "z_mm": 72.04,
+    "share_on_plastic": 0.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.33,
+    "area_mm2": 0.32,
+    "z_mm": 71.88
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "middle palm knuckle return cord",
+   "plate": "palm_10",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.62,
+   "fits_sliced_mm": 1.61,
+   "fits_bad_print_mm": 1.45,
+   "tightest_at_mm": 3.2,
+   "length_mm": 6.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.35,
+    "area_mm2": 0.38,
+    "z_mm": 72.2
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring palm knuckle bend line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.62,
+   "fits_sliced_mm": 1.61,
+   "fits_bad_print_mm": 1.43,
+   "tightest_at_mm": 2.3,
+   "length_mm": 11.5,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.48,
+    "area_mm2": 0.27,
+    "z_mm": 73.8
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring palm knuckle side line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.3,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.21,
+   "fits_sliced_mm": 1.2,
+   "fits_bad_print_mm": 1.04,
+   "tightest_at_mm": 0.7,
+   "length_mm": 5.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.2,
+    "bead": "Outer wall",
+    "z_mm": 67.4,
+    "share_on_plastic": 0.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "Outer wall",
+    "z_mm": 67.4,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.31,
+    "area_mm2": 0.15,
+    "z_mm": 67.56
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "ring palm knuckle return cord",
+   "plate": "palm_10",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.62,
+   "fits_sliced_mm": 1.6,
+   "fits_bad_print_mm": 1.43,
+   "tightest_at_mm": 3.4,
+   "length_mm": 6.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.36,
+    "area_mm2": 0.34,
+    "z_mm": 68.36
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little palm knuckle bend line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.61,
+   "fits_sliced_mm": 1.61,
+   "fits_bad_print_mm": 1.41,
+   "tightest_at_mm": 2.1,
+   "length_mm": 11.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.1,
+    "bead": "Gap infill",
+    "z_mm": 65.16,
+    "share_on_plastic": 0.47
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.49,
+    "area_mm2": 0.27,
+    "z_mm": 61.48
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little palm knuckle side line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.3,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.21,
+   "fits_sliced_mm": 1.2,
+   "fits_bad_print_mm": 1.0,
+   "tightest_at_mm": 2.5,
+   "length_mm": 7.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.3,
+    "bead": "Outer wall",
+    "z_mm": 61.96,
+    "share_on_plastic": 0.32
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.31,
+    "area_mm2": 0.44,
+    "z_mm": 61.64
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "little palm knuckle return cord",
+   "plate": "palm_10",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.6,
+   "fits_sliced_mm": 1.59,
+   "fits_bad_print_mm": 1.41,
+   "tightest_at_mm": 4.4,
+   "length_mm": 6.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "Gap infill",
+    "z_mm": 58.12,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.34,
+    "area_mm2": 0.18,
+    "z_mm": 63.24
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb eyelet bend line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.55,
+   "fits_sliced_mm": 1.54,
+   "fits_bad_print_mm": 1.2,
+   "tightest_at_mm": 3.2,
+   "length_mm": 5.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 3.0,
+    "bead": "Outer wall",
+    "z_mm": 16.36,
+    "share_on_plastic": 0.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 3.0,
+    "bead": "Outer wall",
+    "z_mm": 16.36,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.46,
+    "area_mm2": 0.41,
+    "z_mm": 16.52
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb eyelet side line",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.56,
+   "fits_sliced_mm": 1.54,
+   "fits_bad_print_mm": 1.23,
+   "tightest_at_mm": 4.7,
+   "length_mm": 8.1,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.3,
+    "bead": "Outer wall",
+    "z_mm": 14.12,
+    "share_on_plastic": 0.28
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.6,
+    "bead": "Outer wall",
+    "z_mm": 11.88,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.49,
+    "area_mm2": 0.33,
+    "z_mm": 11.24
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb fork cord a",
+   "plate": "palm_10",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.57,
+   "fits_sliced_mm": 1.57,
+   "fits_bad_print_mm": 1.27,
+   "tightest_at_mm": 2.1,
+   "length_mm": 3.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.7,
+    "bead": "Outer wall",
+    "z_mm": 12.68,
+    "share_on_plastic": 0.44
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.5,
+    "bead": "Gap infill",
+    "z_mm": 17.32,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.71,
+    "area_mm2": 1.11,
+    "z_mm": 17.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "thumb fork cord b",
+   "plate": "palm_10",
+   "holds_mm": 1.2,
+   "drawn_bore_mm": 1.7,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 1.57,
+   "fits_sliced_mm": 1.55,
+   "fits_bad_print_mm": 1.26,
+   "tightest_at_mm": 1.9,
+   "length_mm": 3.8,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.1,
+    "bead": "Outer wall",
+    "z_mm": 13.96,
+    "share_on_plastic": 0.4
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.3,
+    "bead": "Outer wall",
+    "z_mm": 15.88,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.71,
+    "area_mm2": 1.11,
+    "z_mm": 17.16
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port index flex",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.53,
+   "fits_sliced_mm": 2.52,
+   "fits_bad_print_mm": 2.36,
+   "tightest_at_mm": 10.2,
+   "length_mm": 12.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.04,
+    "z_mm": 1.64
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port middle flex",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.54,
+   "fits_sliced_mm": 2.54,
+   "fits_bad_print_mm": 2.37,
+   "tightest_at_mm": 0.8,
+   "length_mm": 12.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 2.8,
+    "bead": "Outer wall",
+    "z_mm": 12.52,
+    "share_on_plastic": 0.25
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.1,
+    "bead": "Outer wall",
+    "z_mm": 12.52,
+    "share_on_plastic": 0.1
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.54,
+    "area_mm2": 0.47,
+    "z_mm": 13.0
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port ring flex",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.54,
+   "fits_sliced_mm": 2.52,
+   "fits_bad_print_mm": 2.33,
+   "tightest_at_mm": 8.2,
+   "length_mm": 12.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.54,
+    "area_mm2": 0.46,
+    "z_mm": 13.48
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port little flex",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.56,
+   "fits_sliced_mm": 2.54,
+   "fits_bad_print_mm": 2.39,
+   "tightest_at_mm": 6.2,
+   "length_mm": 12.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.15,
+    "area_mm2": 0.05,
+    "z_mm": 11.4
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port thumb flex",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.53,
+   "fits_sliced_mm": 2.53,
+   "fits_bad_print_mm": 2.36,
+   "tightest_at_mm": 9.6,
+   "length_mm": 13.4,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.1,
+    "bead": "Inner wall",
+    "z_mm": 0.36,
+    "share_on_plastic": 0.81
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.04,
+    "z_mm": 3.08
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port index side",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.52,
+   "fits_sliced_mm": 2.51,
+   "fits_bad_print_mm": 2.36,
+   "tightest_at_mm": 7.9,
+   "length_mm": 12.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.03,
+    "z_mm": 11.24
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port middle side",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.56,
+   "fits_sliced_mm": 2.55,
+   "fits_bad_print_mm": 2.39,
+   "tightest_at_mm": 0.8,
+   "length_mm": 12.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.04,
+    "z_mm": 3.08
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port ring side",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.53,
+   "fits_sliced_mm": 2.52,
+   "fits_bad_print_mm": 2.36,
+   "tightest_at_mm": 5.8,
+   "length_mm": 12.6,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.14,
+    "area_mm2": 0.04,
+    "z_mm": 8.68
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port little side",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.56,
+   "fits_sliced_mm": 2.54,
+   "fits_bad_print_mm": 2.39,
+   "tightest_at_mm": 10.4,
+   "length_mm": 12.7,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "bead_90pct_over_air": {
+    "mm": 0.0,
+    "bead": "",
+    "z_mm": 0.0,
+    "share_on_plastic": 1.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.1,
+    "area_mm2": 0.02,
+    "z_mm": 10.44
+   },
+   "verdict": "open"
+  },
+  {
+   "passage": "heel port thumb side",
+   "plate": "palm_10",
+   "holds_mm": 0.5,
+   "drawn_bore_mm": 2.6,
+   "lies": "upright",
+   "fits_drawing_in_layers_mm": 2.18,
+   "fits_sliced_mm": 2.18,
+   "fits_bad_print_mm": 1.81,
+   "tightest_at_mm": 13.9,
+   "length_mm": 13.9,
+   "support_inside": [],
+   "bead_middle_over_air": {
+    "mm": 1.6,
+    "bead": "Outer wall",
+    "z_mm": 11.88,
+    "share_on_plastic": 0.03
+   },
+   "bead_90pct_over_air": {
+    "mm": 1.2,
+    "bead": "Outer wall",
+    "z_mm": 11.88,
+    "share_on_plastic": 0.0
+   },
+   "largest_lost_patch": {
+    "thick_mm": 0.49,
+    "area_mm2": 0.33,
+    "z_mm": 11.24
+   },
+   "verdict": "open"
+  }
+ ]
+}
