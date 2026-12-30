@@ -1,0 +1,198 @@
+{
+ "settings": {
+  "layer_height": "0.16",
+  "wall_loops": "4",
+  "sparse_infill_density": "40%",
+  "brim_type": "outer_only",
+  "brim_width": "3",
+  "enable_prime_tower": "0",
+  "support_on_build_plate_only": "1",
+  "printer": "Anycubic Kobra X 0.4 nozzle",
+  "filament": "Anycubic PETG @Anycubic Kobra X 0.4 nozzle"
+ },
+ "jobs": {
+  "moving_standard": {
+   "parts": [
+    "cap",
+    "input_pulley",
+    "output_pulley",
+    "tray"
+   ],
+   "time": "57m 55s",
+   "grams_total": 18.51,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  },
+  "body_standard": {
+   "parts": [
+    "base",
+    "lid"
+   ],
+   "time": "2h 29m 51s",
+   "grams_total": 54.49,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  },
+  "moving_mirrored": {
+   "parts": [
+    "cap",
+    "input_pulley",
+    "output_pulley",
+    "tray"
+   ],
+   "time": "57m 40s",
+   "grams_total": 18.49,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  },
+  "body_mirrored": {
+   "parts": [
+    "base",
+    "lid"
+   ],
+   "time": "2h 29m 50s",
+   "grams_total": 54.5,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  },
+  "links": {
+   "parts": [
+    "link_drive",
+    "link_drive_2",
+    "link_drive_3",
+    "link_drive_4",
+    "link_drive_5",
+    "link_drive_6",
+    "link_drive_7",
+    "link_drive_8",
+    "link_hand_1.0",
+    "link_hand_1.2",
+    "link_hand_1.4",
+    "link_hand_1.6",
+    "link_hand_1.8",
+    "link_hand_2.0",
+    "link_hand_2.2",
+    "link_hand_2.4",
+    "link_hand_2.6",
+    "link_hand_2.8",
+    "link_hand_3.0",
+    "loop_drive",
+    "loop_drive_2",
+    "loop_hand",
+    "loop_hand_2",
+    "loop_jig"
+   ],
+   "time": "43m 26s",
+   "grams_total": 7.47,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament",
+    "not_support_traditional_timelapse"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  },
+  "bench_bracket": {
+   "parts": [
+    "bench_bracket"
+   ],
+   "time": "2h 40m 32s",
+   "grams_total": 69.78,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament",
+    "not_support_traditional_timelapse"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  }
+ }
+}

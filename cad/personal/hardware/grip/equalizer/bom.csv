@@ -1,0 +1,13 @@
+item,per_unit,four_units,spec,source,note
+Base + lid,1 each,4,"PETG, 54.5 g",body_standard x3 + body_mirrored x1,2 h 30 min per plate
+Tray + cap + two pulleys,1 set,4,"PETG, 18.5 g",moving_standard x3 + moving_mirrored x1,58 min per plate
+Break links,2,8,"PETG, 7.5 g plate with 8 drive halves, one of each tongue, 2 loop sets, tying jig",links x1,Print 8 of the chosen tongue after the lot test
+Bench bracket,,1,"PETG, 70 g",bench_bracket x1,"Optional. A scrap board with the same five holes, clamped upright, does the same job"
+Smooth steel dowel 3 x 12 mm,2,8,"Straight, no burrs",buy or spare,Same size as the old release module
+M3x25 screw + nut,5,20,Button head. M3x30 if the rack plate is 3.5 to 8 mm thick,M3 assortment,Hold lid and body to the rack
+"M3x8 screw, nut, plain washer",1 each,4,Must not be longer than 8 mm,M3 assortment,Fixed line clamp
+Pencil lead 0.7 mm,2,8 + 20 for testing + spares,"Ordinary HB or B. One box, one lot",stationery,Price not checked. Strong premium leads break too high
+Light fishing line for the alternate link,2 loops,8 + 20 for testing,"About 0.9 kg (2 lb) nylon or fluorocarbon",tackle shop,Only if the lead fails its test. Price not checked
+Rubber band strand,1,4,"One strand 1.5 to 2 mm wide, cut open",household,"0.2 to 0.6 N over the stroke, weigh it"
+Braided line 0.5 mm,about 1 m,4 m,Same braid as the hand,hand BOM,"Drum line, fixed line and two short pulley tails"
+Clear tape,1 turn per lead link,,,household,Keeps broken lead in the clevis

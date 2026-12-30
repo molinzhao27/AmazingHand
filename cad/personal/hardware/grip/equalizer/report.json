@@ -1,0 +1,654 @@
+{
+ "status": "Calculated and checked in CAD. Nothing printed, loaded or powered.",
+ "checks": {
+  "no_overlap_in_motion": true,
+  "lines_clear_plastic_by_0.25": true,
+  "tray_side_gap_0.35": true,
+  "slack_line_cannot_pass_flange": true,
+  "wraps_and_travel_in_every_pose": true,
+  "screws_clear_tray_and_lines_by_1": true,
+  "assist_below_12N_at_12N_drum_as_drawn": true,
+  "optional_drum_release_window_open": true,
+  "loop_link_fits_same_lanes": true,
+  "lead_cannot_enter_sheath": true,
+  "links_stay_in_their_lanes": true,
+  "pin_band_open_for_every_unit": true,
+  "bottle_target_ok_at_desk_in_all_cases": true,
+  "fist_ok_at_nominal_and_full_wrap": true,
+  "fourteen_tubes_1mm_apart": true
+ },
+ "poses": {
+  "open": {
+   "assist_mm": 0.0,
+   "main_mm": 0.0,
+   "carriage_mm": 0.0,
+   "drum_mm": 0.0,
+   "output_pulley_deg": 0.0,
+   "wraps_deg": {
+    "assist": 214.626,
+    "main": 158.084,
+    "ground": 75.0,
+    "input": 158.084
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "bottle_low": {
+   "assist_mm": 2.6,
+   "main_mm": 6.0,
+   "carriage_mm": 3.96,
+   "drum_mm": 5.94,
+   "output_pulley_deg": -10.253,
+   "wraps_deg": {
+    "assist": 204.373,
+    "main": 168.337,
+    "ground": 94.903,
+    "input": 138.181
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "bottle_high": {
+   "assist_mm": 4.2,
+   "main_mm": 11.0,
+   "carriage_mm": 6.92,
+   "drum_mm": 10.38,
+   "output_pulley_deg": -20.506,
+   "wraps_deg": {
+    "assist": 194.12,
+    "main": 178.59,
+    "ground": 109.78,
+    "input": 123.304
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "bottle_loaded": {
+   "assist_mm": 8.1,
+   "main_mm": 14.0,
+   "carriage_mm": 10.46,
+   "drum_mm": 15.69,
+   "output_pulley_deg": -17.792,
+   "wraps_deg": {
+    "assist": 196.834,
+    "main": 175.876,
+    "ground": 127.571,
+    "input": 105.512
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "fist_low": {
+   "assist_mm": 9.0,
+   "main_mm": 21.0,
+   "carriage_mm": 13.8,
+   "drum_mm": 20.7,
+   "output_pulley_deg": -36.187,
+   "wraps_deg": {
+    "assist": 178.439,
+    "main": 194.271,
+    "ground": 144.358,
+    "input": 88.726
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "fist_high": {
+   "assist_mm": 10.0,
+   "main_mm": 27.0,
+   "carriage_mm": 16.8,
+   "drum_mm": 25.2,
+   "output_pulley_deg": -51.265,
+   "wraps_deg": {
+    "assist": 163.361,
+    "main": 209.348,
+    "ground": 159.436,
+    "input": 73.648
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "fist_loaded_middle": {
+   "assist_mm": 13.9,
+   "main_mm": 29.6,
+   "carriage_mm": 20.18,
+   "drum_mm": 30.27,
+   "output_pulley_deg": -47.344,
+   "wraps_deg": {
+    "assist": 167.281,
+    "main": 205.428,
+    "ground": 176.424,
+    "input": 56.66
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "assist_3mm_ahead": {
+   "assist_mm": 13.0,
+   "main_mm": 23.0,
+   "carriage_mm": 17.0,
+   "drum_mm": 25.5,
+   "output_pulley_deg": -30.156,
+   "wraps_deg": {
+    "assist": 184.47,
+    "main": 188.239,
+    "ground": 160.441,
+    "input": 72.643
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "main_3mm_ahead": {
+   "assist_mm": 6.0,
+   "main_mm": 28.0,
+   "carriage_mm": 14.8,
+   "drum_mm": 22.2,
+   "output_pulley_deg": -66.342,
+   "wraps_deg": {
+    "assist": 148.283,
+    "main": 224.426,
+    "ground": 149.384,
+    "input": 83.7
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "assist_jammed_at_0": {
+   "assist_mm": 0.0,
+   "main_mm": 53.75,
+   "carriage_mm": 21.5,
+   "drum_mm": 32.25,
+   "output_pulley_deg": -162.087,
+   "wraps_deg": {
+    "assist": 52.539,
+    "main": 320.171,
+    "ground": 183.058,
+    "input": 50.026
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "main_jammed_at_0": {
+   "assist_mm": 35.833,
+   "main_mm": 0.0,
+   "carriage_mm": 21.5,
+   "drum_mm": 32.25,
+   "output_pulley_deg": 108.058,
+   "wraps_deg": {
+    "assist": 322.683,
+    "main": 50.026,
+    "ground": 183.058,
+    "input": 50.026
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "assist_jammed_at_bottle": {
+   "assist_mm": 4.2,
+   "main_mm": 47.45,
+   "carriage_mm": 21.5,
+   "drum_mm": 32.25,
+   "output_pulley_deg": -130.423,
+   "wraps_deg": {
+    "assist": 84.202,
+    "main": 288.507,
+    "ground": 183.058,
+    "input": 50.026
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "main_jammed_at_bottle": {
+   "assist_mm": 28.5,
+   "main_mm": 11.0,
+   "carriage_mm": 21.5,
+   "drum_mm": 32.25,
+   "output_pulley_deg": 52.772,
+   "wraps_deg": {
+    "assist": 267.398,
+    "main": 105.311,
+    "ground": 183.058,
+    "input": 50.026
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "main_broken": {
+   "carriage_mm": 22.5,
+   "output_pulley_deg": -169.626,
+   "wraps_deg": {
+    "assist": 45.0
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  },
+  "assist_broken": {
+   "carriage_mm": 22.5,
+   "output_pulley_deg": 113.084,
+   "wraps_deg": {
+    "main": 45.0
+   },
+   "wraps_ok": true,
+   "carriage_ok": true
+  }
+ },
+ "least_gap_between_parts_mm": {
+  "base / tray": [
+   0.0,
+   -1.5
+  ],
+  "base / cap": [
+   0.0,
+   -1.5
+  ],
+  "cap / pin_input": [
+   0.075,
+   -1.5
+  ],
+  "cap / pin_output": [
+   0.075,
+   -1.5
+  ],
+  "input_pulley / pin_input": [
+   0.1,
+   -1.5
+  ],
+  "output_pulley / pin_output": [
+   0.1,
+   -1.5
+  ],
+  "tray / input_pulley": [
+   0.15,
+   -1.5
+  ],
+  "tray / output_pulley": [
+   0.15,
+   -1.5
+  ],
+  "cap / input_pulley": [
+   0.15,
+   -1.5
+  ],
+  "cap / output_pulley": [
+   0.15,
+   -1.5
+  ],
+  "lid / tray": [
+   0.2,
+   -1.5
+  ],
+  "lid / cap": [
+   0.2,
+   -1.5
+  ],
+  "base / assist_link_drive": [
+   0.4,
+   -1.5
+  ],
+  "base / assist_link_hand": [
+   0.4,
+   -1.5
+  ],
+  "base / main_link_drive": [
+   0.4,
+   -1.5
+  ],
+  "base / main_link_hand": [
+   0.4,
+   -1.5
+  ],
+  "lid / assist_link_drive": [
+   0.4,
+   -1.5
+  ],
+  "lid / assist_link_hand": [
+   0.4,
+   -1.5
+  ],
+  "base / assist_lead": [
+   0.5,
+   -1.5
+  ],
+  "base / main_lead": [
+   0.5,
+   -1.5
+  ],
+  "assist_link_drive / assist_link_hand": [
+   0.5,
+   -1.5
+  ],
+  "main_link_drive / main_link_hand": [
+   0.5,
+   -1.5
+  ],
+  "lid / pin_input": [
+   0.6,
+   -1.5
+  ],
+  "lid / pin_output": [
+   0.6,
+   -1.5
+  ],
+  "base / pin_input": [
+   0.7,
+   -1.5
+  ],
+  "base / pin_output": [
+   0.7,
+   -1.5
+  ],
+  "input_pulley / output_pulley": [
+   1.0,
+   -1.5
+  ],
+  "lid / main_link_hand": [
+   1.037,
+   -1.5
+  ],
+  "lid / main_link_drive": [
+   1.05,
+   -1.5
+  ],
+  "base / input_pulley": [
+   1.95,
+   22.5
+  ],
+  "base / output_pulley": [
+   1.95,
+   -1.5
+  ],
+  "lid / input_pulley": [
+   2.8,
+   -1.5
+  ],
+  "lid / output_pulley": [
+   2.8,
+   -1.5
+  ],
+  "lid / assist_lead": [
+   3.3,
+   -1.5
+  ],
+  "lid / main_lead": [
+   3.95,
+   -1.5
+  ]
+ },
+ "least_gap_line_to_plastic_mm": {
+  "assist / base": [
+   0.3,
+   -1.5
+  ],
+  "main / base": [
+   0.3,
+   -1.5
+  ],
+  "input / base": [
+   0.55,
+   -1.5
+  ],
+  "input / tray": [
+   0.55,
+   -1.5
+  ],
+  "ground / base": [
+   0.55,
+   -1.5
+  ],
+  "ground / tray": [
+   0.55,
+   -1.5
+  ],
+  "assist / tray": [
+   0.55,
+   -1.5
+  ],
+  "main / tray": [
+   0.55,
+   -1.5
+  ],
+  "assist / lid": [
+   0.7,
+   -1.5
+  ],
+  "main / lid": [
+   0.7,
+   -1.5
+  ],
+  "ground / cap": [
+   1.65,
+   -1.5
+  ],
+  "main / cap": [
+   1.65,
+   -1.5
+  ],
+  "input / pin_input": [
+   3.95,
+   -1.5
+  ],
+  "ground / lid": [
+   4.05,
+   -1.5
+  ],
+  "input / cap": [
+   4.95,
+   -1.5
+  ],
+  "assist / cap": [
+   4.95,
+   -1.5
+  ]
+ },
+ "overlaps": [],
+ "tolerance": {
+  "drum_pull_for_target_N": [
+   8.09,
+   9.247
+  ],
+  "pull_ratio_no_friction": [
+   1.481,
+   1.52
+  ],
+  "assist_share": [
+   0.564,
+   0.636
+  ],
+  "at_12N_drum_pull": {
+   "assist_max_N": 12.159,
+   "main_max_N": 8.333
+  },
+  "drum_release_window_if_used": {
+   "0.1": {
+    "as_drawn": {
+     "drum_N": 8.038,
+     "floor_N": 10.047,
+     "ceiling_N": 12.0,
+     "scatter_pct": 8.858
+    },
+    "worst_unit": {
+     "floor_N": 10.633,
+     "ceiling_N": 12.0,
+     "scatter_pct": 6.038
+    }
+   },
+   "0.2": {
+    "as_drawn": {
+     "drum_N": 8.142,
+     "floor_N": 10.178,
+     "ceiling_N": 12.0,
+     "scatter_pct": 8.217
+    },
+    "worst_unit": {
+     "floor_N": 10.992,
+     "ceiling_N": 12.0,
+     "scatter_pct": 4.384
+    }
+   },
+   "0.35": {
+    "as_drawn": {
+     "drum_N": 8.299,
+     "floor_N": 10.373,
+     "ceiling_N": 12.0,
+     "scatter_pct": 7.27
+    },
+    "worst_unit": {
+     "floor_N": 11.559,
+     "ceiling_N": 12.0,
+     "scatter_pct": 1.872
+    }
+   }
+  }
+ },
+ "free_fist": {
+  "highest_working_drum_N": 9.6,
+  "main_then_N": 5.532,
+  "assist_then_N": 8.298,
+  "single_tendon_fist_needed_N": {
+   "index": 6.467,
+   "middle": 7.041,
+   "ring": 6.449,
+   "little": 5.703
+  }
+ },
+ "break_links": {
+  "assist": {
+   "largest_travel_mm": 15.882,
+   "spare_at_fist_mm": 17.618,
+   "spare_at_straight_mm": 3.0,
+   "ok": true
+  },
+  "main": {
+   "largest_travel_mm": 30.92,
+   "spare_at_fist_mm": 2.58,
+   "spare_at_straight_mm": 3.0,
+   "ok": true
+  }
+ },
+ "break_pins": {
+  "assist": {
+   "target_N": 10.4,
+   "floor_as_drawn_N": 9.416,
+   "floor_worst_unit_N": 10.244,
+   "ceiling_N": 12.0,
+   "band_as_drawn_pct": 12.065,
+   "band_worst_unit_pct": 7.894,
+   "tongue_mm": {
+    "ISO 9177-3 minimum, HB": 2.328,
+    "middle guess": 1.551,
+    "strong lead": 0.256
+   }
+  },
+  "main": {
+   "target_N": 8.5,
+   "floor_as_drawn_N": 6.227,
+   "floor_worst_unit_N": 6.751,
+   "ceiling_N": 12.0,
+   "band_as_drawn_pct": 31.669,
+   "band_worst_unit_pct": 27.992,
+   "tongue_mm": {
+    "ISO 9177-3 minimum, HB": 1.865,
+    "middle guess": 0.914,
+    "strong lead": -0.671
+   }
+  },
+  "0.2 mm wider tongue near 10 N, pct": 8.333,
+  "0.05 mm print error near 10 N, pct": 1.961
+ },
+ "single_faults_N": {
+  "drum release only: output pulley seized, one tendon takes all": 18.0,
+  "drum trip that would keep that below 12 N": 8.0,
+  "with pins that all break in band: most pull in either tendon": 12.0,
+  "one pin broken, pull on the other tendon until the link meets its lane end": 0.0,
+  "drum pull when a 12 N assist pin breaks": 13.821
+ },
+ "ratios_compared": [
+  {
+   "ratio": 1.0,
+   "drum_N": 11.9,
+   "trip_min_N": 14.875,
+   "assist_at_12N_trip": 7.2,
+   "drum_mm": 20.905,
+   "spare_mm": 12.921,
+   "ok": false
+  },
+  {
+   "ratio": 1.25,
+   "drum_N": 9.771,
+   "trip_min_N": 12.213,
+   "assist_at_12N_trip": 9.0,
+   "drum_mm": 25.891,
+   "spare_mm": 7.934,
+   "ok": false
+  },
+  {
+   "ratio": 1.5,
+   "drum_N": 8.142,
+   "trip_min_N": 10.178,
+   "assist_at_12N_trip": 10.8,
+   "drum_mm": 30.889,
+   "spare_mm": 2.937,
+   "ok": true
+  },
+  {
+   "ratio": 1.6,
+   "drum_N": 7.633,
+   "trip_min_N": 9.542,
+   "assist_at_12N_trip": 11.52,
+   "drum_mm": 32.891,
+   "spare_mm": 0.935,
+   "ok": false
+  },
+  {
+   "ratio": 1.75,
+   "drum_N": 6.979,
+   "trip_min_N": 8.724,
+   "assist_at_12N_trip": 12.6,
+   "drum_mm": 35.897,
+   "spare_mm": -2.071,
+   "ok": false
+  },
+  {
+   "ratio": 2.0,
+   "drum_N": 6.107,
+   "trip_min_N": 7.633,
+   "assist_at_12N_trip": 14.4,
+   "drum_mm": 40.911,
+   "spare_mm": -7.086,
+   "ok": false
+  }
+ ],
+ "failing_travel_rows": [
+  {
+   "finger": "middle",
+   "pose": "fist",
+   "case": "adverse",
+   "forces_at": "desk",
+   "hand_main_mm": 26.63,
+   "hand_assist_mm": 10,
+   "desk_main_mm": 30.92,
+   "desk_assist_mm": 15.867,
+   "carriage_mm": 21.888,
+   "pulley_deg": -45.393,
+   "desk_assist_N": 7.0,
+   "desk_main_N": 4.7,
+   "drum_N": 8.299,
+   "assist_pin_floor_N": 8.75,
+   "drum_mm": 33.83,
+   "spare_mm": -0.004,
+   "carriage_spare_mm": -0.388,
+   "ok": false
+  }
+ ],
+ "tube_gap": [
+  1.05,
+  [
+   "ring",
+   "assist"
+  ],
+  [
+   "little",
+   "assist"
+  ]
+ ]
+}
