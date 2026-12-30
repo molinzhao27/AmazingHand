@@ -1,0 +1,507 @@
+{
+ "drawn_fan": {
+  "pass": true,
+  "closest": [
+   [
+    1.248,
+    "index_assist",
+    "middle_assist",
+    -44.8
+   ],
+   [
+    1.248,
+    "ring_assist",
+    "little_assist",
+    -44.8
+   ],
+   [
+    1.42,
+    "middle_side",
+    "index_flex",
+    -61.0
+   ]
+  ],
+  "crossings": [
+   {
+    "above": "middle_flex",
+    "below": "ring_assist",
+    "y": -206.2,
+    "free_height_mm": 4.63
+   },
+   {
+    "above": "ring_flex",
+    "below": "little_assist",
+    "y": -197.6,
+    "free_height_mm": 3.2
+   },
+   {
+    "above": "middle_flex",
+    "below": "little_assist",
+    "y": -143.5,
+    "free_height_mm": 6.91
+   }
+  ],
+  "total_tube_mm": 5362
+ },
+ "other_set_ups": {
+  "rack_30_mm_to_the_thumb_side": {
+   "least_gap_mm": 1.237,
+   "collides": false,
+   "wrap_deg": {
+    "thumb_side": 80.1,
+    "index_side": 66.9,
+    "middle_side": 51.3,
+    "thumb_flex": 33.6,
+    "index_flex": 23.3,
+    "index_assist": 22.7,
+    "middle_assist": 6.7,
+    "middle_flex": 11.0,
+    "ring_assist": 11.3,
+    "ring_flex": 9.8,
+    "little_assist": 29.2,
+    "little_flex": 29.8,
+    "ring_side": 39.6,
+    "little_side": 56.8
+   }
+  },
+  "rack_flat_on_the_desk": {
+   "least_gap_mm": 1.232,
+   "collides": false,
+   "wrap_deg": {
+    "thumb_side": 83.9,
+    "index_side": 76.1,
+    "middle_side": 70.8,
+    "thumb_flex": 67.2,
+    "index_flex": 61.7,
+    "index_assist": 61.6,
+    "middle_assist": 62.0,
+    "middle_flex": 64.7,
+    "ring_assist": 65.5,
+    "ring_flex": 66.6,
+    "little_assist": 71.6,
+    "little_flex": 71.9,
+    "ring_side": 76.1,
+    "little_side": 83.9
+   }
+  },
+  "hand_little_side_down": {
+   "least_gap_mm": -2.159,
+   "collides": true,
+   "wrap_deg": {
+    "thumb_side": 76.1,
+    "index_side": 63.9,
+    "middle_side": 51.6,
+    "thumb_flex": 36.4,
+    "index_flex": 23.0,
+    "index_assist": 8.0,
+    "middle_assist": 11.4,
+    "middle_flex": 22.1,
+    "ring_assist": 31.2,
+    "ring_flex": 40.0,
+    "little_assist": 49.4,
+    "little_flex": 57.9,
+    "ring_side": 66.8,
+    "little_side": 81.0
+   }
+  }
+ },
+ "all_bench_checks_with_slotted_upright": {
+  "pass": true,
+  "count": 25,
+  "failed": []
+ },
+ "ten_existing_ports_kept": {
+  "pass": true
+ },
+ "drawn_tubes_match_cut_lengths": {
+  "pass": true,
+  "largest_error": 3e-06
+ },
+ "fourteen_tubes_clear_of_every_part": {
+  "pass": true,
+  "overlap_mm3": {}
+ },
+ "assist_tubes_pass_the_window": {
+  "pass": true,
+  "least_gap_mm": {
+   "adapter": 1.1,
+   "upright_slotted": 1.1,
+   "wrist_comb": 0.2
+  }
+ },
+ "parts_do_not_overlap": {
+  "pass": true,
+  "overlap_mm3": {},
+  "new_parts_end_at_y": -20.0
+ },
+ "deck_clear": {
+  "pass": true,
+  "least_tube_gap_mm": 0.81,
+  "to_base_mm": 92.1,
+  "to_upright_mm": 50.4
+ },
+ "deck_screws_and_driver": {
+  "pass": true,
+  "count": 10,
+  "head_to_tube_mm": 4.1
+ },
+ "comb_screws": {
+  "pass": true,
+  "M3x25_thread_in_adapter_mm": 8.0,
+  "upper_M3x20_thread_mm": 10.2
+ },
+ "tool_room_behind_the_stand": {
+  "pass": true,
+  "mm": {
+   "palm_screws_z-8": 45.0,
+   "palm_screws_z+8": 47.0,
+   "stand_screws_z-10": 45.0,
+   "stand_screws_z+10": 47.0
+  },
+  "needed_mm": 42.6
+ },
+ "assist_tubes_lift_out": {
+  "pass": true,
+  "sideways_nudge_mm": 1.9,
+  "old_upright_blocks_mm3": 755.0
+ },
+ "open_top_strength": {
+  "pass": true,
+  "bending_mpa_for_10_n_at_fingertip": 5.0,
+  "note": "simple beam number, not a load rating"
+ },
+ "breakout_seats": {
+  "pass": true,
+  "count": 14,
+  "bearing_mm2": 2.01,
+  "pressure_mpa_at_12_n": 6.0
+ },
+ "tube_model_slack": {
+  "pass": true,
+  "closest": [
+   [
+    1.224,
+    "ring_assist",
+    "little_assist",
+    -24.0
+   ],
+   [
+    1.276,
+    "index_assist",
+    "middle_assist",
+    -0.2
+   ],
+   [
+    1.402,
+    "middle_side",
+    "index_flex",
+    -56.0
+   ]
+  ],
+  "furthest_off_curve_mm": {
+   "thumb_side": 1.32,
+   "index_side": 0.91,
+   "middle_side": 0.62,
+   "thumb_flex": 0.48,
+   "index_flex": 0.57,
+   "index_assist": 0.54,
+   "middle_assist": 0.57,
+   "middle_flex": 0.57,
+   "ring_assist": 0.55,
+   "ring_flex": 0.52,
+   "little_assist": 0.7,
+   "little_flex": 0.72,
+   "ring_side": 0.91,
+   "little_side": 1.32
+  },
+  "line_turn_deg": {
+   "thumb_side": 68.0,
+   "index_side": 52.4,
+   "middle_side": 34.7,
+   "thumb_flex": 15.0,
+   "index_flex": 3.8,
+   "index_assist": 3.4,
+   "middle_assist": 8.1,
+   "middle_flex": 3.9,
+   "ring_assist": 26.0,
+   "ring_flex": 24.5,
+   "little_assist": 43.1,
+   "little_flex": 43.4,
+   "ring_side": 52.4,
+   "little_side": 68.0
+  },
+  "lost_travel_mm": {
+   "thumb_side": 0.0,
+   "index_side": 0.0,
+   "middle_side": 0.0,
+   "thumb_flex": 0.0,
+   "index_flex": 0.0,
+   "index_assist": 0.0,
+   "middle_assist": 0.0,
+   "middle_flex": 0.0,
+   "ring_assist": 0.0,
+   "ring_flex": 0.0,
+   "little_assist": 0.0,
+   "little_flex": 0.0,
+   "ring_side": 0.0,
+   "little_side": 0.0
+  },
+  "to_window_wall_mm": 1.02,
+  "to_deck_mm": 0.86
+ },
+ "tube_model_working_pull": {
+  "pass": true,
+  "closest": [
+   [
+    1.221,
+    "ring_assist",
+    "little_assist",
+    -18.9
+   ],
+   [
+    1.277,
+    "index_assist",
+    "middle_assist",
+    -0.1
+   ],
+   [
+    1.378,
+    "middle_side",
+    "index_flex",
+    -53.7
+   ]
+  ],
+  "furthest_off_curve_mm": {
+   "thumb_side": 3.56,
+   "index_side": 4.52,
+   "middle_side": 6.14,
+   "thumb_flex": 3.11,
+   "index_flex": 1.29,
+   "index_assist": 1.21,
+   "middle_assist": 2.06,
+   "middle_flex": 1.31,
+   "ring_assist": 5.52,
+   "ring_flex": 4.54,
+   "little_assist": 8.14,
+   "little_flex": 5.15,
+   "ring_side": 4.52,
+   "little_side": 3.56
+  },
+  "line_turn_deg": {
+   "thumb_side": 71.6,
+   "index_side": 54.8,
+   "middle_side": 33.6,
+   "thumb_flex": 12.7,
+   "index_flex": 2.8,
+   "index_assist": 2.3,
+   "middle_assist": 6.6,
+   "middle_flex": 2.9,
+   "ring_assist": 23.8,
+   "ring_flex": 21.8,
+   "little_assist": 45.7,
+   "little_flex": 44.2,
+   "ring_side": 54.8,
+   "little_side": 71.6
+  },
+  "lost_travel_mm": {
+   "thumb_side": 1.35,
+   "index_side": 1.25,
+   "middle_side": 0.88,
+   "thumb_flex": 0.19,
+   "index_flex": 0.01,
+   "index_assist": 0.01,
+   "middle_assist": 0.06,
+   "middle_flex": 0.01,
+   "ring_assist": 0.54,
+   "ring_flex": 0.47,
+   "little_assist": 1.35,
+   "little_flex": 1.09,
+   "ring_side": 1.25,
+   "little_side": 1.35
+  },
+  "to_window_wall_mm": 0.94,
+  "to_deck_mm": 0.85
+ },
+ "tube_model_all_at_12_n": {
+  "pass": true,
+  "closest": [
+   [
+    1.209,
+    "ring_assist",
+    "little_assist",
+    -18.8
+   ],
+   [
+    1.277,
+    "index_assist",
+    "middle_assist",
+    -0.1
+   ],
+   [
+    1.417,
+    "ring_side",
+    "little_side",
+    -62.8
+   ]
+  ],
+  "furthest_off_curve_mm": {
+   "thumb_side": 12.97,
+   "index_side": 10.47,
+   "middle_side": 7.42,
+   "thumb_flex": 3.41,
+   "index_flex": 1.37,
+   "index_assist": 1.25,
+   "middle_assist": 2.14,
+   "middle_flex": 1.39,
+   "ring_assist": 5.75,
+   "ring_flex": 5.52,
+   "little_assist": 8.82,
+   "little_flex": 9.03,
+   "ring_side": 10.47,
+   "little_side": 12.97
+  },
+  "line_turn_deg": {
+   "thumb_side": 91.3,
+   "index_side": 57.0,
+   "middle_side": 33.1,
+   "thumb_flex": 12.5,
+   "index_flex": 2.6,
+   "index_assist": 2.2,
+   "middle_assist": 6.5,
+   "middle_flex": 2.7,
+   "ring_assist": 23.6,
+   "ring_flex": 21.8,
+   "little_assist": 43.3,
+   "little_flex": 43.8,
+   "ring_side": 57.0,
+   "little_side": 91.3
+  },
+  "lost_travel_mm": {
+   "thumb_side": 3.17,
+   "index_side": 2.18,
+   "middle_side": 1.02,
+   "thumb_flex": 0.2,
+   "index_flex": 0.01,
+   "index_assist": 0.01,
+   "middle_assist": 0.06,
+   "middle_flex": 0.02,
+   "ring_assist": 0.56,
+   "ring_flex": 0.52,
+   "little_assist": 1.48,
+   "little_flex": 1.56,
+   "ring_side": 2.18,
+   "little_side": 3.17
+  },
+  "to_window_wall_mm": 0.93,
+  "to_deck_mm": 0.84
+ },
+ "file_upright_slotted": {
+  "pass": true,
+  "size_mm": [66.0, 139.4, 12.0]
+ },
+ "file_wrist_comb": {
+  "pass": true,
+  "size_mm": [28.8, 13.3, 5.0]
+ },
+ "file_comb_rear": {
+  "pass": true,
+  "size_mm": [244.5, 16.6, 28.2]
+ },
+ "file_comb_middle": {
+  "pass": true,
+  "size_mm": [159.5, 17.8, 28.2]
+ },
+ "file_comb_front": {
+  "pass": true,
+  "size_mm": [117.7, 18.6, 28.2]
+ },
+ "file_breakout_left": {
+  "pass": true,
+  "size_mm": [161.9, 14.9, 37.0]
+ },
+ "file_breakout_right": {
+  "pass": true,
+  "size_mm": [161.9, 14.9, 37.0]
+ },
+ "file_step": {
+  "pass": true,
+  "solids": 26
+ },
+ "slice_upright_slotted": {
+  "pass": true,
+  "time": "1h 57m 9s",
+  "grams": 46.05,
+  "warnings": [
+   "bed_temperature_too_high_than_filament"
+  ],
+  "failed": [],
+  "bridges": []
+ },
+ "slice_wrist_comb": {
+  "pass": true,
+  "time": "9m 12s",
+  "grams": 1.79,
+  "warnings": [
+   "bed_temperature_too_high_than_filament"
+  ],
+  "failed": [],
+  "bridges": []
+ },
+ "slice_comb_rear": {
+  "pass": true,
+  "time": "1h 23m 22s",
+  "grams": 20.92,
+  "warnings": [
+   "bed_temperature_too_high_than_filament",
+   "not_support_traditional_timelapse"
+  ],
+  "failed": [],
+  "bridges": []
+ },
+ "slice_comb_middle": {
+  "pass": true,
+  "time": "1h 8m 57s",
+  "grams": 15.29,
+  "warnings": [
+   "bed_temperature_too_high_than_filament",
+   "not_support_traditional_timelapse"
+  ],
+  "failed": [],
+  "bridges": []
+ },
+ "slice_comb_front": {
+  "pass": true,
+  "time": "57m 44s",
+  "grams": 11.4,
+  "warnings": [
+   "bed_temperature_too_high_than_filament",
+   "not_support_traditional_timelapse"
+  ],
+  "failed": [],
+  "bridges": []
+ },
+ "slice_breakout_left": {
+  "pass": true,
+  "time": "1h 36m 34s",
+  "grams": 28.7,
+  "warnings": [
+   "bed_temperature_too_high_than_filament",
+   "not_support_traditional_timelapse"
+  ],
+  "failed": [],
+  "bridges": []
+ },
+ "slice_breakout_right": {
+  "pass": true,
+  "time": "1h 42m 9s",
+  "grams": 28.95,
+  "warnings": [
+   "bed_temperature_too_high_than_filament",
+   "not_support_traditional_timelapse"
+  ],
+  "failed": [],
+  "bridges": []
+ },
+ "slice_settings": "Kobra X 0.4 nozzle, Anycubic PETG, 0.16 mm, 4 walls, 40 % infill, 3 mm brim, no supports",
+ "all_pass": true
+}

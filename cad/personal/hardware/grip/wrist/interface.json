@@ -1,0 +1,370 @@
+{
+ "status": "CAD and calculation only. Nothing printed or loaded. Unpowered.",
+ "frame": "Hand frame, mm: +X little side, +Y to the fingertips, +Z back of the hand, wrist face y = 0. rack_xz is measured from the rack centre in x and from the drum line in z.",
+ "hand_turn_deg": 0,
+ "unchanged": {
+  "parts": [
+   "../../bench/stl/sheath_adapter.stl",
+   "../../bench/stl/sheath_cap.stl (2)",
+   "../../bench/stl/stand_base.stl"
+  ],
+  "palm_face": "y = 0, four M3x10 at x = +/-18, z = +/-8",
+  "ten_ports": "x = +/-24, stop y = -2.5",
+  "stand_screws": "20 mm square"
+ },
+ "replaces": {
+  "upright_slotted": "../../bench/stl/stand_upright.stl"
+ },
+ "assist_window": {
+  "tubes": [
+   "index_assist",
+   "middle_assist",
+   "ring_assist",
+   "little_assist"
+  ],
+  "xz": [
+   [-6.1, -3.6],
+   [-2.7, -3.6],
+   [2.7, -3.6],
+   [6.1, -3.6]
+  ],
+  "stop_y": 8.7,
+  "stop_and_clamp": "in the palm heel, not here",
+  "tube": "bare 2 x 1 mm PTFE only"
+ },
+ "rack": {
+  "tube_exit_face_y": -363.0,
+  "socket_depth": 8.0,
+  "direction_out": [0, 1, 0],
+  "exit_xz_from_drum_line": {
+   "thumb_side": [-162.0, 0.0],
+   "index_side": [-126.0, 0.0],
+   "middle_side": [-90.0, 0.0],
+   "thumb_flex": [-54.0, 0.0],
+   "index_flex": [-35.1, 3.3],
+   "index_assist": [-16.1, 0.0],
+   "middle_assist": [16.1, 0.0],
+   "middle_flex": [35.1, 3.3],
+   "ring_assist": [52.1, 0.0],
+   "ring_flex": [71.1, 3.3],
+   "little_assist": [88.1, 0.0],
+   "little_flex": [107.1, 3.3],
+   "ring_side": [126.0, 0.0],
+   "little_side": [162.0, 0.0]
+  },
+  "drum_line_below_hand_axis": 0.0,
+  "mount_face_z": -8.7,
+  "mount_face_above_desk": 122.3
+ },
+ "deck": {
+  "x0": -184.0,
+  "x1": 184.0,
+  "y0": -385.0,
+  "y1": -82.4,
+  "top": -8.7,
+  "must_end_before_y": -82.4,
+  "holes": "deck.csv"
+ },
+ "combs_y": {
+  "rear": -210.0,
+  "middle": -147.0,
+  "front": -87.0,
+  "wrist": -34.5
+ },
+ "screws": {
+  "stand, lower two": "M3x25 through wrist_comb",
+  "stand, upper two": "M3x20",
+  "deck": "10 x M4x25 with washer and nut"
+ },
+ "parts": {
+  "upright_slotted": {
+   "stl": "stl/upright_slotted.stl",
+   "print_size_mm": [66.0, 139.4, 12.01],
+   "solid_petg_g": 78.6,
+   "T_hand_from_stl": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, -1.0, -20.0],
+    [0.0, 1.0, 0.0, -55.3],
+    [0.0, 0.0, 0.0, 1.0]
+   ]
+  },
+  "wrist_comb": {
+   "stl": "stl/wrist_comb.stl",
+   "print_size_mm": [28.8, 13.3, 5.01],
+   "solid_petg_g": 2.2,
+   "T_hand_from_stl": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, -37.0],
+    [0.0, -1.0, 0.0, -7.75],
+    [0.0, 0.0, 0.0, 1.0]
+   ]
+  },
+  "comb_rear": {
+   "stl": "stl/comb_rear.stl",
+   "print_size_mm": [244.53, 16.61, 28.2],
+   "solid_petg_g": 28.7,
+   "T_hand_from_stl": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, -212.6],
+    [0.0, -1.0, 0.0, -0.395666],
+    [0.0, 0.0, 0.0, 1.0]
+   ]
+  },
+  "comb_middle": {
+   "stl": "stl/comb_middle.stl",
+   "print_size_mm": [159.5, 17.8, 28.2],
+   "solid_petg_g": 20.4,
+   "T_hand_from_stl": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, -149.6],
+    [0.0, -1.0, 0.0, 0.19978],
+    [0.0, 0.0, 0.0, 1.0]
+   ]
+  },
+  "comb_front": {
+   "stl": "stl/comb_front.stl",
+   "print_size_mm": [117.73, 18.62, 28.2],
+   "solid_petg_g": 14.6,
+   "T_hand_from_stl": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, -1.0, -84.4],
+    [0.0, 1.0, 0.0, 0.60825],
+    [0.0, 0.0, 0.0, 1.0]
+   ]
+  },
+  "breakout_left": {
+   "stl": "stl/breakout_left.stl",
+   "print_size_mm": [161.9, 14.95, 37.01],
+   "solid_petg_g": 46.7,
+   "T_hand_from_stl": [
+    [1.0, 0.0, 0.0, -89.05],
+    [0.0, 0.0, 1.0, -377.0],
+    [0.0, -1.0, 0.0, -1.225],
+    [0.0, 0.0, 0.0, 1.0]
+   ]
+  },
+  "breakout_right": {
+   "stl": "stl/breakout_right.stl",
+   "print_size_mm": [161.9, 14.95, 37.01],
+   "solid_petg_g": 46.6,
+   "T_hand_from_stl": [
+    [1.0, 0.0, 0.0, 89.05],
+    [0.0, 0.0, 1.0, -377.0],
+    [0.0, -1.0, 0.0, -1.225],
+    [0.0, 0.0, 0.0, 1.0]
+   ]
+  }
+ },
+ "tubes": {
+  "thumb_side": {
+   "order": 1,
+   "command": "thumb_side",
+   "rack_xz": [-162.0, 0.0],
+   "wrist_xz": [-24.0, -7.2],
+   "stop_y": -2.5,
+   "tube_mm": 403.774,
+   "bends": 2,
+   "wrap_deg": 69.284,
+   "min_radius_mm": 108.548,
+   "hand_share_nominal": 0.865,
+   "squash_mm_nominal": 1.428,
+   "hand_share_adverse": 0.776,
+   "squash_mm_adverse": 2.142
+  },
+  "index_side": {
+   "order": 2,
+   "command": "index_side",
+   "rack_xz": [-126.0, 0.0],
+   "wrist_xz": [-24.0, -3.6],
+   "stop_y": -2.5,
+   "tube_mm": 388.399,
+   "bends": 2,
+   "wrap_deg": 54.072,
+   "min_radius_mm": 146.967,
+   "hand_share_nominal": 0.893,
+   "squash_mm_nominal": 1.374,
+   "hand_share_adverse": 0.82,
+   "squash_mm_adverse": 2.061
+  },
+  "middle_side": {
+   "order": 3,
+   "command": "middle_side",
+   "rack_xz": [-90.0, 0.0],
+   "wrist_xz": [-24.0, 3.6],
+   "stop_y": -2.5,
+   "tube_mm": 377.064,
+   "bends": 2,
+   "wrap_deg": 36.576,
+   "min_radius_mm": 226.935,
+   "hand_share_nominal": 0.926,
+   "squash_mm_nominal": 1.334,
+   "hand_share_adverse": 0.875,
+   "squash_mm_adverse": 2.0
+  },
+  "thumb_flex": {
+   "order": 4,
+   "command": "thumb_flex",
+   "rack_xz": [-54.0, 0.0],
+   "wrist_xz": [-24.0, 7.2],
+   "stop_y": -2.5,
+   "tube_mm": 370.395,
+   "bends": 2,
+   "wrap_deg": 17.539,
+   "min_radius_mm": 486.194,
+   "hand_share_nominal": 0.964,
+   "squash_mm_nominal": 1.231,
+   "hand_share_adverse": 0.938,
+   "squash_mm_adverse": 1.847
+  },
+  "index_flex": {
+   "order": 5,
+   "command": "index_flex",
+   "rack_xz": [-35.1, 3.3],
+   "wrist_xz": [-24.0, 0.0],
+   "stop_y": -2.5,
+   "tube_mm": 368.768,
+   "bends": 2,
+   "wrap_deg": 6.628,
+   "min_radius_mm": 1295.319,
+   "hand_share_nominal": 0.986,
+   "squash_mm_nominal": 1.226,
+   "hand_share_adverse": 0.976,
+   "squash_mm_adverse": 1.839
+  },
+  "index_assist": {
+   "order": 6,
+   "command": "index_flex",
+   "rack_xz": [-16.1, 0.0],
+   "wrist_xz": [-6.1, -3.6],
+   "stop_y": 8.7,
+   "tube_mm": 379.926,
+   "bends": 2,
+   "wrap_deg": 6.084,
+   "min_radius_mm": 1411.331,
+   "hand_share_nominal": 0.987,
+   "squash_mm_nominal": 1.881,
+   "hand_share_adverse": 0.978,
+   "squash_mm_adverse": 2.822
+  },
+  "middle_assist": {
+   "order": 7,
+   "command": "middle_flex",
+   "rack_xz": [16.1, 0.0],
+   "wrist_xz": [-2.7, -3.6],
+   "stop_y": 8.7,
+   "tube_mm": 380.432,
+   "bends": 2,
+   "wrap_deg": 10.934,
+   "min_radius_mm": 783.634,
+   "hand_share_nominal": 0.977,
+   "squash_mm_nominal": 1.884,
+   "hand_share_adverse": 0.961,
+   "squash_mm_adverse": 2.826
+  },
+  "middle_flex": {
+   "order": 8,
+   "command": "middle_flex",
+   "rack_xz": [35.1, 3.3],
+   "wrist_xz": [24.0, 7.2],
+   "stop_y": -2.5,
+   "tube_mm": 368.777,
+   "bends": 2,
+   "wrap_deg": 6.733,
+   "min_radius_mm": 1274.946,
+   "hand_share_nominal": 0.986,
+   "squash_mm_nominal": 1.226,
+   "hand_share_adverse": 0.976,
+   "squash_mm_adverse": 1.839
+  },
+  "ring_assist": {
+   "order": 9,
+   "command": "ring_flex",
+   "rack_xz": [52.1, 0.0],
+   "wrist_xz": [2.7, -3.6],
+   "stop_y": 8.7,
+   "tube_mm": 384.551,
+   "bends": 2,
+   "wrap_deg": 27.819,
+   "min_radius_mm": 302.841,
+   "hand_share_nominal": 0.943,
+   "squash_mm_nominal": 1.904,
+   "hand_share_adverse": 0.903,
+   "squash_mm_adverse": 2.856
+  },
+  "ring_flex": {
+   "order": 10,
+   "command": "ring_flex",
+   "rack_xz": [71.1, 3.3],
+   "wrist_xz": [24.0, 3.6],
+   "stop_y": -2.5,
+   "tube_mm": 372.891,
+   "bends": 2,
+   "wrap_deg": 26.504,
+   "min_radius_mm": 318.465,
+   "hand_share_nominal": 0.946,
+   "squash_mm_nominal": 1.24,
+   "hand_share_adverse": 0.907,
+   "squash_mm_adverse": 1.86
+  },
+  "little_assist": {
+   "order": 11,
+   "command": "little_flex",
+   "rack_xz": [88.1, 0.0],
+   "wrist_xz": [6.1, -3.6],
+   "stop_y": 8.7,
+   "tube_mm": 392.77,
+   "bends": 2,
+   "wrap_deg": 44.626,
+   "min_radius_mm": 182.751,
+   "hand_share_nominal": 0.911,
+   "squash_mm_nominal": 1.945,
+   "hand_share_adverse": 0.849,
+   "squash_mm_adverse": 2.917
+  },
+  "little_flex": {
+   "order": 12,
+   "command": "little_flex",
+   "rack_xz": [107.1, 3.3],
+   "wrist_xz": [24.0, 0.0],
+   "stop_y": -2.5,
+   "tube_mm": 381.908,
+   "bends": 2,
+   "wrap_deg": 45.158,
+   "min_radius_mm": 180.363,
+   "hand_share_nominal": 0.91,
+   "squash_mm_nominal": 1.27,
+   "hand_share_adverse": 0.847,
+   "squash_mm_adverse": 1.905
+  },
+  "ring_side": {
+   "order": 13,
+   "command": "ring_side",
+   "rack_xz": [126.0, 0.0],
+   "wrist_xz": [24.0, -3.6],
+   "stop_y": -2.5,
+   "tube_mm": 388.399,
+   "bends": 2,
+   "wrap_deg": 54.072,
+   "min_radius_mm": 146.967,
+   "hand_share_nominal": 0.893,
+   "squash_mm_nominal": 1.374,
+   "hand_share_adverse": 0.82,
+   "squash_mm_adverse": 2.061
+  },
+  "little_side": {
+   "order": 14,
+   "command": "little_side",
+   "rack_xz": [162.0, 0.0],
+   "wrist_xz": [24.0, -7.2],
+   "stop_y": -2.5,
+   "tube_mm": 403.774,
+   "bends": 2,
+   "wrap_deg": 69.284,
+   "min_radius_mm": 108.548,
+   "hand_share_nominal": 0.865,
+   "squash_mm_nominal": 1.428,
+   "hand_share_adverse": 0.776,
+   "squash_mm_adverse": 2.142
+  }
+ }
+}
