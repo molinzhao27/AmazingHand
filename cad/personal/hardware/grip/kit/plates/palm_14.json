@@ -2,9 +2,9 @@
   "parts": [
     "palm_14"
   ],
-  "time": "4h 34m 36s",
-  "grams_total": 59.01,
-  "grams_support": 12.43,
+  "time": "4h 27m 48s",
+  "grams_total": 57.56,
+  "grams_support": 10.99,
   "grams_brim": 0.08,
   "printed_xy_mm": [
     [
@@ -12,8 +12,8 @@
       100.1
     ],
     [
-      174.3,
-      158.3
+      173.6,
+      154.2
     ]
   ],
   "smallest_part_gap_mm": null,
@@ -95,7 +95,8 @@
     "no_unsupported_start_in_air": true,
     "project_3mf_clean": true,
     "project_3mf_reslices_the_same": true,
-    "all_14_heel_axes_clear": true
+    "all_14_heel_axes_clear": true,
+    "all_palm_bores_free_of_support": true
   },
   "project_3mf": {
     "gcode_inside": false,
@@ -106,25 +107,26 @@
       "PETG"
     ],
     "resliced": {
-      "time": "4h 34m 36s",
-      "grams_total": 59.01
+      "time": "4h 27m 48s",
+      "grams_total": 57.56
     }
   },
   "heel_support_spacings_mm": {
-    "index_flex": 5.395,
+    "index_flex": 5.456,
     "middle_flex": 6.182,
-    "ring_flex": 5.291,
-    "little_flex": 4.916,
-    "thumb_flex": 5.135,
-    "index_side": 5.43,
-    "middle_side": 5.702,
-    "ring_side": 5.526,
-    "little_side": 7.262,
-    "thumb_side": 5.062,
-    "index_assist": 6.805,
-    "middle_assist": 4.986,
-    "ring_assist": 4.889,
-    "little_assist": 5.037
+    "ring_flex": 5.424,
+    "little_flex": 4.999,
+    "thumb_flex": 4.528,
+    "index_side": 5.458,
+    "middle_side": 5.57,
+    "ring_side": 5.86,
+    "little_side": 7.746,
+    "thumb_side": 5.031,
+    "index_assist": 4.547,
+    "middle_assist": 2.611,
+    "ring_assist": 2.716,
+    "little_assist": 3.782
   },
-  "part_grams": 46.5
+  "palm_bores_with_support": [],
+  "part_grams": 46.49
 }

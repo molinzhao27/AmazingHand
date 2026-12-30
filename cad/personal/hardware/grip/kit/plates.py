@@ -14,10 +14,13 @@ import trimesh as tm
 
 from printing import check_slicing as slicer
 
-from ...assist.geometry import PORTS
+from ...assist import cad as assist
+from ...assist.geometry import BORE, HEEL, PORTS, Assist
 from ...build import print_orientation
-from ...frames import write
+from ...frames import Kinematics, write
 from ...parts import Part
+from ...passage import check as passage
+from ...passage import toolpath as tp
 from ...wear.solids import mesh as step_mesh
 from ..sim.model import GRIP, HW
 from .assembly import BUILD, HERE, REFERENCE, make, manifest, rigid_items
@@ -26,6 +29,8 @@ from .exact import shapes
 PRINT = HERE / "print"
 PLATES = HERE / "plates"
 NAMES = ("links", "carriers", "palm_14")
+KEEP_OUT = 0.6  # support blocker beyond each palm bore's radius
+CORD_MOUTH = 2.5  # ball round the lower mouths of the thumb cords, whose channel rim draws a branch
 
 
 def prepare():
@@ -128,10 +133,58 @@ def ports(folder, report, part):
     )
 
 
+def palm_bores():
+    """name -> (middle line at rest, diameter) of every line and elastic hole at the knuckles and thumb fork."""
+    h, a = Kinematics(), Assist()
+    rows = [q for n in PORTS for q in passage.knuckle_passages(h, n)]
+    rows += passage.thumb_passages(h)
+    out = {q.name: (q.path, q.bore) for q in rows if q.part == "palm_10"}
+    for n, (px, pz) in PORTS.items():
+        rear, front = a.eye(n)
+        along = (front - rear) / np.linalg.norm(front - rear)
+        way = np.array([px, HEEL, pz]) - rear
+        way /= np.linalg.norm(way)
+        angle = np.degrees(np.arccos(way @ -along)) + assist.MARGIN
+        depth = assist.RHO * np.sin(np.radians(angle))
+        lip = passage.arc(rear, along, way + along * (way @ -along), BORE, assist.RHO, angle, depth)[::-1]
+        out[n + " assist eyelet"] = np.vstack([lip, [front + along * 0.4]]), 2 * BORE
+    return out
+
+
+def bore_mask(t):
+    """Support keep-out along the palm bores. t: hand to plate."""
+    rods = []
+    for name, (path, bore) in palm_bores().items():
+        p = tm.transform_points(path, t)
+        p = p[np.r_[0 : len(p) - 1 : 6, len(p) - 1]] if len(p) > 6 else p
+        r = bore / 2 + KEEP_OUT
+        rods += [tm.creation.cylinder(radius=r, segment=s, sections=24) for s in zip(p, p[1:]) if np.linalg.norm(s[1] - s[0]) > 1e-3]
+        rods += [tm.creation.icosphere(subdivisions=2, radius=r).apply_translation(c) for c in p[1:-1]]
+        if name.startswith("thumb fork cord"):
+            rods.append(tm.creation.icosphere(subdivisions=3, radius=CORD_MOUTH).apply_translation(p[0]))
+    return tm.boolean.union(rods, engine="manifold")
+
+
+def bores_clear(folder, report, part):
+    """No support bead of the resliced project may run through a palm bore, up to the end of its rounded mouth."""
+    here = tm.load_mesh(folder / "in/palm_14.stl")
+    t = np.linalg.inv(part["print_to_hand"])
+    t[:3, 3] += here.bounds[0] - tm.load_mesh(PRINT / "palm_14.stl").bounds[0]
+    (gcode,) = (folder / "again").glob("plate_*.gcode")
+    beads = tp.Plate(tp.beads(gcode.read_text(errors="ignore"))[0])
+    hit = []
+    for name, (path, bore) in palm_bores().items():
+        p = tm.transform_points(path, t)
+        near = beads.near((p.min(0) - bore / 2, p.max(0) + bore / 2))
+        if passage.props_inside(tp.Space(p, bore / 2), near):
+            hit.append(name)
+    report["palm_bores_with_support"] = hit
+    report["checks"]["all_palm_bores_free_of_support"] = not hit
+
+
 def heel_mask(src, dst, meshes):
-    """Block tree branches beneath the four open half-channels in the heel."""
-    here = meshes["palm_14"]
-    translate = here.bounds[0] - tm.load_mesh(PRINT / "palm_14.stl").bounds[0]
+    """Block tree branches beneath the four open half-channels in the heel and in every palm bore."""
+    translate = meshes["palm_14"].bounds[0] - tm.load_mesh(PRINT / "palm_14.stl").bounds[0]
     part = json.loads((HERE / "parts.json").read_text())["parts"]["palm_10"]
     t = np.linalg.inv(part["print_to_hand"])
     point = tm.transform_points(np.array([[0, 7, -3.6]]), t)[0] + translate
@@ -140,6 +193,9 @@ def heel_mask(src, dst, meshes):
     for x in (-24.0, 24.0):
         mid = tm.transform_points(np.array([[x, 9, 0]]), t)[0] + translate
         keep.append(tm.creation.box(extents=[11, 26, 18]).apply_translation(mid))
+    here = t.copy()
+    here[:3, 3] += translate
+    keep.append(bore_mask(here))
     slicer.add_support_region(src, dst, tm.util.concatenate(keep))
 
 
@@ -169,6 +225,7 @@ def plate(key, info):
             slicer.SETTINGS.update(old)
         if support:
             ports(root / key, row, info["parts"]["palm_10"])
+            bores_clear(root / key, row, info["parts"]["palm_10"])
         row["part_grams"] = round(
             row["grams_total"] - row["grams_brim"] - row["grams_support"], 2
         )
