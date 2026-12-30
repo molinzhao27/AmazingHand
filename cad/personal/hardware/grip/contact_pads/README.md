@@ -57,22 +57,39 @@ Then, by hand and unpowered: 20 full fists bare, with pads, and with glove, and 
 
 `changes.json` lists each pad as `{op: add, bone, stl, soft: true}`. STLs are closed solids in the assembled hand at rest, in mm. They are for checking, not printing.
 
-Tested on 2026-12-29 against the uncommitted assist, knuckle, distal, glove and palm-pad folders of the parallel worktrees. The new assist slots and fingertip pockets are clear of the pads. **One clash:** the glove package's `wrap_index` covers 16 to 35 mm from the knuckle pin and runs about 1 mm into the index proximal pad (24 to 36 mm). End that wrap at 23 mm, or cut a window in it. `wrap_thumb` clears by 4 mm.
+**Index wrap: use mine, not the glove package's.** Its `wrap_index` runs 1 mm into the index proximal pad. [`stl/wrap_index.stl`](stl/wrap_index.stl) is the same 2 mm piece with a window for the pad, 0.7 mm clear all round. Page 3 of the PDF is its cutting outline. Keep `wrap_thumb` (4.1 mm clear) and both patches.
 
-Rerun once those parts are final:
+| Index girth 30 mm from the pin | mm |
+|---|---|
+| bare | 41.5 |
+| old wrap | 54.1 |
+| new wrap and pad | 56.0 |
+
+So it takes up slightly more loose glove than the old one, still inside the approved outline in the open poses. To apply it, load `wrap_changes.json` **after** `../glove/changes.json`: same name, the later one wins.
+
+Checked on 2026-12-29 with the glove, distal and knuckle packages on `main` and the unfinished assist, palm-pad and thumb-brace folders. All clear. The check now fails if any foam touches other foam. Rerun once those parts are final:
 
 ```sh
-python check.py --with PATH/changes.json --with OTHER/changes.json
+python check.py --with ../glove/changes.json --with wrap_changes.json --with OTHER/changes.json
 ```
+
+## Contacts for the MuJoCo study
+
+[contacts.json](contacts.json) has one record per pad: the loaded foam spot in the body frame and in the bottle pose, inward normal, crown radii, gap, squash limits and force curves for three foams. Body frames match the simulation. `directions` follows `study/fit.py`, which is left-handed.
+
+- The study's contacts are nearly rigid (2 ms). Real foam gives about 3 to 11 N/mm, and 13 to 24 at the little proximal pad. To include it, hang each patch on a slide joint along `inward_normal` with that stiffness, or use the curve.
+- Cap the thumb tip at **2.6 / 5.2 / 10.3 N** for soft / middle / firm foam (50 % peak strain). Only firm foam carries 6.5 N within that.
+- At 2 N, soft foam is also past 50 % on the middle and little fingertips.
+- Squash starts after `gap_before_foam_mm`. Add both when working out how far the drive must close.
 
 ## Rebuild
 
 ```sh
 PY=/Users/molin/AmazingHand/.venv/bin/python
-$PY -B pads.py && $PY -B templates.py && $PY -B check.py && $PY -B preview.py   # about a minute
+$PY -B pads.py && $PY -B wrap.py && $PY -B templates.py && $PY -B check.py && $PY -B contacts.py && $PY -B preview.py   # about a minute
 $PY -B -m pytest -q -p no:cacheprovider test_pads.py
 ```
 
-Needs the built meshes: `HAND_CACHE`, else `cad/personal/out`, else the main checkout, read only.
+`wrap.py` reads the glove package. Needs the built meshes: `HAND_CACHE`, else `cad/personal/out`, else the main checkout, read only.
 
 **Not modelled:** friction, sideways pull on the tape, glove tension and wrinkles, foam creep, bottle dents, and how evenly the fingers share load.

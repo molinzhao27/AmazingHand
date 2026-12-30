@@ -1,0 +1,8 @@
+{
+  "wrap_index": {
+    "op": "add",
+    "bone": 1,
+    "stl": "stl/wrap_index.stl",
+    "soft": true
+  }
+}

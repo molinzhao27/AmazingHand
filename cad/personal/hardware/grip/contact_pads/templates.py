@@ -1,7 +1,8 @@
-"""1:1 cutting sheet: templates.svg and templates_letter.pdf (two Letter pages). A few seconds.
+"""1:1 cutting sheet: templates.svg and templates_letter.pdf (three Letter pages). A few seconds.
 
 Page 1: outlines seen from the glove side, each with its height map and a cross at the hinge-pin centre.
 Page 2: card gauges. Stand the finished pad on a table; the notch should just pass over it.
+Page 3: the index wrap from wrap.py.
 """
 import json
 
@@ -122,18 +123,34 @@ def gauges(g):
             g.text((x + s[-1] + 5) / 2, y0 - 7.2, label + (f" at {a['at_v']:.1f}" if j == 0 else ""), 2.2, True)
 
 
+def wrap(g):
+    w = json.loads((HERE / "wrap.json").read_text())
+    q = np.array(w["outline"])
+    y0, y1 = w["from_hinge_mm"]
+    g.text(13, 13, "INDEX WRAP WITH PAD WINDOW 1:1", 3.8)
+    for k, t in enumerate(("Replaces wrap_index on the glove card. Keep that card's thumb wrap and both patches.",
+                           f"Cut one from {w['sheet_mm']:.0f} mm soft white foam. You see the glove side. Fingertip is up.",
+                           f"Lower edge sits {y0:.0f} mm from the knuckle pin, upper edge {y1:.0f} mm. The seam stays open over the clamp screw.",
+                           "The window goes round the index proximal pad on the palm side. Tape both arms down.")):
+        g.text(13, 18.5 + 4.2 * k, t, 2.7)
+    g.bar(13, 38)
+    g.path([(45 + x, 75 - y) for x, y in q], name="wrap_index")
+    g.text(45 + (q[3, 0] + q[4, 0]) / 2 - 5.5, 75 - 14, "pad here", 2.0, True)
+    g.text(45, 80, "hand end", 2.2, True)
+
+
 def main():
     c = canvas.Canvas(str(HERE / "templates_letter.pdf"), pagesize=(W * mm, H * mm), invariant=1)
     c.setTitle("Finger contact pads, 1:1")
     body = []
-    for k, f in enumerate((outlines, gauges)):
+    for k, f in enumerate((outlines, gauges, wrap)):
         g = Page(c, k)
         f(g)
         c.showPage()
         body.append(f'<g transform="translate({k * W} 0)">' + "\n".join(g.s) + "</g>")
     c.save()
-    (HERE / "templates.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{2 * W}mm" height="{H}mm" viewBox="0 0 {2 * W} {H}" '
-                                        f'font-family="Helvetica,Arial,sans-serif"><rect width="{2 * W}" height="{H}" fill="#fff"/>\n' + "\n".join(body) + "\n</svg>\n")
+    (HERE / "templates.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{3 * W}mm" height="{H}mm" viewBox="0 0 {3 * W} {H}" '
+                                        f'font-family="Helvetica,Arial,sans-serif"><rect width="{3 * W}" height="{H}" fill="#fff"/>\n' + "\n".join(body) + "\n</svg>\n")
 
 
 if __name__ == "__main__":

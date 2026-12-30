@@ -126,8 +126,8 @@ def cover(pose):
     return pose, out
 
 
-def press(n):
-    """Push the bottle square onto the pad until a bed of independent foam springs carries the force."""
+def bed(n):
+    """Foam springs under the bottle: spots (u, v), foam top and bottom, plastic, bottle face inside the film."""
     b, m = PADS[n]
     i = INFO[n]
     s = 0.25
@@ -140,31 +140,43 @@ def press(n):
     h, cos = bottle_height(b, g)
     h, cos = h - FILM, np.clip(cos, 0.2, 1)
     k = np.isfinite(top) & np.isfinite(h) & (top - low > 0.2)
-    t = (top - low)[k]
-    backed = np.isfinite(hard[k]) & (low[k] - hard[k] < 0.45)
-    dA = s * s
-    w = KIN.world(POSES["bottle"])
+    return {"g": g, "top": top, "low": low, "hard": hard, "h": h, "cos": cos, "k": k, "dA": s * s,
+            "free": float((cos * (h - top))[k].min()), "bare": float(np.nanmin(cos * (h - hard)))}
 
-    def state(x, e):
-        d = np.clip(top[k] - (h - x / cos)[k], 0, None)
-        strain = np.minimum(d / t, 0.95)
-        # stiffens as the cells close; linear below 40 %
-        p = e * strain * (1 + np.clip(strain - 0.4, 0, None) * 6)
-        return p, d, strain
 
-    out = {"free_travel_mm": float((cos * (h - top))[k].min()), "bare_travel_mm": float(np.nanmin(cos * (h - hard)))}
+def squeeze(f, x, e):
+    """Pressure, squash and strain of every spring once the bottle has moved x mm along its own radius."""
+    k = f["k"]
+    d = np.clip(f["top"][k] - (f["h"] - x / f["cos"])[k], 0, None)
+    strain = np.minimum(d / (f["top"] - f["low"])[k], 0.95)
+    # stiffens as the cells close; linear below 40 %
+    return e * strain * (1 + np.clip(strain - 0.4, 0, None) * 6), d, strain
+
+
+def travel_for(f, e, force):
+    lo, hi = -3.0, 8.0
+    for _ in range(50):
+        x = (lo + hi) / 2
+        lo, hi = (x, hi) if squeeze(f, x, e)[0].sum() * f["dA"] < force else (lo, x)
+    return x
+
+
+def press(n):
+    """Push the bottle square onto the pad until a bed of independent foam springs carries the force."""
+    b = PADS[n][0]
+    f = bed(n)
+    k, g, dA = f["k"], f["g"], f["dA"]
+    backed = np.isfinite(f["hard"][k]) & ((f["low"] - f["hard"])[k] < 0.45)
+    out = {"free_travel_mm": f["free"], "bare_travel_mm": f["bare"]}
     for name, e in FOAM.items():
-        lo, hi = -3.0, 8.0
-        for _ in range(50):
-            x = (lo + hi) / 2
-            lo, hi = (x, hi) if state(x, e)[0].sum() * dA < FORCE[b] else (lo, x)
-        p, d, strain = state(x, e)
+        x = travel_for(f, e, FORCE[b])
+        p, d, strain = squeeze(f, x, e)
         on = p > 0
         c = (g[k] * p[:, None]).sum(0) / p.sum()
         out[name] = {"squash_mm": d.max(), "peak_strain": strain.max(), "contact_mm2": on.sum() * dA,
                      "mean_kpa": 1000 * FORCE[b] / (on.sum() * dA), "load_on_backed_foam": p[backed].sum() / p.sum(),
-                     "bottle_to_plastic_mm": float(np.nanmin(cos * (h - x / cos - hard))), "centre_uv": c}
-    given = to_pad(np.array(CONTACT[b][1])[None], b, w)[0, :2]
+                     "bottle_to_plastic_mm": float(np.nanmin(f["cos"] * (f["h"] - x / f["cos"] - f["hard"]))), "centre_uv": c}
+    given = to_pad(np.array(CONTACT[b][1])[None], b, KIN.world(POSES["bottle"]))[0, :2]
     out["moved_from_given_point_mm"] = float(np.linalg.norm(out[next(iter(FOAM))]["centre_uv"] - given))
     out["force_n"] = FORCE[b]
     return n, out
@@ -219,6 +231,7 @@ def main():
                  "not inside its link": r["own_link_mm"] > -0.02,
                  "clear of other parts": r["rigid_mm"]["min"] > 2 * FILM,
                  "clear of other pads": r["pad_mm"]["min"] > 2 * FILM,
+                 "clear of other foam": r["soft_mm"]["min"] > 2 * FILM,
                  "clear of lines": r["line_mm"] > 0.25 + 0.5,
                  "inside the outline": min(opened) > 0,
                  "plastic never touches": all(r["bottle"][e]["bottle_to_plastic_mm"] > 0.3 for e in FOAM)}

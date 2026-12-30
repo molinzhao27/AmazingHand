@@ -7,7 +7,7 @@ import pytest
 import trimesh as tm
 from shapely.geometry import Polygon
 
-from geometry import CONTACT, HERE, KIN, POSES, bottle_height, face, first_hit, from_pad, to_pad
+from geometry import CENTER, AXIS, CONTACT, HERE, KIN, POSES, RADIUS, bottle_height, face, first_hit, from_pad, signed, to_pad
 
 INFO = json.loads((HERE / "pads.json").read_text())["pads"]
 CHANGES = json.loads((HERE / "changes.json").read_text())
@@ -57,7 +57,7 @@ def test_ray_heights():
 
 def test_pdf_is_full_size():
     doc, k = pymupdf.open(HERE / "templates_letter.pdf"), 25.4 / 72
-    assert len(doc) == 2 and doc[0].rect.width * k == pytest.approx(215.9, abs=0.1)
+    assert len(doc) == 3 and doc[0].rect.width * k == pytest.approx(215.9, abs=0.1)
     long, areas = [0, 0], []
     for d in doc[0].get_drawings():
         pts = [q for i in d["items"] if i[0] == "l" for q in i[1:3]]
@@ -66,3 +66,37 @@ def test_pdf_is_full_size():
             areas.append(Polygon([(q.x * k, q.y * k) for q in pts]).area)
     assert np.allclose(long, 100, atol=0.05)
     assert np.allclose(sorted(areas), sorted(Polygon(p["outline_flat"]).area for p in INFO.values()), atol=0.5)
+
+
+def test_wrap_leaves_the_pad_alone_and_only_removes_foam():
+    w = json.loads((HERE / "wrap.json").read_text())
+    c = json.loads((HERE / "wrap_changes.json").read_text())["wrap_index"]
+    m, pad = tm.load_mesh(HERE / c["stl"]), tm.load_mesh(HERE / "stl/pad_index_proximal.stl")
+    assert m.is_volume and m.body_count == 1 and c["bone"] == 1 and c["soft"]
+    assert signed(pad.vertices, m).min() > 0.5 and signed(m.vertices, pad).min() > 0.5
+    assert w["volume_mm3"]["new"] < w["volume_mm3"]["old"]
+    assert Polygon(w["outline"]).area * w["sheet_mm"] == pytest.approx(m.volume, rel=0.02)
+
+
+CONTACTS = json.loads((HERE / "contacts.json").read_text())["contacts"]
+
+
+@pytest.mark.parametrize("name", CONTACTS)
+def test_contact_json(name):
+    c = CONTACTS[name]
+    w = KIN.world(POSES["bottle"])[c["bone"]]
+    world, d = np.array(c["bottle_pose_hand_mm"]["foam_top"]), np.array(c["bottle_pose_hand_mm"]["directions"])
+    assert np.allclose(w[:3, :3] @ c["local_mm"]["foam_top"] + w[:3, 3], world, atol=0.01)
+    assert np.allclose(w[:3, :3] @ c["local_mm"]["inward_normal"], d[:, 0], atol=0.002)
+    r = np.array(c["bottle_pose_hand_mm"]["contact_mm"]) - CENTER
+    out = (r - (r @ AXIS) * AXIS) / RADIUS
+    assert np.allclose(d, np.column_stack([-out, np.cross(out, AXIS), -AXIS]), atol=0.002)  # exactly study/fit.py
+    assert np.linalg.norm(r - (r @ AXIS) * AXIS) == pytest.approx(RADIUS, abs=0.01) and r @ d[:, 0] < 0
+    # the point lies on the foam, the foam on the finger side
+    mesh = tm.load_mesh(HERE / f"stl/{name}.stl")
+    rest = KIN.neutral[c["bone"]]
+    assert abs(signed((rest[:3, :3] @ c["local_mm"]["foam_top"] + rest[:3, 3])[None], mesh)[0]) < 0.1
+    assert c["local_mm"]["inward_normal"] @ np.array(c["local_mm"]["pad_face_normal"]) > 0.8
+    for f in c["force_curves"].values():
+        assert (np.diff(f["force_n"]) > 0).all() and f["force_n"][0] < 0.02
+    assert 0 < c["available_squash_mm"]["strain_0.4"] < c["available_squash_mm"]["strain_0.5"] < c["hard_stop_mm"]

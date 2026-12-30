@@ -1,0 +1,86 @@
+{
+ "units": "mm",
+ "replaces": "../glove/changes.json: wrap_index",
+ "keep": [
+  "wrap_thumb",
+  "patch_nuts",
+  "patch_heads"
+ ],
+ "sheet_mm": 2.0,
+ "from_hinge_mm": [
+  16.0,
+  35.0
+ ],
+ "outline": [
+  [
+   -21.448,
+   0.0
+  ],
+  [
+   21.448,
+   0.0
+  ],
+  [
+   21.182,
+   19.0
+  ],
+  [
+   14.189,
+   19.0
+  ],
+  [
+   14.189,
+   7.3
+  ],
+  [
+   3.228,
+   7.3
+  ],
+  [
+   3.228,
+   19.0
+  ],
+  [
+   -21.182,
+   19.0
+  ]
+ ],
+ "seam_open_mm": 5.603,
+ "window_across_mm": [
+  -4.6,
+  5.9
+ ],
+ "window_from_hinge_mm": 23.3,
+ "gap_to_pad_mm": 0.698,
+ "volume_mm3": {
+  "old": 1622.956,
+  "new": 1366.17
+ },
+ "film_girth_mm": {
+  "20.0": {
+   "bare": 41.828,
+   "old_wrap": 54.4,
+   "pad_only": 41.828,
+   "new_wrap_and_pad": 54.4
+  },
+  "27.0": {
+   "bare": 41.606,
+   "old_wrap": 54.178,
+   "pad_only": 47.133,
+   "new_wrap_and_pad": 55.676
+  },
+  "30.0": {
+   "bare": 41.51,
+   "old_wrap": 54.085,
+   "pad_only": 47.582,
+   "new_wrap_and_pad": 56.002
+  },
+  "33.0": {
+   "bare": 41.414,
+   "old_wrap": 53.99,
+   "pad_only": 47.617,
+   "new_wrap_and_pad": 56.007
+  }
+ },
+ "film_note": "tape-measure girth without the 0.12 mm film"
+}
