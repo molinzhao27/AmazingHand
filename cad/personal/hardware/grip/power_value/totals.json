@@ -1,0 +1,127 @@
+{
+ "currency": "USD cents, before tax and postage",
+ "before": [
+  10657,
+  13868
+ ],
+ "after": [
+  10183,
+  11303
+ ],
+ "saved": [
+  474,
+  2565
+ ],
+ "row_change": {
+  "A1": [
+   -20,
+   0
+  ],
+  "PS1": [
+   -80,
+   -365
+  ],
+  "CORD": [
+   -203,
+   -421
+  ],
+  "USB": [
+   -196,
+   -196
+  ],
+  "K1": [
+   -110,
+   -294
+  ],
+  "S1": [
+   0,
+   -884
+  ],
+  "S2": [
+   40,
+   0
+  ],
+  "P1-P10": [
+   95,
+   -155
+  ],
+  "B1": [
+   0,
+   -250
+  ]
+ },
+ "named_sellers_before": [
+  "Adafruit",
+  "BNTECHGO",
+  "DigiKey",
+  "Heilind",
+  "Innov8tive",
+  "Jameco",
+  "Monoprice",
+  "Mouser",
+  "Newark",
+  "Skycraft"
+ ],
+ "sellers_after": [
+  "BNTECHGO",
+  "DigiKey",
+  "Innov8tive",
+  "Skycraft"
+ ],
+ "stocked_workshop": {
+  "before": [
+   7957,
+   10060
+  ],
+  "after": [
+   7787,
+   8517
+  ]
+ },
+ "horizontal_build": {
+  "before": [
+   27148,
+   41157
+  ],
+  "after": [
+   26674,
+   38592
+  ]
+ },
+ "electrical": {
+  "brick_a_one_start": {
+   "now": 4.213,
+   "with_G2RL": 4.323,
+   "limit": 5.0
+  },
+  "lowest_servo_start_v": 4.865,
+  "wire20_lowest_servo_start_v": 4.875
+ },
+ "relay_gates": {
+  "G2RL-1A-E": {
+   "brick stays within 5 A in a full hold with one large start": true,
+   "contact is rated above the 5 A input fuse at 12.4 V": true,
+   "coil pulls in at the lowest brick voltage": true,
+   "fits the drawn board": true,
+   "every other power check still passes": true,
+   "contact rating is no lower than the present 16 A": true
+  },
+  "G5LE-1A4": {
+   "brick stays within 5 A in a full hold with one large start": true,
+   "contact is rated above the 5 A input fuse at 12.4 V": true,
+   "coil pulls in at the lowest brick voltage": true,
+   "fits the drawn board": false,
+   "every other power check still passes": false,
+   "contact rating is no lower than the present 16 A": false
+  }
+ },
+ "direct_dc": {
+  "lowest_v": 5.7,
+  "highest_v": 6.0,
+  "tolerance_allowed_pct": 2.561,
+  "fits_5_pct_tolerance": false,
+  "fits_3_pct_tolerance": false,
+  "two_5v_adapters_and_cords": 4238,
+  "brick_cord_and_regulators": 3637
+ }
+}

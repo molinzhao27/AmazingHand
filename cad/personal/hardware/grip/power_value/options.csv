@@ -1,0 +1,4 @@
+option,ref,seller,low_usd,high_usd,basis,link,note
+wire20,W,Skycraft,14.37,14.37,"page read 2026-12-29 (red here, black and blue in ../savings)",https://skycraftsurplus.com/products/20awg-pvc-jacketed-stranded-hookup-wire-red-40ft.html,"Three 40 ft rolls of 20 AWG PVC. Worth it only if BNTECHGO postage is above 1.89. Stiffer in the moving loops. Both banks turn red, so tag them"
+g5le,K1,DigiKey,1.53,1.73,search snapshot,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G5LE-1A4-DC12/369016,"8 A at 30 V DC instead of 16 A. Overlaps the ESP32 on the drawn board"
+nodemcu,A1,Waveshare,7.99,7.99,search snapshot,https://www.waveshare.com/nodemcu-32s.htm,"Rides with the motors. One Waveshare page calls it discontinued. Pin order and USB chip not checked"
