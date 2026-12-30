@@ -1,0 +1,14 @@
+{
+ "basis": "CAD's middle guess of 220 MPa for 0.7 mm HB lead. NOT measured. Replace after your own lot test",
+ "splitter": {
+  "assist_mm": 1.6,
+  "main_mm": 1.0,
+  "copies_of_each": 4
+ },
+ "spread": {
+  "index": 3.8,
+  "middle": 3.45,
+  "ring": 3.1,
+  "little": 3.1
+ }
+}
