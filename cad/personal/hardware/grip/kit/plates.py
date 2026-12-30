@@ -199,7 +199,7 @@ def heel_mask(src, dst, meshes):
     slicer.add_support_region(src, dst, tm.util.concatenate(keep))
 
 
-def plate(key, info):
+def plate(key, info, output=PLATES):
     files = [PRINT / (n + ".stl") for n in info["groups"][key]]
     support = key == "palm_14"
     loops = 4 if key == "links" else 6
@@ -242,9 +242,9 @@ def plate(key, info):
         if bad:
             write(BUILD / (key + "_error.json"), row)
             raise ValueError((key, bad))
-        PLATES.mkdir(exist_ok=True)
-        write(PLATES / (key + ".json"), row)
-        (PLATES / (key + ".3mf")).write_bytes((root / key / "clean.3mf").read_bytes())
+        output.mkdir(exist_ok=True)
+        write(output / (key + ".json"), row)
+        (output / (key + ".3mf")).write_bytes((root / key / "clean.3mf").read_bytes())
 
 
 def main():

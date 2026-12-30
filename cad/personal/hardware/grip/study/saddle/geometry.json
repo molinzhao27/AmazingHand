@@ -1,0 +1,200 @@
+{
+  "offset_mm": 1.6,
+  "face_mm": 2.0,
+  "petg_solid_g": 22.191651906244932,
+  "seats_z": {
+    "index": [
+      -9.115635279662333,
+      -8.54650085821498
+    ],
+    "middle_a": [
+      -5.413619887866213,
+      -5.413619887866213
+    ],
+    "middle_b": [
+      -5.413619887866213,
+      -5.413619887866213
+    ],
+    "ring_a": [
+      -6.310574216151023,
+      -6.30451194348222
+    ],
+    "ring_b": [
+      -6.770630790896955,
+      -6.751517008992407
+    ],
+    "little": [
+      -9.029539654961459,
+      -9.051867188325296
+    ]
+  },
+  "fork_center": [
+    7.2,
+    59.72058705777425,
+    6.465423149340997
+  ],
+  "free": {
+    "positions": 65,
+    "solid_pairs": 1585,
+    "intersections": {},
+    "closest_fingers": {
+      "index/middle": {
+        "mm": 4.07506,
+        "parts": "middle_base/index_base",
+        "at": "straight_spread_03"
+      },
+      "middle/ring": {
+        "mm": 2.51394,
+        "parts": "ring_base/middle_base",
+        "at": "bottle"
+      },
+      "ring/little": {
+        "mm": 2.82932,
+        "parts": "little_base/ring_base",
+        "at": "straight_spread_03"
+      },
+      "index/thumb": {
+        "mm": 8.07631,
+        "parts": "thumb_proximal/index_middle",
+        "at": "fist"
+      },
+      "middle/thumb": {
+        "mm": 7.19591,
+        "parts": "thumb_distal/middle_middle",
+        "at": "fist"
+      }
+    },
+    "bottle_gap_mm": [
+      [
+        1.4816,
+        "palm_core"
+      ],
+      [
+        1.5474,
+        "little_proximal"
+      ],
+      [
+        2.4968,
+        "little_middle"
+      ],
+      [
+        2.4977,
+        "middle_middle"
+      ],
+      [
+        2.6443,
+        "little_distal"
+      ],
+      [
+        2.7309,
+        "ring_proximal"
+      ],
+      [
+        2.7632,
+        "middle_distal"
+      ],
+      [
+        2.7666,
+        "ring_middle"
+      ],
+      [
+        3.0204,
+        "index_distal"
+      ],
+      [
+        3.0591,
+        "ring_distal"
+      ]
+    ],
+    "line_gaps": {
+      "poses": 65,
+      "after_allowances": {
+        "palm_core": {
+          "mm": 0.9019,
+          "pose": "clear_bottle_04"
+        },
+        "palm_face": {
+          "mm": 3.0035,
+          "pose": "folded"
+        }
+      }
+    }
+  },
+  "locked": {
+    "positions": 17,
+    "solid_pairs": 503,
+    "intersections": {},
+    "closest_fingers": {
+      "index/middle": {
+        "mm": 4.0698,
+        "parts": "middle_base/index_base",
+        "at": "bottle"
+      },
+      "middle/ring": {
+        "mm": 2.47087,
+        "parts": "ring_base/middle_base",
+        "at": "bottle"
+      },
+      "ring/little": {
+        "mm": 3.05759,
+        "parts": "little_base/ring_base",
+        "at": "rest"
+      }
+    },
+    "bottle_gap_mm": [
+      [
+        1.4816,
+        "palm_core"
+      ],
+      [
+        1.5629,
+        "little_proximal"
+      ],
+      [
+        2.4318,
+        "little_middle"
+      ],
+      [
+        2.5294,
+        "little_distal"
+      ],
+      [
+        2.6249,
+        "ring_middle"
+      ],
+      [
+        2.6741,
+        "middle_middle"
+      ],
+      [
+        2.6806,
+        "ring_proximal"
+      ],
+      [
+        2.9096,
+        "ring_distal"
+      ],
+      [
+        2.9388,
+        "middle_distal"
+      ],
+      [
+        3.2108,
+        "index_distal"
+      ]
+    ],
+    "line_gaps": {
+      "poses": 17,
+      "after_allowances": {
+        "palm_core": {
+          "mm": 0.9016,
+          "pose": "rest"
+        },
+        "palm_face": {
+          "mm": 3.813,
+          "pose": "bottle"
+        }
+      }
+    }
+  }
+}

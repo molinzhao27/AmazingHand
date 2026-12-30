@@ -1,0 +1,41 @@
+stage,description,copies,option,grams_each,seconds_each,path,sha256
+01,Pin fit and cord lip,1,always,4.99,1241,first_print/plates/1_lip_coupon.3mf,2c982762bcd9781533fae28a5134c39531ff04becf7c7fa510a230e84a123b57
+02,"Index, trial base and foot",1,always,23.79,5977,first_print/plates/2_index_finger.3mf,79eb401b2c25b083a7ad09cf6e95e3af107326faeb5249df483d35c197f900d0
+03,Destructive samples · three separate batches,3,always,21.28,5022,lip_trial/plate/samples.3mf,e7f065f509025de5f3bc1bec482b50a846e3aeddb208b3ad42748a8c4c67a9e4
+03,Tube port sample,1,always,6.35,2036,kit/bench/port_coupon.3mf,75a75351e3ba5aa7113a49e4b814c9e38b75c225d8c87cc2b33d5f296002f479
+03,Wrist guide and bore test,1,always,1.79,552,wrist/plates/wrist_comb.3mf,1523ab9d1b12364aad74608d878c5ef3bd50e8f150a3b07d4894ba8936ef8fbb
+04,Eleven remaining links,1,reuse,35.47,8726,delivery/plates/links.3mf,71b90e17ce72292251eca39ebc5a672bead215d62061219360f51eb4f009f1cb
+04,Fourteen new links,1,replace,45.43,11127,kit/plates/links.3mf,2e5a75bb6c01c1bc449261ec3703e423e53758a057816cd2cdb9e15b9007995f
+04,"Six-wall bases, carrier and tube clamp",1,always,19.59,6389,kit/plates/carriers.3mf,9be3fe3f75397774d753e28190d9243f008e5a283a472e49b65c94c68a848ddf
+04,Open palm with internal support blockers,1,always,57.56,16068,kit/plates/palm_14.3mf,9973cb1591bdba30afaca11367746ce6d567e16a349c5fa03d2f00948eca0c0e
+04,Original palm insert,1,stock,14.38,6654,pad/palm_core.3mf,78f0f699b9005a5fa2f1a29fc36fb9dccef9e892354891177ae570d266b2fadf
+04,Thicker insert · experimental,1,thick,22.72,6884,study/saddle/palm_core_plus.3mf,0c4024908697682dcc8951ce9ace18c645aa0a9560d353abd7bf9d1f9fc0d929
+05,Heel adapter and tube caps,1,always,25.6,6039,kit/bench/heel_adapter.3mf,7bb845f586cc84309130bc68ee9b0f71e2452bafe0a28c559332fa84e896e6eb
+05,Stand base,1,always,90.74,13163,kit/bench/stand_base.3mf,2ad860ff5a42323fbf8754f8d01dd5cec174e0dcbd1811df6ebbcb2bea77c30b
+05,Slotted upright,1,always,46.05,7029,wrist/plates/upright_slotted.3mf,cc8313058ab31f6f035b8c2c9f2b69783b3cf90ca681899e629cf54d0b7ff6a6
+06,Front guide comb,1,always,11.4,3464,wrist/plates/comb_front.3mf,d43047c1b085d1383fb845cb2bf4416b56cc505ebea569a272095230ca4c5482
+06,Middle guide comb,1,always,15.29,4137,wrist/plates/comb_middle.3mf,38ba7b8fe7f30b0e9ff8e2c85eea249687a9e9f52ba62531d4a2f4479fe9b0d0
+06,Rear guide comb,1,always,20.92,5002,wrist/plates/comb_rear.3mf,649e6f09354e98b878571ac5c3de8f9b0e9e127bb767770704090ee07ce8020b
+07,First fork and wheel,1,always,7.1,2151,fixture/plates/first_wheel.3mf,1849011dd9db0f0fe9ba8a3c521bbebd8323db66f456ba5ed9ba6393da22b1a3
+07,Five fork and wheel sets · one spare overall,2,always,35.5,7100,fixture/plates/idler_batch.3mf,a585d68f04300a67b583f1a81e7c6dd4f6e0739cc933167ce4fc1211ff2f2bea
+08,Release samples · repeat only after lot trials,1,always,7.47,2606,equalizer/plates/links.3mf,c9aada1958d55e7ecae9d3de4c288560ff6606f9cae37986e5448731b65ed12e
+08,Test bracket,1,always,69.78,9632,equalizer/plates/bench_bracket.3mf,21fea55dde349acdb298953f64a1354b7d8e4884cae28211dbe91b044b8c8b29
+08,Regular splitter · moving,3,always,18.51,3475,equalizer/plates/moving_standard.3mf,3a94822d3387c39623f8ea140496d79ee70306e508b4b2ea1a5cf0172d4d9b4b
+08,Regular splitter · body,3,always,54.49,8991,equalizer/plates/body_standard.3mf,0c8dca4917cff4b879df156970e13756db63e61c33ad3ce560073914a0f2a37d
+08,Index splitter · moving,1,always,18.49,3460,equalizer/plates/moving_mirrored.3mf,aef377b584f7c3167a2b424027b227b74266ab37c6d63dadf8ded604a4b1f7b1
+08,Index splitter · body,1,always,54.5,8990,equalizer/plates/body_mirrored.3mf,0a2160ba2359ee9f9f0e742e03d5f15d3a2f04b275a2e691f2bf170141af4485
+09,Hole coupon,1,always,11.17,2429,rack_print/plates/01_hole_coupon.3mf,0f787848f26e24f0735932878e8c0456fc14d47c92797425ceabf6e4545b41d2
+09,Horn coupon,1,always,9.54,2400,rack_print/plates/02_horn_coupon.3mf,e98dbe5da755e17e6597da3d01a6e809b5526edfd4c65bd26003672b80ac6af9
+09,Shims spacers,1,always,11.15,3439,rack_print/plates/03_shims_spacers.3mf,503074f43c4fa6a6c544a0fc1b3bf2d6994e40ee2329595a21d12993a0e75aab
+09,First drives,1,always,103.31,19476,rack_print/plates/04_first_drives.3mf,c2ff6ced754cfd7381b188ec17a968f1eda24adb50cfc4c52fe3eaeea4e39469
+09,Large drives,1,always,124.48,23409,rack_print/plates/05_large_drives.3mf,845bec00e4a82c8f1ef6a55b0d4ac08d7ada5e9e32e23fc7ea48025791aaec46
+09,Small drives,1,always,152.98,29453,rack_print/plates/06_small_drives.3mf,c82a157d990e2697154280d183300816b64547134f6b480d588bfcd621456969
+09,Drums,1,always,26.4,5751,rack_print/plates/07_drums.3mf,f77922b073e4e161cf4c43627a0d771a78cde73de8745f2578c64785442c0eba
+09,Beams,2,always,158.9,24957,rack_print/plates/08_beams.3mf,a1ae2e0231c0bd58b52cdf80ebe347d48797b601408ab9ba9631309732c8ad52
+09,Links,1,always,25.69,4544,rack_print/plates/09_links.3mf,fa60fb3c2f55f66873e1a9b4734efd2ceed5122883f9f9db66b4ad82e4f4febc
+09,Rails ports,1,always,70.14,11895,rack_print/plates/10_rails_ports.3mf,e2c518d90ccdd093eb2494e2102cfcc571591314b3cd8a4c9bc92a021c7295fe
+10,Spring spread lane with hood,4,spring,35.71,6777,short_lanes/plates/spread_lane_first.3mf,06d0b30ce34b1c59cc4d53b6e92568c55606b4bcadf4d60f4cb4c6c1696522c9
+10,Elastic spread lane with hood,4,elastic,31.01,5917,spread_tune/plates/soft_lane_first.3mf,1c128a4070e0278172865de9cf5902e8734662099af2f4f4f6db0e43a747befb
+10,Elastic release test samples,1,elastic,14.49,4214,spread_tune/plates/break_test_set.3mf,d55deccb639c0709013e67bdb52af4987f7756944cf8e554604570423f387d74
+10,Two thumb hoods,1,always,5.47,1381,delivery/plates/thumb_hoods.3mf,3634cbe03059133b7e9e0ca4ab3ae78f964723c4a146d3fc6f997a96e77a2f4d
+11,Unpowered control panel and spacers,1,always,61.45,10047,power/plates/panel.3mf,dcb4e40310973ee6c1be54958e07f808064f56e474c25071f053df70eaee03a5

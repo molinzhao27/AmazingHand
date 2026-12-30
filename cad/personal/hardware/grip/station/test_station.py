@@ -164,3 +164,15 @@ def test_card():
 @pytest.mark.parametrize("fault", [dict(bottle_mass_g=530), dict(bar_red=9), dict(tilt_thumb="no"), dict(thumb_slack_mm=10), dict(fingers_go_mm=44, thumb_goes_mm=40), dict(tips_N=6), dict(drill_plate_down=4)])
 def test_card_stops_on_a_fault(fault):
     assert n.judge(GOOD | fault)["result"] == "stop"
+@pytest.mark.parametrize("fault", [
+    {"thumb_total_g":400},{"thumb_peak_g":381},{"thumb_peak_g":300,"thumb_total_g":305},
+    {"thumb_card":"no"},{"bar_repeat":"no"},
+])
+def test_tuned_thumb_gate(fault):
+    assert n.judge(GOOD | fault)["result"]=="stop"
+
+
+def test_slide_scenarios_match_the_grip_study():
+    trial=json.loads((s.HERE.parent / "study/saddle/trials.json").read_text())[0]
+    assert d.stages()["revised insert model"]==trial["grams"]
+    assert d.stages()["empty thumb upper screen"]["thumb_side"]==390

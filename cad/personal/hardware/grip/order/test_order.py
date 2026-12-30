@@ -89,8 +89,10 @@ def test_no_disappearing_motors_or_double_charged_power():
     assert totals["by_section"]["Ten motors"] == [3550, 5018]
     springs = next(p for p in items if p["id"] == "D6")
     for i, k in enumerate(("low", "high")):
-        assert totals["elastic_spreads"][i]==totals["bench_and_drives"][i]-springs[k]
-        assert totals["reuse_elastic_spreads"][i]==totals["reuse"][i]-springs[k]
+        assert (
+            totals["elastic_spreads"][i] == totals["bench_and_drives"][i] - springs[k]
+        )
+        assert totals["reuse_elastic_spreads"][i] == totals["reuse"][i] - springs[k]
         assert (
             totals["trial_springs"][i]
             == totals["bench_and_drives"][i] - springs[k] + TRIAL_SPRING

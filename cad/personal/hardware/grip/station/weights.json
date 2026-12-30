@@ -1,7 +1,9 @@
 {
  "status": "No bottle load is authorised. Candidates are inputs for a screening calculation, not settings that hold anything.",
  "stages": [
-  {"name": "no load, 200 g", "use": "setup and no-load tests", "grams": {"main": 200, "assist": 200, "thumb_flex": 200, "thumb_side": 200}},
+  {"name": "no load, 200 g", "use": "release on the detached test bar first", "grams": {"main": 200, "assist": 200, "thumb_flex": 200, "thumb_side": 200}},
+  {"name": "empty thumb upper screen", "use": "repeat the bar check before attaching a tuned bare hand. Requires the thumb card and direct pull measurements", "grams": {"main": 200, "assist": 200, "thumb_flex": 200, "thumb_side": 390}},
+  {"name": "revised insert model", "use": "model only, from study/saddle/trials.json. No load permission", "grams": {"index_flex":345,"middle_flex":335,"ring_flex":670,"little_flex":685,"thumb_flex":340,"index_assist":450,"middle_assist":450,"ring_assist":455,"little_assist":445,"thumb_side":625}},
   {"name": "screening candidate", "use": "calculation only, from ../study/vertical.json", "grams": {"main": 360, "assist": 450, "thumb_flex": 300, "thumb_side": 650}}
  ]
 }

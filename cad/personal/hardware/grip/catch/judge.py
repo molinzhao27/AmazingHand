@@ -5,7 +5,7 @@ Contact with the catch, the fence or the collar is never a hold. A control that 
 
 import csv
 import sys
-from math import atan2, cos, degrees, hypot, radians
+from math import atan2, isfinite, cos, degrees, hypot, radians
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -41,6 +41,8 @@ def judge(r):
     for k in NUMBERS:
         try:
             n[k] = float(r[k])
+            if not isfinite(n[k]):
+                lost.append(f"{k} must be a finite reading")
         except (KeyError, TypeError, ValueError):
             lost.append(f"{k} is missing")
     said = {k: str(r.get(k) or "").strip().lower() for k in (*YES, *CAUGHT)}
@@ -73,7 +75,7 @@ def judge(r):
         return {"result": "caught, not held", "why": ["the bottle stood on the catch"], **out}
     if slip > SLIP or lean + err > TILT:
         return {"result": "not shown to hold", "why": [w for w, bad in (("slip may be over 2 mm", slip > SLIP), ("tilt may be over 5 degrees", lean + err > TILT)) if bad], **out}
-    return {"result": f"held {n['bottle_mass_g']:.0f} g clear of the catch for {n['hold_s']:.0f} s in this run", "why": ["not a load rating"], **out}
+    return {"result": f"held at the two recorded checks ({n['bottle_mass_g']:.0f} g, {n['hold_s']:.0f} s apart)", "why": ["not a load rating"], **out}
 
 
 def blank():
@@ -83,6 +85,7 @@ def blank():
 
 def main(argv):
     if argv:
+        print("Measurement log only. The current station procedure permits an empty bottle only. No load or power approval.")
         with open(argv[0], newline="") as h:
             out = judge({row["reading"]: row["value"] for row in csv.DictReader(h)})
         print("\n".join(f"{k}: {v}" for k, v in out.items()))

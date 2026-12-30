@@ -148,3 +148,9 @@ def test_files_are_current():
     assert set(rows) == set(GOOD) and j.judge(rows)["result"] == "no result"
     assert len(list(csv.reader((c.HERE / "parts.csv").open()))) == len(c.PARTS) + 1
     assert json.loads((c.HERE / "report.json").read_text())["all_pass"]
+
+
+@pytest.mark.parametrize("field", list(j.NUMBERS))
+@pytest.mark.parametrize("bad", ["nan", "inf", "-inf"])
+def test_bad_measurement_never_qualifies(field, bad):
+    assert verdict(**{field: bad}) == "no result"

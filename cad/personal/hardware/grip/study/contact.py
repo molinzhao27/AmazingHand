@@ -54,6 +54,10 @@ class Case:
     probes: int = 25
     film_mm: float = 0.12
     palm_backing_mm: float = 0.0
+    axial_backing: bool = False
+    # Construction sensitivity. Shrink the available bend range, leaving
+    # the original mechanical limits in every baseline study.
+    stop_inset_deg: float = 0.0
     rigid_limits: bool = False
     directional: bool = True
     foam: str = "firm"
@@ -74,6 +78,10 @@ class Case:
     # For a pre-seated upright test only, include the actual opposition line
     # and the thumb's modeled return. Other studies work from net seat torque.
     opposition_nmm: float | None = None
+    # Near-seat sensitivity for the revised elastic. Values are the net
+    # thumb swing torques at 0 and 36 deg, before gravity or object contact.
+    net_thumb_nmm: tuple | None = None
+    ceilings_n: tuple | None = None
 
 
 @lru_cache(maxsize=2)
@@ -177,9 +185,11 @@ def add_contact_geometry(wb, root, fit, case, model, data):
             ]
         if j == 0 and case.palm_backing_mm:
             # Rigid offset behind the palm face. Keep its flex unchanged.
+            # The nominal sensitivity follows the central contact normal.
+            # In the replacement saddle the face moves only along hand -Z.
+            lift = np.array([0.0, 0.0, -1.0]) if case.axial_backing else direction
             centers = [
-                c + case.palm_backing_mm * 0.001 * (rotation.T @ direction)
-                for c in centers
+                c + case.palm_backing_mm * 0.001 * (rotation.T @ lift) for c in centers
             ]
         if case.foam != "rigid":
             pad = compressible(pad, j, pos, rotation.T @ direction, case)
@@ -236,8 +246,34 @@ def add_contact_geometry(wb, root, fit, case, model, data):
 def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
     if fit is None:
         fit = FITS[case.pose]
+    scalars = (
+        case.mu,
+        case.mass,
+        case.dt,
+        case.diameter_error_mm,
+        case.contact_time,
+        case.seat_s,
+        case.transfer_s,
+        case.transfer_mm,
+        case.palm_backing_mm,
+        case.patch_radius_mm,
+        case.line_n_mm,
+        case.viscous_ns_m,
+        case.film_mm,
+        case.stop_inset_deg,
+        case.impratio,
+        case.foam_armature,
+        case.foam_damping,
+    )
     if (
-        type(case.transfer_steps) is not int
+        not np.isfinite(scalars).all()
+        or min(case.contact_time, case.impratio) <= 0
+        or case.diameter_error_mm <= -R * 2000
+        or min(
+            case.film_mm, case.foam_damping, case.foam_armature, case.palm_backing_mm
+        )
+        < 0
+        or type(case.transfer_steps) is not int
         or case.transfer_steps < 1
         or case.probes < 0
         or case.probes > 25
@@ -307,7 +343,16 @@ def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
             )
             if k == 16:
                 j.set("range", vec([0, np.deg2rad(case.thumb_stop_deg)]))
-                if case.opposition_nmm is not None:
+                if case.net_thumb_nmm is not None:
+                    if case.opposition_nmm is not None:
+                        raise ValueError("two thumb laws specified")
+                    start_nm, end_nm = np.asarray(case.net_thumb_nmm) * 0.001
+                    rate0 = (start_nm - end_nm) / np.deg2rad(36.0)
+                    if not np.isfinite(rate0) or rate0 <= 0:
+                        raise ValueError("net torque must fall toward the seat")
+                    j.set("stiffness", str(rate0))
+                    j.set("springref", str(start_nm / rate0))
+                elif case.opposition_nmm is not None:
                     # Add the fixed line torque to the return spring by
                     # shifting its zero. No position actuator on this joint.
                     rate0 = model.jnt_stiffness[k]
@@ -334,6 +379,12 @@ def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
                     damping=".003",
                 )
         else:
+            if case.stop_inset_deg:
+                if not 0.0 <= case.stop_inset_deg <= 1.0:
+                    raise ValueError("bend stop inset must be between 0 and 1 degree")
+                lo, hi = model.jnt_range[k]
+                amount = np.deg2rad(case.stop_inset_deg)
+                j.set("range", vec([lo + amount, hi - amount]))
             j.attrib.update(
                 stiffness=str(rate[k]),
                 springref=str(q[k] - spring[k] / rate[k]),
@@ -348,6 +399,13 @@ def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
         for k in np.flatnonzero(flex[:, i]):
             ET.SubElement(link, "joint", joint=names[k], coef=str(flex[k, i]))
         limit = rig.max_input if i < 4 else rig.max_thumb
+        if case.ceilings_n is not None:
+            if (
+                len(case.ceilings_n) != len(DIGITS)
+                or not 0 < case.ceilings_n[i] <= limit
+            ):
+                raise ValueError("invalid drive ceiling")
+            limit = case.ceilings_n[i]
         stiffness = case.line_n_mm * 1000.0
         # Motor tension decreases with a shortening tendon. Saturate at zero
         # and at the declared force ceiling. No ideal torque on individual bends.
@@ -374,7 +432,11 @@ def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
     start = np.r_[
         [initial.get(node.get("name"), 0.0) for node in world.iter("joint")], cylinder
     ]
-    reference = np.zeros(5) if case.no_pull else np.array(PRELOAD)
+    reference = (
+        np.zeros(5)
+        if case.no_pull
+        else np.array(case.ceilings_n if case.ceilings_n is not None else PRELOAD)
+    )
     ET.SubElement(
         ET.SubElement(root, "keyframe"),
         "key",
@@ -596,7 +658,13 @@ def trial(
         fit = FITS[case.pose]
     m, d = build(case, rig, fit=fit, with_mesh=with_mesh)
     if ctrl is None:
-        ctrl = np.zeros(5) if case.no_pull else PRELOAD
+        ctrl = (
+            np.zeros(5)
+            if case.no_pull
+            else (case.ceilings_n if case.ceilings_n is not None else PRELOAD)
+        )
+    if np.shape(ctrl) != (len(DIGITS),):
+        raise ValueError("one control for each digit")
     d.ctrl[:] = ctrl
     if (
         not np.all(np.isfinite(ctrl))

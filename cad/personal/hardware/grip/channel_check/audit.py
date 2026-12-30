@@ -151,13 +151,13 @@ def project_meshes(path):
     return out
 
 
-def slice_saved(name, root, project=None):
+def slice_saved(name, root, project=None, reference=None):
     """Beads and settings of a delivered project, or of another version of it for the blocked control."""
     folder = root / name
     folder.mkdir()
     shutil.copy(project or KIT / "plates" / f"{name}.3mf", folder / "project.3mf")
     txt = slicer.run_slicer(folder, [str(folder / "project.3mf")])
-    want = json.loads((KIT / "plates" / f"{name}.json").read_text())
+    want = reference if reference is not None else json.loads((KIT / "plates" / f"{name}.json").read_text())
     used = {k: slicer.value(txt, k) for k in want["settings_in_gcode"]}
     grams = float(slicer.value(txt, "filament used [g]"))
     if used != want["settings_in_gcode"] or project is None and abs(grams - want["grams_total"]) > 0.02 * grams:
@@ -372,13 +372,22 @@ def judge(w):
 
 
 # ---------------------------------------------------------------- all together
-def measure_all(root, pool):
+def measure_all(root, pool, *, projects=None, assignment=None):
+    """Allow the exact staged build to use its own plate and part assignments."""
     parts = kit_parts()
-    sliced = {n: pool.submit(slice_saved, n, root) for n in PLATES}
-    meshes = {n: project_meshes(KIT / "plates" / f"{n}.3mf") for n in PLATES}
+    if assignment:
+        for name, plate in assignment.items():
+            parts[name]["plate"] = plate
+    sources = projects or {n: (None, None) for n in PLATES}
+    if set(sources) != {p["plate"] for p in parts.values()}:
+        raise ValueError("missing or unused job")
+    sliced = {n: pool.submit(slice_saved, n, root, path, ref) for n, (path, ref) in sources.items()}
+    meshes = {n: project_meshes(path or KIT / "plates" / f"{n}.3mf") for n, (path, _) in sources.items()}
     beads, info = {}, {}
-    for n in PLATES:
+    for n, (_, ref) in sources.items():
         rows, info[n] = sliced[n].result()
+        if ref and abs(info[n]["grams"] - ref["grams_total"]) > 0.02 * info[n]["grams"]:
+            raise RuntimeError(f"{n}: staged plate slices differently from its report")
         beads[n] = tp.Plate(rows)
     place, back, body = {}, {}, {}
     for name, p in parts.items():

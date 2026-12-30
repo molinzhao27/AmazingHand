@@ -160,11 +160,15 @@
   "pass": true,
   "green_knob_N": {
    "no load, 200 g": 9.8,
+   "empty thumb upper screen": 9.8,
+   "revised insert model": 22.8,
    "screening candidate": 19.3,
    "every line at its cap": 28.3
   },
   "red_lever_N": {
    "no load, 200 g": 4.3,
+   "empty thumb upper screen": 4.3,
+   "revised insert model": 9.9,
    "screening candidate": 8.4,
    "every line at its cap": 12.3
   },
@@ -239,6 +243,50 @@
      "coasts_that_far_if_friction_below": 0.52,
      "pin_pull_N": 1.0,
      "push_back_N": 2.7
+    }
+   },
+   "empty thumb upper screen": {
+    "main": {
+     "forward_N": 16.3,
+     "sideways_N": -0.8,
+     "starts_if_friction_below": 0.95,
+     "carried_inside_the_edge_mm": 30.4,
+     "hand_open_after_mm": 28.5,
+     "coasts_that_far_if_friction_below": 0.57,
+     "pin_pull_N": 9.8,
+     "push_back_N": 23.3
+    },
+    "thumb": {
+     "forward_N": 3.2,
+     "sideways_N": 1.5,
+     "starts_if_friction_below": 0.73,
+     "carried_inside_the_edge_mm": 7.5,
+     "hand_open_after_mm": 24.8,
+     "coasts_that_far_if_friction_below": 0.57,
+     "pin_pull_N": 1.9,
+     "push_back_N": 5.0
+    }
+   },
+   "revised insert model": {
+    "main": {
+     "forward_N": 37.9,
+     "sideways_N": -3.3,
+     "starts_if_friction_below": 0.87,
+     "carried_inside_the_edge_mm": 29.6,
+     "hand_open_after_mm": 28.5,
+     "coasts_that_far_if_friction_below": 0.59,
+     "pin_pull_N": 22.8,
+     "push_back_N": 54.0
+    },
+    "thumb": {
+     "forward_N": 5.2,
+     "sideways_N": 2.5,
+     "starts_if_friction_below": 0.75,
+     "carried_inside_the_edge_mm": 6.8,
+     "hand_open_after_mm": 24.8,
+     "coasts_that_far_if_friction_below": 0.6,
+     "pin_pull_N": 3.1,
+     "push_back_N": 8.0
     }
    },
    "screening candidate": {

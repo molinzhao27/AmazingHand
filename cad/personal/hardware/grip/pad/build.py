@@ -106,10 +106,14 @@ def fork():
     return solid.fuse(bar(f["x"] - m, f["x"] + m, [(y - 16, top - 16), (y, top), (y + 1, top), (y + 1, -40), (y - 16, -40)])), c
 
 
-def build(palm):
+def build(palm, offset=0.0):
     face, core = P["face_mm"], P["core_mm"]
-    foam = above(0, face).intersect(prism(FACE_XY))
-    body = above(face, core).intersect(prism(CORE_XY))
+    if not 0 <= offset <= 2.5:
+        raise ValueError("palm offset out of range")
+    # Grow the bottle-facing side only. The frame seats, cable reliefs and
+    # foam thickness remain fixed. A 0 mm offset is the original saddle.
+    foam = above(-offset, face).intersect(prism(FACE_XY))
+    body = above(face - offset, core + offset).intersect(prism(CORE_XY))
     room = above(face + 0.4, 60).intersect(prism(CORE_XY))
     seats, adds = {}, []
     for n, (x0, x1, y0, y1) in P["seats"].items():

@@ -27,9 +27,13 @@ STEPS = [  # id, part, do, unit, low, high. yes = must be answered yes
     ("green_pull_g", "bar, 200 g", "Pull that frees the main pin, hanging scale on the green knob", "g", 0, 1600),
     ("ladder_mm", "catch", "The ten stacked cards, by caliper", "mm", 2.9, 3.1),
     ("plate_falls", "catch", "Does the empty plate drop by itself and stand on all four pucks?", "yes", None, None),
-    ("thumb_seat", "hand, thumb only", "Main slide released, 200 g on the thumb swing line. Does the thumb reach its seat and stay for 60 s?", "yes", None, None),
+    ("thumb_card", "thumb tune", "Did the thumb return and release checks pass unpowered with the actual cord and glove condition?", "yes", None, None),
+    ("thumb_peak_g","thumb tune","Highest reading to reach the stop on the actual upright route, five slow trials, including the hanger", "g", 10, 380),
+    ("thumb_total_g","test bar", "Total suspended thumb mass including hook. Use the smallest that seats and releases, at least 10 g over the highest reach reading", "g", 200, 390),
+    ("bar_repeat","test bar","Repeat all three release drills with the chosen thumb mass, main lines still 200 g. Do all pass ten times?", "yes", None, None),
+    ("thumb_seat", "hand, thumb only", "Main slide released, chosen mass on thumb swing. Does the thumb reach its seat and stay for 60 s?", "yes", None, None),
     ("thumb_back", "hand, thumb only", "Red lever. Does the thumb swing back by itself and is its line slack?", "yes", None, None),
-    ("tips_N", "hand, 200 g", "No bottle. Highest force of any fingertip on a kitchen scale (100 g is 1 N)", "N", 0, 5),
+    ("tips_N", "hand, main 200 g and tested thumb mass", "No bottle. Highest force of any fingertip on a kitchen scale (100 g is 1 N)", "N", 0, 5),
     ("bottle_mass_g", "empty bottle", "Mass of the bottle you use from here on. It must be empty", "g", 5, 60),
     ("bottle_in_out", "empty bottle", "Thumb held, main slide released, collar off: in and out from above, times out of five without pushing", "of 5", 5, 5),
     ("normal_end", "empty bottle", "Hold, pull the ladder, green knob. Is the bottle on the plate and the thumb still at its seat?", "yes", None, None),
@@ -42,17 +46,19 @@ DONE = "works without load. No bottle load is authorised"
 def judge(values):
     missing, failed = [], []
     for key, _, do, unit, lo, hi in STEPS:
-        v = str(values.get(key) or "").strip().lower()
+        v = str(values.get(key, "")).strip().lower()
         if unit == "yes":
             (missing if v not in ("yes", "no") else failed if v == "no" else []).append(key)
             continue
         try:
             x = float(v)
-        except ValueError:
+        except (TypeError, ValueError):
             missing.append(key)
             continue
-        if not lo <= x <= hi:
+        if not lo <= x <= hi or ("of " in unit and not x.is_integer()):
             failed.append(key)
+    if not {"thumb_total_g","thumb_peak_g"} & {*missing,*failed} and float(values["thumb_total_g"]) < float(values["thumb_peak_g"]) + 10:
+        failed.append("insufficient thumb pull allowance")
     if not {"fingers_go_mm", "thumb_goes_mm"} & {*missing, *failed} and float(values["fingers_go_mm"]) >= float(values["thumb_goes_mm"]):
         failed.append("thumb came free before the fingers")
     return {"result": "stop" if failed else "not finished" if missing else DONE, "failed": failed, "missing": missing}

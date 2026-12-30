@@ -1,5 +1,7 @@
 # Catch for the upright bottle
 
+> For the assembled rig use the [two-slide station](../station/README.md) and its cut list. Only empty-bottle drills are specified at this stage. The gauge script interprets recorded observations. It cannot distinguish a transient rest on the plate between two readings and cannot authorise a load.
+
 The bottle stands on a small plate while the hand closes. **Pulling out a stepped card strip lowers the plate by 3.0 mm.** The bottle then hangs in the hand, with the plate as its catch. A low fence and a cap collar stop it tipping.
 
 **CAD and calculation only. Nothing has been built, loaded or measured, and this is not a load rating.** No motors. Do not start until the [line holding and release](../bench_fit/static.py) are checked too.

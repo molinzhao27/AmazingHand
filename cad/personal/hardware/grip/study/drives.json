@@ -1,0 +1,2740 @@
+[
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 0.6,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      2.9841927
+    ],
+    "complete": false,
+    "simulated_s": 0.07800000000000006,
+    "on_table_mm": 0.0014841876978322736,
+    "table_reaction_n": 5.210824525008501,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 4.026209946914098,
+    "max_travel_mm": 30.954422493377898,
+    "max_axial_mm": 30.818674669966242,
+    "max_tilt_deg": 2.2205862698875145,
+    "max_tip_n": 1.619064891072715,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      17.3988812,
+      12.9556484,
+      7.7109672,
+      4.8685279,
+      165.3551846
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.99554530278992,
+    "minimum_catch_clearance_bound_mm": -29.077946968646607,
+    "screen": false,
+    "final_side_deg": [
+      -0.5270047,
+      -0.5152337,
+      -0.4680685,
+      -0.4836206,
+      36.2500552
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 0.6,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.2528128
+    ],
+    "complete": false,
+    "simulated_s": 0.07600000000000005,
+    "on_table_mm": 0.0014786136132067158,
+    "table_reaction_n": 5.220479384729949,
+    "on_table_deg": 49.326567319641086,
+    "transfer_end_support_n": 4.1280119076799515,
+    "max_travel_mm": 30.51348158437611,
+    "max_axial_mm": 30.38137575103478,
+    "max_tilt_deg": 2.3565701442033893,
+    "max_tip_n": 1.5033121877570748,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      14.5560654,
+      14.4307266,
+      7.6921612,
+      4.1821677,
+      153.1546687
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.341162074157126,
+    "minimum_catch_clearance_bound_mm": -28.717720913264,
+    "screen": false,
+    "final_side_deg": [
+      -0.5228503,
+      -0.5154644,
+      -0.4667934,
+      -0.4839206,
+      36.2500317
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 0.8,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      2.9946552
+    ],
+    "complete": false,
+    "simulated_s": 0.09000000000000007,
+    "on_table_mm": 0.0014905763470746648,
+    "table_reaction_n": 5.216087701660443,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 3.7718092061431,
+    "max_travel_mm": 31.14765237480701,
+    "max_axial_mm": 30.94783513840777,
+    "max_tilt_deg": 4.8518381635678685,
+    "max_tip_n": 1.8784735951208784,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      19.07987,
+      17.2742173,
+      19.2927428,
+      5.1016834,
+      194.6318618
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.995545301748415,
+    "minimum_catch_clearance_bound_mm": -30.696665070309166,
+    "screen": false,
+    "final_side_deg": [
+      -0.5314489,
+      -0.5202467,
+      -0.4459981,
+      -0.4867749,
+      36.2500698
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 0.8,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.2596195
+    ],
+    "complete": false,
+    "simulated_s": 0.08400000000000006,
+    "on_table_mm": 0.0014912351549268954,
+    "table_reaction_n": 5.227371367254646,
+    "on_table_deg": 49.326567319641086,
+    "transfer_end_support_n": 3.895626811335946,
+    "max_travel_mm": 30.46929366878923,
+    "max_axial_mm": 30.297479170001925,
+    "max_tilt_deg": 4.219991626290162,
+    "max_tip_n": 1.5655927059729964,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      17.8622551,
+      32.2029674,
+      7.6921612,
+      4.1821677,
+      155.2598817
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.35574544925287,
+    "minimum_catch_clearance_bound_mm": -29.689029868297332,
+    "screen": false,
+    "final_side_deg": [
+      -0.5289311,
+      -0.5101205,
+      -0.4667928,
+      -0.4839222,
+      36.250043
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 1.0,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.00396
+    ],
+    "complete": false,
+    "simulated_s": 0.12000000000000009,
+    "on_table_mm": 0.0014976799728087145,
+    "table_reaction_n": 5.220972120155653,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 3.4717884837718005,
+    "max_travel_mm": 34.34005361422842,
+    "max_axial_mm": 34.03831189683243,
+    "max_tilt_deg": 11.323897904527557,
+    "max_tip_n": 2.387140510633536,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      100.0281625,
+      20.4426246,
+      14.6648278,
+      5.8134311,
+      255.3766962
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.99554530174841,
+    "minimum_catch_clearance_bound_mm": -37.41985390570556,
+    "screen": false,
+    "final_side_deg": [
+      -0.5585625,
+      -0.5238249,
+      -0.4524564,
+      -0.4845068,
+      36.2500706
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 1.0,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.2651082
+    ],
+    "complete": false,
+    "simulated_s": 0.11000000000000008,
+    "on_table_mm": 0.0015085841023410262,
+    "table_reaction_n": 5.233317766750062,
+    "on_table_deg": 49.32656731964109,
+    "transfer_end_support_n": 3.665032709348451,
+    "max_travel_mm": 34.51024271623619,
+    "max_axial_mm": 34.291608643248324,
+    "max_tilt_deg": 9.766327441550969,
+    "max_tip_n": 2.241808201295828,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      19.8322524,
+      40.050145,
+      7.6921612,
+      4.1821677,
+      233.3822083
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.52892440146372,
+    "minimum_catch_clearance_bound_mm": -36.80459497038205,
+    "screen": false,
+    "final_side_deg": [
+      -0.5211346,
+      -0.5211638,
+      -0.4667954,
+      -0.4839142,
+      36.2500539
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 1.2,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.0125858
+    ],
+    "complete": false,
+    "simulated_s": 0.1400000000000001,
+    "on_table_mm": 0.0015046844997277952,
+    "table_reaction_n": 5.2249631742297415,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 3.1252139261044194,
+    "max_travel_mm": 35.03755235365502,
+    "max_axial_mm": 34.88779033960577,
+    "max_tilt_deg": 15.535220141633976,
+    "max_tip_n": 2.299731126102493,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      109.1970109,
+      47.5692797,
+      11.583811,
+      5.6696431,
+      257.0080085
+    ],
+    "normal_n": 1.1984936457090307,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.995545303259725,
+    "minimum_catch_clearance_bound_mm": -40.59228732113147,
+    "screen": false,
+    "final_side_deg": [
+      -0.5509636,
+      -0.6202628,
+      -0.4415989,
+      -0.4845638,
+      36.2500703
+    ],
+    "final_contacts": [
+      5
+    ]
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 1.2,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.270791
+    ],
+    "complete": false,
+    "simulated_s": 0.1300000000000001,
+    "on_table_mm": 0.0015283534748850769,
+    "table_reaction_n": 5.237975489825594,
+    "on_table_deg": 49.32656731964109,
+    "transfer_end_support_n": 3.4385662567279995,
+    "max_travel_mm": 31.688517814504443,
+    "max_axial_mm": 31.51637364497939,
+    "max_tilt_deg": 16.619512444299914,
+    "max_tip_n": 2.570592428745213,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      112.3850343,
+      39.5747886,
+      7.6921612,
+      4.1821677,
+      274.7209256
+    ],
+    "normal_n": 0.5201777484131294,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.50313965906097,
+    "minimum_catch_clearance_bound_mm": -37.811851840749696,
+    "screen": false,
+    "final_side_deg": [
+      -0.4520776,
+      -0.5124578,
+      -0.4667939,
+      -0.483921,
+      36.2500495
+    ],
+    "final_contacts": [
+      4
+    ]
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 1.4,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.0207979
+    ],
+    "complete": false,
+    "simulated_s": 0.17000000000000012,
+    "on_table_mm": 0.0015125792427549305,
+    "table_reaction_n": 5.228317298168863,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 2.650079337213802,
+    "max_travel_mm": 33.18497498385325,
+    "max_axial_mm": 32.989010986006114,
+    "max_tilt_deg": 21.363117454597063,
+    "max_tip_n": 2.104745135030743,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      105.2364328,
+      57.0259567,
+      23.7189277,
+      6.9453119,
+      255.1080983
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 37.41981513834968,
+    "minimum_catch_clearance_bound_mm": -41.82802543966258,
+    "screen": false,
+    "final_side_deg": [
+      -0.5038703,
+      -0.5175007,
+      -0.4681404,
+      -0.4879531,
+      36.2500968
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 0.0,
+    "mu": 1.4,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.2758169
+    ],
+    "complete": false,
+    "simulated_s": 0.1400000000000001,
+    "on_table_mm": 0.0015501692220222692,
+    "table_reaction_n": 5.242140170025769,
+    "on_table_deg": 49.32656731964109,
+    "transfer_end_support_n": 3.1836362997924885,
+    "max_travel_mm": 32.79927938525432,
+    "max_axial_mm": 32.699479314920445,
+    "max_tilt_deg": 17.440552702694458,
+    "max_tip_n": 2.484826075068453,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      111.0207073,
+      60.654537,
+      46.1307585,
+      4.1821677,
+      268.5325065
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.3547714350407,
+    "minimum_catch_clearance_bound_mm": -39.44025281786619,
+    "screen": false,
+    "final_side_deg": [
+      -0.5239924,
+      -0.5123507,
+      -0.4743564,
+      -0.4839281,
+      36.2500477
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 0.6,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.0611249
+    ],
+    "complete": false,
+    "simulated_s": 0.07800000000000006,
+    "on_table_mm": 0.47050524020744683,
+    "table_reaction_n": 5.215212250559435,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 3.822258557486211,
+    "max_travel_mm": 30.199865162204237,
+    "max_axial_mm": 29.99599176875686,
+    "max_tilt_deg": 3.258633820049291,
+    "max_tip_n": 1.7254039563584131,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      16.0493557,
+      11.9460238,
+      7.7109672,
+      4.1594335,
+      172.2108563
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.99554530278991,
+    "minimum_catch_clearance_bound_mm": -28.84339684610388,
+    "screen": false,
+    "final_side_deg": [
+      -0.5293022,
+      -0.5170237,
+      -0.4680685,
+      -0.4845861,
+      36.2500539
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 0.6,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.3321688
+    ],
+    "complete": false,
+    "simulated_s": 0.07800000000000006,
+    "on_table_mm": 0.4704473336904145,
+    "table_reaction_n": 5.237100819177457,
+    "on_table_deg": 49.32656731964109,
+    "transfer_end_support_n": 3.8955233434104533,
+    "max_travel_mm": 31.046347984595915,
+    "max_axial_mm": 30.851837534555333,
+    "max_tilt_deg": 3.4601846139065673,
+    "max_tip_n": 1.5911440927798006,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      14.4440218,
+      18.4537552,
+      7.6921612,
+      4.1821677,
+      163.4386856
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.34116207415713,
+    "minimum_catch_clearance_bound_mm": -29.813372155597925,
+    "screen": false,
+    "final_side_deg": [
+      -0.5251442,
+      -0.5145482,
+      -0.4667924,
+      -0.4839114,
+      36.2500306
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 0.8,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.0708697
+    ],
+    "complete": false,
+    "simulated_s": 0.09200000000000007,
+    "on_table_mm": 0.45564493023102337,
+    "table_reaction_n": 5.21709277236571,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 3.466097605140671,
+    "max_travel_mm": 31.08677732401994,
+    "max_axial_mm": 30.83351980754327,
+    "max_tilt_deg": 6.374237088064231,
+    "max_tip_n": 1.9099866592214172,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      36.3955353,
+      17.247905,
+      19.6639827,
+      4.1594335,
+      197.5746743
+    ],
+    "normal_n": 0.3539817608194449,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.99554530228693,
+    "minimum_catch_clearance_bound_mm": -31.44173726308309,
+    "screen": false,
+    "final_side_deg": [
+      -0.4606958,
+      -0.5213414,
+      -0.4613301,
+      -0.4845977,
+      36.2500677
+    ],
+    "final_contacts": [
+      7
+    ]
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 0.8,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.337524
+    ],
+    "complete": false,
+    "simulated_s": 0.08600000000000006,
+    "on_table_mm": 0.45552315038957814,
+    "table_reaction_n": 5.238141169603936,
+    "on_table_deg": 49.32656731964109,
+    "transfer_end_support_n": 3.5647341750339434,
+    "max_travel_mm": 30.281077368742935,
+    "max_axial_mm": 30.054119575824505,
+    "max_tilt_deg": 5.8496484177846755,
+    "max_tip_n": 1.6782465277473333,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      18.4776993,
+      39.6324222,
+      7.6921612,
+      4.1821677,
+      164.9334501
+    ],
+    "normal_n": 0.36973928165384273,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.34116207415713,
+    "minimum_catch_clearance_bound_mm": -30.366465999012,
+    "screen": false,
+    "final_side_deg": [
+      -0.5262165,
+      -0.5229538,
+      -0.4667931,
+      -0.4839117,
+      36.2500414
+    ],
+    "final_contacts": [
+      1
+    ]
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 1.0,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.0740323
+    ],
+    "complete": false,
+    "simulated_s": 0.11000000000000008,
+    "on_table_mm": 0.4232451554842357,
+    "table_reaction_n": 5.2115249533980705,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 3.1176896291747442,
+    "max_travel_mm": 31.864714692485,
+    "max_axial_mm": 31.623097591929884,
+    "max_tilt_deg": 10.287266453302129,
+    "max_tip_n": 2.0234245156156727,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      83.59448,
+      20.6563941,
+      25.9863852,
+      4.1594335,
+      221.1199445
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.99554530228692,
+    "minimum_catch_clearance_bound_mm": -34.42706296087282,
+    "screen": false,
+    "final_side_deg": [
+      -0.5458871,
+      -0.5342227,
+      -0.4253373,
+      -0.4845903,
+      36.2500759
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 1.0,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.3366474
+    ],
+    "complete": false,
+    "simulated_s": 0.10000000000000007,
+    "on_table_mm": 0.42303272197929737,
+    "table_reaction_n": 5.245070545414469,
+    "on_table_deg": 49.3265673196411,
+    "transfer_end_support_n": 3.218735241953895,
+    "max_travel_mm": 30.01161530633823,
+    "max_axial_mm": 29.790875924337104,
+    "max_tilt_deg": 9.468948467179336,
+    "max_tip_n": 1.805940785805954,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      22.3481096,
+      54.4191045,
+      7.6921612,
+      4.1821677,
+      188.459863
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.38461365679053,
+    "minimum_catch_clearance_bound_mm": -32.13755046214461,
+    "screen": false,
+    "final_side_deg": [
+      -0.5386043,
+      -0.5092369,
+      -0.4667925,
+      -0.4839251,
+      36.2500517
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 1.2,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.0933429
+    ],
+    "complete": false,
+    "simulated_s": 0.1300000000000001,
+    "on_table_mm": 0.48684657827836547,
+    "table_reaction_n": 5.214445965871738,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 2.6311127614732475,
+    "max_travel_mm": 31.597620428252956,
+    "max_axial_mm": 31.37164069373595,
+    "max_tilt_deg": 15.423663090650937,
+    "max_tip_n": 1.9957315498416457,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      73.1247717,
+      102.6596573,
+      15.7364616,
+      4.1594335,
+      235.1286955
+    ],
+    "normal_n": 2.0128585917466717,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.99554530278991,
+    "minimum_catch_clearance_bound_mm": -37.01515430995204,
+    "screen": false,
+    "final_side_deg": [
+      -0.4740935,
+      -0.7551208,
+      -0.452909,
+      -0.4845905,
+      36.2500766
+    ],
+    "final_contacts": [
+      5
+    ]
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 1.2,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.3526912
+    ],
+    "complete": false,
+    "simulated_s": 0.12000000000000009,
+    "on_table_mm": 0.4865723980325346,
+    "table_reaction_n": 5.254808632222803,
+    "on_table_deg": 49.32656731964109,
+    "transfer_end_support_n": 2.8075441772995964,
+    "max_travel_mm": 30.68543447756842,
+    "max_axial_mm": 30.500054214967797,
+    "max_tilt_deg": 14.691338597336571,
+    "max_tip_n": 1.8782954020757743,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      135.717044,
+      59.1219186,
+      7.6921612,
+      4.1821677,
+      213.6351292
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.7663120072705,
+    "minimum_catch_clearance_bound_mm": -35.74243510928636,
+    "screen": false,
+    "final_side_deg": [
+      -0.4664502,
+      -0.5147869,
+      -0.466793,
+      -0.4839128,
+      36.2500566
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 1.4,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.1053754
+    ],
+    "complete": false,
+    "simulated_s": 0.1500000000000001,
+    "on_table_mm": 0.49688472039021414,
+    "table_reaction_n": 5.216428426635103,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 2.169357762956242,
+    "max_travel_mm": 32.1721862630108,
+    "max_axial_mm": 31.732925850383538,
+    "max_tilt_deg": 18.304986459359327,
+    "max_tip_n": 1.9220023492385525,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      74.2293389,
+      68.9396399,
+      7.7109672,
+      4.1594335,
+      230.0257121
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 38.76801622238965,
+    "minimum_catch_clearance_bound_mm": -38.94036606103175,
+    "screen": false,
+    "final_side_deg": [
+      -0.5000094,
+      -0.4686274,
+      -0.4680685,
+      -0.4845968,
+      36.2500686
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 1.4,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.3618546
+    ],
+    "complete": false,
+    "simulated_s": 0.1400000000000001,
+    "on_table_mm": 0.49656377502971716,
+    "table_reaction_n": 5.260188911750833,
+    "on_table_deg": 49.32656731964109,
+    "transfer_end_support_n": 2.304411915132226,
+    "max_travel_mm": 31.62041338218311,
+    "max_axial_mm": 31.307577858809687,
+    "max_tilt_deg": 20.636600429694585,
+    "max_tip_n": 1.8744968785394278,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      115.7686825,
+      63.7666535,
+      7.6921612,
+      4.1821677,
+      225.1903818
+    ],
+    "normal_n": 0.0,
+    "over_compressed": [],
+    "max_angle_change_deg": 49.83775594851447,
+    "minimum_catch_clearance_bound_mm": -39.7618625689257,
+    "screen": false,
+    "final_side_deg": [
+      -0.5399796,
+      -0.5118335,
+      -0.4667947,
+      -0.4839281,
+      36.250052
+    ],
+    "final_contacts": []
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 1.2,
+    "drag": "likely",
+    "web_nmm": 5.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      0.1843690761481227
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.0930322
+    ],
+    "complete": false,
+    "simulated_s": 0.1300000000000001,
+    "on_table_mm": 0.48684787703826876,
+    "table_reaction_n": 5.214601787491578,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 2.641009296534724,
+    "max_travel_mm": 31.66887444949652,
+    "max_axial_mm": 31.453590229187057,
+    "max_tilt_deg": 15.401645083616591,
+    "max_tip_n": 1.9996942533099529,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      74.5620822,
+      81.9884181,
+      17.7049154,
+      4.1594335,
+      224.7398283
+    ],
+    "normal_n": 1.8403006942995348,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.99554530278991,
+    "minimum_catch_clearance_bound_mm": -37.08506368387108,
+    "screen": false,
+    "final_side_deg": [
+      -0.4935401,
+      -0.7090751,
+      -0.4511294,
+      -0.4845905,
+      36.2500624
+    ],
+    "final_contacts": [
+      5
+    ]
+  },
+  {
+    "mode": "linked",
+    "core_mm": 1.6,
+    "mu": 1.2,
+    "drag": "likely",
+    "web_nmm": 22.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      -16.815630923851877
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.6
+    ],
+    "peaks_n": [
+      2.6,
+      2.6,
+      2.4,
+      2.2,
+      3.3179076
+    ],
+    "complete": false,
+    "simulated_s": 0.1300000000000001,
+    "on_table_mm": 0.41412876885770644,
+    "table_reaction_n": 5.248700382145872,
+    "on_table_deg": 36.978155325151256,
+    "transfer_end_support_n": 2.9723758763826384,
+    "max_travel_mm": 32.73434865854594,
+    "max_axial_mm": 32.542017872172494,
+    "max_tilt_deg": 15.179096059230917,
+    "max_tip_n": 2.2262267385769157,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      95.1448099,
+      48.0296008,
+      11.487224,
+      4.1594335,
+      236.0528531
+    ],
+    "normal_n": 0.5544223941489946,
+    "over_compressed": [],
+    "max_angle_change_deg": 36.995545302789914,
+    "minimum_catch_clearance_bound_mm": -38.05172303972272,
+    "screen": false,
+    "final_side_deg": [
+      -0.50793,
+      -0.628426,
+      -0.4513362,
+      -0.4845905,
+      31.420678
+    ],
+    "final_contacts": [
+      7
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 0.6,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      2.9849987
+    ],
+    "complete": false,
+    "simulated_s": 0.11000000000000008,
+    "on_table_mm": 0.004075177616167138,
+    "table_reaction_n": 5.467552229990339,
+    "on_table_deg": 25.873407977367307,
+    "transfer_end_support_n": 2.6332293613057716,
+    "max_travel_mm": 34.02363750457914,
+    "max_axial_mm": 33.92675426077101,
+    "max_tilt_deg": 1.8314383390693636,
+    "max_tip_n": 8.478996036682101,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      42.7573897,
+      49.4015177,
+      38.609382,
+      16.9668513,
+      740.4552034
+    ],
+    "normal_n": 12.910768791651856,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.886282093308342,
+    "minimum_catch_clearance_bound_mm": -31.965427808977587,
+    "screen": false,
+    "final_side_deg": [
+      -0.5177144,
+      -0.5948019,
+      -0.2940419,
+      -0.4009334,
+      36.2517232
+    ],
+    "final_contacts": [
+      1,
+      4,
+      7,
+      8,
+      10,
+      11,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 0.6,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.2536935
+    ],
+    "complete": false,
+    "simulated_s": 0.09400000000000007,
+    "on_table_mm": 0.0039014386004490873,
+    "table_reaction_n": 5.416033590411111,
+    "on_table_deg": 31.37519231409623,
+    "transfer_end_support_n": 2.9118744610849205,
+    "max_travel_mm": 30.555837901648164,
+    "max_axial_mm": 30.48875629468055,
+    "max_tilt_deg": 1.7119021257297218,
+    "max_tip_n": 2.403108567007344,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      42.260153,
+      53.0220761,
+      24.2231879,
+      13.7081048,
+      234.4770775
+    ],
+    "normal_n": 4.124502747700975,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.382235169994836,
+    "minimum_catch_clearance_bound_mm": -28.459657501757732,
+    "screen": false,
+    "final_side_deg": [
+      -0.5496498,
+      -0.6108435,
+      -0.4115251,
+      -0.4597749,
+      36.2511082
+    ],
+    "final_contacts": [
+      2,
+      5,
+      8,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 0.8,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      2.9955293
+    ],
+    "complete": false,
+    "simulated_s": 0.23000000000000018,
+    "on_table_mm": 0.004018891267413954,
+    "table_reaction_n": 5.5277453779761645,
+    "on_table_deg": 25.8732718811912,
+    "transfer_end_support_n": 1.6414648221192878,
+    "max_travel_mm": 31.58141558632235,
+    "max_axial_mm": 31.283079006003245,
+    "max_tilt_deg": 4.587416023532777,
+    "max_tip_n": 6.329422283080477,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      79.8598093,
+      58.1385757,
+      41.7611826,
+      23.0354277,
+      589.8831254
+    ],
+    "normal_n": 8.557948580287775,
+    "over_compressed": [],
+    "max_angle_change_deg": 30.537286340669457,
+    "minimum_catch_clearance_bound_mm": -30.882428942132414,
+    "screen": false,
+    "final_side_deg": [
+      -0.7231462,
+      -0.6140739,
+      -0.2572437,
+      -0.3647455,
+      36.2514796
+    ],
+    "final_contacts": [
+      5,
+      7,
+      8,
+      10,
+      11,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 0.8,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.2601688
+    ],
+    "complete": false,
+    "simulated_s": 0.1500000000000001,
+    "on_table_mm": 0.0038577047880404207,
+    "table_reaction_n": 5.464275830611606,
+    "on_table_deg": 31.375192301267912,
+    "transfer_end_support_n": 2.0020045678819702,
+    "max_travel_mm": 32.01173265321217,
+    "max_axial_mm": 31.920010879193068,
+    "max_tilt_deg": 4.869128626384275,
+    "max_tip_n": 8.791230207207557,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      44.2653607,
+      83.3448877,
+      38.7584401,
+      18.7008808,
+      823.0642398
+    ],
+    "normal_n": 11.51359954275865,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.391177877305207,
+    "minimum_catch_clearance_bound_mm": -31.678613246191524,
+    "screen": false,
+    "final_side_deg": [
+      -0.5235114,
+      -0.6713662,
+      -0.283896,
+      -0.4030846,
+      36.2522869
+    ],
+    "final_contacts": [
+      2,
+      4,
+      5,
+      7,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 1.0,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.0048613
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.0038819361670523436,
+    "table_reaction_n": 5.579776370639844,
+    "on_table_deg": 25.873143141635108,
+    "transfer_end_support_n": 0.571310444122951,
+    "max_travel_mm": 8.3359256474084,
+    "max_axial_mm": 8.127621812139227,
+    "max_tilt_deg": 0.44863741727651674,
+    "max_tip_n": 2.5554107809002664,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      48.7745391,
+      40.6311674,
+      32.674124,
+      21.9099836,
+      287.1297228
+    ],
+    "normal_n": 6.681668823805831,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.883310737993266,
+    "minimum_catch_clearance_bound_mm": -5.382100714255504,
+    "screen": false,
+    "final_side_deg": [
+      -0.6065514,
+      -0.5669126,
+      -0.3632038,
+      -0.4078724,
+      36.2507913
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 1.0,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.2661589
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.003785327329253122,
+    "table_reaction_n": 5.497700371977218,
+    "on_table_deg": 31.375192298519913,
+    "transfer_end_support_n": 0.9635710542700323,
+    "max_travel_mm": 13.735360586013458,
+    "max_axial_mm": 13.569294157713525,
+    "max_tilt_deg": 5.298481489822522,
+    "max_tip_n": 2.9578075488730295,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      51.777459,
+      57.7260154,
+      28.7034837,
+      20.4059191,
+      282.6123885
+    ],
+    "normal_n": 6.127475701763355,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.38730549820536,
+    "minimum_catch_clearance_bound_mm": -13.570480583617933,
+    "screen": false,
+    "final_side_deg": [
+      -0.6052407,
+      -0.5583067,
+      -0.3760144,
+      -0.4300766,
+      36.2507564
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      10,
+      11,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 1.2,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.0135761
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.0038507111818852674,
+    "table_reaction_n": 5.617476523279981,
+    "on_table_deg": 25.873034764945874,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 5.464479547278067,
+    "max_axial_mm": 5.280964805601059,
+    "max_tilt_deg": 0.8523485105885052,
+    "max_tip_n": 2.332238142307748,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      54.0391489,
+      45.508154,
+      35.645489,
+      24.0372172,
+      299.0411767
+    ],
+    "normal_n": 6.576226226538166,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.871545430837582,
+    "minimum_catch_clearance_bound_mm": -2.7644263293883142,
+    "screen": false,
+    "final_side_deg": [
+      -0.6159742,
+      -0.5746193,
+      -0.3482568,
+      -0.3951333,
+      36.2507777
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 1.2,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.2715094
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.0037095870639274075,
+    "table_reaction_n": 5.516907979957538,
+    "on_table_deg": 31.37519226417185,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 7.354284654905124,
+    "max_axial_mm": 7.173645144534165,
+    "max_tilt_deg": 0.8483518581757097,
+    "max_tip_n": 2.2913887506516635,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      51.6770476,
+      33.9777733,
+      28.5084365,
+      20.887834,
+      262.4112436
+    ],
+    "normal_n": 6.216640518365654,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.37573430069038,
+    "minimum_catch_clearance_bound_mm": -4.654839888824697,
+    "screen": false,
+    "final_side_deg": [
+      -0.6018721,
+      -0.5578166,
+      -0.3765479,
+      -0.422845,
+      36.2507262
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 1.4,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.0217999
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.0037277890613052456,
+    "table_reaction_n": 5.641453136620866,
+    "on_table_deg": 25.872940811839257,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 3.8579721917709833,
+    "max_axial_mm": 3.6827517277664525,
+    "max_tilt_deg": 1.5631434947017868,
+    "max_tip_n": 2.25171183015477,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      51.5070094,
+      55.2358803,
+      38.5844957,
+      24.2052103,
+      309.1589011
+    ],
+    "normal_n": 6.510665344193345,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.871878641097737,
+    "minimum_catch_clearance_bound_mm": -1.569306761516109,
+    "screen": false,
+    "final_side_deg": [
+      -0.602453,
+      -0.5858307,
+      -0.3287101,
+      -0.3814261,
+      36.2507682
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 0.0,
+    "mu": 1.4,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.2765309
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.0036922054245073707,
+    "table_reaction_n": 5.533079544783249,
+    "on_table_deg": 31.37519220480894,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 5.0676724195714415,
+    "max_axial_mm": 4.908016105015178,
+    "max_tilt_deg": 1.074377620397459,
+    "max_tip_n": 2.120904322222326,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      57.5343461,
+      37.8611483,
+      30.1243962,
+      22.4670462,
+      278.8286288
+    ],
+    "normal_n": 6.241115842146268,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.375227908929567,
+    "minimum_catch_clearance_bound_mm": -2.5174017657088967,
+    "screen": false,
+    "final_side_deg": [
+      -0.6205672,
+      -0.5665789,
+      -0.3647368,
+      -0.4146669,
+      36.2507354
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      10,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 0.6,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.0654021
+    ],
+    "complete": false,
+    "simulated_s": 0.11000000000000008,
+    "on_table_mm": 0.4530916878784478,
+    "table_reaction_n": 5.530744942050078,
+    "on_table_deg": 25.87905449586767,
+    "transfer_end_support_n": 2.4392113950727796,
+    "max_travel_mm": 33.67174792030627,
+    "max_axial_mm": 33.58841063900615,
+    "max_tilt_deg": 2.883366751686028,
+    "max_tip_n": 11.92301260160076,
+    "within_seat_estimates": false,
+    "peak_seat_nmm": [
+      44.6632739,
+      70.1662121,
+      36.2882513,
+      15.9387012,
+      1100.434616
+    ],
+    "normal_n": 15.7252315640451,
+    "over_compressed": [
+      15
+    ],
+    "max_angle_change_deg": 25.953864829277023,
+    "minimum_catch_clearance_bound_mm": -32.223258294273016,
+    "screen": false,
+    "final_side_deg": [
+      -0.5661528,
+      -0.6401224,
+      -0.2857073,
+      -0.4077373,
+      36.2531356
+    ],
+    "final_contacts": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 0.6,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.3361477
+    ],
+    "complete": false,
+    "simulated_s": 0.09600000000000007,
+    "on_table_mm": 0.4707925516831237,
+    "table_reaction_n": 5.464533606706668,
+    "on_table_deg": 31.37520096073601,
+    "transfer_end_support_n": 2.6929224624226156,
+    "max_travel_mm": 30.9338072749668,
+    "max_axial_mm": 30.830383944335765,
+    "max_tilt_deg": 2.610688403457647,
+    "max_tip_n": 2.3583708513243202,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      44.3568762,
+      35.7707448,
+      17.6141695,
+      9.6267075,
+      237.128342
+    ],
+    "normal_n": 1.438507486854041,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.383453294285044,
+    "minimum_catch_clearance_bound_mm": -29.310737596158212,
+    "screen": false,
+    "final_side_deg": [
+      -0.5556983,
+      -0.5393911,
+      -0.4467068,
+      -0.4645051,
+      36.2502298
+    ],
+    "final_contacts": [
+      2,
+      5,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 0.8,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.0857135
+    ],
+    "complete": false,
+    "simulated_s": 0.22000000000000017,
+    "on_table_mm": 0.4892533834223927,
+    "table_reaction_n": 5.616680049267439,
+    "on_table_deg": 25.879412752184482,
+    "transfer_end_support_n": 1.5614490781588457,
+    "max_travel_mm": 30.644940322396494,
+    "max_axial_mm": 30.30608752108814,
+    "max_tilt_deg": 5.027475866263568,
+    "max_tip_n": 5.133910524323949,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      54.8436257,
+      46.940172,
+      32.8034751,
+      17.4462557,
+      489.4864467
+    ],
+    "normal_n": 7.538656001555511,
+    "over_compressed": [],
+    "max_angle_change_deg": 28.410652026255878,
+    "minimum_catch_clearance_bound_mm": -30.15417471850592,
+    "screen": false,
+    "final_side_deg": [
+      -0.5784164,
+      -0.5819588,
+      -0.3190463,
+      -0.4038367,
+      36.2512645
+    ],
+    "final_contacts": [
+      2,
+      5,
+      8,
+      11,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 0.8,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.3449893
+    ],
+    "complete": false,
+    "simulated_s": 0.1500000000000001,
+    "on_table_mm": 0.4683096915705563,
+    "table_reaction_n": 5.511804011146061,
+    "on_table_deg": 31.375201030500357,
+    "transfer_end_support_n": 1.985002577073804,
+    "max_travel_mm": 33.72381580144232,
+    "max_axial_mm": 33.60319112313674,
+    "max_tilt_deg": 5.44287035653638,
+    "max_tip_n": 9.051665580963679,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      45.3343275,
+      47.4395977,
+      28.0326719,
+      12.1904261,
+      844.3529779
+    ],
+    "normal_n": 10.511076880367408,
+    "over_compressed": [
+      15
+    ],
+    "max_angle_change_deg": 31.381034285622675,
+    "minimum_catch_clearance_bound_mm": -33.685919964301036,
+    "screen": false,
+    "final_side_deg": [
+      -0.4883959,
+      -0.5647076,
+      -0.4084144,
+      -0.4374961,
+      36.2538027
+    ],
+    "final_contacts": [
+      5,
+      7,
+      8,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 1.0,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.1011153
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.49909245246231254,
+    "table_reaction_n": 5.662421531650253,
+    "on_table_deg": 25.879442962514588,
+    "transfer_end_support_n": 0.4647918148911196,
+    "max_travel_mm": 8.247587699846022,
+    "max_axial_mm": 8.129720744314888,
+    "max_tilt_deg": 1.318518652806741,
+    "max_tip_n": 2.664059582349712,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      44.0828599,
+      46.227166,
+      30.7080985,
+      20.1073719,
+      281.5825834
+    ],
+    "normal_n": 6.691435641413266,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.89946643114558,
+    "minimum_catch_clearance_bound_mm": -5.877560715603215,
+    "screen": false,
+    "final_side_deg": [
+      -0.6092582,
+      -0.5684472,
+      -0.3642135,
+      -0.4124138,
+      36.2507872
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 1.0,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.3448029
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.42066885311959723,
+    "table_reaction_n": 5.547955741736578,
+    "on_table_deg": 31.375200433379312,
+    "transfer_end_support_n": 0.9934328403183795,
+    "max_travel_mm": 13.615632819436192,
+    "max_axial_mm": 13.510977459848249,
+    "max_tilt_deg": 6.420343872256032,
+    "max_tip_n": 2.9435805731540117,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      56.0622368,
+      50.4429208,
+      26.737432,
+      15.7757924,
+      285.599873
+    ],
+    "normal_n": 6.13318767087197,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.384784082626197,
+    "minimum_catch_clearance_bound_mm": -14.145185307120784,
+    "screen": false,
+    "final_side_deg": [
+      -0.6131631,
+      -0.5629127,
+      -0.3761378,
+      -0.4336643,
+      36.25076
+    ],
+    "final_contacts": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 1.2,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.1107633
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.5130624448507751,
+    "table_reaction_n": 5.643806580609793,
+    "on_table_deg": 25.87964229860221,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 3.7463055254983826,
+    "max_axial_mm": 3.7051840112132015,
+    "max_tilt_deg": 0.3935270818362963,
+    "max_tip_n": 2.1663417385509707,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      47.5321412,
+      51.8353075,
+      33.6102291,
+      21.999764,
+      273.3253491
+    ],
+    "normal_n": 6.377891754824953,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.883071963488064,
+    "minimum_catch_clearance_bound_mm": -0.9284034125717966,
+    "screen": false,
+    "final_side_deg": [
+      -0.612094,
+      -0.5737096,
+      -0.3542256,
+      -0.4023037,
+      36.2507433
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 1.2,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.375407
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.5320207827769798,
+    "table_reaction_n": 5.574444778333936,
+    "on_table_deg": 31.375202102665302,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 6.1307866400504265,
+    "max_axial_mm": 6.085522511220463,
+    "max_tilt_deg": 2.0237487638893916,
+    "max_tip_n": 2.3416682504924995,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      58.7653437,
+      47.895191,
+      27.2406979,
+      19.7546118,
+      251.5461367
+    ],
+    "normal_n": 6.03680518139048,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.375210900703994,
+    "minimum_catch_clearance_bound_mm": -4.23321890902969,
+    "screen": false,
+    "final_side_deg": [
+      -0.610623,
+      -0.5584276,
+      -0.381471,
+      -0.4319396,
+      36.2506982
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 1.4,
+    "drag": "likely",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      5.184369076148123
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.1371064
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.5864205322469253,
+    "table_reaction_n": 5.569734661498299,
+    "on_table_deg": 25.880524730222945,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 2.188305886644392,
+    "max_axial_mm": 2.1703381735600757,
+    "max_tilt_deg": 0.8668953490109093,
+    "max_tip_n": 2.0573698177277553,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      55.008202,
+      51.2593961,
+      34.9371675,
+      26.4960956,
+      273.1979149
+    ],
+    "normal_n": 6.234770789115313,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.882947796847898,
+    "minimum_catch_clearance_bound_mm": 0.33794979899138067,
+    "screen": false,
+    "final_side_deg": [
+      -0.6004243,
+      -0.5833786,
+      -0.3361727,
+      -0.3883137,
+      36.2507302
+    ],
+    "final_contacts": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 1.4,
+    "drag": "bad",
+    "web_nmm": 0.0,
+    "net_thumb_nmm": [
+      6.092144499295237,
+      -2.676653685281707
+    ],
+    "fit_error_nmm": 1.4880487096500072,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.3792532
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.54211501276433,
+    "table_reaction_n": 5.595235765700405,
+    "on_table_deg": 31.37520240923237,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 2.0040284523962657,
+    "max_axial_mm": 2.0010727280725753,
+    "max_tilt_deg": 0.6216625814447568,
+    "max_tip_n": 1.868924077381017,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      48.9394377,
+      35.1712299,
+      29.5150873,
+      16.463771,
+      257.3148112
+    ],
+    "normal_n": 6.0718839207963295,
+    "over_compressed": [],
+    "max_angle_change_deg": 31.375198307032278,
+    "minimum_catch_clearance_bound_mm": 0.646307276962371,
+    "screen": false,
+    "final_side_deg": [
+      -0.621074,
+      -0.5634423,
+      -0.3739427,
+      -0.424684,
+      36.2506935
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 1.2,
+    "drag": "likely",
+    "web_nmm": 5.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      0.1843690761481227
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.1104477
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.5129679949862493,
+    "table_reaction_n": 5.645032602962758,
+    "on_table_deg": 25.87963736469153,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 3.698664722532058,
+    "max_axial_mm": 3.6587535680885668,
+    "max_tilt_deg": 0.39607362867044305,
+    "max_tip_n": 2.1590265540350564,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      50.8599621,
+      53.8563336,
+      34.4306874,
+      22.5521605,
+      265.6336048
+    ],
+    "normal_n": 6.368592248595236,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.88305786028953,
+    "minimum_catch_clearance_bound_mm": -0.8834174180266201,
+    "screen": false,
+    "final_side_deg": [
+      -0.6117575,
+      -0.5736247,
+      -0.3542779,
+      -0.4024063,
+      36.2507279
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  {
+    "mode": "stop",
+    "core_mm": 1.6,
+    "mu": 1.2,
+    "drag": "likely",
+    "web_nmm": 22.0,
+    "net_thumb_nmm": [
+      10.422563630920154,
+      -16.815630923851877
+    ],
+    "fit_error_nmm": 1.4753353397808002,
+    "caps_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.6
+    ],
+    "peaks_n": [
+      4.3,
+      4.2,
+      3.9,
+      3.6,
+      3.3199118
+    ],
+    "complete": true,
+    "simulated_s": 30.000000000052232,
+    "on_table_mm": 0.427542523896184,
+    "table_reaction_n": 5.710098506531622,
+    "on_table_deg": 25.878463884936046,
+    "transfer_end_support_n": 0.0,
+    "max_travel_mm": 5.632540628493431,
+    "max_axial_mm": 5.6038720740611785,
+    "max_tilt_deg": 0.6539173967729066,
+    "max_tip_n": 2.127252173338396,
+    "within_seat_estimates": true,
+    "peak_seat_nmm": [
+      49.6494302,
+      54.7172099,
+      35.3281443,
+      23.2820084,
+      259.6645313
+    ],
+    "normal_n": 6.382075286360178,
+    "over_compressed": [],
+    "max_angle_change_deg": 25.883170613898304,
+    "minimum_catch_clearance_bound_mm": -2.9747868988907946,
+    "screen": false,
+    "final_side_deg": [
+      -0.6111944,
+      -0.5734483,
+      -0.3543146,
+      -0.4025627,
+      36.2506804
+    ],
+    "final_contacts": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15
+    ]
+  }
+]

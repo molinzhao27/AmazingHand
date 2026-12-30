@@ -2,7 +2,7 @@
 
 This joins [the line holder](../upright/README.md) and [the bottle catch](../catch/README.md). **The weight slide is now two slides, so the fingers can let go while the thumb stays swung under at 36°.**
 
-**CAD and calculation only. Nothing has been cut, printed, loaded or measured. No bottle load is authorised here, 530 g least of all.** The 650 g on `thumb_side` is a screening candidate for calculation, not a setting. Every step below uses 200 g weights and at most an **empty** bottle.
+**CAD and calculation only. Nothing has been cut, printed, loaded or measured. No bottle load is authorised here, 530 g least of all.** The 625 and 650 g thumb masses appear only in simulations. Keep the nine main weights at 200 g each. Use the measured thumb check below, never above 390 g including the hook. Use at most an **empty** bottle.
 
 ![Station, handles and the three states](preview.png)
 
@@ -48,7 +48,7 @@ Copy [noload.csv](noload.csv) and fill it in top to bottom. `python noload.py my
 
 1. **Handles** without lines: slack, order of the pins, leaning on the lever.
 2. **Hand off, 200 g each:** tie the lines to the test bar, held against the front edges of the collar posts at wrist height. Green ten times, red ten times, red after green ten times.
-3. **Hand on, thumb only:** 200 g must hold the thumb at its seat. After red it must swing back.
+3. **Thumb alone, unloaded.** Complete the [thumb cord test](../thumb_return/README.md) and link checks before any hand trial. A 200 g bar test cannot prove that the thumb can swing out. With the same tube and glove, record the highest pull for five slow reaches on a scale. Stop if that exceeds 380 g. On the test bar, keep each main weight at 200 g and test the lowest thumb mass between 200 and 390 g including the hook that exceeds that peak by at least one 10 g scale division. Repeat all three release drills ten times. Only after passing, try that mass on the thumb with the other slide released. It must seat for 60 s and return by itself after red. If it misses, stop. Never use the much heavier grip study loads as a workaround.
 4. **Hand on, all lines, no bottle:** no fingertip over 5 N on a scale.
 5. **Empty bottle:** the cycle below, then ten red-lever drills.
 
@@ -87,13 +87,13 @@ Stand at the thumb side of the desk. Lever and bottle are about half a metre apa
 
 ## Limits
 
-- **Thumb return is open.** It must give way to 200 g and still pull the slack line back. That cord is being tuned elsewhere and is not in this model.
+- The [1.2 N per strand trial](../thumb_return/README.md) estimates 238–344 g at the bare thumb. A stretched glove or extra drag can close that window. The measured checks override the estimate. The 390 g case only screens the release mechanism.
 - The thumb slide has the least friction margin and leans on its rail. Keep the rail at full height, apart from its 0.5 mm.
 - Friction, pin grip and wood strength are assumed. Swinging weights, cord stretch and warp are not modelled.
 - How hard the slack thumb presses the bottle on the guards is not known. The empty-bottle drills only show that it stays in.
 - A weight touches its board if the index closes to a fist with no bottle. That line then pulls nothing.
 - [judge.py](../catch/judge.py) can print "held" up to 530 g. **Do not use it for permission.**
-- **Cost: roughly $25–45** without screws, clamps, braid and sand, my estimate. The only price I found is an undated $3.26 for a [2×4×8](https://homedepot.com/b/Lumber-Composites/2x4/2x8/N-5yc1vZbqpgZ1z0ywxvZ1z0ywxx). Plywood and batten are unpriced.
+- **Rough wood allowance of $25–45** excludes screws, clamps, braid and sand. This separate fixture is outside the desk order. The only price I found is an undated $3.26 for a [2×4×8](https://homedepot.com/b/Lumber-Composites/2x4/2x8/N-5yc1vZbqpgZ1z0ywxvZ1z0ywxx). Plywood and batten are unpriced.
 
 ## Rebuild
 
