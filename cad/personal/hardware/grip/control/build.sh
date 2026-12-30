@@ -1,7 +1,7 @@
 #!/bin/sh
 # Nothing here opens a serial port or flashes a board. All downloads stay in .tools/, which git ignores.
 #   ./build.sh setup        fetch ESP-IDF v5.5.7, its ESP32 compiler and the emulator (about 2 GB)
-#   ./build.sh host         build the desktop simulator into .build/
+#   ./build.sh host         build the desktop simulator and the timing plan into .build/
 #   ./build.sh fw           dry-run firmware into .build/dry
 #   ./build.sh bench        live-output firmware into .build/bench. Refused until calibration.h is filled in
 #   ./build.sh test         every check. Firmware checks are skipped, and say so, without setup
@@ -41,9 +41,12 @@ setup)
 host)
   mkdir -p .build
   # shellcheck disable=SC2086
-  c++ $CXXFLAGS -Ifirmware/main firmware/main/controller.cpp host/sim.cpp -o .build/sim
+  c++ $CXXFLAGS -Ifirmware/main firmware/main/controller.cpp host/sim.cpp -o .build/sim & a=$!
   # shellcheck disable=SC2086
-  c++ $CXXFLAGS -Ifirmware/main firmware/main/controller.cpp tests/test_controller.cpp -o .build/test_controller
+  c++ $CXXFLAGS -Ifirmware/main firmware/main/controller.cpp tests/test_controller.cpp -o .build/test_controller & b=$!
+  # shellcheck disable=SC2086
+  c++ $CXXFLAGS -Ifirmware/main firmware/main/controller.cpp host/plan.cpp -o .build/plan & c=$!
+  wait $a; wait $b; wait $c
   ;;
 fw) idf "$HERE/firmware" "$HERE/.build/dry" 0 build ;;
 bench) idf "$HERE/firmware" "$HERE/.build/bench" 1 build ;;
@@ -51,7 +54,7 @@ idf) shift; idf "$@" ;;   # used by tests/test_control.py
 test)
   # Three independent parts at once. Each writes only its own build folder.
   "$0" host
-  python3 -W ignore::ResourceWarning tests/test_control.py -v Table Simulator >.build/link.log 2>&1 & link=$!
+  python3 -W ignore::ResourceWarning tests/test_control.py -v Table Plan Simulator >.build/link.log 2>&1 & link=$!
   python3 -W ignore::ResourceWarning tests/test_control.py -v Firmware >.build/firmware.log 2>&1 & firmware=$!
   python3 -W ignore::ResourceWarning tests/test_control.py -v Variants >.build/variants.log 2>&1 & variants=$!
   bad=0

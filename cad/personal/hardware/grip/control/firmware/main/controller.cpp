@@ -172,6 +172,24 @@ const char* Controller::enable(int i, const char* confirm) {
   return "ok";
 }
 
+// Would every motor still get back to rest if motor `i` first went to `target`? Call only while idle.
+// Returns run one at a time, each with its dwell, and all must end before the first motor's time runs out.
+// That makes the answer hold for any order of opening, so the operator can free the thumb first if it is trapped.
+bool Controller::can_return(int i, int32_t target) const {
+  const auto step_ms = [&](int k, int32_t from, int32_t to) {
+    const int32_t speed = lim_[k].us_per_s;  // also thousandths of a microsecond per ms
+    return int64_t((abs(to - from) + speed - 1) / speed) + MOVE_DWELL_MS + RETURN_STEP_MS;
+  };
+  int64_t need = step_ms(i, ch_[i].pos, target) + RETURN_GUARD_MS, left = HOLD_MS;
+  for (int k = 0; k < N; k++) {
+    if (!ch_[k].on || (k != i && at_rest(k))) continue;
+    need += step_ms(k, k == i ? target : ch_[k].pos, lim_[k].rest_us * 1000);
+    const int64_t mine = HOLD_MS - (int64_t(ch_[k].load) + REST_RATIO - 1) / REST_RATIO;
+    if (mine < left) left = mine;
+  }
+  return need <= left;
+}
+
 const char* Controller::move(int i, const char* to) {
   Drive& d = ch_[i];
   const Limit& l = lim_[i];
@@ -185,10 +203,12 @@ const char* Controller::move(int i, const char* to) {
     for (int k = 0; k < N; k++)
       if (CH[k].role != Role::Spread && ch_[k].on && !at_rest(k)) return "no grip-loaded";
   // Both regulators share one 5 A brick. At full hold two large starts
-  // can require 5.2 A. No current feedback can identify a light load.
+  // can require 5.4 A (estimate, G2RL relay). No current feedback can identify a light load.
   constexpr uint8_t banks = 3;  // reserve both through the post-move dwell
   if (!idle(banks)) return "no busy";
   if (d.resting && us != l.rest_us) return "no cooling";
+  // A return to rest is never refused for time. Anything else must leave enough to open the whole hand.
+  if (us != l.rest_us && !can_return(i, int32_t(us) * 1000)) return "no return-time";
   d.target = int32_t(us) * 1000;
   d.banks = banks;
   d.moving = true;

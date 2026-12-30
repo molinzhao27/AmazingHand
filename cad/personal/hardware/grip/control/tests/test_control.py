@@ -1,7 +1,7 @@
 """Wiring, calibration-table, simulator and emulator checks. Never opens a serial port.
 
 python3 tests/test_control.py -v                run everything
-python3 tests/test_control.py -v Table Simulator    one part. build.sh runs the parts side by side
+python3 tests/test_control.py -v Table Plan Simulator    one part. build.sh runs the parts side by side
 HAND_LONG=1 adds the 90 s wait for a full accepted move through the text link.
 """
 
@@ -19,6 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 import hand  # noqa: E402
+import plan  # noqa: E402
 
 MAIN = HERE / "firmware/main"
 POWER = HERE.parent / "power"
@@ -96,6 +97,29 @@ class Table(unittest.TestCase):
         table = text[text.index("LIMITS[N] = {"):text.index("};", text.index("LIMITS[N] = {"))]
         self.assertEqual(re.findall(r"/\* (\w+) +\*/ (\w+),", table),
                          [(n, "UNSET") for n in re.findall(r'\{"(\w+)"', (MAIN / "channels.h").read_text(encoding="utf-8"))])
+
+
+class Plan(unittest.TestCase):
+    """The project's fist on the real controller.cpp, with a made-up clock."""
+
+    def test_fist_at_rehearsal_speed_is_refused_before_the_cutoff(self):
+        moves = plan.fist()
+        self.assertEqual((len(moves) - 1, moves.count("hold")), (14, 1))
+        self.assertIn("1600, 200, true", (MAIN / "rehearsal.h").read_text(encoding="utf-8"))  # the 200 us/s below
+        fits, words = plan.check(moves, 200, 0)
+        self.assertFalse(fits)
+        self.assertRegex(words, r"even with no hold\. Move \d+ refused, then opens with power on")
+
+    def test_a_faster_script_fits_with_a_limited_hold(self):
+        fits, words = plan.check(plan.fist(), 1000, 0)
+        self.assertTrue(fits, words)
+        self.assertTrue(0 < float(re.search(r"longest hold ([\d.]+)", words)[1]) < 30)
+
+    def test_command_line_says_so_and_fails(self):
+        r = subprocess.run([sys.executable, str(HERE / "plan.py"), "--speed", "200", "--gap", "0"],
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("DOES NOT FIT, even with no hold", r.stdout)
 
 
 class Link:

@@ -1,4 +1,5 @@
 // Runs the firmware's controller.cpp with a made-up clock, voltages and limits. No hardware.
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -7,7 +8,7 @@
 
 #include "controller.h"
 
-static int checks = 0;
+static long long checks = 0;
 #define CHECK(x)                                                        \
   do {                                                                  \
     checks++;                                                           \
@@ -28,6 +29,7 @@ struct Rig {
   uint16_t session = 0;
   bool beat = true, relay_model = true;
   int max_moving = 0;
+  uint32_t dt = 2;  // loop time in run()
   Rig(const Limit (&l)[N] = LOCKED, const uint16_t (&n)[2] = NO_NTC, uint32_t t0 = 0, bool clean = true)
       : lim(l), c(l, n, false) {
     in.ms = t0;
@@ -80,9 +82,9 @@ struct Rig {
     if (moved[0] + moved[1] > max_moving) max_moving = moved[0] + moved[1];
   }
   void run(uint32_t ms) {
-    for (uint32_t t = 0; t < ms; t += 2) {
+    for (uint32_t t = 0; t < ms; t += dt) {
       if (beat && t % 100 == 0) say("hb");
-      step();
+      step(dt);
     }
   }
   void volts(int a, int b) { in.rail_mv[0] = a, in.rail_mv[1] = b; }
@@ -93,7 +95,7 @@ struct Rig {
     run(1100);
     CHECK(c.state() == State::WaitStart);
     volts(5500, 5500);
-    run(600);
+    run(700);
     CHECK(c.state() == State::Ready);
   }
   std::string on(int i) {
@@ -401,6 +403,86 @@ static void hold_limit_and_rest() {
   r.run(8000);
   CHECK(r.move(INDEX, "1600") == "ok");
 }
+constexpr Limit SLOW = {1400, 1500, 1600, 20, true, false};  // 5 s from rest to either end
+constexpr Limit SLOWS[N] = {SLOW, SLOW, SLOW, SLOW, SLOW, SLOW, SLOW, SLOW, SLOW, SLOW};
+static void loading_leaves_time_to_open() {
+  for (bool last_first : {false, true}) {  // open in either order
+    Rig r(SLOWS);
+    r.ready();
+    for (int i = INDEX; i <= THUMB_SIDE; i++) CHECK(r.on(i) == "ok");
+    CHECK(r.move(INDEX, "1600") == "ok");
+    r.run(5510);
+    CHECK(r.move(MIDDLE, "1600") == "ok");
+    r.run(5510);
+    // 11 s used. A third would need 4 more steps of about 5.65 s.
+    CHECK(r.move(RING, "1600") == "no return-time");
+    r.run(100);
+    CHECK(r.c.pulse_us(RING) == 1500);  // refused before any motion, and not queued
+    CHECK(r.move(INDEX, "1400") == "no return-time");
+    CHECK(r.move(last_first ? MIDDLE : INDEX, "rest") == "ok");
+    r.run(5600);
+    CHECK(r.move(last_first ? INDEX : MIDDLE, "1500") == "ok");  // the rest pulse as a number is a return too
+    r.run(5600);
+    CHECK(r.c.state() == State::Ready && r.c.pulse_us(INDEX) == 1500 && r.c.pulse_us(MIDDLE) == 1500);
+  }
+  Rig late(SLOWS);  // held too long: the return is still accepted, and the 30 s cutoff still acts
+  late.ready();
+  late.on(INDEX);
+  CHECK(late.move(INDEX, "1600") == "ok");
+  late.run(26000);
+  CHECK(late.move(INDEX, "1599") == "no return-time");
+  CHECK(late.move(INDEX, "rest") == "ok");
+  late.run(4200);
+  CHECK(late.dead(Fault::HoldTimeout));
+}
+static void any_accepted_load_can_open_in_any_order() {
+  // Worst allowed loop (50 ms), random speeds, random opening order. Only the promptness of the operator is assumed.
+  std::mt19937 rng(30);
+  const auto pick = [&](int n) { return int(rng() % unsigned(n)); };
+  int opened = 0, refused = 0;
+  size_t most = 0;
+  for (int round = 0; round < 3000; round++) {
+    Limit lim[N];
+    for (int i = 0; i < N; i++) lim[i] = {1400, 1500, 1600, uint16_t(15 + pick(60)), true, CH[i].role == Role::Spread};
+    Rig r(lim);
+    r.dt = LOOP_GAP_MS;
+    const auto wait = [&](int steps) { r.run(uint32_t(steps) * LOOP_GAP_MS); };
+    const auto send = [&](int i, const std::string& to, const char* until = "no busy") {  // as a script does
+      std::string s;
+      for (int k = 0; k < 400 && ((s = r.move(i, to.c_str())) == "no busy" || s == until); k++) wait(1);
+      return s;
+    };
+    r.ready();
+    for (int i = 0; i < N; i++) CHECK(r.on(i) == "ok");
+    bool prompt = true;
+    for (int k = 0; k < 12; k++) {
+      const int to = 1400 + pick(201);
+      const std::string s = send(pick(N), std::to_string(to));
+      if (s == "ok" && to != 1500) prompt = true;  // 1500 is a return, accepted without a time check
+      if (s == "no return-time") { refused++; break; }
+      if (pick(5) == 0) wait(20 + pick(80)), prompt = false;  // a hold may use up the time, so the promise lapses
+      if (r.c.state() != State::Ready) break;
+    }
+    if (!prompt) continue;
+    std::string order = "012345";
+    std::shuffle(order.begin(), order.end(), rng);
+    std::string side = "6789";
+    std::shuffle(side.begin(), side.end(), rng);
+    size_t away = 0;
+    for (char ch : order + side) {  // spreads cannot move until the grip is open
+      const std::string s = send(ch - '0', "rest", "no grip-loaded");
+      CHECK(s == "ok" || s == "no already-there");
+      away += s == "ok";
+    }
+    wait(200);
+    CHECK(r.c.state() == State::Ready);
+    for (int i = 0; i < N; i++) CHECK(r.c.pulse_us(i) == 1500);
+    opened++;
+    if (away > most) most = away;
+  }
+  printf("    %d hands opened in time, %d loads refused, up to %zu motors away\n", opened, refused, most);
+  CHECK(opened > 1000 && refused > 1000 && most >= 5);
+}
 static void spread_locked_by_default() {
   Rig r;  // calibrated, but no lock_removed
   r.ready();
@@ -517,8 +599,9 @@ int main() {
   RUN(start_stuck_and_start_timeout); RUN(settling); RUN(rail_trips); RUN(quiet_host);
   RUN(old_commands_die_with_the_session); RUN(emergency_everywhere); RUN(first_fault_is_kept);
   RUN(bad_reset_latches); RUN(loop_stall); RUN(starts_one_at_a_time); RUN(one_move_across_both_banks);
-  RUN(limits_and_numbers); RUN(damaged_lines); RUN(hold_limit_and_rest); RUN(spread_locked_by_default);
+  RUN(limits_and_numbers); RUN(damaged_lines); RUN(hold_limit_and_rest); RUN(loading_leaves_time_to_open);
+  RUN(any_accepted_load_can_open_in_any_order); RUN(spread_locked_by_default);
   RUN(spread_needs_words_and_an_unloaded_hand); RUN(temperature); RUN(disarm); RUN(clock_wrap);
   RUN(longest_status_fits); RUN(random_abuse);
-  printf("%d checks passed\n", checks);
+  printf("%lld checks passed\n", checks);
 }

@@ -16,6 +16,9 @@ constexpr uint32_t LOOP_GAP_MS = 50;
 constexpr uint32_t MOVE_DWELL_MS = 500, ENABLE_DWELL_MS = 1500;
 constexpr int32_t HOLD_MS = 30000;           // * then 90 s of rest, so rest recovers at a third of the rate
 constexpr int32_t REST_RATIO = 3;
+// Used only to refuse a loading move that leaves too little of HOLD_MS to open again. They never lengthen anything.
+constexpr uint32_t RETURN_STEP_MS = 150;     // per move: two late loops of LOOP_GAP_MS, plus the next command's trip
+constexpr uint32_t RETURN_GUARD_MS = 1000;   // once, on top
 constexpr uint16_t NTC_OPEN_MV = 2450;       // unplugged sensor, or outside the ADC range
 
 enum class State : uint8_t { CheckOff, Disarmed, Arming, WaitStart, Settling, Ready, Fault };
@@ -74,6 +77,7 @@ class Controller {
   void ramp(uint32_t dt);
   bool idle(uint8_t banks) const;
   bool at_rest(int i) const { return ch_[i].pos == lim_[i].rest_us * 1000 && !ch_[i].moving; }
+  bool can_return(int i, int32_t target) const;
   const char* line();
   const char* command(char* verb, char* a, char* b);
   const char* enable(int i, const char* confirm);
