@@ -431,20 +431,22 @@
       "drive_cap",
       "hand_body",
       "hand_cap",
-      "lid"
+      "lid",
+      "seat",
+      "seat_b"
     ],
-    "time": "2h 37m 45s",
-    "grams_total": 48.41,
+    "time": "2h 38m 10s",
+    "grams_total": 48.5,
     "grams_support": 0.0,
-    "grams_brim": 0.67,
+    "grams_brim": 0.71,
     "printed_xy_mm": [
       [
         49.0,
-        64.4
+        57.7
       ],
       [
         211.0,
-        195.6
+        202.3
       ]
     ],
     "smallest_part_gap_mm": 8.0,
@@ -511,11 +513,11 @@
         "PETG"
       ],
       "resliced": {
-        "time": "2h 37m 40s",
-        "grams_total": 48.41
+        "time": "2h 38m 10s",
+        "grams_total": 48.5
       }
     },
-    "part_grams": 47.74
+    "part_grams": 47.79
   },
   "first_shuttles": {
     "parts": [

@@ -38,6 +38,7 @@
    ]
   ],
   "clear_hole": 3.4,
+  "lid_nut_seat_height_mm": 2.24,
   "lid_nuts_xy_kept_in_by_the_plate": [
    [
     -7.8,
@@ -105,6 +106,16 @@
   }
  ],
  "parts": {
+  "seat": {
+   "qty": 2,
+   "size_mm": [
+    5.3,
+    5.3,
+    2.24
+   ],
+   "solid_cm3": 0.03,
+   "orientation": "flat beneath each lid nut"
+  },
   "base": {
    "qty": 1,
    "size_mm": [

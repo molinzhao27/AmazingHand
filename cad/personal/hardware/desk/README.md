@@ -6,7 +6,7 @@ Bench concept for ten **Feetech STS3215-C001** servos (7.4 V type, 1:345), run f
 |---|---|
 | ![Rack](preview.jpg) | ![Open rack](preview_open.jpg) |
 
-The servos hang shaft-up under a deck. Each line leaves its drum in a straight run to a sheath stop on the same deck, so line pull stays inside the module and the desk mount only holds the rack in place.
+The servos hang shaft-up under a deck. In the [assembled bench](../layout/README.md), short bare leads run through sliders to releases, via series springs on the four spread lines. The board and raised shelf take the reaction. The sheath-stop test described below applies to the single-drive cell.
 
 | | Flexors, IDs 1-5 | Small drums, IDs 6-10 (four spreads, thumb opposition) |
 |---|---|---|
@@ -94,7 +94,7 @@ The neutral position of the servo and the hand’s rest pose differ. A flexor ne
 7. Fix the inner feet before the tray. Use 4.5 mm holes, tape, or a clamp on the flat of each outer foot.
 8. Allow room for connectors below. Mock up the unpowered cables in front of the cases, through the side window and over the tray wall.
 
-To replace a line, remove the cover and rear keeper only. To replace a servo, take off the bar and both keepers; it drops out below with its spool.
+For service, disconnect power, unload the lines, then remove the cover and rear keeper. To remove a motor from the bolted bench, remove the bar and both keepers, lift off the spool and horn, undo the mounting screws, lower the motor 3 mm and slide it out the back. Check plug clearance with the real harness. The spread jacks take a 2.5 mm L-key from the side. The [fit check](../desk_fit/README.md) shows the order.
 
 ## Before it pulls a finger
 

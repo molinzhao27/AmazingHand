@@ -13,8 +13,8 @@
   "ok": true
  },
  "static": {
-  "solids": 537,
-  "cross_module_pairs": 135306,
+  "solids": 557,
+  "cross_module_pairs": 145726,
   "boxes_that_meet": 309,
   "overlaps_mm3": {},
   "ok": true
@@ -200,11 +200,11 @@
  "lid_nuts": {
   "screw_tip_above_shelf_mm": 2.2,
   "nut_height_mm": 2.4,
-  "thread_met_by_dropped_nut_mm": 0.2,
-  "with_a_second_nut_under_it_mm": 2.4,
-  "two_nuts_fit_the_pocket": true,
-  "longest_screw_mm": 22.2,
-  "in_place_refit_works_as_drawn": false,
+  "thread_without_seat_mm": 0.2,
+  "seat_height_mm": 2.24,
+  "available_engagement_with_seat_mm": 2.4,
+  "stack_compression_clearance_mm": 0.46,
+  "in_place_refit_works_as_drawn": true,
   "ok": true
  },
  "lanes": {
@@ -597,6 +597,7 @@
   "rack.json ports": true,
   "release.json": true,
   "holes.csv": true,
+  "release/stl/seat.stl": true,
   "release/stl/base.stl": true,
   "release/stl/lid.stl": true,
   "release/stl/hand_body.stl": true,

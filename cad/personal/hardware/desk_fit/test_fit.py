@@ -50,3 +50,11 @@ def test_report_is_current():
     r = json.loads((F.HERE / "report.json").read_text())
     now = json.loads(json.dumps({**F.axes({}), "nuts": F.lid_nuts({(f"coupler_{F.P.keys[0]}", k[1]): m for k, m in pair().items() if k[0].startswith("coupler")})}))
     assert r["all_ok"] and all(r["axes"][k] == now[k] for k in r["axes"]) and r["lid_nuts"] == now["nuts"]
+
+
+def test_seat_too_short_for_refitting():
+    c = f"coupler_{F.P.keys[0]}"
+    group = {(c, k[1]): m for k, m in pair().items() if k[0].startswith("coupler")}
+    # An almost missing spacer would let the nut fall too far.
+    group[(c,"seat_0")] = group[(c,"seat_0")].translate((0,0,-F.TOP)).scale((1,1,0.1)).translate((0,0,F.TOP))
+    assert not F.lid_nuts(group)["ok"]

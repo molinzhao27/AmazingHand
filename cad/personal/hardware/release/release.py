@@ -263,11 +263,21 @@ def shuttle(side, e=1.0):
     return core | {f"{side}_pin": pin(u0)} | {f"{side}_m2_{i}": s for i, s in enumerate(cap_screws(u0))}
 
 
+# A loose lid nut may otherwise drop all the way to the mounting plate,
+# leaving just 0.2 mm of thread. The open bore avoids a second threaded nut
+# which could jam when the two thread starts do not line up.
+SEAT_HEIGHT = 2.24  # 14 layers at 0.16 mm
+def seat():
+    return one(cyl((0, 0, 0), (0, 0, 1), 2.65, SEAT_HEIGHT).cut(
+               cyl((0, 0, -1), (0, 0, 1), 1.85, SEAT_HEIGHT + 2)))
+
+
 def assembly(y_hand, y_drive, e=1.0, marks=False):
     parts = {"base": base(), "lid": lid(marks)}
     parts |= {n: place(s, "hand", y_hand) for n, s in shuttle("hand").items()}
     parts |= {n: place(s, "drive", y_drive) for n, s in shuttle("drive", e).items()}
     for i, (x, y) in enumerate(SCREW_XY["lid"]):
+        parts[f"seat_{i}"] = seat().translate((x, y, 0))
         parts |= {f"lid_m3_{i}": screw(x, y, TOTAL_H), f"lid_nut_{i}": hexagon(x, y, 2.7, 5.1, 5.5).cut(cyl((x, y, 0), (0, 0, 1), 1.5, 9))}
     for i, (x, y) in enumerate(SCREW_XY["mount"]):
         parts[f"mount_m3_{i}"] = screw(x, y, MOUNT_SEAT)
@@ -276,6 +286,7 @@ def assembly(y_hand, y_drive, e=1.0, marks=False):
 
 # name: (shape, turn to print, orientation)
 PRINTED = {
+    "seat": (seat, None, "flat beneath each lid nut"),
     "base": (base, None, "floor on the bed"),
     "lid": (lid, 180, "face with the text on the bed"),
     "hand_body": (hand_body, None, "flat side on the bed, tab up"),
@@ -317,6 +328,7 @@ def interface():
                         "stop_y": {"servo": SHEATH_DEPTH, "hand": LEN - SHEATH_DEPTH}},
         "mount": {"screw": "M3x20 from above, 7.8 below the module: plate 3 to 5 thick plus nut",
                   "holes_xy": [list(p) for p in SCREW_XY["mount"]], "clear_hole": M3,
+                  "lid_nut_seat_height_mm": SEAT_HEIGHT,
                   "lid_nuts_xy_kept_in_by_the_plate": [list(p) for p in SCREW_XY["lid"]]},
         "travel": {"total": r(TRAVEL), "useful": STROKE, "spare_hand_end": MARGIN_OUT, "spare_servo_end": r(MARGIN_IN),
                    "tab_centre_y_at_0": r(tab_y(0)), f"tab_centre_y_at_{int(STROKE)}": r(tab_y(STROKE))},
@@ -337,7 +349,7 @@ def main():
         plain = printed(name, False)             # STEP and size: lid without its text
         cq.exporters.export(cq.Workplane(obj=plain), str(HERE / f"step/{name}.step"))
         b = plain.BoundingBox()
-        data["parts"][name] = {"qty": 1, "size_mm": [round(v, 2) for v in (b.xlen, b.ylen, b.zlen)], "solid_cm3": round(s.Volume() / 1000, 2), "orientation": how}
+        data["parts"][name] = {"qty": 2 if name == "seat" else 1, "size_mm": [round(v, 2) for v in (b.xlen, b.ylen, b.zlen)], "solid_cm3": round(s.Volume() / 1000, 2), "orientation": how}
         print(name, data["parts"][name])
     a = cq.Assembly(name="release_module")
     for n, s in assembly(Y_REST, Y_REST).items():

@@ -1,7 +1,7 @@
 # Hand-pull trials before the full palm
 
 Two small pieces cut from the finished ten-line palm. They show whether the spreading index knuckle works before you
-spend 3 h 11 min on the palm. **Checked in CAD and in the slicer only. Nothing has been printed or pulled.**
+spend 3 h 27 min on the palm. **Checked in CAD and in the slicer only. Nothing has been printed or pulled.**
 
 ![Index trial at a desk edge, and the thumb heel with its carrier](preview.png)
 
@@ -11,13 +11,13 @@ PETG, 0.4 mm nozzle, 0.16 mm layers, 4 walls, 40 % infill, 3 mm brim. The STLs a
 
 | Plate | Parts | Time | PETG | Supports |
 |---|---|---|---|---|
-| **1. trial_knuckle** | [index_knuckle_foot](stl/index_knuckle_foot.stl), [index_splay_base](../assembly/stl/index_splay_base.stl) | 59 min | 13.5 g | none |
-| 2. trial_finger | index [proximal](../../assembly/stl/index_proximal.stl), [middle](../../assembly/stl/index_middle.stl), [distal](../../assembly/stl/index_distal.stl) | 40 min | 9.9 g | none |
-| 3. trial_thumb_heel, optional | [thumb_heel](stl/thumb_heel.stl) | 45 min | 6.8 g | tree, from the bed |
+| **1. trial_knuckle** | [index_knuckle_foot](stl/index_knuckle_foot.stl), [index_splay_base](../assembly/stl/index_splay_base.stl) | 1 h | 13.8 g | none |
+| 2. trial_finger | index [proximal](../assembly/stl/index_proximal.stl), [middle](../assembly/stl/index_middle.stl), [distal](../assembly/stl/index_distal.stl) | 40 min | 10.0 g | none |
+| 3. trial_thumb_heel, optional | [thumb_heel](stl/thumb_heel.stl) | 46 min | 7.1 g | tree, from the bed |
 | 4. trial_thumb_carrier, optional | [thumb_carrier](../assembly/stl/thumb_carrier.stl) | 52 min | 6.3 g | none |
 
-- Skip plate 2 if you already printed the [bench index](../../digits/README.md). The three links are the same files. Its
-  old fixed base does not fit here.
+- Use both [trial_knuckle.3mf](plates/trial_knuckle.3mf) and [trial_finger.3mf](plates/trial_finger.3mf). The older five-line finger has different guide edges and a fixed base. Keep these parts together.
+- Print the [index pose card](../pose_gauge/pose_gauge.pdf) on US Letter paper at 100%. Both bars must read 100 mm. Measure travel on the line at the foot. From straight, aim for 5.0 mm to rest and 24.1 mm to the folded pose. Record the angles and forces on page 3.
 - The base, links and carrier are the hand's real parts, so keep them if they pass. Only the foot and heel are throwaway.
 - Check pin fits on the existing `digits/bench/pin_fit_coupon.stl` first. The sheath ports have their own
   [coupon](../bench/README.md) and are not repeated here.
@@ -25,7 +25,7 @@ PETG, 0.4 mm nozzle, 0.16 mm layers, 4 walls, 40 % infill, 3 mm brim. The STLs a
 ## Build the index trial
 
 **Hardware:** four smooth 2 x 12 mm dowels (one spread pivot, three finger pins), four M2 x 4 and one M2 x 5 cup-point set
-screws, 0.5 mm braid, 1.0 to 1.2 mm elastic, two small clamps, a small spring scale.
+screws, 0.5 mm braid, 1.0 to 1.2 mm elastic for spread, one [return strand](../elastic/README.md) for bend, two small clamps, a small spring scale.
 
 1. Follow [knuckle assembly](../knuckles/ASSEMBLY.md). Fit the base alone first, without the links.
 2. Lead the spread line, curl line and return-cord tail down through the three holes in the foot.
@@ -35,7 +35,7 @@ screws, 0.5 mm braid, 1.0 to 1.2 mm elastic, two small clamps, a small spring sc
 
 ## Pull by hand
 
-Go slowly, keep your face out of line with the elastic, and stop at any crack or white mark. Do not exceed 5 N at the fingertip.
+Keep this trial unpowered. Stop at binding, whitening, damage, 8 N on the line or 5 N at the fingertip, whichever comes first. Those are experiment cutoffs, with no proven load rating. Use the lower value if any component requires it.
 
 | Do | Good | If not |
 |---|---|---|

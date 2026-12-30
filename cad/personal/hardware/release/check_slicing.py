@@ -15,11 +15,17 @@ hand = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(hand)
 
 SHUTTLES = ["hand_body", "hand_cap", "drive_body", "drive_cap"]
-JOBS = {"shuttles_first": SHUTTLES, "one_module": ["base", "lid", *SHUTTLES]}
+JOBS = {"shuttles_first": SHUTTLES, "one_module": ["base", "lid", "seat", *SHUTTLES]}
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(2) as pool:
-        run = lambda kv: hand.job(kv[0], [HERE / f"stl/{n}.stl" for n in kv[1]], False, Path(tmp), False)
+        def run(kv):
+            paths = [HERE / f"stl/{n}.stl" for n in kv[1]]
+            if "seat" in kv[1]:
+                p = Path(tmp) / "seat_b.stl"
+                p.write_bytes((HERE / "stl/seat.stl").read_bytes())
+                paths.append(p)
+            return hand.job(kv[0], paths, False, Path(tmp), False)
         rows = dict(zip(JOBS, pool.map(run, JOBS.items())))
     keep = ("parts", "time", "grams_total", "slicer_warnings", "overhangs_reaching_2mm_or_starting_in_air", "checks")
     out = {"settings": hand.SETTINGS | {"printer": hand.MACHINE.stem, "filament": hand.FILAMENT.stem},

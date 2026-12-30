@@ -1,22 +1,22 @@
 # Desk drum range check
 
-**The bend drum is now 7.9 mm to the line instead of 6.75 mm. In the same ±1430 step window (251°) it moves 34.7 mm of line.** The middle finger needs 31.4 mm with [rounded rims](../wear/README.md), and 1.07 mm is left after losses. The side drum is unchanged.
+**The bend drum is now 7.9 mm to the line instead of 6.75 mm. In the same ±1430 step window (251°) it moves 34.7 mm of line.** The middle finger needs 31.26 mm with [rounded rims](../wear/README.md), and 1.21 mm is left after losses. The side drum is unchanged.
 
 Calculated from the rack's STL files and the [desk budget](../layout/budget.json). Nothing has been printed, turned or measured. The step numbers translate angles only. They are not settings to load.
 
-## Middle bend, needs 31.4 mm
+## Middle bend, needs 31.26 mm
 
 | Range | Turn | Line | Left, as drawn | Left after losses | Left at 9.6 N, after losses | Most line, largest drum |
 |---|---|---|---|---|---|---|
-| ±1300 | 228.5° | 31.51 mm | 0.11 mm | **-2.02 mm** | -2.59 mm | 32.11 mm |
-| **±1430** | 251.4° | 34.66 mm | 3.26 mm | **1.07 mm** | 0.50 mm | 35.32 mm |
-| ±1460 | 256.6° | 35.39 mm | 3.99 mm | 1.79 mm | 1.21 mm | 36.06 mm |
+| ±1300 | 228.5° | 31.51 mm | 0.24 mm | **-1.88 mm** | -2.43 mm | 32.11 mm |
+| **±1430** | 251.4° | 34.66 mm | 3.39 mm | **1.21 mm** | 0.66 mm | 35.32 mm |
+| ±1460 | 256.6° | 35.39 mm | 4.12 mm | 1.92 mm | 1.38 mm | 36.06 mm |
 
-- **Need:** 26.6 mm of taut stroke over rounded rims, plus 4.8 mm for stretch, sheath squeeze, slack and play. A need above 31.47 mm would leave less than 1 mm.
+- **Need:** 26.63 mm of taut stroke over rounded rims, plus 4.63 mm for stretch, sheath squeeze, slack and play. A need above 31.47 mm would leave less than 1 mm.
 - **Losses** are assumed, all at their worst together: core 0.1 mm small, 0.4 mm line, half a spline step (1.8°), 2° of dial reading, 0.5 mm of knot settling.
-- **±1460 fits the drum** but passes the 35.4 mm full-stroke limit if the drum prints large. Do not use it as the working range.
-- **The release must outlast the drum.** A large drum moves 35.3 mm, so a release with 31 mm of travel is too short. `release_outlasts_full_drum_stroke` in the report shows this and does not fail the drum check.
-- **Bad friction still fails.** The budget's adverse case needs 38.7 mm even before the longer taut stroke. No single-layer range on this drum covers that.
+- **±1460 fits the drum** but exceeds the 36 mm release stroke if the drum prints large. Do not use it as the working range.
+- **The release must outlast the drum.** The enlarged release has 36 mm of useful stroke, leaving 0.68 mm beyond the largest predicted drum stroke of 35.32 mm.
+- **Bad friction still fails.** The budget's adverse case needs 43.34 mm with rounded guides. No single-layer range on this drum covers that.
 
 ## Where to set the drum
 
@@ -33,7 +33,7 @@ Read the angle at the **knotted pocket**, clockwise from the side where the line
 - **Upper end:** past 333° (bend) or 316° (side) the incoming line can touch the line rising to the knot. If that riser is tight against its notch, contact comes only at about 341° and 332°.
 - **Lower end:** 60° of dead wrap is the rack's existing rule. The knot still carries most of the pull there, so dead wrap is no substitute for a good knot.
 - **Middle finger, calculated:** 81° fully paid out, about 129° at rest, 309° at a loaded fist.
-- The other four bends keep at least 3.6 mm after losses, also with rounded rims. The side lines keep at least 1.8 mm. All ten are in [report.json](report.json).
+- The other four bends keep at least 3.7 mm after losses, also with rounded rims. The side lines keep at least 1.9 mm. All ten are in [report.json](report.json).
 - Use side drums clockwise only. The keeper has no slot for the line on the other side.
 
 ## What to watch on the real parts

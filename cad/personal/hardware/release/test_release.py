@@ -92,10 +92,9 @@ def test_shuttles_run_the_whole_travel():
 def test_travel_budget():
     assert r.TRAVEL >= r.STROKE + 9 and r.MARGIN_IN > 4
     assert r.tab_y(0) - r.tab_y(r.STROKE) == r.STROKE
-    curl = {n: sum(j["flexor_travel_full_mm"] for j in v["tendon_model_at_2N"])
-            for n, v in json.loads((r.HERE.parents[1] / "assembly/hardware.json").read_text())["digits"].items()}
-    print({k: round(v, 1) for k, v in curl.items()})
-    assert max(curl.values()) + 3.9 < r.STROKE                   # middle finger plus the rack's whole reserve
+    budget = json.loads((r.HERE.parent / "drum_test/report.json").read_text())["middle_flex"]
+    assert budget["need_mm"] < r.STROKE
+    assert budget["options"]["+-1430"]["line_mm_low_high"][1] < r.STROKE
     # a runaway servo at full pull still opens the joint before it meets the end wall
     left = {q["apart_mm"]: q["pull_n"] for q in FORCE["after_release"]}
     assert left[4.0] < 0.2 * FORCE["target_n"]
@@ -276,3 +275,14 @@ def test_calibration_measurements():
     for row in (other,"a,7,,18,10,\n","a,,,,10,\n","a,,nan,18,10,\n","a,,3.3,18,10,\n"):
         with pytest.raises(ValueError):
             calibrate.read(io.StringIO(one+row))
+
+
+def test_nut_seats():
+    mod = r.assembly(r.Y_REST, r.Y_REST)
+    for i in (0, 1):
+        pad = man(mod[f"seat_{i}"])
+        assert pad.min_gap(man(mod[f"lid_nut_{i}"]), 2) == pytest.approx(0.46, abs=0.01)
+        assert pad.min_gap(man(mod[f"lid_m3_{i}"]), 2) >= 0.34
+        assert pad.min_gap(man(mod["base"]), 2) >= 0.18
+        assert pad.bounding_box()[2] == 0
+    assert DATA["parts"]["seat"]["qty"] == 2

@@ -209,7 +209,7 @@ def equipment():
                 "hand_cap": "carrier",
                 "drive_body": "frame",
                 "drive_cap": "cap",
-            }.get(n, "steel")
+            }.get(n, "mould" if n.startswith("seat_") else "steel")
             y = P.y_release + (SPLIT[c][0] if moving else 0)
             yield (
                 f"coupler_{c}_{n}",

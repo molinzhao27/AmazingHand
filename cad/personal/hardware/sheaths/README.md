@@ -1,6 +1,6 @@
 # Do the bench sheaths need a stiff outer?
 
-**Yes, to save travel. Not because the tube collapses.** In the model, the bare 2 x 1 mm PTFE tube does not buckle away under the
+**Test bare tube first, then try the optional outer coil on one line.** In the model, the bare 2 x 1 mm PTFE tube does not buckle away under the
 line. It squashes: about 2.2 mm is lost on the index curl line at 8 N. A closed steel coil over the same tube should cut that to about 0.5 mm.
 
 **Calculated, drawn and sliced only. Nothing has been bought, printed or measured.**
@@ -20,7 +20,7 @@ As an empty column, the 130 mm span before the first comb would buckle at about 
 - **Up to 8 N** the `sheath_compression_mm` in `layout/budget.py` is right. Keep it for bare tube.
 - **Above about 8 N** the tube starts to snake. That costs little travel, but 25° more bend at 10 N adds 5 to 10 % friction. Softer PTFE (400 MPa) snakes from about 6 N.
 - **Only bends load the tube.** Between fixed stops, a straight tube carries nothing. The board does.
-- **Middle curl is the tight one:** 0.9 mm of drum travel left with bare tube, about 2.5 mm with the coil.
+- **Middle curl is the tight one:** 3.39 mm of nominal drum travel left with bare tube, about 5.02 mm with the coil. After [drum tolerance and knot allowances](../drum_test/README.md) that becomes about 1.21 and 2.84 mm. The coil estimate assumes unchanged friction.
 
 ## Options
 

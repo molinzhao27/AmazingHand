@@ -66,10 +66,12 @@
     "drive_cap",
     "hand_body",
     "hand_cap",
-    "lid"
+    "lid",
+    "seat",
+    "seat_b"
    ],
-   "time": "2h 37m 45s",
-   "grams_total": 48.41,
+   "time": "2h 38m 12s",
+   "grams_total": 48.5,
    "slicer_warnings": [
     "bed_temperature_too_high_than_filament"
    ],

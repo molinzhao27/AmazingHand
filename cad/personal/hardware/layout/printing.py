@@ -24,6 +24,10 @@ def run(n):
     with tempfile.TemporaryDirectory() as d:
         path = Path(d)
         files = list(JOBS[n])
+        if n == "one_release":
+            other = path / "seat_b.stl"
+            other.write_bytes((HW / "release/stl/seat.stl").read_bytes())
+            files.append(other)
         if n == "sheath_test":
             gate = path / "gate_b.stl"
             gate.write_bytes((HW / "sheaths/stl/gate.stl").read_bytes())
@@ -49,7 +53,7 @@ def run(n):
 
 
 if __name__ == "__main__":
-    assert all(len(JOBS[k]) == v for k, v in zip(JOBS, [1, 2, 3, 1, 1, 5, 6, 4], strict=True))
+    assert all(len(JOBS[k]) == v for k, v in zip(JOBS, [1, 2, 3, 1, 1, 5, 7, 4], strict=True))
     OUT.mkdir(exist_ok=True)
     with ProcessPoolExecutor(3) as pool:
         projects = dict(zip(JOBS, pool.map(run, JOBS)))

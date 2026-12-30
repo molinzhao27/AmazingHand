@@ -10,7 +10,7 @@ emergency stop, and has no safety or force rating.** It does not switch anything
 ## How it works
 
 - **Parked,** the bar sits behind every tab, even one pulled fully in. The tabs move freely below it, and can still be pushed one by one.
-- **Push:** the bar moves 40.1 mm towards the hand, takes along each tab it meets and stops on the two posts.
+- **Push:** the bar moves 45.1 mm towards the hand, takes along each tab it meets and stops on the two posts.
 - **Latched:** a printed spring finger rises behind each shoe. The hand halves stay at the hand end, so the servos cannot pull the fingers.
 - **Slack servo line:** the original coupler does not separate then, because the drive half simply follows. The replacement lid has a
   small bridge in its slot that stops the drive half first. A 2.8 mm gap is left and the latch keeps it open.
@@ -26,7 +26,7 @@ emergency stop, and has no safety or force rating.** It does not switch anything
 | Left on the latches | about 25 N in total, all lines slack |
 | Clearance over the sweep | 0.7 mm above the lids, at least 5 mm to springs, drawbars, sheaths, shelf and remaining screws |
 | Rails | 3.5 mm beside the couplers. **No new holes** in board or shelf |
-| Print | 95 g and 4 h 20 min for bar parts and rails; 7.3 g and 28 min per lid. PETG, no supports |
+| Print | 95 g and 4 h 20 min for bar parts and rails; 7.8 g and 30 min per lid. PETG, no supports |
 
 Forces are calculated for couplers set to 10 N with tab friction 0.35. A stronger setting needs more push.
 The push was not made lighter by staggering the blades: every 1 mm of stagger takes 1 mm off the gap that a slack line needs.
@@ -43,7 +43,7 @@ The push was not made lighter by staggering the blades: every 1 mm of stagger ta
 | 4 + 4 | M3x16 button head screw and nut, threadlocker: cross screws of the shoes |
 | 4 | M4x70 screw, instead of the outer pillar screws at y 190 and 323 |
 
-The layout does not list pillar screws. M4x70 is my sum: 12 board, 42.3 pillar, 4 shelf, 5 rail foot, then washers and nut. Measure first.
+M4x70 allows for a 12 mm board, 42.3 mm spacer, 4 mm shelf and 5 mm rail foot, plus a washer and a nut. Use the bottom washer under the nut only. The rail head seat is 8.5 mm across. Omit a washer at the head or use a narrow one up to 8 mm OD. A standard 9 mm washer will foul the rail. Measure the stack first.
 All STL files are already the right way up.
 
 ## Install
@@ -95,12 +95,11 @@ From `cad/personal`, with the project's Python:
 python -m hardware.relief.relief            # stl/, step/, relief.json
 python -m hardware.relief.test_relief       # clearance.json
 python -m pytest -q hardware/relief/test_relief.py    # 16 checks
-python -m hardware.relief.check_slicing     # Kobra X, PETG: slicing.json, projects in plates/ (not in git)
+python -m hardware.relief.check_slicing     # Kobra X, PETG: slicing.json, projects in plates/
 python -m hardware.relief.render            # preview.png
 ```
 
-The slicer check `placed_as_laid_out` fails for the plate with the rails. It compares the middle of a part's outline with the middle of its box, and the
-rails are L-shaped, so these differ by 10.7 mm. All other checks pass, with no overhangs over 2 mm. Both plates carry the same bed temperature warning as the couplers.
+The slicer now compares the complete XY outline of each part against its placed hull. The L-shaped rails pass this check. Both plates show the same bed temperature warning as the couplers. Verify the actual spool and build surface before printing.
 
 ## Sources
 

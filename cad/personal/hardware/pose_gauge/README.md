@@ -30,18 +30,18 @@ python -m hardware.pose_gauge.reduce photo my_photo.csv    # copy photo_template
   would be 2 mm out at a straight fingertip. The finger stays inside its outline from 0.7 m to any distance.
 - **Knuckle angles on the sheet are from straight up.** `postures.json` counts them from the tilted seat, 10° more.
 - **Photo accuracy:** 0.4° at most from the method. Picking points to 0.3 mm adds about 1° at the knuckle, 3° at the middle joint and 4° at the tip.
-- **Weight matters.** The bare links act like 0.4 N on the line at rest with the finger up and 0.9 N palm down, against 2 N planned.
+- **Weight matters.** The bare links act like 0.3 N on the line at rest with the finger up and 0.7 N palm down, against 2 N planned.
   That is a knuckle-only estimate, and the glove adds more. Step 6 on page 2 tests it.
 - **The pass limits are judgement calls** for a first hand test. They are all in [limits.py](limits.py).
 - The measured line is what the finger needs at the foot. Sheath, desk line and motor slack are extra.
 
 ## Rebuild
 
-After `assembly/postures.json` changes, from `cad/personal` with the project's Python (about 15 s each):
+After rebuilding the hand and running `python -m hardware.wear.travel`, from `cad/personal` with the project's Python (about 15 s each):
 
 ```sh
 python -m hardware.pose_gauge.gauge         # PDF, SVG, gauge.json, preview.png
 python -m hardware.pose_gauge.test_gauge    # all checks, report.json
 ```
 
-Angles and travel are read from that file each time. If `hand_10.step` changed too, run `python -m hardware.trials.trials` first; the test says so.
+The angles come from `assembly/postures.json`. The geometric strokes come from `wear/travel.json` and include the curved rims. If `hand_10.step` changes, regenerate the trial foot with `python -m hardware.trials.trials` first.

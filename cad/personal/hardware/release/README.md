@@ -1,36 +1,31 @@
 # Tendon release coupler
 
-A magnetic link in each pull line, on the desk between servo and hand. Too much pull, or a push on the orange tab, separates it.
-The servo then pulls against the enclosure instead of the finger.
+A magnetic link in each pull line, on the desk between servo and hand. The design lets a pull separate a magnet from an adjustable steel bolt. With a slack drive line the halves may follow one another. Test for separation in both conditions.
 
 **Checked in CAD, by calculation and in the slicer. Nothing has been printed, assembled or pulled. It is not a safety device
-and has no force rating until you measure one.**
+and has no safety rating. Keep this unpowered.**
 
 ![Closed module, and sections joined and released](preview.png)
 
-## Why this and not electronics
+## Why use a mechanical release
 
-An STS3215-C001 can pull about 264 N on a 6.75 mm spool and 548 N on a 3.25 mm one ([source](../electrical/README.md)). Current
-limits do not cap that, and a servo without power can still hold the line. This joint needs no power and has no latch or
-friction surface. Only the magnet crosses it.
+[The 6 V motor data](https://files.seeedstudio.com/products/Feetech/108090023_STS3215-C001_Datasheet.pdf) give a stall torque of 16.5 kgf·cm. Taking a 10% allowance and no losses, that works out to **225 N on a 7.9 mm pitch radius and 548 N on 3.25 mm**. These are screening loads only. The intended test window ends at 12 N. The bench has no validated load protection or sensing.
 
-- **Release stays released.** A line cannot push, so the servo cannot rejoin the halves. You do that by hand.
-- **Manual release** pushes directly on the hand half, whatever the servo is doing.
-- **A runaway servo** pulls its half onto the end wall, 4 mm past full stroke. The hand half stays free.
+A lightly loaded drive half can follow the tab and reconnect. The optional [manual bar and stop lid](../relief/README.md) introduce a stop and a latch. A jam downstream can still hold a finger. Keep the lines slack and the drive disconnected while handling the couplers.
 
 ## Numbers
 
 | | |
 |---|---|
-| Size | 116 long x 24 wide x 22.2 high, tab up to 28.7. Fits the 28 mm lanes with 4 mm between |
+| Size | 126 long x 24 wide x 22.2 high, tab up to 28.7. Fits the 28 mm lanes with 4 mm between |
 | Line | straight through, 10.7 above the mounting face, x = 0 |
-| Travel | 40.25 mm: 5 spare, **31 useful**, 4.25 spare |
-| Middle finger | needs 24.3 mm, 28.2 with your 3.9 mm reserve |
-| First target | **10 N at the desk**, never over 12 N until the parts below are tested |
+| Travel | 45.25 mm total, 5 spare, **36 useful**, 4.25 spare |
+| Middle finger | 26.63 mm of geometric travel, 31.26 mm with [nominal allowances](../layout/budget.json) |
+| Initial calculation | 10 N example. Every channel needs its own pull test. Cap at 12 N or half the weakest measured value, whichever is lower |
 | Range by calculation | 15.6 N down to 3.0 N; a real one may be 35 % lower or 20 % higher |
 | One flat of the bolt | about 0.9 N near 10 N |
 | Push on the tab | up to about 19 N with a slack line, less with a tight one |
-| Print | 45 g PETG, 2 h 30 min, no supports. Shuttles alone: 11 g, 51 min |
+| Print | 48.5 g PETG, 2 h 38 min, no supports. Shuttles alone take 12.2 g and 53 min |
 
 ![Setting chart, and pull left after release](setting.png)
 
@@ -39,6 +34,7 @@ friction surface. Only the magnet crosses it.
 | Qty | Part |
 |---|---|
 | 1 each | `base`, `lid`, `hand_body`, `hand_cap`, `drive_body`, `drive_cap` from `stl/`, already the right way up |
+| 2 | [seat.stl](stl/seat.stl), 5.3 mm OD, 3.7 mm ID, 2.24 mm thick PETG. Both included on [one_release.3mf](../layout/plates/one_release.3mf) |
 | 1 | Disc magnet 12 x 10 mm, N45, such as supermagnete S-12-10-N |
 | 1 + 1 | M6x10 fully threaded hex bolt and M6 nut (10 across flats), **plain or zinc-plated steel, not stainless** |
 | 2 | Smooth steel dowel 3 x 12 mm |
@@ -57,8 +53,8 @@ Print the four shuttle parts first and test them before printing the enclosure.
 3. **Hand shuttle:** drop in the magnet and fit the cap straight away. Magnets snap together and splinter, so handle one at a
    time, with eye protection. Keep them away from children and pacemakers. To change a line later, take the magnet out first.
 4. **Drive shuttle:** screw the bolt into the nut, drop both in with flats up, and fit the cap. The cap stops both from turning.
-5. Lay both shuttles in the base, hand side towards the arrow. Seat the hand sheath, cut square, 8 mm deep. Fit the lid.
-6. With the finger straight the tab must stand at 0. Fully curled it must stay below 31. Correct the line length, not the stops.
+5. Lay both shuttles in the base, hand side towards the arrow. Seat the hand sheath, cut square, 8 mm deep. Fit the lid off the shelf. Seat the two M3 lid nuts deep in their underside pockets. Put a printed ring below each nut before placing the module on the shelf. The shelf keeps the rings in place. Check that a slack nut still catches the screw.
+6. With each line at its longest path, align the tab to 0. Its working marks run through 36 mm. Adjust the line so neither stop carries load in normal motion.
 
 ## Set the force, with the servo line disconnected
 
@@ -66,19 +62,18 @@ Print the four shuttle parts first and test them before printing the enclosure.
 2. **Bench pull.** Hang the drive shuttle from a hook with the hand shuttle under it, 20 mm above a soft pad. Hang a bottle below and
    add water slowly until it parts. Weigh the hand shuttle and bottle together: 100 g is 0.98 N.
 3. Unscrew the bolt one flat at a time until it parts near the target. Never leave the head proud of the face.
-4. **In the enclosure,** tie the servo line to a fixed post. Pull the hand line slowly with a peak-hold gauge, 4 times each at tab positions 0, 15 and 31.
+4. **In the enclosure,** tie the servo line to a fixed post. Pull the hand line slowly with a peak-hold gauge, 4 times each at tab positions 0, 18 and 36.
 5. **Working pull.** Pull the finger through its normal motion from the servo end with the gauge. Write down the highest reading.
-6. Copy `pulls_template.csv`, fill it in and run `python calibrate.py pulls.csv --working 8`, with your own number.
+6. Use a separate copy of [pulls_template.csv](pulls_template.csv) for each module and setting. Record the bolt flats or head recess in every row and run `python calibrate.py pulls.csv --working 8`, with your own number.
 
 | Rule | Reason |
 |---|---|
 | Lowest release at least 1.25 x highest working pull | no false releases |
 | Highest release at most half the lowest failure you measured on that line | protects the weakest part |
-| Without failure tests: 12 N at most | keeps clear of the unproven 20 N sheath stop figure |
+| No release above 12 N | also applies when the weakest part tests above 24 N |
 | Spread under 20 % | more means rubbing or a crooked line |
 
-With 8 N of working pull the window is only 10 to 12 N. If nothing fits in it, reduce friction. Do not raise the setting. A
-measured 5 N on the bare line allows 6.3 N. Set each splay line from its own readings.
+For a measured working pull of 8 N and a weakest part above 24 N, the allowed range is 10 to 12 N. A 5 N **failure** would cap release at 2.5 N. A 5 N **working** reading would require a minimum trip of 6.25 N. Keep these readings separate. At 9.6 N working pull there is no room left for scatter. Reduce friction or load if the window closes.
 
 **Find the weakest part** by pulling spare samples to failure or slip: sheath end in its stop, both knots, fingertip stopper, cord
 clamps, wrist fitting. My guess is the sheath end. It has 1.87 mm² of contact here, so 5.4 MPa at 10 N, while plain PTFE
@@ -87,19 +82,19 @@ gives 1 % at 4 to 5 MPa. Expect it to creep under long holds.
 ## Use
 
 - **Before each session** push the tab once with the servo off and feel it part. Repeat the pull test after any change to bolt, magnet, line or lid.
-- **Release:** push the tab in the direction of the arrow. There is one tab per line and no single release for all ten.
+- **Release:** push the tab towards the hand with the drive half restrained. Verify a visible separation and a slack hand line.
 - **Re-arm:** find the cause, return the servo to its paid-out position, switch it off. Then slide the drive shuttle to the hand
   shuttle with a 2.5 mm key in its hole until it clicks.
 
 ## Fit to the rack
 
 1. Order: servo, **splay spring, coupler**, sheath, hand. A spring on the servo side cannot pull the finger after a release and helps the joint open.
-2. Bolt the module and its servo to **one rigid plate** with bare line between them, on the same axis. A stalled servo pulls the two together with the
+2. Bolt the module and rack to the [shared rigid support](../layout/README.md) with bare line between them, on the same axis. A stalled servo pulls the two together with the
    forces above, which a sheath cannot carry. The plate and its fixings need their own check.
 3. Keep the servo's lower end, where its magnetic encoder is, at least 60 mm behind the servo face, so 100 mm from the magnet.
-4. Set software limits inside 0 to 31 mm: 263° at 6.75 mm. The servo must not reach the end wall in normal use.
+4. Check the full stroke by hand on the [dummy mount](../drum_test/README.md). The 35.32 mm upper estimate leaves 0.68 mm on the release. Do not use either end wall as a travel reference.
 5. Software cannot see a release. Treat a sudden loss of load as one, stop, and never retry.
-6. Ten lanes take 276 x 116 mm. Leave 10 mm of straight sheath, then bends of 40 mm radius or more. Leave room above the lid for a hand.
+6. The ten 24 mm bodies span 325.08 x 126 mm on the split rack. Leave 10 mm of straight sheath, then bends of 40 mm radius or more. Leave room above the lid for a hand.
 
 Hole positions and all other coordinates are in [release.json](release.json). The assembly is [release_module.step](step/release_module.step).
 The coupler adds no spring to the line. Its 0.2 to 0.3 mm of play is taken up by the first pull; knot settling is extra.
@@ -108,12 +103,12 @@ The coupler adds no spring to the line. Its 0.2 to 0.3 mm of play is taken up by
 
 - **It limits the desk end only.** If someone forces a finger open, sheath friction adds to the release force: 10 N at the desk
   can be 11 to 19 N at the hand (180° of bend, friction 0.04 to 0.21).
-- **Stall load on the enclosure is a hand calculation.** The dowel sees 157 MPa on a curl line and 326 MPa on a splay line, the plastic under it
-  12 and 24 MPa. The line may break first; its strength is not chosen. Do not stall a servo to try it.
+- **Stall load on the enclosure is a hand calculation.** The dowel sees 134 MPa on a curl line and 325 MPa on a splay line, the plastic under it
+  9.9 and 24 MPa. The line may break first; its strength is not chosen. Do not stall a servo to try it.
 - **After a release** some pull remains until the halves are apart: about 2 N at 3 mm, if the servo stops right there.
 - **Neighbours:** magnets 28 mm apart push each other along the line by up to 0.5 N. Test the release with both neighbours fitted.
   At 22 mm it would be 1.2 N.
-- **The tab** jams only above a friction of about 0.73. Dirt and steel filings are drawn to the magnet, so keep the slot clean.
+- **The tab** can jam. The rigid calculation places the threshold near 0.73. Dirt and steel filings are drawn to the magnet, so keep the slot clean.
 - Not covered: wear, creep, impact, temperature, fast pulls, line strength. Heat above 80 °C weakens the magnet for good.
 
 ## Rebuild and check
@@ -122,7 +117,7 @@ The coupler adds no spring to the line. Its 0.2 to 0.3 mm of play is taken up by
 PY=/Users/molin/AmazingHand/.venv/bin/python
 $PY release.py                       # stl/, step/, release.json
 $PY force.py                         # force.json, setting.png
-$PY -m pytest -q test_release.py     # 28 checks
+$PY -m pytest -q test_release.py     # 31 checks
 $PY check_slicing.py                 # Kobra X, PETG, writes slicing.json
 $PY render.py                        # preview.png, build.png
 ```

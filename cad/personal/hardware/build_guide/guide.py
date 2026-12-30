@@ -4,6 +4,7 @@
 """
 
 import sys
+import json
 
 import numpy as np
 
@@ -128,7 +129,7 @@ COUNTS = [  # part, index trial, whole hand, use
     ("Line end, 3.2 mm across at most", 2, 10, "Knot, crimp or knotted washer"),
     ("Braided line, 0.5 mm", 2, 10, "Five curl, four spread, one opposition"),
     ("Digit elastic, 1.0 mm trial size", 1, 5, "Straightens each digit. 1.2 mm at most"),
-    ("Return cord, 1.0 to 1.2 mm", 1, 4, "Spread return, about 60 mm each"),
+    ("Return cord, 1.0 mm trial", 1, 4, "Spread return, about 60 mm each"),
     ("Thumb return elastic, 1.2 mm", 0, 1, "About 80 mm"),
 ]
 
@@ -752,15 +753,16 @@ def checks(g):
     g.page("Hand checks, white skin and open fits", "Bare hand first. Pull slowly and keep your face out of line with the elastic.")
     y = g.head(M, H - 92, "Move one line at a time")
     tab = lambda n: m.K.interfaces[n]["pull_mm"][-1]
+    travel = json.loads((m.HARDWARE / "wear/travel.json").read_text())["lines"]
     rows = [["Digit", "Outward range", "Stop contact", "Line pulled", "Watch"]]
     note = {"index": "Spread line must not scrape at the clevis mouth", "middle": "Half a millimetre of line is the whole motion",
             "ring": "Knot seating can hide this motion", "little": "Base sits 1.3 mm from the ring clevis",
             "thumb": "Swing out first, then fold the fingers"}
     for n in m.DIGITS:
         end = tab(n)[0] + (m.knuckle.STOP_MARGIN if n != "thumb" else m.thumb.OUT_GAP)
-        rows.append([NAME[n], f"0 to {tab(n)[0]:g}°", f"{end:g}°", f"{tab(n)[1]:.1f} mm", note[n]])
+        rows.append([NAME[n], f"0 to {tab(n)[0]:g}°", f"{end:g}°", f"{travel[n + '_side']['stroke_mm']:.2f} mm", note[n]])
     y = g.table(M, y, [62, 84, 76, 70, 234], rows, size=9, align="lcccl", pad=3)
-    y = g.para(M, y - 6, W - 2 * M, "Angles and travel are nominal CAD values from the rest pose. Line stretch, knots and friction are not included.", 8.6, SOFT)
+    y = g.para(M, y - 6, W - 2 * M, "Taut line around the rounded guides, from rest to the outer stop target. Stretch, knots and friction are extra.", 8.6, SOFT)
     cw = (W - 2 * M - 22) / 2
     top = y - 16
     ya = g.head(M, top, "Bare hand")
@@ -786,7 +788,7 @@ def checks(g):
         ["Item", "What is still open"],
         ["Dowel press fits", "CAD is line to line at 2.0 and 3.0 mm. Printed grip is unknown. Watch the thumb dowel for creep."],
         ["M2 threads in PETG", "Set screws cut into 1.6 mm holes. Holding strength and reuse are unknown."],
-        ["Finger elastic", "Grade and tension are not chosen. The tunnel is 1.7 mm. Trial size 1.0 mm, limit 1.2 mm."],
+        ["Finger elastic", "Try 1.0 mm first. Check passage and force before trying any thicker elastic."],
         ["Return cords", "2.5 to 3 N at rest is a starting value for the fingers. Friction and creep are not included."],
         ["Braided line", "Material and cut length are not chosen. Only the 0.5 mm diameter is set."],
         ["Line ends", "Knot, crimp or washer is a free choice up to 3.2 mm across. Holding strength is unknown."],

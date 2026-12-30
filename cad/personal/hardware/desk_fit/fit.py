@@ -210,11 +210,15 @@ def lid_nuts(parts):
     lo, hi = box_of(parts[(c, "lid_nut_0")])
     high = float(hi[2] - lo[2])
     pocket = 5.1  # release.base(): depth of the hexagon from the mounting face
-    one, two = high - tip, min(2 * high, pocket) - tip
-    longest = float(R.TOTAL_H)  # a longer lid screw would meet the undrilled shelf
-    return dict(screw_tip_above_shelf_mm=round(float(tip), 2), nut_height_mm=round(high, 2), thread_met_by_dropped_nut_mm=round(float(one), 2),
-                with_a_second_nut_under_it_mm=round(float(min(two, high)), 2), two_nuts_fit_the_pocket=2 * high <= pocket,
-                longest_screw_mm=longest, in_place_refit_works_as_drawn=bool(one > 1.0), ok=bool(2 * high <= pocket and min(two, high) > 1.5))
+    seat_lo, seat_hi = box_of(parts[(c, "seat_0")])
+    seat = float(seat_hi[2] - seat_lo[2])
+    start = min(high, high + seat - tip)
+    room = pocket - seat - high
+    good = bool(room >= 0.25 and start >= 2.0 and abs(seat_lo[2] - TOP) < 1e-4)
+    return dict(screw_tip_above_shelf_mm=round(float(tip), 2), nut_height_mm=round(high, 2),
+                thread_without_seat_mm=round(float(high-tip), 2), seat_height_mm=round(seat, 2),
+                available_engagement_with_seat_mm=round(float(start), 2),
+                stack_compression_clearance_mm=round(room, 2), in_place_refit_works_as_drawn=good, ok=good)
 
 
 def lanes(parts):
