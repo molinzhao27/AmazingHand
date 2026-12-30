@@ -19,7 +19,7 @@ spec.loader.exec_module(cs)
 
 PLATES = {  # name: rows of (stem, quarter turns), packed left to right and front to back
     "0_first_fit": [[("cell_frame", 0), ("cell_cover", 0), ("cell_bar", 0)], [("cell_keeper_front", 0), ("cell_keeper_rear", 0), ("spool_flex", 0), ("spool_side", 0), ("slider", 0)]],
-    "1_frames": [[("frame", 0)], [("frame", 0)]],
+    "1_frames": [[("frame_flex", 0)], [("frame_side", 0)]],
     "2_bars_keepers_tray": [[("bar_flex", 0), ("tray", 0)], [("bar_side", 0)], [("keeper_flex_front", 0)], [("keeper_flex_rear", 0)], [("keeper_side_front", 0)], [("keeper_side_rear", 0)]],
     "3_covers": [[("cover_flex", 0)], [("cover_side", 0)]],
     "4_spools_sliders": [[("spool_flex", 0)] * 5, [("spool_side", 0)] * 5, [("slider", 0)] * 10],

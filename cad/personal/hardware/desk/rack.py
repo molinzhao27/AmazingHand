@@ -42,12 +42,15 @@ LINE = 0.5
 FLANGE_T, GROOVE, CONE, RIM, FLANGE_R = 5.6, 2.6, 2.5, 0.9, 10.0
 SPOOL_H = FLANGE_T + GROOVE + CONE + RIM
 Z_LINE = Z_SPOOL + FLANGE_T + GROOVE / 2
+# port: line exit from the channel centre. The bench is drilled and routed to it, so a drum of another size moves its shaft instead.
+# rear: back face of the rear keeper. view: hole in the cover over the knot.
 KINDS = {
-    "flex": dict(core=6.5, top=9.0, keeper=7.4),
-    "side": dict(core=3.0, top=5.5, keeper=3.9),
+    "flex": dict(core=7.65, top=10.15, keeper=8.55, port=6.75, rear=12.4, view=14.3),
+    "side": dict(core=3.0, top=5.5, keeper=3.9, port=3.25, rear=10.8, view=12.0),
 }
 for k in KINDS.values():
     k["pitch"] = k["core"] + LINE / 2
+    k["shift"] = round(k["port"] - k["pitch"], 6)  # shaft from the channel centre
 SLIT = 1.8  # keeper slot for the line
 
 # ---- sheath stop, D
@@ -101,6 +104,19 @@ def half(n):
     return (n - 1) / 2 * PITCH + S_W / 2 + SIDE_GAP + WALL
 
 
+def shafts(kind, n):
+    return [x + KINDS[kind]["shift"] for x in channels(n)]
+
+
+def walls(kind, n):
+    """(side, outer face, inner face) of both end walls. The inner faces keep their gap to a shifted servo where it moves
+    closer. In the rack the outer faces and feet stay put, so that wall gets thinner. The one-servo cell grows instead."""
+    h, s = half(n), KINDS[kind]["shift"]
+    left, right = min(s, 0.0), max(s, 0.0)
+    grow = n == 1
+    return [(-1, -h + left * grow, -h + WALL + left), (1, h + right * grow, h - WALL + right)]
+
+
 def edges(n):
     """Lines midway between channels, ends included."""
     return [(i - n / 2) * PITCH for i in range(n + 1)]
@@ -111,9 +127,9 @@ def bar_bolts(n):
     return [e[0] - 0.5, *(x + 1.75 for x in e[1:-1]), e[-1] + 0.5]
 
 
-def screw_edges(n):
-    """Where keepers and covers bolt down."""
-    e = edges(n)
+def screw_edges(kind, n):
+    """Where keepers and covers bolt down, midway between shafts."""
+    e = [x + KINDS[kind]["shift"] for x in edges(n)]
     return [e[0], e[-1]] if n < 3 else [e[1], e[-2]]
 
 
@@ -143,56 +159,60 @@ def spool(kind):
 
 def keeper(kind, front, n=N):
     """Half ring that reaches into every groove closer than two line diameters, so a slack line cannot climb out."""
-    k, h = KINDS[kind], half(n)
-    lo, hi, y1 = Z_LINE - 0.8, Z_LINE + 3.1, 13.4 if front else 10.8
-    body = box(-h, h, 0.15, y1, lo, hi)
+    k, m = KINDS[kind], 1 if front else -1  # the rear half is drawn in front and turned round, so its x runs backwards
+    x0, x1 = sorted(m * w[1] for w in walls(kind, n))
+    lo, hi, y1 = Z_LINE - 0.8, Z_LINE + 3.1, 13.4 if front else k["rear"]
+    body = box(x0, x1, 0.15, y1, lo, hi)
     if front:
-        body = body.union(box(-h, h, 10.8, y1, Z0, lo))  # strap under the lines ties the tongues together
+        body = body.union(box(x0, x1, 10.8, y1, Z0, lo))  # strap under the lines ties the tongues together
     for x in edges(n):
-        x = max(-h + 3.2, min(h - 3.2, x))
+        x = max(x0 + 3.2, min(x1 - 3.2, x + m * k["shift"]))
         body = body.union(box(x - 3.2, x + 3.2, 2.8, 10.8, Z0, lo))
     flare = Z_LINE + 1.5  # above this the bore opens at 45 deg, parallel to the spool's upper cone
     cut = turned([(0, lo - 1), (k["keeper"], lo - 1), (k["keeper"], flare),
                   (k["keeper"] + hi - flare + 0.5, hi + 0.5), (0, hi + 0.5)])
-    for x in channels(n):
+    for x in sorted(m * x for x in shafts(kind, n)):
         body = body.cut(cut.translate((x, 0, 0)))
         if front:
             body = body.cut(box(x + k["pitch"] - SLIT / 2, x + k["pitch"] + SLIT / 2, 0, y1 + 1, lo, hi + 1))
-    for x in screw_edges(n):
+    for x in sorted(m * x for x in screw_edges(kind, n)):
         body = body.cut(rod(x, 6, FREE, Z0 - 1, hi + 1)).cut(rod(x, 6, 6.2, Z0 + 6, hi + 1))
     return body if front else body.rotate((0, 0, 0), (0, 0, 1), 180)
 
 
-def frame(n=N):
-    h, inner = half(n), half(n) - WALL
+def frame(kind, n=N):
+    s0, h = KINDS[kind]["shift"], half(n)
+    sides = walls(kind, n)
+    (_, x0, in0), (_, x1, in1) = sides
     rib = Z_RAISED - 12
-    f = box(-h, h, Y_REAR, Y_FRONT, Z_RAISED, Z0)
-    f = f.union(box(-inner, inner, S_GEAR + 0.24, S_GEAR + 3.24, rib, Z_RAISED))  # takes the line pull
-    f = f.union(box(-inner, inner, Y_FRONT - 3, Y_FRONT, Z_RAISED - 7, Z_RAISED))
+    f = box(x0, x1, Y_REAR, Y_FRONT, Z_RAISED, Z0)
+    f = f.union(box(in0, in1, S_GEAR + 0.24, S_GEAR + 3.24, rib, Z_RAISED))  # takes the line pull
+    f = f.union(box(in0, in1, Y_FRONT - 3, Y_FRONT, Z_RAISED - 7, Z_RAISED))
     for x in edges(n)[1:-1]:
-        f = f.union(box(x - 1.2, x + 1.2, Y_REAR, S_GEAR + 0.3, rib, Z_RAISED))
+        f = f.union(box(x + s0 - 1.2, x + s0 + 1.2, Y_REAR, S_GEAR + 0.3, rib, Z_RAISED))
     window = [(-20, 40), (32, 40), (32, 34), (13, 15), (-1, 15), (-20, 34)]  # cables pass in front of the servos
-    for s in (-1, 1):
-        w = box(*sorted((s * inner, s * h)), Y_REAR, Y_FRONT, 0, Z_RAISED)
-        foot = (cq.Workplane("XZ").polyline([(s * (h - 1), 0), (s * (h + FOOT), 0), (s * (h + FOOT), FOOT_T),
-                                             (s * h, FOOT_T + FOOT), (s * (h - 1), FOOT_T + FOOT)]).close()
+    for s, out, inn in sides:
+        def span(a, b, y0, y1, z0, z1):
+            return box(*sorted((a, b)), y0, y1, z0, z1)
+        w = span(inn, out, Y_REAR, Y_FRONT, 0, Z_RAISED)
+        foot = (cq.Workplane("XZ").polyline([(out - s, 0), (out + s * FOOT, 0), (out + s * FOOT, FOOT_T),
+                                             (out, FOOT_T + FOOT), (out - s, FOOT_T + FOOT)]).close()
                 .extrude(Y_REAR - Y_FRONT).translate((0, Y_REAR, 0)))
+        through = span(inn - s, out + s * FOOT, -40, 40, 0, 60)
         w = w.union(foot).cut(cq.Workplane("YZ").polyline(window).close().extrude(WALL * 4)
-                              .translate((s * h - WALL * 2 if s > 0 else -h - WALL * 2, 0, 0))
-                              .intersect(box(*sorted((s * (inner - 1), s * (h + FOOT))), -40, 40, 0, 60)))
-        w = w.cut(box(*sorted((s * h, s * (h + FOOT + 1))), -11, 11, 4, 30))  # flat for a clamp
+                              .translate((out - WALL * 2, 0, 0)).intersect(through))
+        w = w.cut(span(out, out + s * (FOOT + 1), -11, 11, 4, 30))  # flat for a clamp
         for y in (-27, 27):
-            w = w.cut(rod(s * (h + 6.5), y, 4.5, -1, 30)).cut(rod(s * (h + 6.5), y, 10, 4, 30))
-        for y in (-30, 30):  # tray bolts, nut let into the inside face
-            w = w.cut(cq.Workplane("YZ").circle(FREE / 2).extrude(2 * h + 40).translate((-h - 20, y, 26))
-                      .intersect(box(*sorted((s * (inner - 1), s * (h + FOOT))), -40, 40, 0, 60)))
+            w = w.cut(rod(out + s * 6.5, y, 4.5, -1, 30)).cut(rod(out + s * 6.5, y, 10, 4, 30))
+        for y in (-30, 30) if abs(out - inn) > WALL - 0.01 else ():  # tray bolts, nut let into the inside face
+            w = w.cut(cq.Workplane("YZ").circle(FREE / 2).extrude(2 * h + 40).translate((-h - 20, y, 26)).intersect(through))
             nut = cq.Workplane("YZ").polygon(6, 5.7 / cos(pi / 6)).extrude(2.6)
-            w = w.cut(nut.translate((inner if s > 0 else -inner - 2.6, y, 26)))
+            w = w.cut(nut.translate((inn if s > 0 else inn - 2.6, y, 26)))
         f = f.union(w)
     for x in bar_bolts(n):
         x = max(-h + 4, min(h - 4, x))
         f = f.union(rod(x, BAR_BOLT_Y, 8, Z0 - 10.8, Z_RAISED + 1))
-    for x in channels(n):
+    for x in shafts(kind, n):
         f = f.cut(rod(x, 0, 21.2, Z_RAISED - 0.01, Z0 + 1))
         f = f.cut(box(x - 7.35, x + 7.35, -35, -6, Z_RAISED - 0.01, Z0 + 1))
         for dx, dy in S_HOLES:
@@ -201,7 +221,7 @@ def frame(n=N):
                 f = f.cut(box(*sorted((x + dx, x + dx * 0.72)), dy - 0.4, dy + 2.1, Z_RAISED + 2.2, Z0 + 1))
     for x in bar_bolts(n):
         f = f.cut(rod(x, BAR_BOLT_Y, PILOT, Z0 - 9.8, Z0 + 1))
-    for x in screw_edges(n):
+    for x in screw_edges(kind, n):
         for y in (-20, -6, 6):  # cover, rear keeper, front keeper
             f = f.cut(rod(x, y, PILOT, Z_RAISED + 0.2, Z0 + 1))
     return f
@@ -209,8 +229,9 @@ def frame(n=N):
 
 def bar(kind, n=N):
     """Holds the sheath sliders. Everything drops in from above with the line still threaded."""
-    h, bore = half(n), KINDS[kind]["pitch"]
-    b = box(-h, h, BAR_Y, Y_FRONT, Z0, Z0 + BAR_H)
+    x0, x1 = [w[1] for w in walls(kind, n)]
+    bore = KINDS[kind]["port"]
+    b = box(x0, x1, BAR_Y, Y_FRONT, Z0, Z0 + BAR_H)
     y0, y1 = BAR_Y + BAR_T, BAR_Y + BAR_T + POCKET
     for x in channels(n):
         m = x + bore - SCREW_X / 2
@@ -243,15 +264,16 @@ def slider():
     return s.cut(rod_y(-SCREW_X, Z_LINE, PILOT, -1, SL_L + 1))
 
 
-def cover(n=N, first=None):
-    h, z = half(n), Z0 + BAR_H
-    c = box(-h, h, -24, Y_FRONT, z, z + COVER_T).edges("|Z").fillet(3)
-    for x in screw_edges(n):
+def cover(kind, n=N, first=None):
+    (_, x0, _), (_, x1, _) = walls(kind, n)
+    z = Z0 + BAR_H
+    c = box(x0, x1, -24, Y_FRONT, z, z + COVER_T).edges("|Z").fillet(3)
+    for x in screw_edges(kind, n):
         c = c.union(rod(x, -20, 7, Z0, z + 0.1)).cut(rod(x, -20, FREE, Z0 - 1, z + 9))
     for x in cover_front(n):
         c = c.cut(rod(x, BAR_BOLT_Y + 7.5, FREE, z - 1, z + 9))
-    for i, x in enumerate(channels(n)):
-        c = c.cut(rod(x, 0, 12, z - 1, z + 9))  # see the knot and the zero mark
+    for i, x in enumerate(shafts(kind, n)):
+        c = c.cut(rod(x, 0, KINDS[kind]["view"], z - 1, z + 9))  # see the knot and the zero mark
         if first:
             t = cq.Workplane("XY").text(str(first + i), 7, 1).translate((x, -13, z + COVER_T - 0.5))
             c = c.cut(t)
@@ -346,8 +368,9 @@ def adapter():
 def module_parts(kind, n=N, gap=GAP_MID, first=1, names=None):
     """[(name, solid, colour group)] with the module centred on x = 0."""
     k, ch = KINDS[kind], channels(n)
+    screws = screw_edges(kind, n)
     names = names or [f"{kind}{i + 1}" for i in range(n)]
-    out = [("frame", frame(n), "frame"), ("bar", bar(kind, n), "bar"), ("cover", cover(n, first), "cover"),
+    out = [("frame", frame(kind, n), "frame"), ("bar", bar(kind, n), "bar"), ("cover", cover(kind, n, first), "cover"),
            ("keeper_front", keeper(kind, True, n), "keeper"), ("keeper_rear", keeper(kind, False, n), "keeper")]
     sv, hn, hs, sp, sl = servo(), horn(), horn_screws(kind), spool(kind), slider()
     ys = BAR_Y + BAR_T + gap
@@ -357,15 +380,15 @@ def module_parts(kind, n=N, gap=GAP_MID, first=1, names=None):
     line = at(line, k["pitch"]).union(ring)
     sheath = rod_y(0, Z_LINE, SHEATH, ys + 3.5, ys + SL_L + COLLAR).cut(rod_y(0, Z_LINE, 1.0, ys, ys + 50))
     for x, nm in zip(ch, names):
-        lx = x + k["pitch"]
+        lx, x = x + k["port"], x + k["shift"]
         out += [(f"{nm}_servo", at(sv, x), "servo"), (f"{nm}_horn", at(hn, x), "metal"),
                 (f"{nm}_horn_screws", at(hs, x), "screw"), (f"{nm}_spool", at(sp, x, 0, Z_SPOOL), "spool_" + kind),
                 (f"{nm}_slider", at(sl, lx, ys), "slider"),
                 (f"{nm}_jack", at(jk, lx - SCREW_X, ys + SL_L + 10 - gap, Z_LINE), "screw"),
                 (f"{nm}_line", at(line, x), "line"), (f"{nm}_sheath", at(sheath, lx), "sheath")]
     bolts = [cap_screw(16).translate((x, BAR_BOLT_Y, Z0 + BAR_H - 3.4)) for x in bar_bolts(n)]
-    bolts += [cap_screw(10).translate((x, y, Z0 + 6)) for x in screw_edges(n) for y in (-6, 6)]
-    bolts += [cap_screw(16, k=1.7).translate((x, -20, Z0 + BAR_H + COVER_T)) for x in screw_edges(n)]
+    bolts += [cap_screw(10).translate((x, y, Z0 + 6)) for x in screws for y in (-6, 6)]
+    bolts += [cap_screw(16, k=1.7).translate((x, -20, Z0 + BAR_H + COVER_T)) for x in screws]
     bolts += [cap_screw(10, k=1.7).translate((x, BAR_BOLT_Y + 7.5, Z0 + BAR_H + COVER_T)) for x in cover_front(n)]
     out.append(("fasteners", merge(bolts), "screw"))
     return out
@@ -388,7 +411,7 @@ def ports():
     y = BAR_Y + BAR_T + GAP_MID + SL_L + COLLAR
     for i, name in enumerate(PORTS):
         kind = "flex" if i < 5 else "side"
-        x = (-MODULE_X if i < 5 else MODULE_X) + channels(N)[i % 5] + KINDS[kind]["pitch"]
+        x = (-MODULE_X if i < 5 else MODULE_X) + channels(N)[i % 5] + KINDS[kind]["port"]
         out[name] = {"xyz": [round(x, 3), y, round(Z_LINE, 3)], "direction": [0.0, 1.0, 0.0], "radius": KINDS[kind]["pitch"]}
     return out
 
@@ -396,26 +419,27 @@ def ports():
 FLIP = ((0, 0, 0), (1, 0, 0), 180)
 STAND = ((0, 0, 0), (1, 0, 0), 90)
 PRINTS = {  # stem: (solid, turn onto the bed, count for the ten-channel rack)
-    "frame": (lambda: frame(), FLIP, 2),
+    "frame_flex": (lambda: frame("flex"), FLIP, 1),
+    "frame_side": (lambda: frame("side"), FLIP, 1),
     "bar_flex": (lambda: bar("flex"), None, 1),
     "bar_side": (lambda: bar("side"), None, 1),
     "keeper_flex_front": (lambda: keeper("flex", True), FLIP, 1),
     "keeper_flex_rear": (lambda: keeper("flex", False), FLIP, 1),
     "keeper_side_front": (lambda: keeper("side", True), FLIP, 1),
     "keeper_side_rear": (lambda: keeper("side", False), FLIP, 1),
-    "cover_flex": (lambda: cover(first=1), FLIP, 1),
-    "cover_side": (lambda: cover(first=6), FLIP, 1),
+    "cover_flex": (lambda: cover("flex", first=1), FLIP, 1),
+    "cover_side": (lambda: cover("side", first=6), FLIP, 1),
     "spool_flex": (lambda: spool("flex"), None, 5),
     "spool_side": (lambda: spool("side"), None, 5),
     "slider": (slider, STAND, 10),
     "tray": (tray, None, 1),
 }
 CELL = {  # one-servo first fit: the same functions with n = 1, not part of the rack count
-    "cell_frame": (lambda: frame(1), FLIP, 1),
+    "cell_frame": (lambda: frame("flex", 1), FLIP, 1),
     "cell_bar": (lambda: bar("flex", 1), None, 1),
     "cell_keeper_front": (lambda: keeper("flex", True, 1), FLIP, 1),
     "cell_keeper_rear": (lambda: keeper("flex", False, 1), FLIP, 1),
-    "cell_cover": (lambda: cover(1), FLIP, 1),
+    "cell_cover": (lambda: cover("flex", 1), FLIP, 1),
 }
 
 
@@ -489,7 +513,7 @@ def main():
         "first_fit_counts": {**{k: v[2] for k, v in CELL.items()}, "spool_flex": 1, "spool_side": 1, "slider": 1},
     }
     (HERE / "rack.json").write_text(json.dumps(data, indent=1) + "\n")
-    print(json.dumps(data["bounds_mm"]), f"flexor turn for 27 mm {degrees(27 / KINDS['flex']['pitch']):.0f} deg")
+    print(json.dumps(data["bounds_mm"]), f"flexor turn for 31.4 mm {degrees(31.4 / KINDS['flex']['pitch']):.0f} deg")
 
 
 if __name__ == "__main__":

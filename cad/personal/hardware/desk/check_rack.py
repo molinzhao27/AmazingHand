@@ -19,6 +19,7 @@ import rack as R
 
 HERE = R.HERE
 TINY = 0.01  # mm3 counted as touching
+NEED_MM = 31.4  # longest flexor stroke with line losses: 26.6 mm taut, rounded lips, from wear/trial.json
 STALL_NMM = 16.5 * 98.0665  # 6 V, Feetech sheet
 RATED_NMM = 4.0 * 98.0665
 STUDY = json.loads((HERE.parent / "selection/results.json").read_text())["flexors"]
@@ -38,6 +39,14 @@ def gap(a, b):
     return round(a.val().distance(b.val()), 3)
 
 
+def single(kind):
+    """One-servo module moved so that the shaft, not the channel centre, is at x = 0."""
+    return {n: R.at(w, -R.KINDS[kind]["shift"]) for n, w, _ in R.module_parts(kind, n=1)}
+
+
+FIXED = ("frame", "bar", "cover", "keeper_front", "keeper_rear")
+
+
 def static(kind):
     """Every pair of solids in a full five-channel module."""
     parts = [(n, w) for n, w, _ in R.module_parts(kind)]
@@ -55,7 +64,7 @@ def turning(kind):
                     (k["top"], z1 + R.CONE), (k["top"], R.SPOOL_H), (0, R.SPOOL_H)])
     env = env.union(R.turned([(0, -R.HORN_T - 0.5), (R.HORN_D / 2, -R.HORN_T - 0.5), (R.HORN_D / 2, 0.01), (0, 0.01)]))
     env = env.translate((0, 0, R.Z_SPOOL))
-    fixed = {n: w for n, w, _ in R.module_parts(kind, n=1) if n in ("frame", "bar", "cover", "keeper_front", "keeper_rear")}
+    fixed = {n: w for n, w in single(kind).items() if n in FIXED}
     body = R.servo().cut(R.rod(0, 0, 7, R.Z_RAISED - 1.4, R.Z_RAISED + 9))
     fixed["servo_case"] = body
     t = R.HORN_TOP_TOL
@@ -67,7 +76,7 @@ def turning(kind):
 def travel(kind):
     """Slider and jack screw through the adjustment, and the line's straight run to the slider."""
     x = R.KINDS[kind]["pitch"]
-    fixed = {n: w for n, w, _ in R.module_parts(kind, n=1) if n in ("frame", "bar", "cover", "keeper_front", "keeper_rear")}
+    fixed = {n: w for n, w in single(kind).items() if n in FIXED}
     hits = {}
     for g in (R.GAP_MIN, 3.5, R.GAP_MID, 7.0, R.GAP_MAX):
         y = R.BAR_Y + R.BAR_T + g
@@ -84,8 +93,8 @@ def travel(kind):
 
 def access(kind):
     """Sweeps of tools and of parts coming out."""
-    p = {n: w for n, w, _ in R.module_parts(kind, n=1)}
-    nm = kind + "1"
+    p = single(kind)
+    nm, sh, k = kind + "1", R.KINDS[kind]["shift"], R.KINDS[kind]
     x, zt = R.KINDS[kind]["pitch"], R.Z_SPOOL
     out = {}
 
@@ -106,16 +115,20 @@ def access(kind):
     head = y + R.SL_L + 10 - R.GAP_MID + 3
     test("jack screw, Ø5.5 driver from the front", [(R.rod_y(x - R.SCREW_X, R.Z_LINE, 5.5, head, head + 100), still)],
          [p["bar"], p["cover"], p["frame"], p[nm + "_slider"], p[nm + "_sheath"]])
-    test("bar bolts, Ø5.5 driver, cover off", [(R.rod(b, R.BAR_BOLT_Y, 5.5, R.Z0 + 8, 150), still) for b in R.bar_bolts(1)],
+    test("bar bolts, Ø5.5 driver, cover off", [(R.rod(b - sh, R.BAR_BOLT_Y, 5.5, R.Z0 + 8, 150), still) for b in R.bar_bolts(1)],
          [p["bar"], p[nm + "_slider"]])
     drop = [(0, 0, -d) for d in (1, 3, 5, 8, 11, 15, 20, 30, 40, 55)]
     test("servo with horn and spool drops out below, keepers off", [(p[nm + s], drop) for s in ("_servo", "_horn", "_spool")], [p["frame"]])
     test("slider lifts out with line and sheath, cover off",
          [(p[nm + s], [(0, 0, d) for d in (1, 3, 6, 9, 12, 20)]) for s in ("_slider", "_jack")], [p["bar"], p["keeper_front"]])
-    back = [(0, -d, 0) for d in (1, 2, 3, 4, 5.3)] + [(0, -5.3, d) for d in (2, 5, 8, 12)]
+    out_y = (k["top"] ** 2 - k["keeper"] ** 2) ** 0.5 + 0.3  # until the ring's ends pass the upper rim
+    back = [(0, -d * out_y, 0) for d in (0.2, 0.4, 0.6, 0.8, 1)] + [(0, -out_y, d) for d in (2, 5, 8, 12)]
     test("rear keeper slides back and lifts, bar left on", [(p["keeper_rear"], back)], [p[nm + "_spool"], p["bar"]])
+    line = R.rod_y(x, R.Z_LINE, 0.6, k["top"], R.BAR_Y + R.BAR_T)
+    test("0.6 mm line drops into the keeper slot and the bar from above, cover off",
+         [(line, [(0, 0, d) for d in np.arange(0, 9, 0.5)])], [p["keeper_front"], p["bar"]])
     test("front keeper slides forward and lifts, bar off", [(p["keeper_front"], [(-a, -b, c) for a, b, c in back])], [p[nm + "_spool"]])
-    test("foot screws, Ø9 driver", [(R.rod(s * (R.half(1) + 6.5), b, 9, 4.1, 150), still) for s in (-1, 1) for b in (-27, 27)], [p["frame"], p["bar"], p["cover"]])
+    test("foot screws, Ø9 driver", [(R.rod(o + s * 6.5 - sh, b, 9, 4.1, 150), still) for s, o, _ in R.walls(kind, 1) for b in (-27, 27)], [p["frame"], p["bar"], p["cover"]])
     top = R.Z_RAISED - R.S_REAR
     test("servo plugs, 20 x 6 mm by plug height", [(R.box(-10, 10, -17, -11, top - R.PLUG, top), still)], [p["frame"]])
     return {"blocked_mm3": out, "wire_bend_left_under_plug_mm": top - R.PLUG, "ok": max(out.values()) <= TINY}
@@ -123,8 +136,8 @@ def access(kind):
 
 def tray_check():
     """Rack-level parts: tray and adapter against both frames, and the feet against each other."""
-    tray, f = R.tray(), R.frame()
-    a, b = f.translate((-R.MODULE_X, 0, 0)), f.translate((R.MODULE_X, 0, 0))
+    tray = R.tray()
+    a, b = R.frame("flex").translate((-R.MODULE_X, 0, 0)), R.frame("side").translate((R.MODULE_X, 0, 0))
     v = [vol(tray, a), vol(tray, b), vol(R.adapter(), a), vol(R.adapter(), b), vol(R.adapter(), tray), vol(a, b)]
     bolt = max(vol(R.tray_bolts(), w) for w in (tray, a, b, R.adapter(), *(x.translate((m * R.MODULE_X, 0, 0)) for m, k in ((-1, "flex"), (1, "side"))
                                                                           for n, x, _ in R.module_parts(k) if n.endswith("_servo"))))
@@ -138,7 +151,7 @@ def real_case(path):
         at = cq.Plane(origin=(0, -25.5, R.Z_RAISED - 6.4), xDir=(0, -1, 0), normal=(-1, 0, 0)).location
     else:  # shaft at x = 12.5 along +z, raised face at z = 15.9
         at = cq.Plane(origin=(0, -12.5, R.Z_RAISED - 15.9), xDir=(0, 1, 0), normal=(0, 0, 1)).location
-    p = {n: w for n, w, _ in R.module_parts("flex", n=1)}
+    p = single("flex")
     hits, box = {}, None
     for i, s in enumerate(solids):
         g = s.moved(at)
@@ -193,8 +206,8 @@ def travel_table():
     f, s = R.KINDS["flex"]["pitch"], R.KINDS["side"]["pitch"]
     for n, r in STUDY.items():
         out["flexors"][n] = {"need_mm": r["line_mm"], "turn_deg": round(degrees(r["line_mm"] / f), 1)}
-    full = degrees(27 / f)
-    out["flexor_27mm_deg"] = round(full, 1)
+    full = degrees(NEED_MM / f)
+    out["flexor_need_mm"], out["flexor_need_deg"] = NEED_MM, round(full, 1)
     out["flexor_one_wrap_limit_deg"], out["dead_wrap_when_paid_out_deg"] = 340, round(340 - full, 1)
     out["side"] = {f"{mm} mm": {"turn_deg": round(degrees(mm / s), 1), "dead_wrap_deg": round(340 - degrees(mm / s), 1)} for mm in (2, 5, 10)}
     out["mm_per_count"] = {"flex": round(2 * pi * f / 4096, 4), "side": round(2 * pi * s / 4096, 4)}
@@ -220,7 +233,7 @@ def capture():
         ok &= radial < 2 * R.LINE and min(low - t, up - t) > 0.1 and k["top"] - k["keeper"] > 1.5
     # meshes must agree with the numbers above
     for kind in R.KINDS:
-        p = {n: w for n, w, _ in R.module_parts(kind, n=1)}
+        p = single(kind)
         d = [gap(p[kind + "1_spool"], p[n]) for n in ("keeper_front", "keeper_rear")]
         out[kind]["measured_nearest_mm"] = d
         ok &= all(abs(v - out[kind]["above_keeper_mm"][1]) < 0.03 for v in d)
@@ -247,7 +260,8 @@ def strength():
             "anchor_share_after_100deg": round(exp(-0.15 * radians(100)), 2)}
     s = rows["40 N"]
     return {"at_line_pull": rows, "note": "Bare PTFE creeps at roughly 10 MPa, so the liner end limits steady pull to about 20 N "
-            "without a metal ferrule. Stall would pull 239 N on a flexor and 498 N on a small drum: the torque limit is mandatory.",
+            "without a metal ferrule. Stall would pull "
+            + " and ".join(f"{STALL_NMM / R.KINDS[k]['pitch']:.0f} N on a {w}" for k, w in (("flex", "flexor"), ("side", "small drum"))) + ": the torque limit is mandatory.",
             "ok": s["small_drum_core_MPa"] < 10 and s["bar_rear_wall_MPa"] < 13 and s["deck_beside_horn_MPa"] < 13}
 
 

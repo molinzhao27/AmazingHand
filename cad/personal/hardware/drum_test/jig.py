@@ -36,7 +36,7 @@ def main():
     assert d.val().isValid() and len(d.solids().vals()) == 1
     hits, tests = {}, 0
     for kind, n in (("flex", 1), ("flex", R.N), ("side", R.N)):
-        x = R.channels(n)[0]
+        x = R.shafts(kind, n)[0]
         skip = ("servo", "horn", "screws")
         parts = [(m, w) for m, w, _ in R.module_parts(kind, n=n) if not m.endswith(skip)]
         here = R.at(d, x)

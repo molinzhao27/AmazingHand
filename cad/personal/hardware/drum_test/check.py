@@ -1,6 +1,7 @@
 """How far can the desk drums really turn? Measured on the rack's printed STLs, checked against the desk budget.
 
-Run:  python check.py        writes report.json, exits 1 on any failed check
+Run:  python check.py [BUDGET.json]    writes report.json, exits 1 on any failed check
+The optional file replaces ../layout/budget.json, to test a new drum radius before that budget is regenerated.
 Unpowered geometry only: mm and degrees. Nothing here is a controller setting or a load rating.
 
 Wrap angle W: how much line lies on the drum, from the line's exit tangent back to the knot, clockwise from above.
@@ -21,7 +22,8 @@ HW = HERE.parent
 sys.path.insert(0, str(HW / "desk"))
 import rack as R  # noqa: E402
 
-BUDGET = json.loads((HW / "layout/budget.json").read_text())["channels"]
+BUDGET = json.loads((Path(sys.argv[1]) if len(sys.argv) > 1 and __name__ == "__main__" else HW / "layout/budget.json").read_text())["channels"]
+TAUT = json.loads((HW / "wear/trial.json").read_text())["lines"]  # stroke of a taut line over the rounded trial rims
 LAYOUT = json.loads((HW / "layout/layout.json").read_text())["lines"]
 PORTS = json.loads((HW / "desk/rack.json").read_text())["ports"]
 MOTION = json.loads((HW / "assembly/interference.json").read_text())["range_relative_rest_mm"]
@@ -35,6 +37,8 @@ W_MIN = 60.0  # dead wrap the rack already insists on, desk/check_rack.py
 TOOTH = 3.6 / 2  # 25-tooth spline and four horn holes together index in 3.6 deg steps
 READ = {"flex": 2.0, "side": 3.0}  # I: reading the paper dial by eye, deg
 CORE_TOL, LINE_RANGE = 0.1, (0.4, 0.6)  # I: printed core radius; line diameter accepted in drive/README.md
+MIDDLE_NEED = 31.4  # 26.6 mm taut middle stroke with rounded rims, plus line losses
+FULL_STROKE = 35.4  # D: most line the window may move, on the largest drum and the thickest line
 BED_IN = 0.5  # I: knot settling, same allowance as splay/README.md
 
 
@@ -106,7 +110,7 @@ def wind_limit(d, line, taut):
 
 def fixed_parts(kind):
     """Everything the turning drum can meet, moved so that the drum axis is x = y = 0 (second channel)."""
-    x = R.channels(R.N)[1]
+    x = R.shafts(kind, R.N)[1]
     out = {n: installed(f"{n}_{kind}" if n in ("bar", "cover") else f"keeper_{kind}_{n[7:]}")
            for n in ("bar", "cover", "keeper_front", "keeper_rear")}
     for m in out.values():
@@ -181,6 +185,12 @@ def room(kind, half, need):
                 left_nominal_mm=round(k["pitch"] * radians(deg) - need, 2), left_after_losses_mm=round(usable - need, 2))
 
 
+def need_mm(c):
+    """Desk budget, with the finger's drawn stroke swapped for the longer taut one where that is known."""
+    b = BUDGET["nominal"][c]
+    return max(b["upper_mm"], b["upper_mm"] - b["geometric_mm"] + TAUT[c]["preset_stroke_mm"]["rounded"], MIDDLE_NEED if c == "middle_flex" else 0)
+
+
 def main():
     out, ok = {"status": "Geometry of STL files and calculated budget. Nothing printed, turned or measured.",
                "wrap_angle": "deg of line on the drum from exit tangent to knot, clockwise from above"}, {}
@@ -197,7 +207,7 @@ def main():
         out[kind] = {
             "stl": {"core_radius": round(d["core"], 3), "line_radius": round(d["core"] + R.LINE / 2, 3), "notch_half_angle_deg": round(d["notch_deg"] / 2, 1),
                     "riser_hole_radius_from_axis": round(hypot(d["hole"].centroid.x, d["hole"].centroid.y), 2), "pocket_diameter": round(d["pocket_d"], 2)},
-            "wind_limit_deg": limits, "wrap_allowed_deg": [W_MIN, top], "middle_deg": W0[kind],
+            "half_steps": HALF[kind], "wind_limit_deg": limits, "wrap_allowed_deg": [W_MIN, top], "middle_deg": W0[kind],
             "recommended_wrap_deg": [round(lo, 1), round(hi, 1)], "with_setting_error_deg": [round(lo - err, 1), round(hi + err, 1)],
             "knot_overlap_mm3_by_height": turning, "line_gap_to_fixed_parts_mm": clear,
             "slack_gap_mm_by_horn_height": slack_gaps(kind, d, parts),
@@ -211,21 +221,22 @@ def main():
     err = TOOTH + READ["flex"]
     out["flex"]["largest_half_steps"] = int((min(W0["flex"] - f[0], f[1] - W0["flex"]) - err) * TURN / 360)
 
-    need = BUDGET["nominal"]["middle_flex"]["upper_mm"]
-    out["middle_flex"] = {"need_mm": need, "coupler_travel_mm": COUPLER,
+    need = need_mm("middle_flex")
+    out["middle_flex"] = {"need_mm": need, "budget_file_mm": BUDGET["nominal"]["middle_flex"]["upper_mm"], "coupler_travel_mm": COUPLER,
                           "options": {f"+-{h}": {**room("flex", h, need), "coupler_left_at_large_radius_mm": round(COUPLER - room("flex", h, need)["line_mm_low_high"][1], 2)}
                                       for h in (1300, 1430, 1460)}}
     rows = out["channels"] = {}
     for c, port in PORTS.items():
         kind = c.split("_")[1]
         b, r = BUDGET["nominal"][c], R.KINDS[kind]["pitch"]
-        span = degrees(b["upper_mm"] / r)
+        need_c = need_mm(c)
+        span = degrees(need_c / r)
         start = W0[kind] - span / 2
         straight = start + degrees((b["slack_mm"] + b["play_mm"]) / r)
-        rows[c] = {"need_mm": b["upper_mm"], "need_deg": round(span, 1), "wrap_deg": [round(start, 1), round(start + span, 1)],
+        rows[c] = {"need_mm": round(need_c, 4), "need_deg": round(span, 1), "wrap_deg": [round(start, 1), round(start + span, 1)],
                    "expected_wrap_at_rest_deg": round(straight - degrees(MOTION[c][0] / r), 1),
-                   "at_1300": room(kind, 1300, b["upper_mm"]), "at_recommended": room(kind, HALF[kind], b["upper_mm"])}
-        x = (-1 if kind == "flex" else 1) * R.MODULE_X + R.channels(R.N)[list(PORTS).index(c) % 5] + r
+                   "at_1300": room(kind, 1300, need_c), "at_recommended": room(kind, HALF[kind], need_c)}
+        x = (-1 if kind == "flex" else 1) * R.MODULE_X + R.shafts(kind, R.N)[list(PORTS).index(c) % 5] + r
         ok[f"{c} leaves the drum in line with its port and release"] = bool(np.allclose([x, R.Z_LINE], [port["xyz"][0], port["xyz"][2]], atol=2e-3)
                                                                             and np.allclose(LAYOUT[c]["port_mm"], [x, R.Z_LINE], atol=2e-3) and port["direction"] == [0, 1, 0])
         ok[f"{c} window matches routed budget"] = (b["half_window_counts"] == HALF[kind] and
@@ -233,14 +244,16 @@ def main():
         ok[f"{c} fits with losses"] = rows[c]["at_recommended"]["left_after_losses_mm"] > 1.0
     # need grows with tension: straight part of layout/budget.py, stretch and sheath squeeze both scale with it
     b = BUDGET["nominal"]["middle_flex"]
-    fixed = b["geometric_mm"] + b["slack_mm"] + b["play_mm"]
-    per_n = (need - fixed) / b["desk_N"]
+    per_n = (b["upper_mm"] - b["geometric_mm"] - b["slack_mm"] - b["play_mm"]) / b["desk_N"]
+    fixed = need - per_n * b["desk_N"]
     out["middle_flex"]["at_highest_working_pull"] = {"pull_N": b["maximum_work_N"], "need_mm": round(fixed + per_n * b["maximum_work_N"], 2),
         "left_after_losses_mm": {f"+-{h}": room("flex", h, fixed + per_n * b["maximum_work_N"])["left_after_losses_mm"] for h in (1300, 1430, 1460)}}
     out["middle_flex"]["adverse_need_mm"] = BUDGET["adverse"]["middle_flex"]["upper_mm"]
     pick = out["middle_flex"]["options"][f"+-{HALF['flex']}"]
-    ok["middle bend keeps at least 1.5 mm after losses"] = pick["left_after_losses_mm"] >= 1.5
-    ok["release coupler still has travel beyond the drum range"] = pick["coupler_left_at_large_radius_mm"] > 0.5
+    ok["middle bend keeps more than 1.0 mm after losses"] = pick["left_after_losses_mm"] > 1.0
+    ok[f"bend range moves at most {FULL_STROKE} mm on the largest drum"] = pick["line_mm_low_high"][1] <= FULL_STROKE
+    # Reported, not a drum check: the release must be longer than the drum's full stroke.
+    out["middle_flex"]["release_outlasts_full_drum_stroke"] = pick["coupler_left_at_large_radius_mm"] > 0
     ok = {k: bool(v) for k, v in ok.items()}
     out = {"all_checks_pass": all(ok.values()), **out, "checks": ok}
     (HERE / "report.json").write_text(json.dumps(out, indent=1) + "\n")

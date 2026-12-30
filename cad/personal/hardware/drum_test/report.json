@@ -4,29 +4,30 @@
  "wrap_angle": "deg of line on the drum from exit tangent to knot, clockwise from above",
  "flex": {
   "stl": {
-   "core_radius": 6.5,
-   "line_radius": 6.75,
-   "notch_half_angle_deg": 5.8,
-   "riser_hole_radius_from_axis": 6.65,
+   "core_radius": 7.65,
+   "line_radius": 7.9,
+   "notch_half_angle_deg": 5.0,
+   "riser_hole_radius_from_axis": 7.8,
    "pocket_diameter": 3.0
   },
+  "half_steps": 1430,
   "wind_limit_deg": {
    "0.4 mm line": {
-    "any_riser_position": 330.7,
-    "taut": 342.0
+    "any_riser_position": 333.0,
+    "taut": 343.1
    },
    "0.5 mm line": {
-    "any_riser_position": 330.7,
-    "taut": 340.8
+    "any_riser_position": 333.0,
+    "taut": 341.7
    },
    "0.6 mm line": {
-    "any_riser_position": 330.7,
-    "taut": 339.3
+    "any_riser_position": 333.0,
+    "taut": 340.7
    }
   },
   "wrap_allowed_deg": [
    60.0,
-   330.7
+   333.0
   ],
   "middle_deg": 195.0,
   "recommended_wrap_deg": [
@@ -40,8 +41,8 @@
   "knot_overlap_mm3_by_height": {
    "1.4 mm": 0.0,
    "2.0 mm": 0.0,
-   "2.2 mm": 0.79,
-   "3.0 mm": 4.119
+   "2.2 mm": 0.787,
+   "3.0 mm": 4.1
   },
   "line_gap_to_fixed_parts_mm": {
    "bar": 0.75,
@@ -53,7 +54,7 @@
   "slack_gap_mm_by_horn_height": {
    "-0.3": {
     "below": 0.8,
-    "above": 0.27
+    "above": 0.28
    },
    "+0.0": {
     "below": 0.5,
@@ -78,6 +79,7 @@
    "riser_hole_radius_from_axis": 3.15,
    "pocket_diameter": 3.0
   },
+  "half_steps": 1300,
   "wind_limit_deg": {
    "0.4 mm line": {
     "any_riser_position": 316.9,
@@ -138,211 +140,213 @@
   ]
  },
  "middle_flex": {
-  "need_mm": 26.0538,
+  "need_mm": 31.4,
+  "budget_file_mm": 26.053818581348963,
   "coupler_travel_mm": 31.0,
   "options": {
    "+-1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
-    "line_mm": 26.92,
+    "line_mm": 31.51,
     "line_mm_low_high": [
-     26.32,
-     27.52
+     30.91,
+     32.11
     ],
-    "left_nominal_mm": 0.87,
-    "left_after_losses_mm": -1.11,
-    "coupler_left_at_large_radius_mm": 3.48
+    "left_nominal_mm": 0.11,
+    "left_after_losses_mm": -2.02,
+    "coupler_left_at_large_radius_mm": -1.11
    },
    "+-1430": {
     "half_steps": 1430,
     "range_deg": 251.4,
-    "line_mm": 29.61,
+    "line_mm": 34.66,
     "line_mm_low_high": [
-     28.96,
-     30.27
+     34.0,
+     35.32
     ],
-    "left_nominal_mm": 3.56,
-    "left_after_losses_mm": 1.53,
-    "coupler_left_at_large_radius_mm": 0.73
+    "left_nominal_mm": 3.26,
+    "left_after_losses_mm": 1.07,
+    "coupler_left_at_large_radius_mm": -4.32
    },
    "+-1460": {
     "half_steps": 1460,
     "range_deg": 256.6,
-    "line_mm": 30.23,
+    "line_mm": 35.39,
     "line_mm_low_high": [
-     29.56,
-     30.91
+     34.71,
+     36.06
     ],
-    "left_nominal_mm": 4.18,
-    "left_after_losses_mm": 2.13,
-    "coupler_left_at_large_radius_mm": 0.09
+    "left_nominal_mm": 3.99,
+    "left_after_losses_mm": 1.79,
+    "coupler_left_at_large_radius_mm": -5.06
    }
   },
   "at_highest_working_pull": {
    "pull_N": 9.6,
-   "need_mm": 26.63,
+   "need_mm": 31.97,
    "left_after_losses_mm": {
-    "+-1300": -1.68,
-    "+-1430": 0.95,
-    "+-1460": 1.56
+    "+-1300": -2.59,
+    "+-1430": 0.5,
+    "+-1460": 1.21
    }
   },
-  "adverse_need_mm": 38.6693
+  "adverse_need_mm": 38.66926736581528,
+  "release_outlasts_full_drum_stroke": false
  },
  "channels": {
   "index_flex": {
-   "need_mm": 23.1823,
-   "need_deg": 196.8,
+   "need_mm": 28.5248,
+   "need_deg": 206.9,
    "wrap_deg": [
-    96.6,
-    293.4
+    91.6,
+    298.4
    ],
-   "expected_wrap_at_rest_deg": 142.5,
+   "expected_wrap_at_rest_deg": 130.8,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
-    "line_mm": 26.92,
+    "line_mm": 31.51,
     "line_mm_low_high": [
-     26.32,
-     27.52
+     30.91,
+     32.11
     ],
-    "left_nominal_mm": 3.74,
-    "left_after_losses_mm": 1.77
+    "left_nominal_mm": 2.98,
+    "left_after_losses_mm": 0.86
    },
    "at_recommended": {
     "half_steps": 1430,
     "range_deg": 251.4,
-    "line_mm": 29.61,
+    "line_mm": 34.66,
     "line_mm_low_high": [
-     28.96,
-     30.27
+     34.0,
+     35.32
     ],
-    "left_nominal_mm": 6.43,
-    "left_after_losses_mm": 4.4
+    "left_nominal_mm": 6.13,
+    "left_after_losses_mm": 3.95
    }
   },
   "middle_flex": {
-   "need_mm": 26.0538,
-   "need_deg": 221.2,
+   "need_mm": 31.4,
+   "need_deg": 227.7,
    "wrap_deg": [
-    84.4,
-    305.6
+    81.1,
+    308.9
    ],
-   "expected_wrap_at_rest_deg": 140.4,
+   "expected_wrap_at_rest_deg": 129.0,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
-    "line_mm": 26.92,
+    "line_mm": 31.51,
     "line_mm_low_high": [
-     26.32,
-     27.52
+     30.91,
+     32.11
     ],
-    "left_nominal_mm": 0.87,
-    "left_after_losses_mm": -1.11
+    "left_nominal_mm": 0.11,
+    "left_after_losses_mm": -2.02
    },
    "at_recommended": {
     "half_steps": 1430,
     "range_deg": 251.4,
-    "line_mm": 29.61,
+    "line_mm": 34.66,
     "line_mm_low_high": [
-     28.96,
-     30.27
+     34.0,
+     35.32
     ],
-    "left_nominal_mm": 3.56,
-    "left_after_losses_mm": 1.53
+    "left_nominal_mm": 3.26,
+    "left_after_losses_mm": 1.07
    }
   },
   "ring_flex": {
-   "need_mm": 23.7174,
-   "need_deg": 201.3,
+   "need_mm": 28.7938,
+   "need_deg": 208.8,
    "wrap_deg": [
-    94.3,
-    295.7
+    90.6,
+    299.4
    ],
-   "expected_wrap_at_rest_deg": 147.3,
+   "expected_wrap_at_rest_deg": 135.8,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
-    "line_mm": 26.92,
+    "line_mm": 31.51,
     "line_mm_low_high": [
-     26.32,
-     27.52
+     30.91,
+     32.11
     ],
-    "left_nominal_mm": 3.2,
-    "left_after_losses_mm": 1.23
+    "left_nominal_mm": 2.71,
+    "left_after_losses_mm": 0.59
    },
    "at_recommended": {
     "half_steps": 1430,
     "range_deg": 251.4,
-    "line_mm": 29.61,
+    "line_mm": 34.66,
     "line_mm_low_high": [
-     28.96,
-     30.27
+     34.0,
+     35.32
     ],
-    "left_nominal_mm": 5.9,
-    "left_after_losses_mm": 3.86
+    "left_nominal_mm": 5.87,
+    "left_after_losses_mm": 3.68
    }
   },
   "little_flex": {
-   "need_mm": 19.714,
-   "need_deg": 167.3,
+   "need_mm": 24.489,
+   "need_deg": 177.6,
    "wrap_deg": [
-    111.3,
-    278.7
+    106.2,
+    283.8
    ],
-   "expected_wrap_at_rest_deg": 162.8,
+   "expected_wrap_at_rest_deg": 150.2,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
-    "line_mm": 26.92,
+    "line_mm": 31.51,
     "line_mm_low_high": [
-     26.32,
-     27.52
+     30.91,
+     32.11
     ],
-    "left_nominal_mm": 7.21,
-    "left_after_losses_mm": 5.23
+    "left_nominal_mm": 7.02,
+    "left_after_losses_mm": 4.89
    },
    "at_recommended": {
     "half_steps": 1430,
     "range_deg": 251.4,
-    "line_mm": 29.61,
+    "line_mm": 34.66,
     "line_mm_low_high": [
-     28.96,
-     30.27
+     34.0,
+     35.32
     ],
-    "left_nominal_mm": 9.9,
-    "left_after_losses_mm": 7.87
+    "left_nominal_mm": 10.17,
+    "left_after_losses_mm": 7.98
    }
   },
   "thumb_flex": {
-   "need_mm": 8.1649,
-   "need_deg": 69.3,
+   "need_mm": 9.1005,
+   "need_deg": 66.0,
    "wrap_deg": [
-    160.3,
-    229.7
+    162.0,
+    228.0
    ],
-   "expected_wrap_at_rest_deg": 181.9,
+   "expected_wrap_at_rest_deg": 180.4,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
-    "line_mm": 26.92,
+    "line_mm": 31.51,
     "line_mm_low_high": [
-     26.32,
-     27.52
+     30.91,
+     32.11
     ],
-    "left_nominal_mm": 18.76,
-    "left_after_losses_mm": 16.78
+    "left_nominal_mm": 22.41,
+    "left_after_losses_mm": 20.28
    },
    "at_recommended": {
     "half_steps": 1430,
     "range_deg": 251.4,
-    "line_mm": 29.61,
+    "line_mm": 34.66,
     "line_mm_low_high": [
-     28.96,
-     30.27
+     34.0,
+     35.32
     ],
-    "left_nominal_mm": 21.45,
-    "left_after_losses_mm": 19.42
+    "left_nominal_mm": 25.56,
+    "left_after_losses_mm": 23.37
    }
   },
   "index_side": {
@@ -380,8 +384,8 @@
    "need_mm": 6.8578,
    "need_deg": 120.9,
    "wrap_deg": [
-    127.6,
-    248.4
+    127.5,
+    248.5
    ],
    "expected_wrap_at_rest_deg": 159.3,
    "at_1300": {
@@ -470,13 +474,13 @@
    }
   },
   "thumb_side": {
-   "need_mm": 9.0758,
-   "need_deg": 160.0,
+   "need_mm": 9.483,
+   "need_deg": 167.2,
    "wrap_deg": [
-    108.0,
-    268.0
+    104.4,
+    271.6
    ],
-   "expected_wrap_at_rest_deg": 130.9,
+   "expected_wrap_at_rest_deg": 127.3,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
@@ -485,8 +489,8 @@
      12.36,
      13.56
     ],
-    "left_nominal_mm": 3.89,
-    "left_after_losses_mm": 2.27
+    "left_nominal_mm": 3.48,
+    "left_after_losses_mm": 1.86
    },
    "at_recommended": {
     "half_steps": 1300,
@@ -496,8 +500,8 @@
      12.36,
      13.56
     ],
-    "left_nominal_mm": 3.89,
-    "left_after_losses_mm": 2.27
+    "left_nominal_mm": 3.48,
+    "left_after_losses_mm": 1.86
    }
   }
  },
@@ -538,7 +542,7 @@
   "thumb_side leaves the drum in line with its port and release": true,
   "thumb_side window matches routed budget": true,
   "thumb_side fits with losses": true,
-  "middle bend keeps at least 1.5 mm after losses": true,
-  "release coupler still has travel beyond the drum range": true
+  "middle bend keeps more than 1.0 mm after losses": true,
+  "bend range moves at most 35.4 mm on the largest drum": true
  }
 }

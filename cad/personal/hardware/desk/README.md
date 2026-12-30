@@ -10,15 +10,16 @@ The servos hang shaft-up under a deck. Each line leaves its drum in a straight r
 
 | | Flexors, IDs 1-5 | Small drums, IDs 6-10 (four spreads, thumb opposition) |
 |---|---|---|
-| Line radius | 6.75 mm | 3.25 mm |
-| Travel | 27 mm in 229° | 5 mm in 88°, 10 mm in 176° |
-| One servo count | 0.010 mm | 0.005 mm |
-| Pull at rated / stall torque, 6 V | 58 / 240 N | 121 / 498 N |
+| Line radius | 7.9 mm | 3.25 mm |
+| Travel | 31.4 mm in 228°, 34.7 mm in the full 251° window | 5 mm in 88°, 10 mm in 176° |
+| One servo count | 0.012 mm | 0.005 mm |
+| Pull at rated / stall torque, 6 V | 50 / 205 N | 121 / 498 N |
 
 
-- **Slack:** a keeper reaches into each groove, 0.9 mm from the drum. Two 0.5 mm lines cannot pass each other there, and the flanges overlap it by at least 1.6 mm. The small drum's upper flange has four screw notches, so there it overlaps only at the lobes between them. The slot where the line leaves is the only full opening.
-- **Knot:** the line rises through a Ø1.4 hole and a figure-eight knot sits in a pocket on top. At full pay-out about 110° of dead wrap stays on a flexor and the knot faces the open back.
+- **Slack:** a keeper reaches into each groove, 0.9 mm from the drum. Two 0.5 mm lines cannot pass each other there, and the flanges overlap it by at least 1.45 mm. The small drum's upper flange has four screw notches, so there it overlaps only at the lobes between them. The slot where the line leaves is the only full opening.
+- **Knot:** the line rises through a Ø1.4 hole and a figure-eight knot sits in a pocket on top. After 31.4 mm of pay-out about 110° of dead wrap stays on a flexor and the knot faces the open back.
 - **Adjustment:** an M3 x 20 jack screw moves each sheath stop 6.5 mm. Sliders lift out with the line still threaded.
+- **Flexor shafts sit 1.15 mm left of their channel centres.** The larger drum would otherwise move the lines. All ten ports, the feet, the bar and the module positions are where they were. The left module's outer wall is 4.35 mm thick instead of 5.5, so the two frames are now different parts and the left one has tray holes on its tray side only.
 - **Small drums turn either way** from centre. The sheath stop suits a clockwise pull, seen from above, which is also the servo's counting direction.
 
 ## Dimensions and where they come from
@@ -64,13 +65,13 @@ PETG, 0.4 nozzle, 0.16 mm layers, 4 walls, 40% infill, **no supports**. STLs are
 
 | Plate | Parts | Time | PETG |
 |---|---|---|---|
-| `0_first_fit` | one-servo cell, both spools, one slider | 3 h 54 min | 69 g |
-| `1_frames` | 2 frames | 8 h 22 min | 173 g |
+| `0_first_fit` | one-servo cell, both spools, one slider | 3 h 59 min | 71 g |
+| `1_frames` | `frame_flex` (left) and `frame_side` (right) | 8 h 18 min | 171 g |
 | `2_bars_keepers_tray` | 2 bars, 4 keepers, tray | 4 h 51 min | 89 g |
-| `3_covers` | 2 covers | 1 h 43 min | 41 g |
-| `4_spools_sliders` | 5 + 5 spools, 10 sliders | 2 h 53 min | 37 g |
+| `3_covers` | 2 covers | 1 h 42 min | 40 g |
+| `4_spools_sliders` | 5 + 5 spools, 10 sliders | 2 h 58 min | 38 g |
 
-The rack is plates 1-4: 17 h 47 min, 339 g. Watch the bridges at 37 mm (cable windows, 14 mm) and 48 mm (clamp flats, 22 mm).
+The rack is plates 1-4: 17 h 48 min, 339 g. Watch the bridges at 37 mm (cable windows, 14 mm) and 48 mm (clamp flats, 22 mm).
 
 ## First servo
 
@@ -80,7 +81,7 @@ The rack is plates 1-4: 17 h 47 min, 339 g. Watch the bridges at 37 mm (cable wi
 
 ## Drum indexing
 
-The neutral position of the servo and the hand’s rest pose differ. A flexor needs more line travel to close than to open. Centre the *measured stroke* in the usable part of a turn. For the three longest flexors the initial geometric study puts rest about 42–48° towards payout from the centre. Check this on a loose spool with the [stroke budget](../transmission/README.md). The exact placement changes with the liner, the spring and any lost motion.
+The neutral position of the servo and the hand’s rest pose differ. A flexor needs more line travel to close than to open. Centre the *measured stroke* in the usable part of a turn. For the three longest flexors the initial geometric study put rest about 42–48° towards payout from the centre, on the old 6.75 mm drum. The [drum check](../drum_test/README.md) now estimates 59–66° for the 7.9 mm drum and a taut line. Check this on a loose spool with the [stroke budget](../transmission/README.md). The exact placement changes with the liner, the spring and any lost motion.
 
 ## Assemble
 
@@ -99,7 +100,7 @@ To replace a line, remove the cover and rear keeper only. To replace a servo, ta
 
 - The rated and stall figures show the consequences of a jam. A PWM setting cannot guarantee safe tendon force. Do not use these ratios to set a force limit. Do not run into a stop or suspend a test load with a powered motor.
 - Bench-test the passive overload release and a way to remove tension by hand before connecting a tendon. Check with an inline force gauge on a guarded, unloaded fixture. Removing power alone can leave tension on the line.
-- Measure the usable single-layer stroke on the unpowered spool. A 27 mm flexor sweep needs about 2,608 counts in total. Leave wrap at both ends and stay inside the measured electronic and mechanical limits.
+- Measure the usable single-layer stroke on the unpowered spool. A 31.4 mm flexor sweep needs about 2,590 counts in total. Leave wrap at both ends and stay inside the measured electronic and mechanical limits.
 - Look for creep at each PTFE end, movement of the slider or bar, and knot slip. Stop on any damage or interference. Repeat with the actual bench sheaths and record hysteresis before choosing the final drive.
 - Follow the [power qualification checklist](../electrical/README.md) before any powered test. Ten connected servos require a separate hardware review.
 
@@ -113,5 +114,6 @@ To replace a line, remove the cover and rear keeper only. To replace a servo, ta
 python rack.py
 python check_rack.py ST3215.step STS3215_03a.step   # the published models are optional
 python slice_plates.py
+python -m pytest test_rack.py   # interfaces, wall gaps, keepers, stroke and dial
 blender -b -P render.py -- hero out.png
 ```

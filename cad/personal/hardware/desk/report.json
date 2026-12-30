@@ -47,7 +47,7 @@
   "overlaps_mm3": {},
   "nearest_mm": {
    "frame": 0.367,
-   "bar": 4.0,
+   "bar": 3.85,
    "cover": 0.9,
    "keeper_front": 0.495,
    "keeper_rear": 0.495,
@@ -76,6 +76,7 @@
    "servo with horn and spool drops out below, keepers off": 0.0,
    "slider lifts out with line and sheath, cover off": 0.0,
    "rear keeper slides back and lifts, bar left on": 0.0,
+   "0.6 mm line drops into the keeper slot and the bar from above, cover off": 0.0,
    "front keeper slides forward and lifts, bar off": 0.0,
    "foot screws, \u00d89 driver": 0.0,
    "servo plugs, 20 x 6 mm by plug height": 0.0
@@ -157,6 +158,7 @@
    "servo with horn and spool drops out below, keepers off": 0.0,
    "slider lifts out with line and sheath, cover off": 0.0,
    "rear keeper slides back and lifts, bar left on": 0.0,
+   "0.6 mm line drops into the keeper slot and the bar from above, cover off": 0.0,
    "front keeper slides forward and lifts, bar off": 0.0,
    "foot screws, \u00d89 driver": 0.0,
    "servo plugs, 20 x 6 mm by plug height": 0.0
@@ -192,28 +194,29 @@
   "flexors": {
    "index": {
     "need_mm": 23.215,
-    "turn_deg": 197.1
+    "turn_deg": 168.4
    },
    "middle": {
     "need_mm": 26.454,
-    "turn_deg": 224.5
+    "turn_deg": 191.9
    },
    "ring": {
     "need_mm": 24.376,
-    "turn_deg": 206.9
+    "turn_deg": 176.8
    },
    "little": {
     "need_mm": 21.021,
-    "turn_deg": 178.4
+    "turn_deg": 152.5
    },
    "thumb": {
     "need_mm": 14.75,
-    "turn_deg": 125.2
+    "turn_deg": 107.0
    }
   },
-  "flexor_27mm_deg": 229.2,
+  "flexor_need_mm": 31.4,
+  "flexor_need_deg": 227.7,
   "flexor_one_wrap_limit_deg": 340,
-  "dead_wrap_when_paid_out_deg": 110.8,
+  "dead_wrap_when_paid_out_deg": 112.3,
   "side": {
    "2 mm": {
     "turn_deg": 35.3,
@@ -229,17 +232,17 @@
    }
   },
   "mm_per_count": {
-   "flex": 0.0104,
+   "flex": 0.0121,
    "side": 0.005
   },
   "backlash_0.5deg_mm": {
-   "flex": 0.059,
+   "flex": 0.069,
    "side": 0.028
   },
   "pull_N": {
    "flex": {
-    "rated": 58.0,
-    "stall": 240.0
+    "rated": 50.0,
+    "stall": 205.0
    },
    "side": {
     "rated": 121.0,
@@ -248,15 +251,15 @@
   },
   "torque_limit_percent_of_6V_stall": {
    "15 N": {
-    "flex": 6.3,
+    "flex": 7.3,
     "side": 3.0
    },
    "25 N": {
-    "flex": 10.4,
+    "flex": 12.2,
     "side": 5.0
    },
    "40 N": {
-    "flex": 16.7,
+    "flex": 19.5,
     "side": 8.0
    }
   },
@@ -277,7 +280,7 @@
     0.71
    ],
    "flange_overlap_mm": {
-    "below": 2.6,
+    "below": 1.45,
     "above_at_lobes": 1.6
    },
    "measured_nearest_mm": [
@@ -316,7 +319,7 @@
     "small_drum_core_MPa": 3.7,
     "bar_rear_wall_MPa": 4.6,
     "deck_beside_horn_MPa": 1.4,
-    "horn_screw_shear_N": 6.0,
+    "horn_screw_shear_N": 7.1,
     "liner_end_MPa": 12.4,
     "anchor_share_after_100deg": 0.77
    },
@@ -324,7 +327,7 @@
     "small_drum_core_MPa": 5.8,
     "bar_rear_wall_MPa": 7.3,
     "deck_beside_horn_MPa": 2.2,
-    "horn_screw_shear_N": 9.6,
+    "horn_screw_shear_N": 11.3,
     "liner_end_MPa": 19.9,
     "anchor_share_after_100deg": 0.77
    },
@@ -332,134 +335,25 @@
     "small_drum_core_MPa": 10.2,
     "bar_rear_wall_MPa": 12.8,
     "deck_beside_horn_MPa": 3.9,
-    "horn_screw_shear_N": 16.9,
+    "horn_screw_shear_N": 19.8,
     "liner_end_MPa": 34.8,
     "anchor_share_after_100deg": 0.77
    }
   },
-  "note": "Bare PTFE creeps at roughly 10 MPa, so the liner end limits steady pull to about 20 N without a metal ferrule. Stall would pull 239 N on a flexor and 498 N on a small drum: the torque limit is mandatory.",
+  "note": "Bare PTFE creeps at roughly 10 MPa, so the liner end limits steady pull to about 20 N without a metal ferrule. Stall would pull 205 N on a flexor and 498 N on a small drum: the torque limit is mandatory.",
   "ok": true
  },
  "files_1": {
   "parts": {
-   "frame": {
+   "frame_flex": {
     "size_mm": [
      172.58,
      76.5,
      52.0
     ],
-    "cm3": 92.79,
+    "cm3": 90.06,
     "ok": true
    },
-   "keeper_flex_front": {
-    "size_mm": [
-     148.58,
-     13.25,
-     8.1
-    ],
-    "cm3": 8.21,
-    "ok": true
-   },
-   "keeper_side_rear": {
-    "size_mm": [
-     148.58,
-     10.65,
-     8.1
-    ],
-    "cm3": 6.7,
-    "ok": true
-   },
-   "spool_flex": {
-    "size_mm": [
-     20.0,
-     20.0,
-     11.6
-    ],
-    "cm3": 2.29,
-    "ok": true
-   },
-   "tray": {
-    "size_mm": [
-     43.6,
-     72.0,
-     16.4
-    ],
-    "cm3": 15.32,
-    "ok": true
-   },
-   "cell_keeper_front": {
-    "size_mm": [
-     36.58,
-     13.25,
-     8.1
-    ],
-    "cm3": 2.06,
-    "ok": true
-   }
-  },
-  "ok": true
- },
- "files_2": {
-  "parts": {
-   "bar_flex": {
-    "size_mm": [
-     148.58,
-     25.0,
-     10.6
-    ],
-    "cm3": 22.25,
-    "ok": true
-   },
-   "keeper_flex_rear": {
-    "size_mm": [
-     148.58,
-     10.65,
-     8.1
-    ],
-    "cm3": 5.43,
-    "ok": true
-   },
-   "cover_flex": {
-    "size_mm": [
-     148.58,
-     63.0,
-     12.6
-    ],
-    "cm3": 18.11,
-    "ok": true
-   },
-   "spool_side": {
-    "size_mm": [
-     20.0,
-     20.0,
-     11.6
-    ],
-    "cm3": 1.48,
-    "ok": true
-   },
-   "cell_frame": {
-    "size_mm": [
-     60.58,
-     76.5,
-     52.0
-    ],
-    "cm3": 52.5,
-    "ok": true
-   },
-   "cell_keeper_rear": {
-    "size_mm": [
-     36.58,
-     10.65,
-     8.1
-    ],
-    "cm3": 1.36,
-    "ok": true
-   }
-  },
-  "ok": true
- },
- "files_3": {
-  "parts": {
    "bar_side": {
     "size_mm": [
      148.58,
@@ -498,36 +392,141 @@
    },
    "cell_bar": {
     "size_mm": [
-     36.58,
+     37.73,
      25.0,
      10.6
     ],
-    "cm3": 6.05,
+    "cm3": 6.36,
     "ok": true
    },
    "cell_cover": {
     "size_mm": [
-     36.58,
+     37.73,
      63.0,
      12.6
     ],
-    "cm3": 4.92,
+    "cm3": 4.97,
     "ok": true
    }
   },
   "ok": true
  },
- "case_ST3215": {
-  "solids": 8,
-  "box_mm": [
-   -12.36,
-   12.36,
-   -35.11,
-   10.11,
-   12.4,
-   50.2
-  ],
-  "overlaps_mm3": {},
+ "files_2": {
+  "parts": {
+   "frame_side": {
+    "size_mm": [
+     172.58,
+     76.5,
+     52.0
+    ],
+    "cm3": 92.79,
+    "ok": true
+   },
+   "keeper_flex_front": {
+    "size_mm": [
+     148.58,
+     13.25,
+     8.1
+    ],
+    "cm3": 7.64,
+    "ok": true
+   },
+   "keeper_side_rear": {
+    "size_mm": [
+     148.58,
+     10.65,
+     8.1
+    ],
+    "cm3": 6.7,
+    "ok": true
+   },
+   "spool_flex": {
+    "size_mm": [
+     20.3,
+     20.3,
+     11.6
+    ],
+    "cm3": 2.64,
+    "ok": true
+   },
+   "tray": {
+    "size_mm": [
+     43.6,
+     72.0,
+     16.4
+    ],
+    "cm3": 15.32,
+    "ok": true
+   },
+   "cell_keeper_front": {
+    "size_mm": [
+     37.73,
+     13.25,
+     8.1
+    ],
+    "cm3": 2.01,
+    "ok": true
+   }
+  },
+  "ok": true
+ },
+ "files_3": {
+  "parts": {
+   "bar_flex": {
+    "size_mm": [
+     148.58,
+     25.0,
+     10.6
+    ],
+    "cm3": 22.25,
+    "ok": true
+   },
+   "keeper_flex_rear": {
+    "size_mm": [
+     148.58,
+     12.25,
+     8.1
+    ],
+    "cm3": 5.78,
+    "ok": true
+   },
+   "cover_flex": {
+    "size_mm": [
+     148.58,
+     63.0,
+     12.6
+    ],
+    "cm3": 17.64,
+    "ok": true
+   },
+   "spool_side": {
+    "size_mm": [
+     20.0,
+     20.0,
+     11.6
+    ],
+    "cm3": 1.48,
+    "ok": true
+   },
+   "cell_frame": {
+    "size_mm": [
+     61.73,
+     76.5,
+     52.0
+    ],
+    "cm3": 53.06,
+    "ok": true
+   },
+   "cell_keeper_rear": {
+    "size_mm": [
+     37.73,
+     12.25,
+     8.1
+    ],
+    "cm3": 1.52,
+    "ok": true
+   }
+  },
   "ok": true
  },
  "case_STS3215_03a": {
@@ -539,6 +538,19 @@
    10.2,
    11.7,
    51.3
+  ],
+  "overlaps_mm3": {},
+  "ok": true
+ },
+ "case_ST3215": {
+  "solids": 8,
+  "box_mm": [
+   -12.36,
+   12.36,
+   -35.11,
+   10.11,
+   12.4,
+   50.2
   ],
   "overlaps_mm3": {},
   "ok": true

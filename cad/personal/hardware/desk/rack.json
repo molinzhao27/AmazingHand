@@ -14,7 +14,7 @@
     1.0,
     0.0
    ],
-   "radius": 6.75
+   "radius": 7.9
   },
   "middle_flex": {
    "xyz": [
@@ -27,7 +27,7 @@
     1.0,
     0.0
    ],
-   "radius": 6.75
+   "radius": 7.9
   },
   "ring_flex": {
    "xyz": [
@@ -40,7 +40,7 @@
     1.0,
     0.0
    ],
-   "radius": 6.75
+   "radius": 7.9
   },
   "little_flex": {
    "xyz": [
@@ -53,7 +53,7 @@
     1.0,
     0.0
    ],
-   "radius": 6.75
+   "radius": 7.9
   },
   "thumb_flex": {
    "xyz": [
@@ -66,7 +66,7 @@
     1.0,
     0.0
    ],
-   "radius": 6.75
+   "radius": 7.9
   },
   "index_side": {
    "xyz": [
@@ -169,7 +169,8 @@
   "thumb_side": 10
  },
  "counts": {
-  "frame": 2,
+  "frame_flex": 1,
+  "frame_side": 1,
   "bar_flex": 1,
   "bar_side": 1,
   "keeper_flex_front": 1,
