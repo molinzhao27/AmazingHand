@@ -82,7 +82,7 @@ The large motors now keep 0.07 V above their 4.8 V minimum, up from 0.02 V. All 
 | Holding, one large motor starting | 4.2 A |
 | Holding, two large motors starting | **5.2 A, too much** |
 
-The earlier 4.95 A for two starts ignored losses in the 12 V wiring. **During a full hold, start one large motor at a time.** The controller does not enforce this. It allows one move per bank, so two at once.
+The earlier 4.95 A for two starts ignored losses in the 12 V wiring. **During a full hold, start one large motor at a time.** The [controller](../control) now reserves both banks for each move and its dwell. Stall current and spontaneous position corrections can still coincide.
 
 ## Must be measured on the real parts
 
@@ -115,7 +115,7 @@ There is **no position, force or current feedback**. The controller sees only th
 2. On an explicit arm command raise RUN_PERMIT. If a bank comes up within 1 s, START is stuck. Drop the permit.
 3. After START, wait until both banks stay between 4.6 and 6.0 V for 0.5 s. Enable one motor at a time, **hand empty and lines slack**. A PWM servo jumps to its first command at full speed and does not report where it is.
 4. If either bank leaves 4.6–6.0 V for 20 ms, or the computer goes quiet for 0.5 s, drop RUN_PERMIT and stop all pulses. Require a new arm command.
-5. While everything is holding, move one motor at a time. With the hand mostly at rest, two at once, one per bank. Limit a loaded hold to 30 s, then rest 90 s until temperatures have been measured.
+5. Issue one move at a time, even when the hand is at rest. Limit a loaded hold to 30 s, then rest 90 s until temperatures have been measured.
 
 The 20 ms, 0.5 s, 1 s and 90 s values are starting points to test.
 

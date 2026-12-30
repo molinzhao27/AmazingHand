@@ -118,7 +118,7 @@ Without step 2 the pin could need up to about 76 N to pull. This is not an emerg
 1. **No break thread has been chosen or tested.** At 7.65 N working pull it must break between 9.6 and 12 N every time. Thumb side is similar. The alternative magnetic release would need its own test. The cartridge spring runs out of travel and cannot limit a jam.
 2. **Servo stall is not covered.** A stalled MG996R could pull about 63 N at 4.8 V, five times the loads used here.
 3. **Slack can still tangle a line.** Test 50 slack and re-tension cycles by hand.
-4. **Servo leads are too short for seven or eight lanes.** With slide and service loop they need 140–245 mm to reach the reserved 120 × 80 × 35 mm power space. Add tails of up to 70 mm to 175 mm leads. Tie them at the four holes in the sled.
+4. **Measure actual leads before cutting.** Allow the full service loop to the board, including the sled ties. See [installed lengths](../power/leads.csv). For 175 / 300 mm leads, extend six channels with 160–190 mm tails.
 5. **Two screw lengths are unconfirmed.** I could not see how many M3×12 and M3×30 the M3 kit holds. Check the listing before buying.
 
 ## Rebuild

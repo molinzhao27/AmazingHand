@@ -184,7 +184,9 @@ const char* Controller::move(int i, const char* to) {
   if (spread)
     for (int k = 0; k < N; k++)
       if (CH[k].role != Role::Spread && ch_[k].on && !at_rest(k)) return "no grip-loaded";
-  const uint8_t banks = spread ? 3 : uint8_t(1 << CH[i].bank);  // nothing else moves during a spread move
+  // Both regulators share one 5 A brick. At full hold two large starts
+  // can require 5.2 A. No current feedback can identify a light load.
+  constexpr uint8_t banks = 3;  // reserve both through the post-move dwell
   if (!idle(banks)) return "no busy";
   if (d.resting && us != l.rest_us) return "no cooling";
   d.target = int32_t(us) * 1000;

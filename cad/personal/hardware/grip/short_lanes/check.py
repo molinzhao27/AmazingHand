@@ -19,7 +19,7 @@ import trimesh
 
 HERE = Path(__file__).resolve().parent
 PERSONAL = HERE.parents[2]
-NEEDS = ("shopping/budget", "hardware/grip/rack", "hardware/grip/equalizer", "hardware/grip/power", "hardware/layout/budget.json", "hardware/layout/lines.csv",
+NEEDS = ("shopping/budget", "hardware/grip/rack", "hardware/grip/equalizer", "hardware/grip/power", "hardware/grip/bench_fit", "hardware/grip/economy/bom.csv", "hardware/layout/budget.json", "hardware/layout/lines.csv",
          "hardware/assembly/postures.json", "hardware/splay/module.json")
 CHANGED = ("small_drum", "small_guard", "small_cradle")
 
@@ -49,10 +49,19 @@ def rack_job(grip):
     code, log = tool(grip / "rack", "build.py")
     assert code == 0, log
     code, log = tool(grip / "rack", "check.py")
+    assert code == 0, log
     rep = json.loads((grip / "rack/report.json").read_text())
     for n in CHANGED:
         for d in ("stl", "step"):
-            shutil.copy(grip / f"rack/{d}/{n}.{d}", HERE / d)
+            src = grip / f"rack/{d}/{n}.{d}"
+            old_file = HERE / d / src.name
+            # Open Cascade inserts a fresh FILE_NAME time even on an identical rebuild.
+            if d == "step" and old_file.exists():
+                def payload(path):
+                    return [r for r in path.read_bytes().splitlines() if not r.startswith(b"FILE_NAME(")]
+                if payload(src) == payload(old_file):
+                    continue
+            shutil.copy(src, old_file)
     old = json.loads((HERE.parent / "rack/rack.json").read_text())
     new = json.loads((grip / "rack/rack.json").read_text())
     same = {k: [q["shaft_xy"] for q in old["lanes"]] == [q["shaft_xy"] for q in new["lanes"]] if k == "shafts" else old[k] == new[k] for k in ("shafts", "ports", "sled", "beam_slots")}
@@ -62,9 +71,11 @@ def rack_job(grip):
 
 
 def power_job(grip):
-    tool(grip / "power", "power.py", seconds=60)
+    rc, why=tool(grip / "power", "power.py", seconds=60)
+    assert rc==0, why
     code, log = tool(grip / "power", "power.py", "--check", seconds=60)
     tests, log2 = tool(grip / "power", "-m", "pytest", "-q", "test_power.py", seconds=60)
+    assert code == 0 and tests == 0, log+log2
     r = json.loads((grip / "power/report.json").read_text())
     return dict(exit=code, tests_exit=tests, failed=[k for k, v in r["checks"].items() if not v], fuse_hold_a={k: round(v["hold_a"], 3) for k, v in r["fuses"].items() if len(v["feeds"]) > 1},
                 small_servo_stall_share={c: round(v["torque_share_of_stall"], 3) for c, v in r["channels"].items() if c.endswith("side") or c == "thumb_flex"},

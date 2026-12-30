@@ -76,6 +76,7 @@ struct Rig {
       }
     }
     CHECK(!(spread_moved && loaded));
+    CHECK(moved[0] + moved[1] <= 1);
     if (moved[0] + moved[1] > max_moving) max_moving = moved[0] + moved[1];
   }
   void run(uint32_t ms) {
@@ -329,23 +330,29 @@ static void starts_one_at_a_time() {
   r.run(700);
   CHECK(r.on(RING) == "no hand-not-at-rest");
 }
-static void one_move_per_bank() {
+static void one_move_across_both_banks() {
   Rig r;
   r.ready();
   for (int i : {INDEX, MIDDLE, RING}) CHECK(r.on(i) == "ok");
   CHECK(r.move(INDEX, "1600") == "ok");   // bank A, 500 ms at 200 us/s
   CHECK(r.move(RING, "1600") == "no busy");  // bank A
-  CHECK(r.move(MIDDLE, "1600") == "ok");  // bank B
+  CHECK(r.move(MIDDLE, "1600") == "no busy");  // bank B shares the same source
   CHECK(r.move(INDEX, "rest") == "no busy");
   r.run(100);
   CHECK(r.c.pulse_us(INDEX) == 1520);  // speed is limited
-  CHECK(r.max_moving == 2);
+  CHECK(r.max_moving == 1);
+  CHECK(r.c.pulse_us(MIDDLE) == 1500);
   r.run(410);
   CHECK(r.c.pulse_us(INDEX) == 1600 && r.move(RING, "1600") == "no busy");  // dwell
   r.run(480);
+  CHECK(r.move(MIDDLE, "1600") == "no busy");  // dwell applies on B as well
   CHECK(r.move(RING, "1600") == "no busy");
   r.run(20);
   CHECK(r.c.pulse_us(RING) == 1500);  // refused commands were not queued
+  CHECK(r.c.pulse_us(MIDDLE) == 1500);
+  CHECK(r.move(MIDDLE, "1600") == "ok");
+  CHECK(r.move(RING, "1600") == "no busy");
+  r.run(1020);
   CHECK(r.move(RING, "1600") == "ok");
 }
 static void limits_and_numbers() {
@@ -509,7 +516,7 @@ int main() {
   RUN(boot_is_silent); RUN(shipped_table_refuses_everything); RUN(table_rules); RUN(welded_relay);
   RUN(start_stuck_and_start_timeout); RUN(settling); RUN(rail_trips); RUN(quiet_host);
   RUN(old_commands_die_with_the_session); RUN(emergency_everywhere); RUN(first_fault_is_kept);
-  RUN(bad_reset_latches); RUN(loop_stall); RUN(starts_one_at_a_time); RUN(one_move_per_bank);
+  RUN(bad_reset_latches); RUN(loop_stall); RUN(starts_one_at_a_time); RUN(one_move_across_both_banks);
   RUN(limits_and_numbers); RUN(damaged_lines); RUN(hold_limit_and_rest); RUN(spread_locked_by_default);
   RUN(spread_needs_words_and_an_unloaded_hand); RUN(temperature); RUN(disarm); RUN(clock_wrap);
   RUN(longest_status_fits); RUN(random_abuse);

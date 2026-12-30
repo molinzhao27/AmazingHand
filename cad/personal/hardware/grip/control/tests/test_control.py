@@ -131,7 +131,7 @@ class Link:
         self.assertEqual(h.ask("enable index_side unlocked"), "no spread-lock")
         self.assertEqual(h.ask("enable index_flex slack"), "ok")
         self.assertEqual(h.ask("enable middle_flex slack"), "no busy")
-        self.assertTrue(h.wait(lambda: self.pulses() == [1500] + [0] * 9 and h.state["IDLE"] == "11", 4))
+        self.assertTrue(h.wait(lambda: self.pulses() == [1500] + [0] * 9 and h.state["IDLE"] == "11", 4), h.state)
         self.assertEqual(h.ask("move index_flex 1550"), "no cooling")  # no 90 s since reset
         old = h.state["session"]
         h.stop()
@@ -157,9 +157,15 @@ class Link:
         time.sleep(88)
         self.ready()
         self.assertEqual(h.ask("enable index_flex slack"), "ok")
-        h.wait(lambda: h.state["IDLE"] == "11" and self.pulses()[0], 4)
+        self.assertTrue(h.wait(lambda: h.state["IDLE"] == "11" and self.pulses()[0], 4), h.state)
+        self.assertEqual(h.ask("enable middle_flex slack"), "ok")
+        self.assertTrue(h.wait(lambda: h.state["IDLE"] == "11" and self.pulses()[1], 4), h.state)
         self.assertEqual(h.ask("move index_flex 1550"), "ok")
-        self.assertTrue(h.wait(lambda: self.pulses() == [1550] + [0] * 9, 3))
+        self.assertEqual(h.ask("move middle_flex 1550"), "no busy")
+        self.assertTrue(h.wait(lambda: self.pulses() == [1550, 1500] + [0] * 8, 3), h.state)
+        self.assertTrue(h.wait(lambda: h.state["IDLE"] == "11", 3), h.state)
+        self.assertEqual(h.ask("move middle_flex 1550"), "ok")
+        self.assertTrue(h.wait(lambda: self.pulses() == [1550] * 2 + [0] * 8, 3), h.state)
 
 
 class Simulator(Link, unittest.TestCase):

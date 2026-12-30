@@ -24,7 +24,7 @@ In dry run, "permit 1" only shows what the controller would do. The pin stays lo
 | READY | `disarm` | any fault below |
 
 - **Faults stay latched:** either bank outside 4.6–6.0 V for 20 ms (STOP also shows up as RAIL_LOW), 0.5 s without the computer, `!` from the computer, 30 s hold, over-temperature, control loop late by 50 ms, crash or watchdog restart. All drop RUN_PERMIT and all pulses. `reset`, `arm` and the START button are then all needed, and every motor must be enabled again.
-- **One move per bank, counting starts.** Enabling a motor occupies both banks for 1.5 s, since it jumps to its rest pulse at full speed. Each move is followed by 0.5 s dwell. A refused command is dropped, never queued.
+- **One commanded move across both banks.** The shared 5 A brick could see 5.2 A with two simultaneous starts during a loaded hold. A stationary servo still draws current and may self-correct. Enabling a motor occupies both banks for 1.5 s, since it jumps to its rest pulse at full speed. Each move is followed by 0.5 s dwell. A refused command is dropped, never queued.
 - **Hold limit.** Any time away from the rest pulse counts as loaded. At 30 s the power is cut, **so a held object may drop**. Rest pays this back at a third of the rate, so a full hold costs 90 s. A reset assumes the full 90 s is owed.
 - **Old commands are refused.** Each line carries a checksum, a rising number, and a session number that changes at every stop.
 - **Temperature sensors** are off until their trip voltage is entered. Once entered, an unplugged one is a fault.
