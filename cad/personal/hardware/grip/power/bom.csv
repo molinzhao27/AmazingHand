@@ -1,0 +1,16 @@
+ref,item,qty,low_usd,high_usd,basis,link,note
+A1,Espressif ESP32-DevKitC-32E,1,10.20,10.20,budget study,https://www.mouser.com/en/ProductDetail/Espressif-Systems/ESP32-DevKitC-32E?qs=GedFDFLaBXFpgD0kAZWDrQ%3D%3D,USB powered. Its 5V pin stays empty
+PS1,Mean Well GST60A12-P1J 12 V 5 A brick,1,19.40,19.40,listed 2026-12-29,https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712,"Sager 19.40, Newark 21.58. Leave out only if a spare passes the same checks"
+U1 U2,Tempest TEM-SBEC-06A 5.5 V 6 A regulator,2,15.98,19.98,listed 2026-12-29,https://innov8tivedesigns.com/tempest-switching-bec-2-8s-6a.html,Sale 7.99 each. Regular 9.99. Cut the output lead to 120 mm and solder it
+J0,Tensility 54-00151 panel jack 5.5 x 2.1 mm 7.5 A,1,4.81,4.81,budget study,https://www.digikey.com/en/products/detail/tensility/54-00151/9829987,Pulling this plug is the physical disconnect
+K1,Omron G2R-1A-E DC12 relay 16 A,1,5.16,5.76,listed 2026-12-29,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1A-E-DC12/368726,"Heilind 5.16, Newark 5.76. PCB pins, drill the board"
+S1,Red 22 mm mushroom stop button normally closed latching,1,9.49,9.49,search snapshot,https://www.newegg.com/p/0R7-001A-00D09,Marketplace part. Listing and price came from a search extract and are not confirmed. Switches only the 44 mA coil. Prove the contact opens when pressed
+S2,E-Switch PS1024A start button normally open,1,1.49,1.49,listed 2026-12-29,https://www.futureelectronics.com/p/1143765,Newark price for the red one. Pick any colour except red if stocked
+F0-F6 holders,Keystone 3568 MINI fuse holder,7,9.17,9.17,budget study,https://www.digikey.com/en/products/detail/keystone-electronics/3568/2137306,1.31 each. Check pin spacing against the board
+F0-F6 fuses,"Littelfuse 297 MINI: four 3 A, two 2 A, one 5 A",7,3.29,4.70,listed 2026-12-29,https://www.digikey.com/en/products/detail/littelfuse-inc/0297003-U/3427703,About 0.47 each. High figure adds three spares
+C1 C2,Panasonic EEU-FR1C102 1000 uF 16 V,2,1.78,2.00,listed 2026-12-29,https://www.findchips.com/search/EEU-FR1C102,Newark 0.89 each
+D1 D2 Q1,Two 1N4007 and one PN2222A,1,0.30,0.70,allowance,,Seal-in diode and coil diode and permit transistor
+R,"470 x10, 10k x13, 33k x2, 1k x1, 1 % metal film",1,1.50,3.00,allowance,,10k x13 = ten signal pull-downs + two dividers + one at Q1
+P1-P10,0.1 inch header strip cut to ten 3-pin plugs,1,1.00,3.50,allowance,,Rated 3 A per contact or more
+B1,Plain perfboard about 120 x 80 mm,1,4.00,7.00,allowance,,Not a printed circuit. Fused and return buses are 18 AWG copper soldered along the strip
+W,"18 AWG 1 m and 20 AWG 2 m in red and black, 22 AWG 4 m in three colours, heat shrink, ties",1,6.00,10.00,allowance,,Assumes some stock and a soldering iron

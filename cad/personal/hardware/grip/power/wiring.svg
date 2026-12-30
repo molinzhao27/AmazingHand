@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1000" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#111827">
+<rect width="1280" height="1000" fill="#fff"/>
+<text x="30" y="36" font-size="20" font-weight="700" text-anchor="start" fill="#111827">Ten-motor hand: power and signals</text>
+<text x="30" y="57" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Design only. Not built or powered. Wire list: wires.csv. Pins: pins.csv.</text>
+<rect x="30" y="85" width="130" height="70" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="95.0" y="107.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">PS1 brick</text>
+<text x="95.0" y="124.5" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">12 V, 5 A</text>
+<text x="95.0" y="141.5" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">output floats</text>
+<rect x="200" y="85" width="110" height="70" rx="5" fill="#fef3c7" stroke="#111827" stroke-width="1.5"/>
+<text x="255.0" y="107.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">J0 plug</text>
+<text x="255.0" y="124.5" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">pull to</text>
+<text x="255.0" y="141.5" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">disconnect</text>
+<rect x="350" y="85" width="90" height="70" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="395.0" y="116.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">F0</text>
+<text x="395.0" y="133.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">5 A</text>
+<rect x="490" y="85" width="120" height="70" rx="5" fill="#fef3c7" stroke="#111827" stroke-width="1.5"/>
+<text x="550.0" y="107.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">K1 contact</text>
+<text x="550.0" y="124.5" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">open at rest</text>
+<text x="550.0" y="141.5" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">16 A</text>
+<polyline points="160,120 200,120" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="310,120 350,120" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="440,120 490,120" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="610,120 700,120" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="465" cy="120" r="4.5" fill="#c2410c"/>
+<circle cx="650" cy="120" r="4.5" fill="#c2410c"/>
+<circle cx="700" cy="120" r="4.5" fill="#c2410c"/>
+<polyline points="740,105 700,105 700,420 740,420" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+<rect x="740" y="80" width="150" height="60" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="815.0" y="106.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">U1 regulator A</text>
+<text x="815.0" y="123.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">5.5 V, 6 A</text>
+<rect x="740" y="390" width="150" height="60" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="815.0" y="416.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">U2 regulator B</text>
+<text x="815.0" y="433.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">5.5 V, 6 A</text>
+<polyline points="465,120 465,235 490,235" fill="none" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>
+<rect x="490" y="210" width="90" height="50" rx="5" fill="#dcfce7" stroke="#111827" stroke-width="1.5"/>
+<text x="535.0" y="231.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">S2 START</text>
+<text x="535.0" y="248.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">push</text>
+<polyline points="580,235 650,235" fill="none" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="650,120 650,160" fill="none" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>
+<rect x="622" y="160" width="56" height="34" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="650.0" y="181.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">D1</text>
+<polyline points="650,194 650,235 650,278" fill="none" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="650" cy="235" r="4.5" fill="#a16207"/>
+<rect x="600" y="278" width="90" height="48" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="645.0" y="298.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">K1 coil</text>
+<text x="645.0" y="315.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">D2 across</text>
+<polyline points="600,302 560,302" fill="none" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>
+<rect x="440" y="277" width="120" height="50" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="500.0" y="298.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">S1 STOP</text>
+<text x="500.0" y="315.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">push opens</text>
+<polyline points="440,302 400,302" fill="none" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>
+<rect x="300" y="277" width="100" height="50" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="350.0" y="298.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">Q1</text>
+<text x="350.0" y="315.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">run permit</text>
+<polyline points="300,302 255,302 255,330" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="350,327 350,540" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="358" y="372" font-size="12" font-weight="400" text-anchor="start" fill="#1d4ed8">GPIO16 through 1k</text>
+<polyline points="255,155 255,345 725,345" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="740,128 725,128 725,436 740,436" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="255" cy="302" r="4.5" fill="#111827"/>
+<circle cx="725" cy="345" r="4.5" fill="#111827"/>
+<text x="262" y="182" font-size="12" font-weight="400" text-anchor="start" fill="#111827">12 V return, never switched</text>
+<polyline points="890,110 925,110" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+<rect x="925" y="75" width="10" height="250" fill="#b91c1c"/>
+<text x="941" y="87" font-size="12" font-weight="700" text-anchor="start" fill="#b91c1c">BANK A, 5.5 V.  C1 1000 uF to GND</text>
+<polyline points="935,115 960,115" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="960" y="100" width="58" height="30" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="989.0" y="119.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">F1  3 A</text>
+<polyline points="1018,115 1064,115" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="98" width="186" height="34" rx="5" fill="#eff6ff" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="111.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P5  index_flex  </text>
+<text x="1157.0" y="128.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG996R   GPIO32</text>
+<polyline points="935,156 960,156" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="960" y="141" width="58" height="30" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="989.0" y="160.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">F2  3 A</text>
+<polyline points="1018,156 1064,156" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="139" width="186" height="34" rx="5" fill="#eff6ff" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="152.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P7  ring_flex  </text>
+<text x="1157.0" y="169.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG996R   GPIO25</text>
+<polyline points="935,197 960,197" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="960" y="182" width="58" height="30" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="989.0" y="201.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">F3  2 A</text>
+<polyline points="1018,197 1064,197" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="180" width="186" height="34" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="193.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P2  index_side  </text>
+<text x="1157.0" y="210.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG90S   GPIO23</text>
+<polyline points="1040,197 1040,238" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="1040,238 1064,238" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="221" width="186" height="34" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="234.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P4  thumb_flex  </text>
+<text x="1157.0" y="251.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG90S   GPIO27</text>
+<polyline points="1040,197 1040,279" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="1040,279 1064,279" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="262" width="186" height="34" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="275.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P9  ring_side  </text>
+<text x="1157.0" y="292.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG90S   GPIO21</text>
+<polyline points="890,420 925,420" fill="none" stroke="#a21caf" stroke-width="3" stroke-linejoin="round"/>
+<rect x="925" y="385" width="10" height="250" fill="#a21caf"/>
+<text x="941" y="397" font-size="12" font-weight="700" text-anchor="start" fill="#a21caf">BANK B, 5.5 V.  C2 1000 uF to GND</text>
+<polyline points="935,425 960,425" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="960" y="410" width="58" height="30" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="989.0" y="429.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">F4  3 A</text>
+<polyline points="1018,425 1064,425" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="408" width="186" height="34" rx="5" fill="#eff6ff" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="421.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P6  middle_flex  </text>
+<text x="1157.0" y="438.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG996R   GPIO33</text>
+<polyline points="935,466 960,466" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="960" y="451" width="58" height="30" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="989.0" y="470.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">F5  3 A</text>
+<polyline points="1018,466 1064,466" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="449" width="186" height="34" rx="5" fill="#eff6ff" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="462.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P8  little_flex  </text>
+<text x="1157.0" y="479.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG996R   GPIO26</text>
+<polyline points="935,507 960,507" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="960" y="492" width="58" height="30" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="989.0" y="511.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">F6  2 A</text>
+<polyline points="1018,507 1064,507" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="490" width="186" height="34" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="503.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P1  thumb_side  </text>
+<text x="1157.0" y="520.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG90S   GPIO18</text>
+<polyline points="1040,507 1040,548" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="1040,548 1064,548" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="531" width="186" height="34" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="544.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P3  middle_side  </text>
+<text x="1157.0" y="561.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG90S   GPIO22</text>
+<polyline points="1040,507 1040,589" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="1040,589 1064,589" fill="none" stroke="#a21caf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1064" y="572" width="186" height="34" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="1157.0" y="585.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">P10  little_side  </text>
+<text x="1157.0" y="602.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">MG90S   GPIO19</text>
+<text x="740" y="158" font-size="12" font-weight="400" text-anchor="start" fill="#111827">cut the output lead to 120 mm</text>
+<text x="740" y="174" font-size="12" font-weight="400" text-anchor="start" fill="#111827">and solder it to the board</text>
+<rect x="300" y="540" width="330" height="330" rx="5" fill="#f0f9ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="465.0" y="709.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827"></text>
+<text x="465" y="566" font-size="15" font-weight="700" text-anchor="middle" fill="#111827">A1  ESP32-DevKitC-32E</text>
+<text x="315" y="594" font-size="12" font-weight="700" text-anchor="start" fill="#111827">J2 side</text>
+<text x="315" y="618" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO34</text>
+<text x="373" y="618" font-size="13" font-weight="400" text-anchor="start" fill="#111827">RAIL_A</text>
+<text x="315" y="640" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO35</text>
+<text x="373" y="640" font-size="13" font-weight="400" text-anchor="start" fill="#111827">RAIL_B</text>
+<text x="315" y="662" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO32</text>
+<text x="373" y="662" font-size="13" font-weight="400" text-anchor="start" fill="#111827">index_flex</text>
+<text x="315" y="684" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO33</text>
+<text x="373" y="684" font-size="13" font-weight="400" text-anchor="start" fill="#111827">middle_flex</text>
+<text x="315" y="706" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO25</text>
+<text x="373" y="706" font-size="13" font-weight="400" text-anchor="start" fill="#111827">ring_flex</text>
+<text x="315" y="728" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO26</text>
+<text x="373" y="728" font-size="13" font-weight="400" text-anchor="start" fill="#111827">little_flex</text>
+<text x="315" y="750" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO27</text>
+<text x="373" y="750" font-size="13" font-weight="400" text-anchor="start" fill="#111827">thumb_flex</text>
+<text x="480" y="594" font-size="12" font-weight="700" text-anchor="start" fill="#111827">J3 side</text>
+<text x="480" y="618" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO23</text>
+<text x="538" y="618" font-size="13" font-weight="400" text-anchor="start" fill="#111827">index_side</text>
+<text x="480" y="640" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO22</text>
+<text x="538" y="640" font-size="13" font-weight="400" text-anchor="start" fill="#111827">middle_side</text>
+<text x="480" y="662" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO21</text>
+<text x="538" y="662" font-size="13" font-weight="400" text-anchor="start" fill="#111827">ring_side</text>
+<text x="480" y="684" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO19</text>
+<text x="538" y="684" font-size="13" font-weight="400" text-anchor="start" fill="#111827">little_side</text>
+<text x="480" y="706" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO18</text>
+<text x="538" y="706" font-size="13" font-weight="400" text-anchor="start" fill="#111827">thumb_side</text>
+<text x="480" y="728" font-size="13" font-weight="700" text-anchor="start" fill="#1d4ed8">GPIO16</text>
+<text x="538" y="728" font-size="13" font-weight="400" text-anchor="start" fill="#111827">RUN_PERMIT</text>
+<text x="465" y="806" font-size="13" font-weight="700" text-anchor="middle" fill="#b91c1c">5V pin: leave empty</text>
+<text x="465" y="828" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">Signals pass 470 ohm, with 10k to ground</text>
+<text x="465" y="846" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">on the servo side</text>
+<rect x="60" y="640" width="150" height="60" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="135.0" y="666.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">Computer</text>
+<text x="135.0" y="683.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">USB data and power</text>
+<polyline points="210,670 300,670" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="630,700 700,700" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="640" y="690" font-size="12" font-weight="400" text-anchor="start" fill="#1d4ed8">10 signals</text>
+<rect x="700" y="670" width="150" height="60" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="775.0" y="696.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">470 and 10k</text>
+<text x="775.0" y="713.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">one pair per servo</text>
+<polyline points="850,700 1157,700 1157,632" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="870" y="692" font-size="12" font-weight="400" text-anchor="start" fill="#1d4ed8">to P1 to P10, one signal wire each</text>
+<rect x="700" y="760" width="150" height="60" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+<text x="775.0" y="786.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">Rail dividers</text>
+<text x="775.0" y="803.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">33k over 10k</text>
+<polyline points="700,790 630,790" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
+<text x="870" y="786" font-size="12" font-weight="400" text-anchor="start" fill="#111827">from the BANK A and BANK B buses,</text>
+<text x="870" y="802" font-size="12" font-weight="400" text-anchor="start" fill="#111827">ahead of the fuses</text>
+<rect x="700" y="862" width="550" height="10" fill="#111827"/>
+<polyline points="630,855 660,855 660,867 700,867" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+<text x="700" y="892" font-size="12" font-weight="400" text-anchor="start" fill="#111827">GND bus: all ten servo returns, U1 and U2 output returns, C1, C2, dividers and A1 GND</text>
+<text x="30" y="930" font-size="13" font-weight="400" text-anchor="start" fill="#111827">START needs the controller permit. STOP, a pulled plug, a brick shutdown or a controller reset all open K1, and it stays open until START is pressed again.</text>
+<text x="30" y="951" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Opening K1 removes motor power. It does not slacken the lines, and a held object can drop. This is not a safety-rated stop.</text>
+<text x="30" y="972" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Never join the two bank buses. Leave the controller's 5V pin empty.</text>
+</svg>
