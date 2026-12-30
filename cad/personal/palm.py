@@ -12,7 +12,9 @@ from mechanism import dimensions
 from digits.digit import base_interface, base_pocket
 
 # The inner lane goes to middle/ring. The other end of the elastic is
-# locally stopped at the knuckle, leaving five spare lanes at the wrist.
+# locally stopped at the knuckle, so five of the ten heel lanes are unused.
+# Only (24, -7.2) is a usable spare. The four dorsal ports (z = 3.6, 7.2)
+# run into the back struts just after the heel; don't route a line there.
 LANES = {
     "index": (-24, -3.6),
     "middle": (-24, 0),
@@ -25,6 +27,10 @@ CLEAR = 0.20
 TAB_REAR = -16
 SOCKET_REAR = -21
 SOCKET_LIP = -8.65
+# Outer lip chamfer: along the socket, and into its wall. The shallow side
+# leaves at least 0.85 mm of rim, and the long one stops short of the nuts.
+LIP_CHAMFER = (0.8, 0.5)
+CORD_RELIEF_D = 2.6
 
 
 def loc(matrix):
@@ -83,6 +89,21 @@ def socket(d):
     rear, lip = SOCKET_REAR, SOCKET_LIP
     raw = box(0, (rear + lip) / 2, 0.15, w, lip - rear, h)
     raw = cq.Workplane(obj=raw).edges("|Y").chamfer(1.45).val()
+    # Bevel the four outer flats at the entrance, where a glove catches.
+    along, into = LIP_CHAMFER
+    outline = [
+        cq.Wire.makePolygon(
+            [
+                (sx * (w / 2 - c), y, 0.15 + sz * (h / 2 - c))
+                for sx, sz in [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+            ],
+            close=True,
+        )
+        for y, c in [(lip - along, 0), (lip, into)]
+    ]
+    front = cq.Solid.makeLoft(outline, ruled=True)
+    body = box(0, (rear + lip - along) / 2, 0.15, w, lip - along - rear, h)
+    raw = raw.intersect(body.fuse(front)).clean()
     pocket = base_pocket(d.lengths, d.widths, CLEAR)
     # Open the pocket to the front. Both M2 bolts retain the tab.
     # A short slot exposes the elastic stop on the back.
@@ -96,6 +117,9 @@ def bolt_set(d):
     z = 0.15 - h / 2
     result = {}
     for j, (x, y) in enumerate(i["bolt_xy"]):
+        # This nut's dorsal corner came within 0.45 mm of the glove, so
+        # that one screw goes in from the back. All others: head palmar.
+        reverse = d.name == "thumb" and j == 0
         head = cq.Solid.makeCylinder(1.9, 1.1, (x, y, z - 1.1))
         head = cq.Workplane(obj=head).edges("<Z").fillet(0.46).val()
         shaft = cq.Solid.makeCylinder(1.0, L, (x, y, z))
@@ -113,7 +137,11 @@ def bolt_set(d):
             .extrude(1.6)
             .val()
         )
-        result[f"bolt{j}"] = screw.cut(key).moved(loc(d.frame))
+        screw = screw.cut(key)
+        if reverse:
+            axis = (x, y, 0.15), (x, y + 1, 0.15)
+            screw, nut = (s.rotate(*axis, 180) for s in (screw, nut))
+        result[f"bolt{j}"] = screw.moved(loc(d.frame))
         result[f"nut{j}"] = nut.moved(loc(d.frame))
     return result
 
@@ -131,6 +159,14 @@ def span(d):
             apply(d.frame, exitpoint),
         ]
     )
+
+
+def cord_relief(d):
+    """Open groove where the thumb line passes its brace. The line itself stays put."""
+    _, start, end, _ = span(d)
+    # Start clear of the heel, so the mouth of the lane keeps its edge.
+    start = start + 2 * (end - start) / np.linalg.norm(end - start)
+    return rod(start, end, CORD_RELIEF_D)
 
 
 def skeleton(specs):
@@ -170,6 +206,7 @@ def skeleton(specs):
         frame, pocket, relief = socket(d)
         solids.append(frame)
         tools.extend([pocket, relief])
+    tools.append(cord_relief(specs["thumb"]))
     palm = heel.fuse(*solids).clean()
     if len(palm.Solids()) != 1:
         raise ValueError(f"{len(palm.Solids())} separate pieces before cutting sockets")
