@@ -1,0 +1,1528 @@
+{
+ "step_sha256": "fcc512ee18bf8fb67cb9e81448d4e10c40489a47bdc5bb5d55baf52bb7d6fc35",
+ "solids": 67,
+ "checks": 78,
+ "failed": [],
+ "rows": [
+  {
+   "group": "control",
+   "name": "base will not leave with its dowel in",
+   "kind": "check",
+   "ok": true,
+   "detail": "collides, as it must"
+  },
+  {
+   "group": "control",
+   "name": "base will not move sideways",
+   "kind": "check",
+   "ok": true,
+   "detail": "collides, as it must"
+  },
+  {
+   "group": "control",
+   "name": "thumb will not leave with its dowel in",
+   "kind": "check",
+   "ok": true,
+   "detail": "collides, as it must"
+  },
+  {
+   "group": "control",
+   "name": "key 3 mm off axis hits the plate",
+   "kind": "check",
+   "ok": true,
+   "detail": "collides, as it must"
+  },
+  {
+   "group": "joint dowel",
+   "name": "index_pin0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     -27.6597,
+     92.5496,
+     0.631
+    ],
+    "thumb side": {
+     "free_mm": ">45",
+     "first": null
+    },
+    "little side": {
+     "free_mm": 9.32,
+     "first": "middle_base"
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "index_pin1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     -29.8952,
+     136.3032,
+     -13.6015
+    ],
+    "thumb side": {
+     "free_mm": ">45",
+     "first": null
+    },
+    "little side": {
+     "free_mm": 11.79,
+     "first": "middle_proximal"
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "index_pin2",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     -30.998,
+     153.485,
+     -32.0587
+    ],
+    "thumb side": {
+     "free_mm": ">45",
+     "first": null
+    },
+    "little side": {
+     "free_mm": 13.11,
+     "first": "middle_middle"
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "middle_pin0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 14.0,
+    "clear_on_bench": true,
+    "removable_on_hand": false,
+    "at_mm": [
+     -4.7327,
+     94.7582,
+     1.4724
+    ],
+    "thumb side": {
+     "free_mm": 9.36,
+     "first": "index_base"
+    },
+    "little side": {
+     "free_mm": 7.66,
+     "first": "ring_base"
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "middle_pin1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     -5.1368,
+     141.0746,
+     -17.2414
+    ],
+    "thumb side": {
+     "free_mm": 12.63,
+     "first": "index_proximal"
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "middle_pin2",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     -5.2805,
+     157.5301,
+     -39.0794
+    ],
+    "thumb side": {
+     "free_mm": 14.14,
+     "first": "index_distal"
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "ring_pin0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 14.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     16.8272,
+     90.2359,
+     0.0
+    ],
+    "thumb side": {
+     "free_mm": 6.89,
+     "first": "middle_base"
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "ring_pin1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     17.9593,
+     132.3664,
+     -17.8697
+    ],
+    "thumb side": {
+     "free_mm": 9.99,
+     "first": "middle_proximal"
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "ring_pin2",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     17.7127,
+     147.0123,
+     -38.7289
+    ],
+    "thumb side": {
+     "free_mm": ">45",
+     "first": null
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "little_pin0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     35.9681,
+     79.4034,
+     -3.681
+    ],
+    "thumb side": {
+     "free_mm": 4.83,
+     "first": "ring_base"
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "little_pin1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 10.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     37.7791,
+     112.2419,
+     -18.2431
+    ],
+    "thumb side": {
+     "free_mm": 10.91,
+     "first": "ring_proximal"
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "little_pin2",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 10.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     37.2191,
+     121.4948,
+     -33.408
+    ],
+    "thumb side": {
+     "free_mm": ">45",
+     "first": null
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "thumb_pin0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     -46.0221,
+     64.7698,
+     -23.884
+    ],
+    "thumb side": {
+     "free_mm": ">45",
+     "first": null
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "joint dowel",
+   "name": "thumb_pin1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "clear_on_bench": true,
+    "removable_on_hand": true,
+    "at_mm": [
+     -49.6698,
+     91.812,
+     -38.2006
+    ],
+    "thumb side": {
+     "free_mm": ">45",
+     "first": null
+    },
+    "little side": {
+     "free_mm": ">45",
+     "first": null
+    }
+   }
+  },
+  {
+   "group": "knuckle dowel",
+   "name": "index_pivot_pin",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "at_mm": [
+     -27.045,
+     79.6712,
+     2.3419
+    ],
+    "recess_when_seated_mm": 0.01,
+    "ream_depth_mm": 12.01,
+    "grip_top_mm": 4.05,
+    "grip_lower_mm": 3.48,
+    "hits": {
+     "dowel": [],
+     "4 mm punch": [],
+     "6 mm support, 1.5 forward": [],
+     "1.4 mm drift": []
+    }
+   }
+  },
+  {
+   "group": "knuckle dowel",
+   "name": "middle_pivot_pin",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "at_mm": [
+     -4.6175,
+     81.5587,
+     4.5364
+    ],
+    "recess_when_seated_mm": 1.73,
+    "ream_depth_mm": 13.73,
+    "grip_top_mm": 2.33,
+    "grip_lower_mm": 4.34,
+    "hits": {
+     "dowel": [],
+     "4 mm punch": [],
+     "6 mm support, 1.5 forward": [],
+     "1.4 mm drift": []
+    }
+   }
+  },
+  {
+   "group": "knuckle dowel",
+   "name": "ring_pivot_pin",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 12.0,
+    "at_mm": [
+     16.3988,
+     77.4421,
+     3.4907
+    ],
+    "recess_when_seated_mm": 0.87,
+    "ream_depth_mm": 12.87,
+    "grip_top_mm": 3.19,
+    "grip_lower_mm": 3.91,
+    "hits": {
+     "dowel": [],
+     "4 mm punch": [],
+     "6 mm support, 1.5 forward": [],
+     "1.4 mm drift": []
+    }
+   }
+  },
+  {
+   "group": "knuckle dowel",
+   "name": "little_pivot_pin",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "length_mm": 10.0,
+    "at_mm": [
+     35.095,
+     67.3309,
+     -0.4708
+    ],
+    "recess_when_seated_mm": 1.41,
+    "ream_depth_mm": 11.41,
+    "grip_top_mm": 2.65,
+    "grip_lower_mm": 3.17,
+    "hits": {
+     "dowel": [],
+     "4 mm punch": [],
+     "6 mm support, 1.5 forward": [],
+     "1.4 mm drift": []
+    }
+   }
+  },
+  {
+   "group": "knuckle dowel",
+   "name": "thumb_hinge_pin",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -35.9051,
+     20.1108,
+     -5.4528
+    ],
+    "length_mm": 10,
+    "hits": {
+     "outer dowel path": [],
+     "outer 12 mm jaw": [],
+     "inner 6 mm jaw": [],
+     "inner 2.5 mm drift": []
+    }
+   }
+  },
+  {
+   "group": "knuckle screw",
+   "name": "index_return_clamp",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -19.6929,
+     73.9432,
+     -4.3271
+    ],
+    "bore_to_screw_mm": 10.5,
+    "short_leg_reaches": false,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "knuckle screw",
+   "name": "index_play_screw",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -26.8127,
+     75.9092,
+     5.8624
+    ],
+    "bore_to_screw_mm": 0.25,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "knuckle screw",
+   "name": "middle_return_clamp",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     3.2442,
+     74.527,
+     -0.857
+    ],
+    "bore_to_screw_mm": 12.25,
+    "short_leg_reaches": false,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "knuckle screw",
+   "name": "middle_play_screw",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -4.5904,
+     78.4588,
+     10.3784
+    ],
+    "bore_to_screw_mm": 0.25,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "knuckle screw",
+   "name": "ring_return_clamp",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     8.656,
+     70.6864,
+     -1.5835
+    ],
+    "bore_to_screw_mm": 11.25,
+    "short_leg_reaches": false,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "knuckle screw",
+   "name": "ring_play_screw",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     16.4753,
+     74.3355,
+     8.4679
+    ],
+    "bore_to_screw_mm": 0.25,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "knuckle screw",
+   "name": "little_return_clamp",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     27.1476,
+     60.9761,
+     -4.1826
+    ],
+    "bore_to_screw_mm": 10.0,
+    "short_leg_reaches": false,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "knuckle screw",
+   "name": "little_play_screw",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     35.2237,
+     64.2035,
+     4.0284
+    ],
+    "bore_to_screw_mm": 0.25,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "thumb screw",
+   "name": "thumb_clamp_screw",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -43.726,
+     34.4128,
+     -4.5656
+    ],
+    "bore_to_screw_mm": 0.0,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": []
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "index_link_clamp0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -30.9499,
+     117.699,
+     -3.7909
+    ],
+    "bore_to_screw_mm": 2.25,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "index_link_clamp1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -32.6848,
+     148.8286,
+     -22.1793
+    ],
+    "bore_to_screw_mm": 2.0,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "index_link_clamp2",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -33.4932,
+     160.6473,
+     -37.7319
+    ],
+    "bore_to_screw_mm": 1.5,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "middle_link_clamp0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -7.0391,
+     122.0148,
+     -5.0158
+    ],
+    "bore_to_screw_mm": 3.0,
+    "short_leg_reaches": true,
+    "straight_key": [
+     [
+      13.78,
+      "index_proximal",
+      8.59,
+      [
+       -23.0,
+       121.69999694824219,
+       -5.5
+      ]
+     ]
+    ],
+    "screw_path": [
+     [
+      13.68,
+      "index_proximal",
+      18.03,
+      [
+       -22.899999618530273,
+       121.5999984741211,
+       -5.699999809265137
+      ]
+     ]
+    ],
+    "6 mm handle": [
+     [
+      -0.0,
+      "index_proximal",
+      261.62,
+      [
+       -23.200000762939453,
+       123.69999694824219,
+       -7.400000095367432
+      ]
+     ]
+    ],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "middle_link_clamp1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -7.3161,
+     153.7619,
+     -27.9035
+    ],
+    "bore_to_screw_mm": 2.5,
+    "short_leg_reaches": true,
+    "straight_key": [
+     [
+      15.34,
+      "index_middle",
+      4.84,
+      [
+       -24.799999237060547,
+       153.10000610351562,
+       -28.100000381469727
+      ]
+     ],
+     [
+      18.67,
+      "index_distal",
+      3.0,
+      [
+       -28.100000381469727,
+       153.10000610351562,
+       -27.700000762939453
+      ]
+     ]
+    ],
+    "screw_path": [
+     [
+      15.29,
+      "index_middle",
+      10.02,
+      [
+       -24.799999237060547,
+       152.89999389648438,
+       -28.200000762939453
+      ]
+     ],
+     [
+      18.64,
+      "index_distal",
+      6.23,
+      [
+       -28.100000381469727,
+       152.89999389648438,
+       -27.600000381469727
+      ]
+     ]
+    ],
+    "6 mm handle": [
+     [
+      1.13,
+      "index_middle",
+      167.5,
+      [
+       -24.600000381469727,
+       150.89999389648438,
+       -26.700000762939453
+      ]
+     ],
+     [
+      4.58,
+      "index_distal",
+      72.43,
+      [
+       -28.0,
+       150.60000610351562,
+       -27.799999237060547
+      ]
+     ]
+    ],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "middle_link_clamp2",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -7.408,
+     164.2903,
+     -45.8605
+    ],
+    "bore_to_screw_mm": 2.0,
+    "short_leg_reaches": true,
+    "straight_key": [
+     [
+      16.8,
+      "index_distal",
+      8.82,
+      [
+       -26.399999618530273,
+       163.6999969482422,
+       -45.599998474121094
+      ]
+     ]
+    ],
+    "screw_path": [
+     [
+      16.75,
+      "index_distal",
+      18.29,
+      [
+       -26.299999237060547,
+       163.5,
+       -45.5
+      ]
+     ]
+    ],
+    "6 mm handle": [
+     [
+      2.56,
+      "index_distal",
+      262.9,
+      [
+       -26.100000381469727,
+       162.0,
+       -43.70000076293945
+      ]
+     ]
+    ],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "ring_link_clamp0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     19.7405,
+     115.0395,
+     -6.5349
+    ],
+    "bore_to_screw_mm": 2.5,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 330
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "ring_link_clamp1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     20.092,
+     143.7483,
+     -28.3198
+    ],
+    "bore_to_screw_mm": 2.25,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "ring_link_clamp2",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     19.7702,
+     153.3176,
+     -45.6242
+    ],
+    "bore_to_screw_mm": 1.75,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "little_link_clamp0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     39.4376,
+     98.9343,
+     -9.1962
+    ],
+    "bore_to_screw_mm": 1.75,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "little_link_clamp1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     39.8805,
+     120.3043,
+     -26.2757
+    ],
+    "bore_to_screw_mm": 1.25,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "little_link_clamp2",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     39.0218,
+     126.1528,
+     -41.0772
+    ],
+    "bore_to_screw_mm": 0.75,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "thumb_link_clamp0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -51.857,
+     79.194,
+     -33.4402
+    ],
+    "bore_to_screw_mm": 2.25,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "link screw",
+   "name": "thumb_link_clamp1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -52.0638,
+     99.0165,
+     -44.2187
+    ],
+    "bore_to_screw_mm": 1.75,
+    "short_leg_reaches": true,
+    "straight_key": [],
+    "screw_path": [],
+    "6 mm handle": [],
+    "l_key_free_deg": 360
+   }
+  },
+  {
+   "group": "thumb screw",
+   "name": "thumb_bolt0",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -43.5352,
+     52.5319,
+     -21.9654
+    ],
+    "nut_at_mm": [
+     -52.0369,
+     51.5074,
+     -20.4282
+    ],
+    "hits": {
+     "1.5 key": [],
+     "head": [],
+     "8 mm handle": [],
+     "6.5 mm nut socket": []
+    }
+   }
+  },
+  {
+   "group": "thumb screw",
+   "name": "thumb_bolt1",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "at_mm": [
+     -42.7506,
+     56.2454,
+     -15.1511
+    ],
+    "nut_at_mm": [
+     -51.2523,
+     55.2209,
+     -13.6139
+    ],
+    "hits": {
+     "1.5 key": [],
+     "head": [],
+     "8 mm handle": [],
+     "6.5 mm nut socket": []
+    }
+   }
+  },
+  {
+   "group": "wrist screw",
+   "name": "M3 pilot -18,-8",
+   "kind": "check",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "wrist screw",
+   "name": "M3 pilot -18,8",
+   "kind": "check",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "wrist screw",
+   "name": "M3 pilot 18,-8",
+   "kind": "check",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "wrist screw",
+   "name": "M3 pilot 18,8",
+   "kind": "check",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "insert",
+   "name": "finished index finger into its clevis, others fitted",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "hits": {},
+    "clear_when_offset_mm": {
+     "sideways": 0.3,
+     "up_down": 0.2
+    }
+   }
+  },
+  {
+   "group": "insert",
+   "name": "finished middle finger into its clevis, others fitted",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "hits": {},
+    "clear_when_offset_mm": {
+     "sideways": 0.3,
+     "up_down": 0.2
+    }
+   }
+  },
+  {
+   "group": "insert",
+   "name": "finished ring finger into its clevis, others fitted",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "hits": {},
+    "clear_when_offset_mm": {
+     "sideways": 0.3,
+     "up_down": 0.2
+    }
+   }
+  },
+  {
+   "group": "insert",
+   "name": "finished little finger into its clevis, others fitted",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "hits": {},
+    "clear_when_offset_mm": {
+     "sideways": 0.3,
+     "up_down": 0.2
+    }
+   }
+  },
+  {
+   "group": "insert",
+   "name": "carrier or whole thumb into the fork",
+   "kind": "check",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "group": "insert",
+   "name": "finished thumb into the carrier",
+   "kind": "check",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "group": "line",
+   "name": "index lines, wrist to finger base",
+   "kind": "check",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "group": "line",
+   "name": "middle lines, wrist to finger base",
+   "kind": "check",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "group": "line",
+   "name": "ring lines, wrist to finger base",
+   "kind": "check",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "group": "line",
+   "name": "little lines, wrist to finger base",
+   "kind": "check",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "group": "line",
+   "name": "thumb lines, wrist to thumb base",
+   "kind": "check",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "group": "tool against lines",
+   "name": "index, from the back",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "clamp key": {},
+    "play key": {},
+    "dowel": {}
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "index, from the palm",
+   "kind": "note",
+   "ok": false,
+   "detail": {
+    "6 mm support": {
+     "index_flex": 1.15
+    },
+    "0.9 mm drift": {
+     "index_flex": 0.17
+    }
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "middle, from the back",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "clamp key": {},
+    "play key": {},
+    "dowel": {}
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "middle, from the palm",
+   "kind": "note",
+   "ok": false,
+   "detail": {
+    "6 mm support": {
+     "middle_flex": 1.15
+    },
+    "0.9 mm drift": {
+     "middle_flex": 0.17
+    }
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "ring, from the back",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "clamp key": {},
+    "play key": {},
+    "dowel": {}
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "ring, from the palm",
+   "kind": "note",
+   "ok": false,
+   "detail": {
+    "6 mm support": {
+     "ring_flex": 1.15
+    },
+    "0.9 mm drift": {
+     "ring_flex": 0.17
+    }
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "little, from the back",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "clamp key": {},
+    "play key": {},
+    "dowel": {}
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "little, from the palm",
+   "kind": "note",
+   "ok": false,
+   "detail": {
+    "6 mm support": {
+     "little_flex": 1.15
+    },
+    "0.9 mm drift": {
+     "little_flex": 0.17
+    }
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "thumb dowel, outer side",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "outer dowel path": {}
+   }
+  },
+  {
+   "group": "tool against lines",
+   "name": "thumb dowel, inner side",
+   "kind": "note",
+   "ok": false,
+   "detail": {
+    "6 mm jaw": {
+     "index_flex": 0.94,
+     "index_side": 1.2,
+     "thumb_flex": 1.11
+    },
+    "2.5 mm drift": {
+     "index_side": 0.49,
+     "thumb_flex": 0.37
+    }
+   }
+  },
+  {
+   "group": "line",
+   "name": "thumb return elastic through its tunnel",
+   "kind": "check",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "group": "line",
+   "name": "room behind thumb elastic hole outer",
+   "kind": "note",
+   "ok": true,
+   "detail": {
+    "free_mm": ">45",
+    "first": []
+   }
+  },
+  {
+   "group": "line",
+   "name": "room behind thumb elastic hole inner",
+   "kind": "note",
+   "ok": false,
+   "detail": {
+    "free_mm": 10.17,
+    "first": [
+     [
+      10.17,
+      "palm_10",
+      5.58,
+      [
+       -28.299999237060547,
+       6.800000190734863,
+       7.400000095367432
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "group": "tool envelope",
+   "name": "index",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "clamp_driver_tip_max_d_last_1mm": 1.5,
+    "clamp_driver_blade_max_d_1_to_13mm": 2,
+    "clamp_driver_body_max_d_from_13mm": 10,
+    "punch_body_max_d_from_1mm_above_plate": 8,
+    "support_post_max_d_1.5_forward": 6,
+    "palm_side_handle_max_d_from_3.5mm": 20
+   }
+  },
+  {
+   "group": "removal tool",
+   "name": "index",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "hits": {
+     "1.8 mm punch in the hole": [],
+     "0.9 mm tip": [],
+     "1.8 mm shank": [],
+     "line aside": [],
+     "dowel lifted": []
+    },
+    "shank_on_line_mm3": 0.0,
+    "lift_mm": 4.9,
+    "left_in_lower_plate_mm": 0,
+    "proud_of_plate_mm": 4.89
+   }
+  },
+  {
+   "group": "tool envelope",
+   "name": "middle",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "clamp_driver_tip_max_d_last_1mm": 1.5,
+    "clamp_driver_blade_max_d_1_to_13mm": 2,
+    "clamp_driver_body_max_d_from_13mm": 20,
+    "punch_body_max_d_from_1mm_above_plate": 8,
+    "support_post_max_d_1.5_forward": 6,
+    "palm_side_handle_max_d_from_3.5mm": 20
+   }
+  },
+  {
+   "group": "removal tool",
+   "name": "middle",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "hits": {
+     "1.8 mm punch in the hole": [],
+     "0.9 mm tip": [],
+     "1.8 mm shank": [],
+     "line aside": [],
+     "dowel lifted": []
+    },
+    "shank_on_line_mm3": 0.0,
+    "lift_mm": 4.9,
+    "left_in_lower_plate_mm": 0,
+    "proud_of_plate_mm": 3.17
+   }
+  },
+  {
+   "group": "tool envelope",
+   "name": "ring",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "clamp_driver_tip_max_d_last_1mm": 1.5,
+    "clamp_driver_blade_max_d_1_to_13mm": 2,
+    "clamp_driver_body_max_d_from_13mm": 20,
+    "punch_body_max_d_from_1mm_above_plate": 8,
+    "support_post_max_d_1.5_forward": 6,
+    "palm_side_handle_max_d_from_3.5mm": 20
+   }
+  },
+  {
+   "group": "removal tool",
+   "name": "ring",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "hits": {
+     "1.8 mm punch in the hole": [],
+     "0.9 mm tip": [],
+     "1.8 mm shank": [],
+     "line aside": [],
+     "dowel lifted": []
+    },
+    "shank_on_line_mm3": 0.0,
+    "lift_mm": 4.9,
+    "left_in_lower_plate_mm": 0,
+    "proud_of_plate_mm": 4.03
+   }
+  },
+  {
+   "group": "tool envelope",
+   "name": "little",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "clamp_driver_tip_max_d_last_1mm": 1.5,
+    "clamp_driver_blade_max_d_1_to_13mm": 2,
+    "clamp_driver_body_max_d_from_13mm": 20,
+    "punch_body_max_d_from_1mm_above_plate": 8,
+    "support_post_max_d_1.5_forward": 6,
+    "palm_side_handle_max_d_from_3.5mm": 20
+   }
+  },
+  {
+   "group": "removal tool",
+   "name": "little",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "hits": {
+     "1.8 mm punch in the hole": [],
+     "0.9 mm tip": [],
+     "1.8 mm shank": [],
+     "line aside": [],
+     "dowel lifted": []
+    },
+    "shank_on_line_mm3": 0.0,
+    "lift_mm": 4.9,
+    "left_in_lower_plate_mm": 0,
+    "proud_of_plate_mm": 3.49
+   }
+  },
+  {
+   "group": "tool envelope",
+   "name": "thumb hinge dowel",
+   "kind": "check",
+   "ok": true,
+   "detail": {
+    "outer_jaw_max_d": 20,
+    "inner_jaw_max_d": 8
+   }
+  }
+ ]
+}
