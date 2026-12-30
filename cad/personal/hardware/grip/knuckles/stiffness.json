@@ -1,0 +1,148 @@
+{
+ "scope": "Linear elastic screen with assumed PETG values. No load rating.",
+ "inputs": {
+  "E_MPa": 1800.0,
+  "across_layers": 0.8,
+  "wall_mm": 1.7,
+  "core": 0.25,
+  "cube_mm": {
+   "palm": 1.05,
+   "base": 0.7
+  },
+  "moments_Nmm": [75.0, 100.0]
+ },
+ "fingers": {
+  "index": {
+   "contact_at_100_Nmm": {
+    "screw_side_force_N": 23.4,
+    "pocket_bedding_in": {
+     "at_MPa": 40.0,
+     "width_mm": 0.58,
+     "deg": 0.35
+    },
+    "screw_lift_if_frictionless_N": 23.4,
+    "thread_shear_MPa": 1.61,
+    "stop_force_N": 23.0,
+    "stop_bearing_MPa": 1.68,
+    "return_cord_holds_Nmm": [18, 22]
+   },
+   "open": {
+    "palm_deg": 0.371,
+    "base_deg": 0.158,
+    "total_deg_at_100_Nmm": 0.529,
+    "total_deg_at_75_Nmm": 0.397,
+    "palm_deg_without_ties": 0.703
+   },
+   "close": {
+    "palm_deg": 0.159,
+    "base_deg": 0.112,
+    "total_deg_at_100_Nmm": 0.271,
+    "total_deg_at_75_Nmm": 0.203,
+    "palm_deg_without_ties": 0.376
+   },
+   "grip_tip_mm_per_N_before_after": {
+    "sideways": [0.793, 0.451],
+    "back": [0.613, 0.444]
+   }
+  },
+  "middle": {
+   "contact_at_100_Nmm": {
+    "screw_side_force_N": 20.5,
+    "pocket_bedding_in": {
+     "at_MPa": 40.0,
+     "width_mm": 0.51,
+     "deg": 0.23
+    },
+    "screw_lift_if_frictionless_N": 20.5,
+    "thread_shear_MPa": 1.42,
+    "stop_force_N": 21.5,
+    "stop_bearing_MPa": 1.06,
+    "return_cord_holds_Nmm": [20, 23]
+   },
+   "open": {
+    "palm_deg": 0.426,
+    "base_deg": 0.135,
+    "total_deg_at_100_Nmm": 0.561,
+    "total_deg_at_75_Nmm": 0.421,
+    "palm_deg_without_ties": 0.702
+   },
+   "close": {
+    "palm_deg": 0.121,
+    "base_deg": 0.078,
+    "total_deg_at_100_Nmm": 0.199,
+    "total_deg_at_75_Nmm": 0.149,
+    "palm_deg_without_ties": 0.271
+   },
+   "grip_tip_mm_per_N_before_after": {
+    "sideways": [0.695, 0.403],
+    "back": [0.463, 0.342]
+   }
+  },
+  "ring": {
+   "contact_at_100_Nmm": {
+    "screw_side_force_N": 23.4,
+    "pocket_bedding_in": {
+     "at_MPa": 40.0,
+     "width_mm": 0.58,
+     "deg": 0.35
+    },
+    "screw_lift_if_frictionless_N": 23.4,
+    "thread_shear_MPa": 1.61,
+    "stop_force_N": 23.0,
+    "stop_bearing_MPa": 1.44,
+    "return_cord_holds_Nmm": [18, 22]
+   },
+   "open": {
+    "palm_deg": 0.377,
+    "base_deg": 0.18,
+    "total_deg_at_100_Nmm": 0.557,
+    "total_deg_at_75_Nmm": 0.418,
+    "palm_deg_without_ties": 0.644
+   },
+   "close": {
+    "palm_deg": 0.134,
+    "base_deg": 0.099,
+    "total_deg_at_100_Nmm": 0.233,
+    "total_deg_at_75_Nmm": 0.175,
+    "palm_deg_without_ties": 0.302
+   },
+   "grip_tip_mm_per_N_before_after": {
+    "sideways": [0.605, 0.37],
+    "back": [0.405, 0.299]
+   }
+  },
+  "little": {
+   "contact_at_100_Nmm": {
+    "screw_side_force_N": 25.1,
+    "pocket_bedding_in": {
+     "at_MPa": 40.0,
+     "width_mm": 0.63,
+     "deg": 0.43
+    },
+    "screw_lift_if_frictionless_N": 25.1,
+    "thread_shear_MPa": 1.73,
+    "stop_force_N": 23.8,
+    "stop_bearing_MPa": 2.09,
+    "return_cord_holds_Nmm": [17, 21]
+   },
+   "open": {
+    "palm_deg": 0.376,
+    "base_deg": 0.207,
+    "total_deg_at_100_Nmm": 0.583,
+    "total_deg_at_75_Nmm": 0.437,
+    "palm_deg_without_ties": 0.516
+   },
+   "close": {
+    "palm_deg": 0.135,
+    "base_deg": 0.123,
+    "total_deg_at_100_Nmm": 0.258,
+    "total_deg_at_75_Nmm": 0.194,
+    "palm_deg_without_ties": 0.178
+   },
+   "grip_tip_mm_per_N_before_after": {
+    "sideways": [0.482, 0.368],
+    "back": [0.533, 0.401]
+   }
+  }
+ }
+}

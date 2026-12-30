@@ -1,0 +1,248 @@
+{
+ "status": "pass",
+ "failures": [],
+ "scope": "Rigid nominal CAD. Nothing printed, loaded or cycled.",
+ "sweep_open": {
+  "legs": ["rest - straight - spread"],
+  "poses": 18,
+  "between_digits_min_mm": {
+   "index/middle": 4.07506,
+   "middle/ring": 2.51394,
+   "ring/little": 2.82932
+  },
+  "tightest_line_mm": [0.369353, "middle_side", "palm_10"],
+  "lines_nearest_changed_parts": {
+   "index_flex": ["palm_10", 0.448486],
+   "middle_flex": ["palm_10", 0.531874],
+   "index_side": ["palm_10", 0.398967],
+   "middle_side": ["palm_10", 0.369353],
+   "ring_side": ["palm_10", 0.395134],
+   "little_side": ["palm_10", 0.391808]
+  }
+ },
+ "sweep_curl": {
+  "legs": ["rest - curl", "clear - point"],
+  "poses": 18,
+  "between_digits_min_mm": {
+   "index/middle": 4.07831,
+   "middle/ring": 2.51394,
+   "ring/little": 2.98898
+  },
+  "tightest_line_mm": [0.241733, "thumb_side", "thumb_carrier"],
+  "lines_nearest_changed_parts": {
+   "index_flex": ["palm_10", 0.448486],
+   "middle_flex": ["middle_base", 0.525321],
+   "ring_flex": ["ring_base", 0.487003],
+   "index_side": ["palm_10", 0.398967],
+   "middle_side": ["palm_10", 0.369353],
+   "ring_side": ["palm_10", 0.395134],
+   "little_side": ["palm_10", 0.391808]
+  }
+ },
+ "sweep_fist": {
+  "legs": ["clear - folded - fist"],
+  "poses": 18,
+  "between_digits_min_mm": {
+   "index/middle": 4.07831,
+   "middle/ring": 2.51394,
+   "ring/little": 2.98898,
+   "index/thumb": 8.07631,
+   "middle/thumb": 7.19591
+  },
+  "tightest_line_mm": [0.241733, "thumb_side", "thumb_carrier"],
+  "lines_nearest_changed_parts": {
+   "index_flex": ["palm_10", 0.448486],
+   "middle_flex": ["middle_base", 0.525321],
+   "ring_flex": ["ring_base", 0.487003],
+   "index_side": ["palm_10", 0.398967],
+   "middle_side": ["palm_10", 0.369353],
+   "ring_side": ["palm_10", 0.395134],
+   "little_side": ["palm_10", 0.391808]
+  }
+ },
+ "sweep_grip": {
+  "legs": ["rest - clear - grip"],
+  "poses": 18,
+  "between_digits_min_mm": {
+   "index/middle": 4.07831,
+   "middle/ring": 2.51394,
+   "ring/little": 2.98898
+  },
+  "tightest_line_mm": [0.241733, "thumb_side", "thumb_carrier"],
+  "lines_nearest_changed_parts": {
+   "index_flex": ["palm_10", 0.448486],
+   "middle_flex": ["palm_10", 0.531874],
+   "ring_flex": ["ring_base", 0.537337],
+   "index_side": ["palm_10", 0.398967],
+   "middle_side": ["palm_10", 0.369353],
+   "ring_side": ["palm_10", 0.395134],
+   "little_side": ["palm_10", 0.391808]
+  }
+ },
+ "access": {
+  "checks": 78,
+  "passed": 78,
+  "checks_before": 78,
+  "new_notes": []
+ },
+ "lock": {
+  "index": {
+   "rest_stop_deg": -0.5,
+   "opens_to_deg_when_locked": -0.46,
+   "play_when_locked_deg": 0.04,
+   "seated_depth_error_mm": 0.004,
+   "screw_depth_change_mm_for_flank_error_mm": {
+    "-0.25": 0.21,
+    "-0.15": 0.15,
+    "+0.15": -0.14,
+    "+0.30": -0.29
+   },
+   "backed_out_air_mm": 0.253,
+   "lever_mm": 4.28,
+   "recess_mm": {
+    "locked": 1.44,
+    "backed_out": 0.19
+   },
+   "driver_handle_6mm_up_max_d": 12
+  },
+  "middle": {
+   "rest_stop_deg": -0.5,
+   "opens_to_deg_when_locked": -0.47,
+   "play_when_locked_deg": 0.04,
+   "seated_depth_error_mm": 0.004,
+   "screw_depth_change_mm_for_flank_error_mm": {
+    "-0.25": 0.22,
+    "-0.15": 0.15,
+    "+0.15": -0.14,
+    "+0.30": -0.29
+   },
+   "backed_out_air_mm": 0.615,
+   "lever_mm": 4.87,
+   "recess_mm": {
+    "locked": 1.44,
+    "backed_out": 0.19
+   },
+   "driver_handle_6mm_up_max_d": 12
+  },
+  "ring": {
+   "rest_stop_deg": -0.5,
+   "opens_to_deg_when_locked": -0.46,
+   "play_when_locked_deg": 0.04,
+   "seated_depth_error_mm": 0.004,
+   "screw_depth_change_mm_for_flank_error_mm": {
+    "-0.25": 0.21,
+    "-0.15": 0.15,
+    "+0.15": -0.14,
+    "+0.30": -0.29
+   },
+   "backed_out_air_mm": 0.701,
+   "lever_mm": 4.28,
+   "recess_mm": {
+    "locked": 1.44,
+    "backed_out": 0.19
+   },
+   "driver_handle_6mm_up_max_d": 12
+  },
+  "little": {
+   "rest_stop_deg": -0.5,
+   "opens_to_deg_when_locked": -0.46,
+   "play_when_locked_deg": 0.04,
+   "seated_depth_error_mm": 0.004,
+   "screw_depth_change_mm_for_flank_error_mm": {
+    "-0.25": 0.21,
+    "-0.15": 0.15,
+    "+0.15": -0.14,
+    "+0.30": -0.29
+   },
+   "backed_out_air_mm": 0.288,
+   "lever_mm": 3.98,
+   "recess_mm": {
+    "locked": 1.44,
+    "backed_out": 0.19
+   },
+   "driver_handle_6mm_up_max_d": 12
+  }
+ },
+ "fit": {
+  "palm_added_cm3": 0.201,
+  "palm_removed_cm3": 0.083,
+  "tie_bond_mm3": {
+   "index_middle": [43.1, 20.2],
+   "middle_ring": [26.3, 17.9],
+   "ring_little": [24.2, 20.3]
+  },
+  "base_removed_mm3": {
+   "index": 3.45,
+   "middle": 3.45,
+   "ring": 3.45,
+   "little": 3.45
+  },
+  "walls_mm": {
+   "index": {
+    "thread_to_plate_edge": 1.55,
+    "thread_to_dowel_hole": 2.03,
+    "pocket_to_tongue_edge": 1.4,
+    "pocket_to_dowel_hole": 1.71,
+    "tongue_under_pocket": 2.83
+   },
+   "middle": {
+    "thread_to_plate_edge": 1.55,
+    "thread_to_dowel_hole": 2.62,
+    "pocket_to_tongue_edge": 1.4,
+    "pocket_to_dowel_hole": 2.31,
+    "tongue_under_pocket": 3.69
+   },
+   "ring": {
+    "thread_to_plate_edge": 1.55,
+    "thread_to_dowel_hole": 2.03,
+    "pocket_to_tongue_edge": 1.4,
+    "pocket_to_dowel_hole": 1.71,
+    "tongue_under_pocket": 3.26
+   },
+   "little": {
+    "thread_to_plate_edge": 1.55,
+    "thread_to_dowel_hole": 1.73,
+    "pocket_to_tongue_edge": 1.4,
+    "pocket_to_dowel_hole": 1.41,
+    "tongue_under_pocket": 2.52
+   }
+  },
+  "skin_margin_mm": {
+   "index_splay_lock": {
+    "rest": 6.33,
+    "spread": 6.1,
+    "curl": 6.68
+   },
+   "middle_splay_lock": {
+    "rest": 4.84,
+    "spread": 4.63,
+    "curl": 4.89
+   },
+   "ring_splay_lock": {
+    "rest": 6.08,
+    "spread": 5.92,
+    "curl": 6.12
+   },
+   "little_splay_lock": {
+    "rest": 5.42,
+    "spread": 5.15,
+    "curl": 5.48
+   },
+   "palm_tie_index_middle": {
+    "rest": 8.52,
+    "spread": 8.23,
+    "curl": 8.73
+   },
+   "palm_tie_middle_ring": {
+    "rest": 8.86,
+    "spread": 8.63,
+    "curl": 8.95
+   },
+   "palm_tie_ring_little": {
+    "rest": 8.71,
+    "spread": 8.55,
+    "curl": 8.77
+   }
+  }
+ }
+}

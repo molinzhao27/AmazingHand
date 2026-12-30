@@ -1,0 +1,17 @@
+{
+  "index_base": {"bone": 16, "op": "replace", "stl": "stl/index_base.stl"},
+  "index_splay_lock": {"bone": 0, "op": "add", "stl": "stl/index_splay_lock.stl"},
+  "middle_base": {"bone": 17, "op": "replace", "stl": "stl/middle_base.stl"},
+  "middle_splay_lock": {"bone": 0, "op": "add", "stl": "stl/middle_splay_lock.stl"},
+  "ring_base": {"bone": 18, "op": "replace", "stl": "stl/ring_base.stl"},
+  "ring_splay_lock": {"bone": 0, "op": "add", "stl": "stl/ring_splay_lock.stl"},
+  "little_base": {"bone": 19, "op": "replace", "stl": "stl/little_base.stl"},
+  "little_splay_lock": {"bone": 0, "op": "add", "stl": "stl/little_splay_lock.stl"},
+  "palm_lock_bore_index": {"bone": 0, "op": "subtract", "target": "palm_10", "stl": "stl/palm_lock_bore_index.stl"},
+  "palm_lock_bore_middle": {"bone": 0, "op": "subtract", "target": "palm_10", "stl": "stl/palm_lock_bore_middle.stl"},
+  "palm_lock_bore_ring": {"bone": 0, "op": "subtract", "target": "palm_10", "stl": "stl/palm_lock_bore_ring.stl"},
+  "palm_lock_bore_little": {"bone": 0, "op": "subtract", "target": "palm_10", "stl": "stl/palm_lock_bore_little.stl"},
+  "palm_tie_index_middle": {"bone": 0, "op": "union", "target": "palm_10", "stl": "stl/palm_tie_index_middle.stl"},
+  "palm_tie_middle_ring": {"bone": 0, "op": "union", "target": "palm_10", "stl": "stl/palm_tie_middle_ring.stl"},
+  "palm_tie_ring_little": {"bone": 0, "op": "union", "target": "palm_10", "stl": "stl/palm_tie_ring_little.stl"}
+}
