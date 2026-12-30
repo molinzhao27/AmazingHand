@@ -1,0 +1,1525 @@
+{
+ "units": "mm, N, MPa",
+ "poses": 49,
+ "foam_modulus_assumed_mpa": {
+  "soft": 0.2,
+  "middle": 0.4,
+  "firm": 0.8
+ },
+ "pads": {
+  "pad_index_proximal": {
+   "rigid_mm": {
+    "min": 4.324,
+    "part": "index_middle",
+    "pose": "clear>folded 1.00"
+   },
+   "pad_mm": {
+    "min": 0.271,
+    "part": "pad_index_middle",
+    "pose": "clear>folded 1.00"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.102,
+   "line_mm": 1.806,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.152,
+     "median": 0.404
+    },
+    "straight": {
+     "min": 0.152,
+     "median": 0.523
+    },
+    "spread": {
+     "min": 0.152,
+     "median": 0.509
+    },
+    "curl": {
+     "min": 0.152,
+     "median": 0.199
+    },
+    "clear": {
+     "min": 0.152,
+     "median": 0.404
+    },
+    "folded": {
+     "min": -1.594,
+     "median": -0.495
+    },
+    "fist": {
+     "min": -1.594,
+     "median": -0.494
+    },
+    "point": {
+     "min": 0.153,
+     "median": 0.53
+    },
+    "bottle": {
+     "min": 0.152,
+     "median": 0.373
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.266,
+    "bare_travel_mm": 4.359,
+    "soft": {
+     "squash_mm": 1.026,
+     "peak_strain": 0.237,
+     "contact_mm2": 73.25,
+     "mean_kpa": 27.304,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 3.074,
+     "centre_uv": [
+      1.08,
+      31.107
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.716,
+     "peak_strain": 0.165,
+     "contact_mm2": 55.688,
+     "mean_kpa": 35.915,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 3.382,
+     "centre_uv": [
+      1.115,
+      31.317
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.505,
+     "peak_strain": 0.116,
+     "contact_mm2": 41.062,
+     "mean_kpa": 48.706,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 3.591,
+     "centre_uv": [
+      1.106,
+      31.4
+     ]
+    },
+    "moved_from_given_point_mm": 0.962,
+    "force_n": 2.0
+   }
+  },
+  "pad_index_middle": {
+   "rigid_mm": {
+    "min": 2.386,
+    "part": "index_distal",
+    "pose": "rest>curl 0.83"
+   },
+   "pad_mm": {
+    "min": 0.269,
+    "part": "pad_index_proximal",
+    "pose": "clear>folded 1.00"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.104,
+   "line_mm": 1.791,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.149,
+     "median": 0.279
+    },
+    "straight": {
+     "min": 0.149,
+     "median": 0.286
+    },
+    "spread": {
+     "min": 0.149,
+     "median": 0.286
+    },
+    "curl": {
+     "min": 0.149,
+     "median": 0.272
+    },
+    "clear": {
+     "min": 0.149,
+     "median": 0.279
+    },
+    "folded": {
+     "min": -1.91,
+     "median": -0.573
+    },
+    "fist": {
+     "min": -1.91,
+     "median": -0.573
+    },
+    "point": {
+     "min": 0.149,
+     "median": 0.286
+    },
+    "bottle": {
+     "min": 0.149,
+     "median": 0.273
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.183,
+    "bare_travel_mm": 3.016,
+    "soft": {
+     "squash_mm": 0.931,
+     "peak_strain": 0.286,
+     "contact_mm2": 59.375,
+     "mean_kpa": 33.684,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.943,
+     "centre_uv": [
+      2.416,
+      14.589
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.621,
+     "peak_strain": 0.187,
+     "contact_mm2": 47.688,
+     "mean_kpa": 41.94,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 2.239,
+     "centre_uv": [
+      2.541,
+      14.659
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.426,
+     "peak_strain": 0.127,
+     "contact_mm2": 37.25,
+     "mean_kpa": 53.691,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 2.425,
+     "centre_uv": [
+      2.6,
+      14.726
+     ]
+    },
+    "moved_from_given_point_mm": 0.551,
+    "force_n": 2.0
+   }
+  },
+  "pad_index_distal": {
+   "rigid_mm": {
+    "min": 2.638,
+    "part": "index_middle",
+    "pose": "rest>bottle 1.00"
+   },
+   "pad_mm": {
+    "min": 2.114,
+    "part": "pad_index_middle",
+    "pose": "clear>folded 1.00"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.12,
+   "line_mm": 2.992,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.176,
+     "median": 0.328
+    },
+    "straight": {
+     "min": 0.176,
+     "median": 0.328
+    },
+    "spread": {
+     "min": 0.176,
+     "median": 0.328
+    },
+    "curl": {
+     "min": 0.176,
+     "median": 0.328
+    },
+    "clear": {
+     "min": 0.176,
+     "median": 0.328
+    },
+    "folded": {
+     "min": -0.402,
+     "median": 0.268
+    },
+    "fist": {
+     "min": -0.402,
+     "median": 0.268
+    },
+    "point": {
+     "min": 0.176,
+     "median": 0.328
+    },
+    "bottle": {
+     "min": 0.176,
+     "median": 0.328
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.176,
+    "bare_travel_mm": 2.939,
+    "soft": {
+     "squash_mm": 1.37,
+     "peak_strain": 0.494,
+     "contact_mm2": 34.438,
+     "mean_kpa": 58.076,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.478,
+     "centre_uv": [
+      3.14,
+      10.969
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.989,
+     "peak_strain": 0.354,
+     "contact_mm2": 26.625,
+     "mean_kpa": 75.117,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.835,
+     "centre_uv": [
+      3.24,
+      10.723
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.683,
+     "peak_strain": 0.241,
+     "contact_mm2": 20.0,
+     "mean_kpa": 100.0,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 2.122,
+     "centre_uv": [
+      3.365,
+      10.398
+     ]
+    },
+    "moved_from_given_point_mm": 0.934,
+    "force_n": 2.0
+   }
+  },
+  "pad_middle_proximal": {
+   "rigid_mm": {
+    "min": 6.838,
+    "part": "middle_middle",
+    "pose": "folded>fist 0.17"
+   },
+   "pad_mm": {
+    "min": 3.676,
+    "part": "pad_middle_middle",
+    "pose": "folded>fist 0.17"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.106,
+   "line_mm": 1.809,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.15,
+     "median": 0.408
+    },
+    "straight": {
+     "min": 0.15,
+     "median": 0.475
+    },
+    "spread": {
+     "min": 0.15,
+     "median": 0.473
+    },
+    "curl": {
+     "min": 0.152,
+     "median": 0.428
+    },
+    "clear": {
+     "min": 0.15,
+     "median": 0.409
+    },
+    "folded": {
+     "min": -0.815,
+     "median": -0.408
+    },
+    "fist": {
+     "min": -0.815,
+     "median": -0.408
+    },
+    "point": {
+     "min": -0.826,
+     "median": -0.424
+    },
+    "bottle": {
+     "min": 0.15,
+     "median": 0.337
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.317,
+    "bare_travel_mm": 3.474,
+    "soft": {
+     "squash_mm": 1.031,
+     "peak_strain": 0.29,
+     "contact_mm2": 61.438,
+     "mean_kpa": 32.553,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 2.142,
+     "centre_uv": [
+      1.697,
+      30.859
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.73,
+     "peak_strain": 0.205,
+     "contact_mm2": 45.188,
+     "mean_kpa": 44.26,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 2.438,
+     "centre_uv": [
+      1.735,
+      30.873
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.519,
+     "peak_strain": 0.145,
+     "contact_mm2": 33.062,
+     "mean_kpa": 60.491,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 2.646,
+     "centre_uv": [
+      1.734,
+      30.882
+     ]
+    },
+    "moved_from_given_point_mm": 0.793,
+    "force_n": 2.0
+   }
+  },
+  "pad_middle_middle": {
+   "rigid_mm": {
+    "min": 2.387,
+    "part": "middle_distal",
+    "pose": "clear>folded 1.00"
+   },
+   "pad_mm": {
+    "min": 1.985,
+    "part": "pad_middle_distal",
+    "pose": "clear>folded 1.00"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.106,
+   "line_mm": 1.788,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.149,
+     "median": 0.232
+    },
+    "straight": {
+     "min": 0.149,
+     "median": 0.232
+    },
+    "spread": {
+     "min": 0.149,
+     "median": 0.232
+    },
+    "curl": {
+     "min": 0.194,
+     "median": 0.277
+    },
+    "clear": {
+     "min": 0.149,
+     "median": 0.231
+    },
+    "folded": {
+     "min": -1.556,
+     "median": -0.536
+    },
+    "fist": {
+     "min": -1.556,
+     "median": -0.536
+    },
+    "point": {
+     "min": -1.556,
+     "median": -0.536
+    },
+    "bottle": {
+     "min": 0.149,
+     "median": 0.231
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.279,
+    "bare_travel_mm": 2.4,
+    "soft": {
+     "squash_mm": 0.938,
+     "peak_strain": 0.385,
+     "contact_mm2": 52.062,
+     "mean_kpa": 38.415,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.231,
+     "centre_uv": [
+      2.626,
+      18.021
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.64,
+     "peak_strain": 0.25,
+     "contact_mm2": 39.0,
+     "mean_kpa": 51.282,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.513,
+     "centre_uv": [
+      2.714,
+      18.404
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.439,
+     "peak_strain": 0.167,
+     "contact_mm2": 28.25,
+     "mean_kpa": 70.796,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.704,
+     "centre_uv": [
+      2.757,
+      18.714
+     ]
+    },
+    "moved_from_given_point_mm": 2.8,
+    "force_n": 2.0
+   }
+  },
+  "pad_middle_distal": {
+   "rigid_mm": {
+    "min": 2.525,
+    "part": "middle_middle",
+    "pose": "rest>bottle 1.00"
+   },
+   "pad_mm": {
+    "min": 1.986,
+    "part": "pad_middle_middle",
+    "pose": "clear>folded 1.00"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.119,
+   "line_mm": 2.962,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.175,
+     "median": 0.27
+    },
+    "straight": {
+     "min": 0.175,
+     "median": 0.27
+    },
+    "spread": {
+     "min": 0.175,
+     "median": 0.27
+    },
+    "curl": {
+     "min": 0.175,
+     "median": 0.268
+    },
+    "clear": {
+     "min": 0.175,
+     "median": 0.27
+    },
+    "folded": {
+     "min": -0.695,
+     "median": 0.042
+    },
+    "fist": {
+     "min": -0.695,
+     "median": 0.042
+    },
+    "point": {
+     "min": -0.695,
+     "median": 0.042
+    },
+    "bottle": {
+     "min": 0.175,
+     "median": 0.27
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.204,
+    "bare_travel_mm": 2.778,
+    "soft": {
+     "squash_mm": 1.519,
+     "peak_strain": 0.559,
+     "contact_mm2": 29.688,
+     "mean_kpa": 67.368,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.133,
+     "centre_uv": [
+      3.45,
+      9.575
+     ]
+    },
+    "middle": {
+     "squash_mm": 1.175,
+     "peak_strain": 0.425,
+     "contact_mm2": 23.5,
+     "mean_kpa": 85.106,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.459,
+     "centre_uv": [
+      3.525,
+      9.481
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.815,
+     "peak_strain": 0.288,
+     "contact_mm2": 16.625,
+     "mean_kpa": 120.301,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.801,
+     "centre_uv": [
+      3.648,
+      8.982
+     ]
+    },
+    "moved_from_given_point_mm": 2.493,
+    "force_n": 2.0
+   }
+  },
+  "pad_ring_proximal": {
+   "rigid_mm": {
+    "min": 1.467,
+    "part": "ring_middle",
+    "pose": "clear>folded 1.00"
+   },
+   "pad_mm": {
+    "min": 0.283,
+    "part": "pad_ring_middle",
+    "pose": "folded>fist 0.17"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.106,
+   "line_mm": 1.831,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.28,
+     "median": 0.505
+    },
+    "straight": {
+     "min": 0.315,
+     "median": 0.725
+    },
+    "spread": {
+     "min": 0.315,
+     "median": 0.728
+    },
+    "curl": {
+     "min": 0.164,
+     "median": 0.565
+    },
+    "clear": {
+     "min": 0.284,
+     "median": 0.522
+    },
+    "folded": {
+     "min": -1.819,
+     "median": -1.303
+    },
+    "fist": {
+     "min": -1.819,
+     "median": -1.303
+    },
+    "point": {
+     "min": -1.819,
+     "median": -1.303
+    },
+    "bottle": {
+     "min": 0.152,
+     "median": 0.417
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.283,
+    "bare_travel_mm": 2.636,
+    "soft": {
+     "squash_mm": 1.068,
+     "peak_strain": 0.367,
+     "contact_mm2": 47.062,
+     "mean_kpa": 42.497,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.308,
+     "centre_uv": [
+      1.368,
+      33.295
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.755,
+     "peak_strain": 0.257,
+     "contact_mm2": 34.938,
+     "mean_kpa": 57.245,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.614,
+     "centre_uv": [
+      1.448,
+      33.32
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.536,
+     "peak_strain": 0.18,
+     "contact_mm2": 25.875,
+     "mean_kpa": 77.295,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.828,
+     "centre_uv": [
+      1.483,
+      33.35
+     ]
+    },
+    "moved_from_given_point_mm": 0.463,
+    "force_n": 2.0
+   }
+  },
+  "pad_ring_middle": {
+   "rigid_mm": {
+    "min": 2.39,
+    "part": "ring_distal",
+    "pose": "rest>curl 0.50"
+   },
+   "pad_mm": {
+    "min": 0.272,
+    "part": "pad_ring_proximal",
+    "pose": "folded>fist 0.17"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.103,
+   "line_mm": 1.791,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.152,
+     "median": 0.313
+    },
+    "straight": {
+     "min": 0.152,
+     "median": 0.316
+    },
+    "spread": {
+     "min": 0.152,
+     "median": 0.316
+    },
+    "curl": {
+     "min": 0.23,
+     "median": 0.385
+    },
+    "clear": {
+     "min": 0.152,
+     "median": 0.313
+    },
+    "folded": {
+     "min": -1.397,
+     "median": -0.505
+    },
+    "fist": {
+     "min": -1.397,
+     "median": -0.505
+    },
+    "point": {
+     "min": -1.397,
+     "median": -0.505
+    },
+    "bottle": {
+     "min": 0.152,
+     "median": 0.306
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.175,
+    "bare_travel_mm": 2.667,
+    "soft": {
+     "squash_mm": 0.878,
+     "peak_strain": 0.3,
+     "contact_mm2": 58.812,
+     "mean_kpa": 34.006,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.641,
+     "centre_uv": [
+      2.108,
+      14.874
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.611,
+     "peak_strain": 0.205,
+     "contact_mm2": 44.938,
+     "mean_kpa": 44.506,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.9,
+     "centre_uv": [
+      2.137,
+      14.946
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.432,
+     "peak_strain": 0.144,
+     "contact_mm2": 33.5,
+     "mean_kpa": 59.701,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 2.074,
+     "centre_uv": [
+      2.122,
+      14.955
+     ]
+    },
+    "moved_from_given_point_mm": 0.54,
+    "force_n": 2.0
+   }
+  },
+  "pad_ring_distal": {
+   "rigid_mm": {
+    "min": 2.596,
+    "part": "ring_middle",
+    "pose": "rest>bottle 0.33"
+   },
+   "pad_mm": {
+    "min": 2.437,
+    "part": "pad_ring_middle",
+    "pose": "clear>folded 1.00"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.121,
+   "line_mm": 2.972,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.194,
+     "median": 0.286
+    },
+    "straight": {
+     "min": 0.194,
+     "median": 0.286
+    },
+    "spread": {
+     "min": 0.194,
+     "median": 0.286
+    },
+    "curl": {
+     "min": 0.194,
+     "median": 0.286
+    },
+    "clear": {
+     "min": 0.194,
+     "median": 0.286
+    },
+    "folded": {
+     "min": -0.557,
+     "median": 0.249
+    },
+    "fist": {
+     "min": -0.557,
+     "median": 0.249
+    },
+    "point": {
+     "min": -0.557,
+     "median": 0.249
+    },
+    "bottle": {
+     "min": 0.194,
+     "median": 0.286
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.256,
+    "bare_travel_mm": 2.981,
+    "soft": {
+     "squash_mm": 1.349,
+     "peak_strain": 0.489,
+     "contact_mm2": 34.812,
+     "mean_kpa": 57.451,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.425,
+     "centre_uv": [
+      2.915,
+      10.703
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.986,
+     "peak_strain": 0.35,
+     "contact_mm2": 27.0,
+     "mean_kpa": 74.074,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.775,
+     "centre_uv": [
+      3.013,
+      10.487
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.687,
+     "peak_strain": 0.243,
+     "contact_mm2": 19.688,
+     "mean_kpa": 101.587,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 2.063,
+     "centre_uv": [
+      3.17,
+      10.115
+     ]
+    },
+    "moved_from_given_point_mm": 1.443,
+    "force_n": 2.0
+   }
+  },
+  "pad_little_proximal": {
+   "rigid_mm": {
+    "min": 1.441,
+    "part": "little_middle",
+    "pose": "clear>folded 1.00"
+   },
+   "pad_mm": {
+    "min": 1.665,
+    "part": "pad_little_middle",
+    "pose": "folded>fist 0.17"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.105,
+   "line_mm": 1.817,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.321,
+     "median": 0.537
+    },
+    "straight": {
+     "min": 1.673,
+     "median": 2.14
+    },
+    "spread": {
+     "min": 1.817,
+     "median": 2.166
+    },
+    "curl": {
+     "min": 0.152,
+     "median": 0.224
+    },
+    "clear": {
+     "min": 0.545,
+     "median": 0.721
+    },
+    "folded": {
+     "min": -0.212,
+     "median": 0.173
+    },
+    "fist": {
+     "min": -0.212,
+     "median": 0.173
+    },
+    "point": {
+     "min": -0.212,
+     "median": 0.173
+    },
+    "bottle": {
+     "min": 0.423,
+     "median": 0.694
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.527,
+    "bare_travel_mm": 1.431,
+    "soft": {
+     "squash_mm": 0.334,
+     "peak_strain": 0.408,
+     "contact_mm2": 39.938,
+     "mean_kpa": 50.078,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 0.57,
+     "centre_uv": [
+      -0.173,
+      24.226
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.231,
+     "peak_strain": 0.283,
+     "contact_mm2": 31.438,
+     "mean_kpa": 63.618,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 0.673,
+     "centre_uv": [
+      -0.317,
+      24.155
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.162,
+     "peak_strain": 0.198,
+     "contact_mm2": 23.125,
+     "mean_kpa": 86.486,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 0.742,
+     "centre_uv": [
+      -0.425,
+      24.144
+     ]
+    },
+    "moved_from_given_point_mm": 8.942,
+    "force_n": 2.0
+   }
+  },
+  "pad_little_middle": {
+   "rigid_mm": {
+    "min": 0.889,
+    "part": "little_distal",
+    "pose": "rest>straight 0.83"
+   },
+   "pad_mm": {
+    "min": 1.666,
+    "part": "pad_little_proximal",
+    "pose": "clear>folded 1.00"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.1,
+   "line_mm": 1.531,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.199,
+     "median": 0.447
+    },
+    "straight": {
+     "min": 0.222,
+     "median": 0.64
+    },
+    "spread": {
+     "min": 0.222,
+     "median": 0.64
+    },
+    "curl": {
+     "min": 0.152,
+     "median": 0.31
+    },
+    "clear": {
+     "min": 0.201,
+     "median": 0.449
+    },
+    "folded": {
+     "min": -0.046,
+     "median": 0.312
+    },
+    "fist": {
+     "min": -0.046,
+     "median": 0.312
+    },
+    "point": {
+     "min": -0.046,
+     "median": 0.312
+    },
+    "bottle": {
+     "min": 0.158,
+     "median": 0.414
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.371,
+    "bare_travel_mm": 2.397,
+    "soft": {
+     "squash_mm": 1.043,
+     "peak_strain": 0.462,
+     "contact_mm2": 32.938,
+     "mean_kpa": 60.721,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 0.993,
+     "centre_uv": [
+      1.012,
+      9.972
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.766,
+     "peak_strain": 0.337,
+     "contact_mm2": 25.688,
+     "mean_kpa": 77.859,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.268,
+     "centre_uv": [
+      1.025,
+      9.978
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.543,
+     "peak_strain": 0.238,
+     "contact_mm2": 19.312,
+     "mean_kpa": 103.56,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.488,
+     "centre_uv": [
+      1.053,
+      9.983
+     ]
+    },
+    "moved_from_given_point_mm": 1.516,
+    "force_n": 2.0
+   }
+  },
+  "pad_little_distal": {
+   "rigid_mm": {
+    "min": 2.795,
+    "part": "little_middle",
+    "pose": "rest>bottle 0.50"
+   },
+   "pad_mm": {
+    "min": 2.853,
+    "part": "pad_little_middle",
+    "pose": "folded>fist 0.33"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.121,
+   "line_mm": 2.879,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.182,
+     "median": 0.266
+    },
+    "straight": {
+     "min": 0.182,
+     "median": 0.266
+    },
+    "spread": {
+     "min": 0.182,
+     "median": 0.266
+    },
+    "curl": {
+     "min": 0.182,
+     "median": 0.265
+    },
+    "clear": {
+     "min": 0.18,
+     "median": 0.264
+    },
+    "folded": {
+     "min": 0.211,
+     "median": 0.286
+    },
+    "fist": {
+     "min": 0.211,
+     "median": 0.286
+    },
+    "point": {
+     "min": 0.211,
+     "median": 0.286
+    },
+    "bottle": {
+     "min": 0.182,
+     "median": 0.266
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.332,
+    "bare_travel_mm": 2.548,
+    "soft": {
+     "squash_mm": 1.103,
+     "peak_strain": 0.517,
+     "contact_mm2": 29.375,
+     "mean_kpa": 68.085,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.135,
+     "centre_uv": [
+      2.213,
+      11.031
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.822,
+     "peak_strain": 0.384,
+     "contact_mm2": 24.125,
+     "mean_kpa": 82.902,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.411,
+     "centre_uv": [
+      2.208,
+      11.044
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.569,
+     "peak_strain": 0.266,
+     "contact_mm2": 18.062,
+     "mean_kpa": 110.727,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.659,
+     "centre_uv": [
+      2.332,
+      10.827
+     ]
+    },
+    "moved_from_given_point_mm": 1.36,
+    "force_n": 2.0
+   }
+  },
+  "pad_thumb_proximal": {
+   "rigid_mm": {
+    "min": 0.93,
+    "part": "thumb_distal",
+    "pose": "rest>curl 1.00"
+   },
+   "pad_mm": {
+    "min": 3.097,
+    "part": "pad_thumb_distal",
+    "pose": "rest>curl 0.50"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.103,
+   "line_mm": 5.322,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.166,
+     "median": 0.393
+    },
+    "straight": {
+     "min": 0.15,
+     "median": 0.393
+    },
+    "spread": {
+     "min": 0.15,
+     "median": 0.393
+    },
+    "curl": {
+     "min": 0.164,
+     "median": 0.314
+    },
+    "clear": {
+     "min": 0.168,
+     "median": 0.395
+    },
+    "folded": {
+     "min": 0.168,
+     "median": 0.395
+    },
+    "fist": {
+     "min": 0.18,
+     "median": 0.342
+    },
+    "point": {
+     "min": 0.168,
+     "median": 0.395
+    },
+    "bottle": {
+     "min": 0.172,
+     "median": 0.387
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.562,
+    "bare_travel_mm": 3.878,
+    "soft": {
+     "squash_mm": 1.425,
+     "peak_strain": 0.427,
+     "contact_mm2": 41.562,
+     "mean_kpa": 48.12,
+     "load_on_backed_foam": 0.933,
+     "bottle_to_plastic_mm": 1.96,
+     "centre_uv": [
+      1.907,
+      31.425
+     ]
+    },
+    "middle": {
+     "squash_mm": 0.969,
+     "peak_strain": 0.288,
+     "contact_mm2": 32.375,
+     "mean_kpa": 61.776,
+     "load_on_backed_foam": 0.942,
+     "bottle_to_plastic_mm": 2.394,
+     "centre_uv": [
+      2.128,
+      31.598
+     ]
+    },
+    "firm": {
+     "squash_mm": 0.66,
+     "peak_strain": 0.194,
+     "contact_mm2": 23.875,
+     "mean_kpa": 83.77,
+     "load_on_backed_foam": 0.963,
+     "bottle_to_plastic_mm": 2.687,
+     "centre_uv": [
+      2.292,
+      31.726
+     ]
+    },
+    "moved_from_given_point_mm": 1.176,
+    "force_n": 2.0
+   }
+  },
+  "pad_thumb_distal": {
+   "rigid_mm": {
+    "min": 2.636,
+    "part": "thumb_proximal",
+    "pose": "rest>curl 0.67"
+   },
+   "pad_mm": {
+    "min": 3.099,
+    "part": "pad_thumb_proximal",
+    "pose": "rest>curl 1.00"
+   },
+   "soft_mm": {
+    "min": 99,
+    "part": "",
+    "pose": "clear>folded 0.17"
+   },
+   "own_link_mm": 0.119,
+   "line_mm": 5.524,
+   "under_film_mm": {
+    "rest": {
+     "min": 0.206,
+     "median": 0.399
+    },
+    "straight": {
+     "min": 0.189,
+     "median": 0.455
+    },
+    "spread": {
+     "min": 0.189,
+     "median": 0.455
+    },
+    "curl": {
+     "min": 0.149,
+     "median": 0.252
+    },
+    "clear": {
+     "min": 0.207,
+     "median": 0.397
+    },
+    "folded": {
+     "min": 0.207,
+     "median": 0.397
+    },
+    "fist": {
+     "min": 0.177,
+     "median": 0.296
+    },
+    "point": {
+     "min": 0.207,
+     "median": 0.397
+    },
+    "bottle": {
+     "min": 0.21,
+     "median": 0.371
+    }
+   },
+   "bottle": {
+    "free_travel_mm": 0.488,
+    "bare_travel_mm": 3.626,
+    "soft": {
+     "squash_mm": 2.239,
+     "peak_strain": 0.689,
+     "contact_mm2": 59.312,
+     "mean_kpa": 109.589,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.044,
+     "centre_uv": [
+      1.886,
+      11.274
+     ]
+    },
+    "middle": {
+     "squash_mm": 1.791,
+     "peak_strain": 0.545,
+     "contact_mm2": 50.75,
+     "mean_kpa": 128.079,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.463,
+     "centre_uv": [
+      1.851,
+      11.156
+     ]
+    },
+    "firm": {
+     "squash_mm": 1.344,
+     "peak_strain": 0.404,
+     "contact_mm2": 40.375,
+     "mean_kpa": 160.991,
+     "load_on_backed_foam": 1.0,
+     "bottle_to_plastic_mm": 1.88,
+     "centre_uv": [
+      1.871,
+      10.954
+     ]
+    },
+    "moved_from_given_point_mm": 3.288,
+    "force_n": 6.5
+   }
+  }
+ },
+ "passed": {
+  "pad_index_proximal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_index_middle": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_index_distal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_middle_proximal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_middle_middle": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_middle_distal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_ring_proximal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_ring_middle": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_ring_distal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_little_proximal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_little_middle": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_little_distal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_thumb_proximal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  },
+  "pad_thumb_distal": {
+   "closed solid": true,
+   "not inside its link": true,
+   "clear of other parts": true,
+   "clear of other pads": true,
+   "clear of lines": true,
+   "inside the outline": true,
+   "plastic never touches": true
+  }
+ }
+}

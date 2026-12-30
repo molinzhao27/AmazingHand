@@ -1,0 +1,86 @@
+{
+  "pad_index_proximal": {
+    "op": "add",
+    "bone": 1,
+    "stl": "stl/pad_index_proximal.stl",
+    "soft": true
+  },
+  "pad_index_middle": {
+    "op": "add",
+    "bone": 2,
+    "stl": "stl/pad_index_middle.stl",
+    "soft": true
+  },
+  "pad_index_distal": {
+    "op": "add",
+    "bone": 3,
+    "stl": "stl/pad_index_distal.stl",
+    "soft": true
+  },
+  "pad_middle_proximal": {
+    "op": "add",
+    "bone": 4,
+    "stl": "stl/pad_middle_proximal.stl",
+    "soft": true
+  },
+  "pad_middle_middle": {
+    "op": "add",
+    "bone": 5,
+    "stl": "stl/pad_middle_middle.stl",
+    "soft": true
+  },
+  "pad_middle_distal": {
+    "op": "add",
+    "bone": 6,
+    "stl": "stl/pad_middle_distal.stl",
+    "soft": true
+  },
+  "pad_ring_proximal": {
+    "op": "add",
+    "bone": 7,
+    "stl": "stl/pad_ring_proximal.stl",
+    "soft": true
+  },
+  "pad_ring_middle": {
+    "op": "add",
+    "bone": 8,
+    "stl": "stl/pad_ring_middle.stl",
+    "soft": true
+  },
+  "pad_ring_distal": {
+    "op": "add",
+    "bone": 9,
+    "stl": "stl/pad_ring_distal.stl",
+    "soft": true
+  },
+  "pad_little_proximal": {
+    "op": "add",
+    "bone": 10,
+    "stl": "stl/pad_little_proximal.stl",
+    "soft": true
+  },
+  "pad_little_middle": {
+    "op": "add",
+    "bone": 11,
+    "stl": "stl/pad_little_middle.stl",
+    "soft": true
+  },
+  "pad_little_distal": {
+    "op": "add",
+    "bone": 12,
+    "stl": "stl/pad_little_distal.stl",
+    "soft": true
+  },
+  "pad_thumb_proximal": {
+    "op": "add",
+    "bone": 14,
+    "stl": "stl/pad_thumb_proximal.stl",
+    "soft": true
+  },
+  "pad_thumb_distal": {
+    "op": "add",
+    "bone": 15,
+    "stl": "stl/pad_thumb_distal.stl",
+    "soft": true
+  }
+}
