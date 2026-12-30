@@ -1,0 +1,15 @@
+lane,drive,output,hang_g,lift_g,lower_g,weakest_part_N,link_type,break_1_N,break_2_N,break_3_N,break_4_N,break_5_N,break_6_N,break_7_N,break_8_N,break_9_N,break_10_N
+1,thumb_side,thumb_side,,,,,,,,,,,,,,,
+2,index_side,index_side,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive
+3,middle_side,middle_side,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive
+4,thumb_flex,thumb_flex,,,,,,,,,,,,,,,
+5,index_flex,index_flex,,,,card,card,card,card,card,card,card,card,card,card,card,card
+5,index_flex,index_assist,,,,card,card,card,card,card,card,card,card,card,card,card,card
+6,middle_flex,middle_assist,,,,card,card,card,card,card,card,card,card,card,card,card,card
+6,middle_flex,middle_flex,,,,card,card,card,card,card,card,card,card,card,card,card,card
+7,ring_flex,ring_assist,,,,card,card,card,card,card,card,card,card,card,card,card,card
+7,ring_flex,ring_flex,,,,card,card,card,card,card,card,card,card,card,card,card,card
+8,little_flex,little_assist,,,,card,card,card,card,card,card,card,card,card,card,card,card
+8,little_flex,little_flex,,,,card,card,card,card,card,card,card,card,card,card,card,card
+9,ring_side,ring_side,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive
+10,little_side,little_side,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive,passive

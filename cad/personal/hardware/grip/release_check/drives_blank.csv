@@ -1,0 +1,11 @@
+lane,drive,motor_unplugged,finger_lock_in,spread_line_slack,pulleys_free,planned_stop_g,peak_g,fingertip_g,note
+1,thumb_side,,n/a,n/a,n/a,,,,
+2,index_side,,,,n/a,0,n/a,n/a,
+3,middle_side,,,,n/a,0,n/a,n/a,
+4,thumb_flex,,n/a,n/a,n/a,,,,
+5,index_flex,,n/a,n/a,,,,,
+6,middle_flex,,n/a,n/a,,,,,
+7,ring_flex,,n/a,n/a,,,,,
+8,little_flex,,n/a,n/a,,,,,
+9,ring_side,,,,n/a,0,n/a,n/a,
+10,little_side,,,,n/a,0,n/a,n/a,

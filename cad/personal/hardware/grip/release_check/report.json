@@ -1,0 +1,495 @@
+{
+ "status": "Calculated. Nothing printed, pulled or powered. No rating, and no permission to power anything.",
+ "caps_N": {
+  "main": 8.0,
+  "assist": 5.0,
+  "thumb": 8.0,
+  "fingertip": 5.0,
+  "link_ceiling": 12.0,
+  "link_ceiling_qualified": false
+ },
+ "margins": {
+  "release_over_work": 1.25,
+  "highest_over_lowest_release": 1.22,
+  "tray_extra_N": 0.8
+ },
+ "split": {
+  "assist_per_drum_N": [
+   0.8,
+   1.01
+  ],
+  "main_per_drum_N": [
+   0.52,
+   0.69
+  ],
+  "stuck_pulley_per_drum_N": 1.59
+ },
+ "default_input_N": {
+  "long": 8.75,
+  "thumb": 5.75,
+  "assist": 7.55,
+  "main": 5.03
+ },
+ "outputs_at_default": {
+  "thumb_side": {
+   "drive": "thumb_side",
+   "lane": 1,
+   "working_N": 6.85,
+   "worst_N": 10.15,
+   "link_floor_N": 8.56,
+   "cap_at_desk_N": 6.21,
+   "room": 0.73,
+   "verdict": "impossible, works above the cap",
+   "room_worst": 0.49
+  },
+  "index_side": {
+   "drive": "index_side",
+   "lane": 2,
+   "in_grip_N": 0.0,
+   "if_ever_pulled_N": 7.61,
+   "link_floor_N": 9.51,
+   "cap_at_desk_N": 6.56,
+   "room": 0.69,
+   "verdict": "impossible, works above the cap"
+  },
+  "middle_side": {
+   "drive": "middle_side",
+   "lane": 3,
+   "in_grip_N": 0.0,
+   "if_ever_pulled_N": 7.61,
+   "link_floor_N": 9.51,
+   "cap_at_desk_N": 7.0,
+   "room": 0.74,
+   "verdict": "impossible, works above the cap"
+  },
+  "thumb_flex": {
+   "drive": "thumb_flex",
+   "lane": 4,
+   "working_N": 5.75,
+   "worst_N": 5.8,
+   "link_floor_N": 7.19,
+   "cap_at_desk_N": 7.5,
+   "room": 1.04,
+   "verdict": "too narrow for 20 % spread",
+   "room_worst": 1.04
+  },
+  "index_flex": {
+   "drive": "index_flex",
+   "lane": 5,
+   "working_N": 5.03,
+   "worst_N": 6.42,
+   "link_floor_N": 6.29,
+   "cap_at_desk_N": 7.81,
+   "room": 1.24,
+   "verdict": "possible",
+   "room_worst": 0.97
+  },
+  "index_assist": {
+   "drive": "index_flex",
+   "lane": 5,
+   "working_N": 7.55,
+   "worst_N": 9.37,
+   "link_floor_N": 9.43,
+   "cap_at_desk_N": 4.89,
+   "room": 0.52,
+   "verdict": "impossible, works above the cap",
+   "room_worst": 0.42
+  },
+  "middle_assist": {
+   "drive": "middle_flex",
+   "lane": 6,
+   "working_N": 7.55,
+   "worst_N": 9.37,
+   "link_floor_N": 9.43,
+   "cap_at_desk_N": 4.8,
+   "room": 0.51,
+   "verdict": "impossible, works above the cap",
+   "room_worst": 0.41
+  },
+  "middle_flex": {
+   "drive": "middle_flex",
+   "lane": 6,
+   "working_N": 5.03,
+   "worst_N": 6.42,
+   "link_floor_N": 6.29,
+   "cap_at_desk_N": 7.81,
+   "room": 1.24,
+   "verdict": "possible",
+   "room_worst": 0.97
+  },
+  "ring_assist": {
+   "drive": "ring_flex",
+   "lane": 7,
+   "working_N": 7.55,
+   "worst_N": 9.37,
+   "link_floor_N": 9.43,
+   "cap_at_desk_N": 4.52,
+   "room": 0.48,
+   "verdict": "impossible, works above the cap",
+   "room_worst": 0.39
+  },
+  "ring_flex": {
+   "drive": "ring_flex",
+   "lane": 7,
+   "working_N": 5.03,
+   "worst_N": 6.42,
+   "link_floor_N": 6.29,
+   "cap_at_desk_N": 7.26,
+   "room": 1.15,
+   "verdict": "too narrow for 20 % spread",
+   "room_worst": 0.9
+  },
+  "little_assist": {
+   "drive": "little_flex",
+   "lane": 8,
+   "working_N": 7.55,
+   "worst_N": 9.37,
+   "link_floor_N": 9.43,
+   "cap_at_desk_N": 4.25,
+   "room": 0.45,
+   "verdict": "impossible, works above the cap",
+   "room_worst": 0.36
+  },
+  "little_flex": {
+   "drive": "little_flex",
+   "lane": 8,
+   "working_N": 5.03,
+   "worst_N": 6.42,
+   "link_floor_N": 6.29,
+   "cap_at_desk_N": 6.78,
+   "room": 1.08,
+   "verdict": "too narrow for 20 % spread",
+   "room_worst": 0.84
+  },
+  "ring_side": {
+   "drive": "ring_side",
+   "lane": 9,
+   "in_grip_N": 0.0,
+   "if_ever_pulled_N": 7.61,
+   "link_floor_N": 9.51,
+   "cap_at_desk_N": 6.56,
+   "room": 0.69,
+   "verdict": "impossible, works above the cap"
+  },
+  "little_side": {
+   "drive": "little_side",
+   "lane": 10,
+   "in_grip_N": 0.0,
+   "if_ever_pulled_N": 7.61,
+   "link_floor_N": 9.51,
+   "cap_at_desk_N": 6.21,
+   "room": 0.65,
+   "verdict": "impossible, works above the cap"
+  }
+ },
+ "judged_by_12N_only": {
+  "assist_as_drawn": {
+   "working_N": 7.55,
+   "floor_N": 9.43,
+   "room": 1.27,
+   "ok": true
+  },
+  "assist_worst_unit": {
+   "working_N": 9.37,
+   "floor_N": 11.72,
+   "room": 1.02,
+   "ok": false
+  },
+  "main_as_drawn": {
+   "working_N": 5.03,
+   "floor_N": 6.29,
+   "room": 1.91,
+   "ok": true
+  },
+  "main_worst_unit": {
+   "working_N": 6.42,
+   "floor_N": 8.03,
+   "room": 1.49,
+   "ok": true
+  },
+  "highest_drum_for_every_unit_N": 7.2
+ },
+ "provisional_drum_N": {
+  "index_flex": {
+   "stop": 4.3,
+   "first": 2.5,
+   "linked": 2.6
+  },
+  "middle_flex": {
+   "stop": 4.2,
+   "first": 2.5,
+   "linked": 2.6
+  },
+  "ring_flex": {
+   "stop": 3.9,
+   "first": 2.3,
+   "linked": 2.4
+  },
+  "little_flex": {
+   "stop": 3.6,
+   "first": 2.1,
+   "linked": 2.2
+  },
+  "thumb_side": {
+   "stop": 4.0,
+   "first": 4.0,
+   "linked": 4.0
+  },
+  "thumb_flex": {
+   "stop": 3.7,
+   "first": 3.7,
+   "linked": 3.7
+  },
+  "index_side": {
+   "stop": 0.0,
+   "first": 0.0,
+   "linked": 0.0
+  },
+  "middle_side": {
+   "stop": 0.0,
+   "first": 0.0,
+   "linked": 0.0
+  },
+  "ring_side": {
+   "stop": 0.0,
+   "first": 0.0,
+   "linked": 0.0
+  },
+  "little_side": {
+   "stop": 0.0,
+   "first": 0.0,
+   "linked": 0.0
+  }
+ },
+ "one_number_long_N": {
+  "stop": 3.6,
+  "first": 2.1,
+  "linked": 2.2
+ },
+ "thumb_pad_per_line": 1.35,
+ "link_reach": {
+  "window_needed_N": {
+   "index_assist": [
+    3.93,
+    4.89
+   ],
+   "middle_assist": [
+    3.93,
+    4.8
+   ],
+   "ring_assist": [
+    3.68,
+    4.52
+   ],
+   "little_assist": [
+    3.42,
+    4.25
+   ],
+   "thumb_side": [
+    5.0,
+    6.21
+   ],
+   "thumb_flex": [
+    4.62,
+    7.5
+   ]
+  },
+  "weakest_lead_link_N": 6.34,
+  "lead_fits_assist_cap": false,
+  "loop_two_strands_at_label_N": 17.79,
+  "magnet_flats_whose_estimate_fits": {
+   "thumb_side": [
+    10,
+    11,
+    12
+   ],
+   "thumb_flex": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  "magnet_real_over_estimate": [
+   0.65,
+   1.18
+  ],
+  "magnet_room_in_equalizer": false
+ },
+ "failures": {
+  "output_pulley_stuck_at_default_N": 14.75,
+  "drum_link_at_its_floor_N": 10.94,
+  "tendon_when_that_drum_link_parts_pulleys_free_N": 11.59,
+  "tendon_when_that_drum_link_parts_pulley_stuck_N": 18.24,
+  "drum_link_that_would_hold_5N_with_pulley_stuck_N": 2.63,
+  "one_tendon_link_parted": "The other goes slack until the loose half meets its lane end. Then it can load again, up to its own link",
+  "stall_large_drum_N": 63.04,
+  "stall_small_drum_N": 26.15,
+  "tendon_at_large_stall_pulley_stuck_N": 101.32,
+  "drum_N_per_mm": 1.75
+ },
+ "motion": {
+  "index": {
+   "assist_arm_mm": 5.9,
+   "knuckle_torque_at_5N_Nmm": 29.5,
+   "tube_drag_worst_pct": 2.2,
+   "drum_rest_N": 1.39,
+   "drum_fist_N": 2.92,
+   "fist_fits": true,
+   "fist_fits_first": false,
+   "drum_spare_mm": {
+    "nominal": 5.49,
+    "adverse": 3.45
+   }
+  },
+  "middle": {
+   "assist_arm_mm": 6.7,
+   "knuckle_torque_at_5N_Nmm": 33.5,
+   "tube_drag_worst_pct": 3.9,
+   "drum_rest_N": 1.88,
+   "drum_fist_N": 3.62,
+   "fist_fits": true,
+   "fist_fits_first": false,
+   "drum_spare_mm": {
+    "nominal": 4.03,
+    "adverse": 2.01
+   }
+  },
+  "ring": {
+   "assist_arm_mm": 6.3,
+   "knuckle_torque_at_5N_Nmm": 31.5,
+   "tube_drag_worst_pct": 9.7,
+   "drum_rest_N": 1.81,
+   "drum_fist_N": 3.34,
+   "fist_fits": true,
+   "fist_fits_first": false,
+   "drum_spare_mm": {
+    "nominal": 5.37,
+    "adverse": 3.49
+   }
+  },
+  "little": {
+   "assist_arm_mm": 5.6,
+   "knuckle_torque_at_5N_Nmm": 28.0,
+   "tube_drag_worst_pct": 15.1,
+   "drum_rest_N": 1.67,
+   "drum_fist_N": 3.06,
+   "fist_fits": true,
+   "fist_fits_first": false,
+   "drum_spare_mm": {
+    "nominal": 7.68,
+    "adverse": 5.93
+   }
+  },
+  "thumb_flex": {
+   "needs_N": 3.3,
+   "travel_left_mm": {
+    "nominal 5.75 N": {
+     "150": 5.38,
+     "120": 1.92
+    },
+    "nominal 3.70 N": {
+     "150": 6.12,
+     "120": 2.66
+    },
+    "adverse 5.75 N": {
+     "150": 3.69,
+     "120": 0.24
+    },
+    "adverse 3.70 N": {
+     "150": 5.03,
+     "120": 1.57
+    }
+   }
+  },
+  "thumb_side": {
+   "needs_N": 6.85,
+   "travel_left_mm": {
+    "nominal 6.85 N": {
+     "150": 6.2,
+     "120": 2.74
+    },
+    "nominal 4.00 N": {
+     "150": 7.27,
+     "120": 3.81
+    },
+    "adverse 6.85 N": {
+     "150": 4.19,
+     "120": 0.73
+    },
+    "adverse 4.00 N": {
+     "150": 6.1,
+     "120": 2.64
+    }
+   }
+  }
+ },
+ "bottle": {
+  "slide_mm_by_drum_N": {
+   "8.75": 1.67,
+   "8.00": 2.23,
+   "5.56": 6.02
+  },
+  "passes_2mm_screen": {
+   "8.75": true,
+   "8.00": false,
+   "5.56": false
+  },
+  "static_least_drum_N": {
+   "1x weight": 5.59,
+   "2x weight": 8.45
+  },
+  "most_drive_pull_in_any_run_N": {
+   "long": 8.75,
+   "thumb": 5.9
+  },
+  "thumb_pad_N": {
+   "nominal": 4.31,
+   "sudden_release": 6.67,
+   "double_weight": 6.05
+  }
+ },
+ "spread_lanes": {
+  "springs": 4,
+  "springs_per_lane": 1,
+  "preload_N": 6.9,
+  "normal_pull_N": 7.61,
+  "normal_pull_highest_accepted_N": 8.08,
+  "hard_stop_N": [
+   10.21,
+   10.94
+  ],
+  "link_floor_N": 9.51,
+  "hand_cap_N": 8.0
+ },
+ "controller": {
+  "motors": 10,
+  "motors_with_limits": 0,
+  "limits_force": false
+ },
+ "budget": {
+  "core_unchanged_usd": [
+   227.19,
+   258.81
+  ],
+  "lead_D2_usd": [
+   2.79,
+   2.89
+  ],
+  "loop_line_D3_usd": [
+   5.39,
+   5.99
+  ],
+  "scale_T1_usd": [
+   5.48,
+   12.0
+  ],
+  "core_if_D3_waits_usd": [
+   221.8,
+   252.82
+  ],
+  "two_magnet_modules": "not priced"
+ }
+}
