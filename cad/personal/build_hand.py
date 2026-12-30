@@ -135,9 +135,24 @@ def parts_report(specs, parts):
             tendon_model_at_2N=flex,
         )
     return dict(
-        description="Kinematic prototype. Lines show only the exposed palm spans. Spring, actuator and glove performance require bench tests.",
+        description="Kinematic prototype. STEP includes pins and socket fasteners. Cable spans are in the viewer. Elastic clamps, cord, wrist fasteners and drive hardware are not modeled.",
+        pin_diameter_mm=2,
         pin_counts_by_length_mm=dict(sorted(pins.items())),
         M2_counts_by_length_mm=dict(sorted(bolts.items())),
+        M2_plain_nuts=sum(bolts.values()),
+        M2x4_elastic_set_screws=sum(pins.values()),
+        wrist_hardware=dict(
+            M3x10_button_head=8,
+            M3x25_reused_from_claw=4,
+            M3_plain_nuts=4,
+        ),
+        lines=dict(
+            flexors=len(specs),
+            braid_diameter_mm=0.5,
+            elastic_returns=len(specs),
+            trial_elastic_diameter_mm=1.0,
+            note="Measure with the fingers assembled. Leave tails for knots, routing and preload. Travel is not cut length.",
+        ),
         print_solid_cm3=round(
             sum(p.shape.Volume() for p in parts if p.kind in ("base", "link", "palm"))
             / 1000,

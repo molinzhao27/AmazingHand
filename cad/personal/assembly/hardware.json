@@ -1,5 +1,6 @@
 {
-  "description": "Kinematic prototype. Lines show only the exposed palm spans. Spring, actuator and glove performance require bench tests.",
+  "description": "Kinematic prototype. STEP includes pins and socket fasteners. Cable spans are in the viewer. Elastic clamps, cord, wrist fasteners and drive hardware are not modeled.",
+  "pin_diameter_mm": 2,
   "pin_counts_by_length_mm": {
     "10": 2,
     "12": 10,
@@ -9,7 +10,21 @@
     "16": 6,
     "18": 4
   },
-  "print_solid_cm3": 93.25,
+  "M2_plain_nuts": 10,
+  "M2x4_elastic_set_screws": 14,
+  "wrist_hardware": {
+    "M3x10_button_head": 8,
+    "M3x25_reused_from_claw": 4,
+    "M3_plain_nuts": 4
+  },
+  "lines": {
+    "flexors": 5,
+    "braid_diameter_mm": 0.5,
+    "elastic_returns": 5,
+    "trial_elastic_diameter_mm": 1.0,
+    "note": "Measure with the fingers assembled. Leave tails for knots, routing and preload. Travel is not cut length."
+  },
+  "print_solid_cm3": 93.19,
   "digits": {
     "index": {
       "socket_pitch_deg": 10,
@@ -591,8 +606,8 @@
   },
   "print_extents_mm": {
     "open_palm": [
-      95.73,
-      41.09,
+      95.5,
+      40.74,
       86.19
     ],
     "index_base": [
