@@ -8,8 +8,9 @@ The [assembled 3D view](ten_line_bench.glb) shows a **stationary, unpowered test
 
 1. Check the [index trial](../trials/README.md) by hand. Test the cord returns, the bare hand and then the glove. Log the pull at the finger.
 2. Test [one sheath](../sheaths/README.md) and [one pair of rounded guides](../wear/README.md). Measure friction and shortening in the actual path. A bowed line can take more travel on the return stroke.
-3. Use the [dummy shaft](../drum_test/README.md) to check a spool through its full sweep by hand. Fit the [release](../release/README.md) and verify separation, travel and reset in an enclosed fixture, including with the drive line slack. Test one [spread module](../splay/README.md) with an actual spring before repeating it four times.
-4. Check [assembly clearance and access](../desk_fit/README.md). Keep the drives unplugged for mechanical fitting. The [optional bar](../relief/README.md) moves the couplers together. Neither it nor the magnets substitute for an emergency stop. Keep the board clamped. Keep people clear of the line of pull and of the moving links.
+3. Try one [empty housing on the removable riser](../lane/README.md) before buying motors. It uses two existing holes and lets you compare index and middle through the real hand. Remove the riser before fitting the shelf.
+4. Use the [dummy shaft](../drum_test/README.md) to check a spool through its full sweep by hand. Fit the [release](../release/README.md) and verify separation, travel and reset in an enclosed fixture, including with the drive line slack. Test one [spread module](../splay/README.md) with an actual spring before repeating it four times.
+5. Check [assembly clearance and access](../desk_fit/README.md). Keep the drives unplugged for mechanical fitting. The [optional bar](../relief/README.md) moves the couplers together. Neither it nor the magnets substitute for an emergency stop. Keep the board clamped. Keep people clear of the line of pull and of the moving links.
 
 ## Shop dimensions
 

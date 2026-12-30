@@ -268,6 +268,7 @@ def projects():
         ("trials", "report"),
         ("desk", "plates"),
         ("layout", "printing"),
+        ("lane", "printing"),
         ("relief", "slicing"),
         ("rail_test", "slicing"),
     ]:
@@ -308,7 +309,7 @@ def projects():
                 "hook_a",
                 "hook_b",
             ]
-    require(len(plates) == 45, "project count")
+    require(len(plates) == 47, "project count")
     return plates
 
 
@@ -383,6 +384,7 @@ def verify_cad(plates):
         "layout",
         "bench",
         "synchronizer",
+        "lane",
         "relief",
         "release",
         "sheaths",

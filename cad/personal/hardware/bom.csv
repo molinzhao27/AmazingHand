@@ -82,3 +82,6 @@ Optional check cords,M2 x 4 cheese head screw ISO 1207,4,each,one per trial digi
 Optional check cords,Low stretch 0.5 mm braid,1.2,m,two 150 mm lengths for each of four replacement fingers,synchronizer/README.md
 Electrical hold,One/two servo bench panel,1,reference,review only. No powered operation yet,electrical/README.md
 Electrical hold,Ten drive distribution,1,reference,separate parts list. No board fabricated or qualified,distribution/bom.csv
+Optional line test,Printed temporary riser plus one empty housing,101.06,g,Reusable lid and base and both nut seats included. No shuttles or magnets,lane/README.md
+Optional line test,0.5 mm continuous braid,1.2,m,Before trimming. Test one position at a time,lane/README.md
+Optional line test,Mounting screws and nuts,1,set,Borrow two M4 x 65 board sets and four M3 x 20 release sets. Return them later,lane/README.md

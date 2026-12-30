@@ -1,0 +1,72 @@
+{
+  "scope": "Empty housing on temporary riser. One line. Unpowered geometry only. Lid engraving omitted in STEP.",
+  "units": "mm",
+  "top_z": 46.3,
+  "anchors": [
+    [
+      -177,
+      190
+    ],
+    [
+      -177,
+      323
+    ]
+  ],
+  "holes": {
+    "index_flex": [
+      [
+        -137.74,
+        200.0
+      ],
+      [
+        -153.34,
+        314.0
+      ]
+    ],
+    "middle_flex": [
+      [
+        -109.74,
+        200.0
+      ],
+      [
+        -125.34,
+        314.0
+      ]
+    ]
+  },
+  "channels": {
+    "index_flex": {
+      "at_mm": [
+        -145.54,
+        320.0,
+        57.0
+      ],
+      "close_pairs": 31,
+      "parts": 20,
+      "min_line_air_mm": 0.2,
+      "socket_diameter_mm": 10.0,
+      "nut_land_mm": 4.0,
+      "mount_projection_mm": 1.4
+    },
+    "middle_flex": {
+      "at_mm": [
+        -117.54,
+        320.0,
+        57.0
+      ],
+      "close_pairs": 31,
+      "parts": 20,
+      "min_line_air_mm": 0.2,
+      "socket_diameter_mm": 10.0,
+      "nut_land_mm": 4.0,
+      "mount_projection_mm": 1.4
+    }
+  },
+  "board_fastener_projection_mm": 2.700000000000003,
+  "stl_sha256": "162cfee50bcdfce22607adf89b92585db65bd099587f518e84ab9c36b4b1c4bf",
+  "size_mm": [
+    86.0,
+    151.0,
+    46.2999992
+  ]
+}

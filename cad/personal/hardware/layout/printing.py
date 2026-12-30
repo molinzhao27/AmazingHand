@@ -27,11 +27,11 @@ JOBS = {
 }
 
 
-def run(n):
+def run(n, files=None, output=OUT):
     with tempfile.TemporaryDirectory() as d:
         path = Path(d)
-        files = list(JOBS[n])
-        if n == "one_release":
+        files = list(JOBS[n] if files is None else files)
+        if n in ("one_release", "line_test"):
             other = path / "seat_b.stl"
             other.write_bytes((HW / "release/stl/seat.stl").read_bytes())
             files.append(other)
@@ -55,7 +55,7 @@ def run(n):
         )
         if bad:
             raise RuntimeError(f"Withholding {n} because {bad}")
-        (OUT / (n + ".3mf")).write_bytes((path / n / "clean.3mf").read_bytes())
+        (output / (n + ".3mf")).write_bytes((path / n / "clean.3mf").read_bytes())
         return project
 
 
