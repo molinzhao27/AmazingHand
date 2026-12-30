@@ -1,0 +1,167 @@
+{
+  "status": "CAD only. Nothing printed, threaded or pulled.",
+  "all_checks_pass": true,
+  "checks": {
+    "same_parts_as_the_hand": true,
+    "no_overlap_free": true,
+    "no_overlap_locked": true,
+    "lines_clear_the_foot": true,
+    "lines_apart": true,
+    "holes_hang_past_the_desk": true,
+    "tools_reach": true
+  },
+  "same_solid_difference_mm3": {
+    "index_base": 0.0,
+    "index_proximal": 0.0,
+    "index_middle": 0.0,
+    "index_distal": 0.0,
+    "index_foot above the foot": 0.016,
+    "lip_coupon": 0.028,
+    "palm knuckle cut into": 0.008
+  },
+  "motion_free": {
+    "parts": [
+      "palm_10",
+      "index_base",
+      "index_pivot_pin",
+      "index_return_clamp",
+      "index_play_screw",
+      "index_link_clamp0",
+      "index_link_clamp1",
+      "index_link_clamp2",
+      "index_proximal",
+      "index_middle",
+      "index_distal",
+      "index_pin0",
+      "index_pin1",
+      "index_pin2",
+      "index_splay_lock"
+    ],
+    "poses": 65,
+    "solid_pairs_cut": 253,
+    "overlaps_mm3": {}
+  },
+  "motion_locked": {
+    "parts": [
+      "palm_10",
+      "index_base",
+      "index_pivot_pin",
+      "index_return_clamp",
+      "index_play_screw",
+      "index_link_clamp0",
+      "index_link_clamp1",
+      "index_link_clamp2",
+      "index_proximal",
+      "index_middle",
+      "index_distal",
+      "index_pin0",
+      "index_pin1",
+      "index_pin2",
+      "index_splay_lock"
+    ],
+    "poses": 34,
+    "solid_pairs_cut": 177,
+    "overlaps_mm3": {}
+  },
+  "lines": {
+    "line_surface_to_foot_mm": {
+      "flex": 0.45,
+      "side": 0.4,
+      "assist": 0.65,
+      "return": 0.4
+    },
+    "between_line_centres_mm": {
+      "flex to side": 3.14,
+      "flex to assist": 2.52,
+      "flex to return": 7.23,
+      "side to assist": 8.93,
+      "side to return": 13.95,
+      "assist to return": 4.0
+    },
+    "hole_past_desk_edge_mm": {
+      "flex": 3.09,
+      "side": 3.8,
+      "assist": 5.2,
+      "return": 9.86
+    },
+    "tool_path_overlap_mm3": {
+      "spread_pin": 0.0,
+      "play_screw_key": 0.0,
+      "lock_key": 0.0
+    }
+  },
+  "pull_from_straight": {
+    "straight": {
+      "angles_deg": [
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      "main_pull_mm": 0.0,
+      "assist_pull_mm": 0.0,
+      "main_arms_mm": {
+        "MCP": 4.8,
+        "PIP": 3.24,
+        "DIP": 2.39
+      },
+      "assist_arm_mm": 5.84
+    },
+    "rest": {
+      "angles_deg": [
+        0.0,
+        28.0,
+        29.0,
+        12.0
+      ],
+      "main_pull_mm": 4.7,
+      "assist_pull_mm": 1.84,
+      "main_arms_mm": {
+        "MCP": 5.64,
+        "PIP": 5.73,
+        "DIP": 3.11
+      },
+      "assist_arm_mm": 6.05
+    },
+    "bottle": {
+      "angles_deg": [
+        0.0,
+        31.6,
+        40.3,
+        25.7
+      ],
+      "main_pull_mm": 7.04,
+      "assist_pull_mm": 2.23,
+      "main_arms_mm": {
+        "MCP": 5.79,
+        "PIP": 6.26,
+        "DIP": 3.54
+      },
+      "assist_arm_mm": 6.26
+    },
+    "fist": {
+      "angles_deg": [
+        0.0,
+        85.0,
+        94.0,
+        66.0
+      ],
+      "main_pull_mm": 22.46,
+      "assist_pull_mm": 8.8,
+      "main_arms_mm": {
+        "MCP": 7.08,
+        "PIP": 7.68,
+        "DIP": 3.43
+      },
+      "assist_arm_mm": 6.73
+    }
+  },
+  "stl_sha256_16": {
+    "index_base": "1a1e17fa60c67958",
+    "index_proximal": "a62a5b4dc3c88baa",
+    "index_middle": "0aaf6f9a1f350e4b",
+    "index_distal": "5a0eda6359322718",
+    "lip_coupon": "fcb8c92f963411a3",
+    "index_foot": "17c89b9397e056dc"
+  }
+}

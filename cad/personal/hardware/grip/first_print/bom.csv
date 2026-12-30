@@ -1,0 +1,14 @@
+when,item,qty,reuse_in_hand,note
+print,"PETG for both plates, brims included",28.8 g,base and three links,Foot and coupon are throwaway. Allow extra for purge
+needed,2 x 12 mm smooth steel pin,4,yes,"3 finger joints, 1 spread pivot. Pin kit H1 in ../economy/bom.csv"
+needed,M2 x 4 cup-point set screw,3,yes,Clamp the finger elastic in each link. Kit H3
+needed,M2 x 5 cup-point set screw,1,yes,Takes up play in the spread pivot. Kit H3
+needed,M3 x 4 cone-point set screw,1,yes,Side lock. Listing S4. Cup points chew the pocket
+needed,0.5 mm low-stretch braid,2 x 400 mm,no,Main line and assist line. Spool H5
+needed,1.0 mm round elastic,250 mm,no,Finger return. Spool H6. Stiffness unmeasured
+tool,Small clamp,2,,One each side of the knuckle
+tool,Luggage or spring scale up to 1 kg in 10 g steps,1,,Listing T1
+tool,1.5 mm and 0.9 mm hex keys,1 each,,"M3 lock, M2 set screws. The 0.9 mm key needs a thin straight 16 mm reach"
+tool,"2.0 and 2.2 mm drill or reamer, 2.5 mm drill, 1.8 mm flat punch",1 each,,"Finish pin holes from the coupon result. 2.5 mm only cleans the lock's screw hole"
+later,M2 x 4 cup-point set screw,1,yes,Spread return clamp. Only for the swing test
+later,0.5 mm braid and 1.0 mm elastic,1 each,no,Spread line and spread return. Only for the swing test
