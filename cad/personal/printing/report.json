@@ -1,0 +1,719 @@
+{
+ "status": "sliced only, nothing printed",
+ "all_checks_pass": true,
+ "slicer": "AnycubicSlicerNext 2.0.0.3",
+ "presets": {
+  "Anycubic Kobra X 0.4 nozzle": "1.3.2609.02",
+  "0.16mm Standard @Anycubic Kobra X 0.4 nozzle": "1.3.2512.05",
+  "Anycubic PETG @Anycubic Kobra X 0.4 nozzle": "1.3.2601.17"
+ },
+ "whole_hand": {
+  "plates": [
+   "open_palm",
+   "fingers_19",
+   "wrist_A_B"
+  ],
+  "parts": 22,
+  "time": "9h 4m",
+  "grams_total": 128.72
+ },
+ "inputs": {
+  "commit": "243f659",
+  "checks": {
+   "assembly_has_the_20_expected_parts": true,
+   "sizes_match_hardware_json": true,
+   "ring_shortening_is_3mm": true,
+   "all_watertight": true,
+   "stl_files_committed_unchanged": true
+  },
+  "sha256_16": {
+   "assembly/stl/index_base.stl": "f0c5e1d5ec5cc91e",
+   "assembly/stl/index_distal.stl": "1471a8dd12e170eb",
+   "assembly/stl/index_middle.stl": "c07535e89d41570f",
+   "assembly/stl/index_proximal.stl": "aec16d46fa245af1",
+   "assembly/stl/little_base.stl": "07294c0399b1ad41",
+   "assembly/stl/little_distal.stl": "52d1164fe14f040c",
+   "assembly/stl/little_middle.stl": "ca65202e2e119e96",
+   "assembly/stl/little_proximal.stl": "766ddffd8120261e",
+   "assembly/stl/middle_base.stl": "897912910a7045ec",
+   "assembly/stl/middle_distal.stl": "e6633b73fb00d9a4",
+   "assembly/stl/middle_middle.stl": "800ec72dbc82515f",
+   "assembly/stl/middle_proximal.stl": "dd30b3b9a46a72ac",
+   "assembly/stl/open_palm.stl": "cd9ead3126ccb1c7",
+   "assembly/stl/ring_base.stl": "3eaa9f976043b736",
+   "assembly/stl/ring_distal.stl": "5cfc6a7f7cbc1553",
+   "assembly/stl/ring_middle.stl": "cf29e232684af2ab",
+   "assembly/stl/ring_proximal.stl": "d40d7efdc5459496",
+   "assembly/stl/thumb_base.stl": "f9585c3c7923a7df",
+   "assembly/stl/thumb_distal.stl": "4c7b16a1bd061e98",
+   "assembly/stl/thumb_proximal.stl": "58c234d2cd4657af",
+   "digits/bench/pin_fit_coupon.stl": "05ecba8b67836711",
+   "wrist/stl/A_talon_base.stl": "c290df71fd0d910c",
+   "wrist/stl/B_palm_plate.stl": "ac06a79312637d7d"
+  }
+ },
+ "plates": {
+  "coupon": {
+   "parts": [
+    "pin_fit_coupon"
+   ],
+   "time": "13m 34s",
+   "grams_total": 1.88,
+   "grams_support": 0.0,
+   "grams_brim": 0.06,
+   "printed_xy_mm": [
+    [
+     124.9,
+     109.9
+    ],
+    [
+     135.1,
+     150.1
+    ]
+   ],
+   "smallest_part_gap_mm": null,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament",
+    "not_support_traditional_timelapse"
+   ],
+   "settings_in_gcode": {
+    "layer_height": "0.16",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "enable_prime_tower": "0",
+    "support_on_build_plate_only": "1",
+    "enable_support": "0",
+    "filament_type": "PETG",
+    "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+    "nozzle_temperature": "230",
+    "textured_plate_temp": "75",
+    "curr_bed_type": "Textured PEI Plate",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "25"
+   },
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   },
+   "project_3mf": {
+    "gcode_inside": false,
+    "personal_text_hits": 0,
+    "printer_connection_fields_set": [],
+    "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+    "filament_type": [
+     "PETG"
+    ],
+    "resliced": {
+     "time": "13m 34s",
+     "grams_total": 1.88
+    }
+   }
+  },
+  "bench_index_coupon": {
+   "parts": [
+    "index_base",
+    "index_distal",
+    "index_middle",
+    "index_proximal",
+    "pin_fit_coupon"
+   ],
+   "time": "56m 57s",
+   "grams_total": 14.07,
+   "grams_support": 0.0,
+   "grams_brim": 0.32,
+   "printed_xy_mm": [
+    [
+     85.6,
+     98.8
+    ],
+    [
+     175.6,
+     158.4
+    ]
+   ],
+   "smallest_part_gap_mm": 8.0,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "settings_in_gcode": {
+    "layer_height": "0.16",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "enable_prime_tower": "0",
+    "support_on_build_plate_only": "1",
+    "enable_support": "0",
+    "filament_type": "PETG",
+    "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+    "nozzle_temperature": "230",
+    "textured_plate_temp": "75",
+    "curr_bed_type": "Textured PEI Plate",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "25"
+   },
+   "overhangs_reaching_2mm_or_starting_in_air": {
+    "index_proximal": [
+     {
+      "z_mm": 9.72,
+      "area_mm2": 1.06,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "index_middle": [
+     {
+      "z_mm": 9.4,
+      "area_mm2": 1.43,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "index_base": [
+     {
+      "z_mm": 10.04,
+      "area_mm2": 0.62,
+      "reach_mm": 3.2,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ]
+   },
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   },
+   "project_3mf": {
+    "gcode_inside": false,
+    "personal_text_hits": 0,
+    "printer_connection_fields_set": [],
+    "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+    "filament_type": [
+     "PETG"
+    ],
+    "resliced": {
+     "time": "56m 58s",
+     "grams_total": 14.07
+    }
+   }
+  },
+  "fingers_19": {
+   "parts": [
+    "index_base",
+    "index_distal",
+    "index_middle",
+    "index_proximal",
+    "little_base",
+    "little_distal",
+    "little_middle",
+    "little_proximal",
+    "middle_base",
+    "middle_distal",
+    "middle_middle",
+    "middle_proximal",
+    "ring_base",
+    "ring_distal",
+    "ring_middle",
+    "ring_proximal",
+    "thumb_base",
+    "thumb_distal",
+    "thumb_proximal"
+   ],
+   "time": "3h 57m 3s",
+   "grams_total": 57.54,
+   "grams_support": 0.0,
+   "grams_brim": 1.21,
+   "printed_xy_mm": [
+    [
+     46.9,
+     63.9
+    ],
+    [
+     211.9,
+     196.1
+    ]
+   ],
+   "smallest_part_gap_mm": 8.0,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "settings_in_gcode": {
+    "layer_height": "0.16",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "enable_prime_tower": "0",
+    "support_on_build_plate_only": "1",
+    "enable_support": "0",
+    "filament_type": "PETG",
+    "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+    "nozzle_temperature": "230",
+    "textured_plate_temp": "75",
+    "curr_bed_type": "Textured PEI Plate",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "25"
+   },
+   "overhangs_reaching_2mm_or_starting_in_air": {
+    "middle_proximal": [
+     {
+      "z_mm": 10.52,
+      "area_mm2": 1.63,
+      "reach_mm": 3.4,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "ring_proximal": [
+     {
+      "z_mm": 9.72,
+      "area_mm2": 0.03,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "index_proximal": [
+     {
+      "z_mm": 9.72,
+      "area_mm2": 1.06,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "little_proximal": [
+     {
+      "z_mm": 8.92,
+      "area_mm2": 1.69,
+      "reach_mm": 2.7,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "thumb_proximal": [
+     {
+      "z_mm": 9.72,
+      "area_mm2": 1.16,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "middle_middle": [
+     {
+      "z_mm": 9.88,
+      "area_mm2": 1.12,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "ring_middle": [
+     {
+      "z_mm": 9.56,
+      "area_mm2": 1.51,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "index_middle": [
+     {
+      "z_mm": 9.4,
+      "area_mm2": 1.43,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "little_middle": [
+     {
+      "z_mm": 8.92,
+      "area_mm2": 1.25,
+      "reach_mm": 2.6,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "middle_base": [
+     {
+      "z_mm": 11.64,
+      "area_mm2": 1.9,
+      "reach_mm": 3.6,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "ring_base": [
+     {
+      "z_mm": 10.84,
+      "area_mm2": 1.22,
+      "reach_mm": 3.4,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "index_base": [
+     {
+      "z_mm": 10.04,
+      "area_mm2": 0.62,
+      "reach_mm": 3.2,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "thumb_base": [
+     {
+      "z_mm": 10.04,
+      "area_mm2": 0.62,
+      "reach_mm": 3.2,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "little_base": [
+     {
+      "z_mm": 9.56,
+      "area_mm2": 1.21,
+      "reach_mm": 3.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ]
+   },
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   },
+   "project_3mf": {
+    "gcode_inside": false,
+    "personal_text_hits": 0,
+    "printer_connection_fields_set": [],
+    "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+    "filament_type": [
+     "PETG"
+    ],
+    "resliced": {
+     "time": "3h 57m 14s",
+     "grams_total": 57.54
+    }
+   }
+  },
+  "open_palm": {
+   "parts": [
+    "open_palm"
+   ],
+   "time": "3h 51m 37s",
+   "grams_total": 48.63,
+   "grams_support": 11.37,
+   "grams_brim": 0.07,
+   "printed_xy_mm": [
+    [
+     80.0,
+     88.2
+    ],
+    [
+     183.4,
+     150.3
+    ]
+   ],
+   "smallest_part_gap_mm": null,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament",
+    "not_support_traditional_timelapse"
+   ],
+   "settings_in_gcode": {
+    "layer_height": "0.16",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "enable_prime_tower": "0",
+    "support_on_build_plate_only": "1",
+    "enable_support": "1",
+    "filament_type": "PETG",
+    "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+    "nozzle_temperature": "230",
+    "textured_plate_temp": "75",
+    "curr_bed_type": "Textured PEI Plate",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "25"
+   },
+   "overhangs_reaching_2mm_or_starting_in_air": {
+    "open_palm": [
+     {
+      "z_mm": 13.08,
+      "area_mm2": 21.66,
+      "reach_mm": 3.2,
+      "starts_in_air": false,
+      "supported_share": 0.81
+     },
+     {
+      "z_mm": 41.88,
+      "area_mm2": 0.03,
+      "reach_mm": 13.2,
+      "starts_in_air": true,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 57.72,
+      "area_mm2": 1.13,
+      "reach_mm": 4.5,
+      "starts_in_air": true,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 57.88,
+      "area_mm2": 17.81,
+      "reach_mm": 7.7,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 58.68,
+      "area_mm2": 7.22,
+      "reach_mm": 2.0,
+      "starts_in_air": false,
+      "supported_share": 0.91
+     },
+     {
+      "z_mm": 68.92,
+      "area_mm2": 20.04,
+      "reach_mm": 5.1,
+      "starts_in_air": true,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 69.08,
+      "area_mm2": 50.79,
+      "reach_mm": 3.5,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 69.24,
+      "area_mm2": 22.64,
+      "reach_mm": 3.5,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 69.24,
+      "area_mm2": 8.42,
+      "reach_mm": 2.7,
+      "starts_in_air": false,
+      "supported_share": 0.35
+     },
+     {
+      "z_mm": 69.4,
+      "area_mm2": 8.71,
+      "reach_mm": 2.9,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 69.4,
+      "area_mm2": 19.59,
+      "reach_mm": 3.6,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 69.56,
+      "area_mm2": 47.49,
+      "reach_mm": 3.5,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 69.72,
+      "area_mm2": 28.88,
+      "reach_mm": 2.4,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 70.36,
+      "area_mm2": 0.11,
+      "reach_mm": 2.6,
+      "starts_in_air": true,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 73.72,
+      "area_mm2": 72.9,
+      "reach_mm": 6.8,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     },
+     {
+      "z_mm": 73.88,
+      "area_mm2": 156.88,
+      "reach_mm": 6.4,
+      "starts_in_air": false,
+      "supported_share": 1.0
+     }
+    ]
+   },
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "used_line_holes_clear": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   },
+   "support_in_line_holes": {
+    "used": [],
+    "spare": [
+     {
+      "hand_x_z_mm": [
+       -24,
+       3.6
+      ],
+      "up_to_mm": 11.4
+     },
+     {
+      "hand_x_z_mm": [
+       -24,
+       7.2
+      ],
+      "up_to_mm": 11.4
+     },
+     {
+      "hand_x_z_mm": [
+       24,
+       7.2
+      ],
+      "up_to_mm": 11.4
+     }
+    ]
+   },
+   "project_3mf": {
+    "gcode_inside": false,
+    "personal_text_hits": 0,
+    "printer_connection_fields_set": [],
+    "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+    "filament_type": [
+     "PETG"
+    ],
+    "resliced": {
+     "time": "3h 51m 37s",
+     "grams_total": 48.63
+    }
+   }
+  },
+  "wrist_A_B": {
+   "parts": [
+    "A_talon_base",
+    "B_palm_plate"
+   ],
+   "time": "1h 15m 57s",
+   "grams_total": 22.55,
+   "grams_support": 0.0,
+   "grams_brim": 0.27,
+   "printed_xy_mm": [
+    [
+     66.4,
+     102.1
+    ],
+    [
+     193.6,
+     157.9
+    ]
+   ],
+   "smallest_part_gap_mm": 8.8,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "settings_in_gcode": {
+    "layer_height": "0.16",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%",
+    "brim_type": "outer_only",
+    "brim_width": "3",
+    "enable_prime_tower": "0",
+    "support_on_build_plate_only": "1",
+    "enable_support": "0",
+    "filament_type": "PETG",
+    "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+    "nozzle_temperature": "230",
+    "textured_plate_temp": "75",
+    "curr_bed_type": "Textured PEI Plate",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "25"
+   },
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   },
+   "project_3mf": {
+    "gcode_inside": false,
+    "personal_text_hits": 0,
+    "printer_connection_fields_set": [],
+    "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+    "filament_type": [
+     "PETG"
+    ],
+    "resliced": {
+     "time": "1h 15m 57s",
+     "grams_total": 22.55
+    }
+   }
+  }
+ }
+}
