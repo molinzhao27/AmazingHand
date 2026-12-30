@@ -1,0 +1,648 @@
+{
+ "units": "mm, degrees, N",
+ "status": "CAD checked. Nothing printed, assembled or loaded.",
+ "frame": "Rack: origin on the desk midway between the bays, y = 0 on the servo axes, +Y to the hand, +Z up",
+ "drive": {
+  "pitch_radius": 6.0,
+  "groove_floor_radius": 5.75,
+  "usable_deg": 240.0,
+  "usable_throw": 25.133,
+  "wrap_at_release_deg": 28.0,
+  "wrap_at_full_pull_deg": 268.0,
+  "wrap_at_electrical_end_deg": 298.0,
+  "servo_counts": {
+   "released": 102,
+   "full_pull": 922,
+   "sense": "rising count winds in; confirm at first power-up"
+  },
+  "arm_angle_released_deg": 289.0,
+  "spline_step_deg": 18,
+  "anchor_in_spool_frame": [
+   -4.754,
+   -4.433
+  ],
+  "takeup": 8.0,
+  "line_pull_at_rated_torque": 12.3,
+  "line_pull_at_stall": 37.6
+ },
+ "rack": {
+  "bays": 2,
+  "bay_pitch": 134.0,
+  "overall": [
+   268.0,
+   89.0,
+   60.4
+  ],
+  "y_range_printed": [
+   -52.0,
+   37.0
+  ],
+  "sheath_nose_y": [
+   46.5,
+   54.5
+  ],
+  "channel_pitch": 22.0,
+  "exit_height": 54.25
+ },
+ "channels": [
+  {
+   "channel": "index_curl",
+   "bank": "A",
+   "slot": 1,
+   "servo_axis_xy": [
+    -111.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    -105.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    -105.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "middle_curl",
+   "bank": "A",
+   "slot": 2,
+   "servo_axis_xy": [
+    -89.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    -83.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    -83.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "ring_curl",
+   "bank": "A",
+   "slot": 3,
+   "servo_axis_xy": [
+    -67.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    -61.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    -61.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "little_curl",
+   "bank": "A",
+   "slot": 4,
+   "servo_axis_xy": [
+    -45.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    -39.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    -39.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "thumb_curl",
+   "bank": "A",
+   "slot": 5,
+   "servo_axis_xy": [
+    -23.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    -17.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    -17.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "index_splay",
+   "bank": "B",
+   "slot": 1,
+   "servo_axis_xy": [
+    23.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    29.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    29.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "middle_splay",
+   "bank": "B",
+   "slot": 2,
+   "servo_axis_xy": [
+    45.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    51.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    51.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "ring_splay",
+   "bank": "B",
+   "slot": 3,
+   "servo_axis_xy": [
+    67.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    73.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    73.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "little_splay",
+   "bank": "B",
+   "slot": 4,
+   "servo_axis_xy": [
+    89.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    95.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    95.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "channel": "thumb_opposition",
+   "bank": "B",
+   "slot": 5,
+   "servo_axis_xy": [
+    111.0,
+    0.0
+   ],
+   "sheath_seat_xyz": [
+    117.0,
+    16.5,
+    54.25
+   ],
+   "tendon_exit_xyz": [
+    117.0,
+    46.5,
+    54.25
+   ],
+   "direction": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "exit_note": "At zero take-up. Take-up moves seat and exit by 0 to 8 mm along +Y.",
+ "parts": {
+  "spool": {
+   "stl": "stl/spool.stl",
+   "step": "step/spool.step",
+   "qty_full_kit": 10,
+   "qty_first_print": 1,
+   "size_mm": [
+    18.0,
+    18.0,
+    7.55
+   ],
+   "solid_cm3": 1.27,
+   "orientation": "top flange on the bed, horn pocket up",
+   "supports": false
+  },
+  "sheath_stop": {
+   "stl": "stl/sheath_stop.stl",
+   "step": "step/sheath_stop.step",
+   "qty_full_kit": 10,
+   "qty_first_print": 1,
+   "size_mm": [
+    9.0,
+    33.0,
+    14.7
+   ],
+   "solid_cm3": 1.91,
+   "orientation": "sheath slot on the bed, nut slot up",
+   "supports": false
+  },
+  "deck_5ch": {
+   "stl": "stl/deck_5ch.stl",
+   "step": "step/deck_5ch.step",
+   "qty_full_kit": 2,
+   "qty_first_print": 0,
+   "size_mm": [
+    134.0,
+    63.0,
+    18.0
+   ],
+   "solid_cm3": 94.09,
+   "orientation": "servo side on the bed",
+   "supports": false
+  },
+  "cover_A_curls": {
+   "stl": "stl/cover_A_curls.stl",
+   "step": "step/cover_A_curls.step",
+   "qty_full_kit": 1,
+   "qty_first_print": 0,
+   "size_mm": [
+    116.0,
+    63.0,
+    2.4
+   ],
+   "solid_cm3": 14.91,
+   "orientation": "text up",
+   "supports": false
+  },
+  "cover_B_splays": {
+   "stl": "stl/cover_B_splays.stl",
+   "step": "step/cover_B_splays.step",
+   "qty_full_kit": 1,
+   "qty_first_print": 0,
+   "size_mm": [
+    116.0,
+    63.0,
+    2.4
+   ],
+   "solid_cm3": 14.88,
+   "orientation": "text up",
+   "supports": false
+  },
+  "rack_bay": {
+   "stl": "stl/rack_bay.stl",
+   "step": "step/rack_bay.step",
+   "qty_full_kit": 2,
+   "qty_first_print": 0,
+   "size_mm": [
+    134.0,
+    89.0,
+    40.0
+   ],
+   "solid_cm3": 74.52,
+   "orientation": "base on the bed",
+   "supports": false
+  },
+  "test_deck_1ch": {
+   "stl": "stl/test_deck_1ch.stl",
+   "step": "step/test_deck_1ch.step",
+   "qty_full_kit": 0,
+   "qty_first_print": 1,
+   "size_mm": [
+    46.0,
+    63.0,
+    18.0
+   ],
+   "solid_cm3": 29.04,
+   "orientation": "servo side on the bed",
+   "supports": false
+  },
+  "test_cover_1ch": {
+   "stl": "stl/test_cover_1ch.stl",
+   "step": "step/test_cover_1ch.step",
+   "qty_full_kit": 0,
+   "qty_first_print": 1,
+   "size_mm": [
+    28.0,
+    63.0,
+    2.4
+   ],
+   "solid_cm3": 3.67,
+   "orientation": "text up",
+   "supports": false
+  },
+  "test_stand_1ch": {
+   "stl": "stl/test_stand_1ch.stl",
+   "step": "step/test_stand_1ch.step",
+   "qty_full_kit": 0,
+   "qty_first_print": 1,
+   "size_mm": [
+    46.0,
+    89.0,
+    40.0
+   ],
+   "solid_cm3": 51.17,
+   "orientation": "base on the bed",
+   "supports": false
+  },
+  "fit_coupon": {
+   "stl": "stl/fit_coupon.stl",
+   "step": "step/fit_coupon.step",
+   "qty_full_kit": 0,
+   "qty_first_print": 1,
+   "size_mm": [
+    72.0,
+    22.0,
+    6.0
+   ],
+   "solid_cm3": 8.5,
+   "orientation": "print first",
+   "supports": false
+  }
+ },
+ "bom": [
+  {
+   "item": "Feetech SCS0009 servo",
+   "qty_full_kit": 10,
+   "qty_one_channel": 1,
+   "source": "same servo as the original hand",
+   "use": "drive"
+  },
+  {
+   "item": "AmazingHand reworked cross horn (one arm, M2 tap at 5 mm)",
+   "qty_full_kit": 10,
+   "qty_one_channel": 1,
+   "source": "original part, original rework",
+   "use": "drive"
+  },
+  {
+   "item": "M2x4 servo centre screw",
+   "qty_full_kit": 10,
+   "qty_one_channel": 1,
+   "source": "supplied with the servo (assembly guide p. 5)",
+   "use": "horn to spline"
+  },
+  {
+   "item": "2x7 servo self-tapper",
+   "qty_full_kit": 20,
+   "qty_one_channel": 2,
+   "source": "supplied with the servo (assembly guide p. 5)",
+   "use": "servo ears to deck"
+  },
+  {
+   "item": "M2x8 pan or cap head, head at most 4.0 wide",
+   "qty_full_kit": 10,
+   "qty_one_channel": 1,
+   "source": "buy",
+   "use": "spool to horn arm"
+  },
+  {
+   "item": "M2 nut",
+   "qty_full_kit": 10,
+   "qty_one_channel": 1,
+   "source": "same nut the original horn uses",
+   "use": "under the horn arm"
+  },
+  {
+   "item": "M3x20 socket head cap screw",
+   "qty_full_kit": 10,
+   "qty_one_channel": 1,
+   "source": "buy",
+   "use": "sheath stop take-up"
+  },
+  {
+   "item": "M3x16 socket or button head",
+   "qty_full_kit": 14,
+   "qty_one_channel": 3,
+   "source": "buy",
+   "use": "cover to deck"
+  },
+  {
+   "item": "M3x12 socket or button head",
+   "qty_full_kit": 8,
+   "qty_one_channel": 4,
+   "source": "buy",
+   "use": "bank to rack"
+  },
+  {
+   "item": "M3x25 screw",
+   "qty_full_kit": 2,
+   "qty_one_channel": 0,
+   "source": "buy, same size as the wrist uses",
+   "use": "rack bay to rack bay"
+  },
+  {
+   "item": "M3 nut, 5.5 across flats, 2.4 thick",
+   "qty_full_kit": 34,
+   "qty_one_channel": 8,
+   "source": "buy",
+   "use": "jack, cover, bank, rack"
+  },
+  {
+   "item": "M3 washer",
+   "qty_full_kit": 4,
+   "qty_one_channel": 0,
+   "source": "buy",
+   "use": "rack bay to rack bay"
+  },
+  {
+   "item": "Cable tie, 2.5 wide",
+   "qty_full_kit": 20,
+   "qty_one_channel": 2,
+   "source": "buy",
+   "use": "sheath clamp and wiring"
+  },
+  {
+   "item": "Braided line, 0.5 mm",
+   "qty_full_kit": "10 runs",
+   "qty_one_channel": "1 run",
+   "source": "buy, strength to be chosen",
+   "use": "tendon"
+  },
+  {
+   "item": "Sheath, 2.0 OD / 1.0 ID",
+   "qty_full_kit": "10 runs",
+   "qty_one_channel": "1 run",
+   "source": "buy, material to be chosen",
+   "use": "tendon"
+  },
+  {
+   "item": "Wood screw up to 4 mm, or a desk clamp on the 26 mm rear lip",
+   "qty_full_kit": 8,
+   "qty_one_channel": 2,
+   "source": "buy",
+   "use": "rack to desk"
+  }
+ ],
+ "measure_before_final_print": [
+  {
+   "what": "Horn hub outside diameter",
+   "expected_mm": 5.8,
+   "ok_mm": [
+    5.6,
+    6.0
+   ],
+   "if_not": "HUB_R"
+  },
+  {
+   "what": "Horn arm thickness at the hole",
+   "expected_mm": 1.5,
+   "ok_mm": [
+    1.3,
+    1.6
+   ],
+   "if_not": "ARM_T"
+  },
+  {
+   "what": "Hub height above the arm top",
+   "expected_mm": 0.5,
+   "ok_mm": [
+    0.3,
+    0.65
+   ],
+   "if_not": "HUB_TOP"
+  },
+  {
+   "what": "Hub length below the arm",
+   "expected_mm": 2.5,
+   "ok_mm": [
+    2.4,
+    2.8
+   ],
+   "if_not": "HUB_BOTTOM"
+  },
+  {
+   "what": "Arm hole centre to horn centre",
+   "expected_mm": 5.0,
+   "ok_mm": [
+    4.85,
+    5.15
+   ],
+   "if_not": "ARM_HOLE"
+  },
+  {
+   "what": "Arm width at the hole, after trimming",
+   "expected_mm": 4.296,
+   "ok_mm": [
+    4.0,
+    4.4
+   ],
+   "if_not": "ARM_R, or file the arm"
+  },
+  {
+   "what": "Gap between horn and servo case with the M2x4 tight",
+   "expected_mm": 0.2,
+   "ok_mm": [
+    0.1,
+    0.6
+   ],
+   "if_not": "HORN_GAP"
+  },
+  {
+   "what": "Sheath outside diameter",
+   "expected_mm": 2.0,
+   "ok_mm": [
+    1.9,
+    2.05
+   ],
+   "if_not": "SHEATH_SLOT, use the coupon"
+  },
+  {
+   "what": "Line diameter under light pull",
+   "expected_mm": 0.5,
+   "ok_mm": [
+    0.4,
+    0.6
+   ],
+   "if_not": "LINE_D (moves the pitch radius)"
+  },
+  {
+   "what": "Finished knot or crimp width",
+   "expected_mm": 2.2,
+   "ok_mm": [
+    1.8,
+    3.2
+   ],
+   "if_not": "retie, or add a washer up to 3.2"
+  },
+  {
+   "what": "Line pulled in from 0 to 240 deg, at the sheath end",
+   "expected_mm": 25.13,
+   "ok_mm": [
+    24.6,
+    25.7
+   ],
+   "if_not": "check the knot and the line diameter"
+  }
+ ],
+ "servo_source": "https://files.seeedstudio.com/products/Feetech/SCS0009-Specifications.pdf"
+}
