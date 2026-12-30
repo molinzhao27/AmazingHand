@@ -1,0 +1,169 @@
+{
+ "units": "mm, N",
+ "status": "CAD, calculation and slicer only. Nothing printed, assembled, pulled or connected.",
+ "frame": "line along +Y from servo (y = 0) to hand, x = 0 on the line, z = 0 mounting face",
+ "envelope": {
+  "width": 24.0,
+  "length": 116.0,
+  "height_lid": 22.2,
+  "height_tab": 28.7,
+  "rack_pitch": 28.0
+ },
+ "line": {
+  "x": 0.0,
+  "z": 10.7,
+  "servo_face_y": 0.0,
+  "hand_face_y": 116.0
+ },
+ "sheath_seat": {
+  "slot": 2.2,
+  "depth": 8.0,
+  "pressed_height": 1.75,
+  "line_slot": 0.9,
+  "stop_y": {
+   "servo": 8.0,
+   "hand": 108.0
+  }
+ },
+ "mount": {
+  "screw": "M3x20 from above, 7.8 below the module: plate 3 to 5 thick plus nut",
+  "holes_xy": [
+   [
+    7.8,
+    6.0
+   ],
+   [
+    -7.8,
+    110.0
+   ]
+  ],
+  "clear_hole": 3.4,
+  "lid_nuts_xy_kept_in_by_the_plate": [
+   [
+    -7.8,
+    6.0
+   ],
+   [
+    7.8,
+    110.0
+   ]
+  ]
+ },
+ "travel": {
+  "total": 40.25,
+  "useful": 31.0,
+  "spare_hand_end": 5.0,
+  "spare_servo_end": 4.25,
+  "tab_centre_y_at_0": 95.8,
+  "tab_centre_y_at_31": 64.8
+ },
+ "shuttle_length": {
+  "hand": 22.55,
+  "drive": 29.2
+ },
+ "magnet_nearest_servo_face": 42.0,
+ "bom_one_module": [
+  {
+   "item": "Disc magnet 12 x 10 mm, N45, nickel plated (supermagnete S-12-10-N or equal)",
+   "qty": 1,
+   "use": "in the hand shuttle, behind 0.8 mm of plastic"
+  },
+  {
+   "item": "M6x10 hex bolt, full thread, plain or zinc-plated STEEL. Not stainless",
+   "qty": 1,
+   "use": "adjustable armature. Must stick firmly to the magnet"
+  },
+  {
+   "item": "M6 hex nut, steel, 10 across flats, 5 high",
+   "qty": 1,
+   "use": "holds the armature"
+  },
+  {
+   "item": "Smooth dowel 3 x 12 mm, steel",
+   "qty": 2,
+   "use": "one eye of line each"
+  },
+  {
+   "item": "M2x12 countersunk screw",
+   "qty": 4,
+   "use": "caps"
+  },
+  {
+   "item": "M2 hex nut",
+   "qty": 4,
+   "use": "caps"
+  },
+  {
+   "item": "M3x20 button head screw",
+   "qty": 4,
+   "use": "2 for the lid, 2 to mount"
+  },
+  {
+   "item": "M3 hex nut",
+   "qty": 4,
+   "use": "2 for the lid, 2 under the mounting plate"
+  }
+ ],
+ "parts": {
+  "base": {
+   "qty": 1,
+   "size_mm": [
+    24.0,
+    116.0,
+    19.2
+   ],
+   "solid_cm3": 25.19,
+   "orientation": "floor on the bed"
+  },
+  "lid": {
+   "qty": 1,
+   "size_mm": [
+    24.0,
+    116.0,
+    10.85
+   ],
+   "solid_cm3": 6.75,
+   "orientation": "face with the text on the bed"
+  },
+  "hand_body": {
+   "qty": 1,
+   "size_mm": [
+    17.2,
+    22.55,
+    25.7
+   ],
+   "solid_cm3": 3.68,
+   "orientation": "flat side on the bed, tab up"
+  },
+  "hand_cap": {
+   "qty": 1,
+   "size_mm": [
+    17.2,
+    22.35,
+    6.55
+   ],
+   "solid_cm3": 0.76,
+   "orientation": "countersinks on the bed, feet up"
+  },
+  "drive_body": {
+   "qty": 1,
+   "size_mm": [
+    17.2,
+    29.2,
+    18.2
+   ],
+   "solid_cm3": 4.34,
+   "orientation": "flat side on the bed"
+  },
+  "drive_cap": {
+   "qty": 1,
+   "size_mm": [
+    17.2,
+    29.0,
+    6.55
+   ],
+   "solid_cm3": 1.13,
+   "orientation": "countersinks on the bed, feet up"
+  }
+ }
+}
