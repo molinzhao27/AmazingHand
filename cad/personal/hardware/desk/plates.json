@@ -1,0 +1,242 @@
+{
+ "status": "sliced only, nothing printed",
+ "settings": {
+  "layer_height": "0.16",
+  "wall_loops": "4",
+  "sparse_infill_density": "40%",
+  "brim_type": "outer_only",
+  "brim_width": "3",
+  "enable_prime_tower": "0",
+  "support_on_build_plate_only": "1",
+  "enable_support": "0",
+  "filament": "PETG",
+  "printer": "Anycubic Kobra X 0.4 nozzle"
+ },
+ "checks": {
+  "plates_ok": true,
+  "plates_cover_rack_counts": true,
+  "first_fit_plate_covers_counts": true,
+  "nothing_starts_in_air": true
+ },
+ "rack_time": "17 h 47 min",
+ "rack_grams": 339.4,
+ "plates": {
+  "0_first_fit": {
+   "parts": [
+    "cell_frame",
+    "cell_cover",
+    "cell_bar",
+    "cell_keeper_front",
+    "cell_keeper_rear",
+    "spool_flex",
+    "spool_side",
+    "slider"
+   ],
+   "size_mm": [
+    163.2,
+    105.5
+   ],
+   "time": "3h 54m 0s",
+   "grams": 68.93,
+   "supports": false,
+   "ok": true
+  },
+  "1_frames": {
+   "parts": [
+    "frame",
+    "frame"
+   ],
+   "size_mm": [
+    172.6,
+    162.0
+   ],
+   "time": "8h 21m 36s",
+   "grams": 172.5,
+   "supports": false,
+   "ok": true
+  },
+  "2_bars_keepers_tray": {
+   "parts": [
+    "bar_flex",
+    "tray",
+    "bar_side",
+    "keeper_flex_front",
+    "keeper_flex_rear",
+    "keeper_side_front",
+    "keeper_side_rear"
+   ],
+   "size_mm": [
+    201.2,
+    189.8
+   ],
+   "time": "4h 50m 52s",
+   "grams": 89.42,
+   "supports": false,
+   "ok": true
+  },
+  "3_covers": {
+   "parts": [
+    "cover_flex",
+    "cover_side"
+   ],
+   "size_mm": [
+    148.6,
+    135.0
+   ],
+   "time": "1h 42m 50s",
+   "grams": 40.54,
+   "supports": false,
+   "ok": true
+  },
+  "4_spools_sliders": {
+   "parts": [
+    "spool_flex",
+    "spool_flex",
+    "spool_flex",
+    "spool_flex",
+    "spool_flex",
+    "spool_side",
+    "spool_side",
+    "spool_side",
+    "spool_side",
+    "spool_side",
+    "slider",
+    "slider",
+    "slider",
+    "slider",
+    "slider",
+    "slider",
+    "slider",
+    "slider",
+    "slider",
+    "slider"
+   ],
+   "size_mm": [
+    221.0,
+    68.0
+   ],
+   "time": "2h 52m 36s",
+   "grams": 36.91,
+   "supports": false,
+   "ok": true
+  }
+ },
+ "overhangs_reaching_2mm_or_starting_in_air": {
+  "cell_frame": [
+   {
+    "z_mm": 37.08,
+    "area_mm2": 75.83,
+    "reach_mm": 7.0,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 37.08,
+    "area_mm2": 75.83,
+    "reach_mm": 7.0,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 56.33,
+    "reach_mm": 2.2,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 235.88,
+    "reach_mm": 10.9,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 56.33,
+    "reach_mm": 2.2,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 56.33,
+    "reach_mm": 2.2,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 235.88,
+    "reach_mm": 10.9,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 56.33,
+    "reach_mm": 2.2,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   }
+  ],
+  "frame": [
+   {
+    "z_mm": 37.08,
+    "area_mm2": 75.83,
+    "reach_mm": 7.0,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 37.08,
+    "area_mm2": 75.83,
+    "reach_mm": 7.0,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 56.33,
+    "reach_mm": 2.2,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 235.88,
+    "reach_mm": 10.9,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 56.33,
+    "reach_mm": 2.2,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 56.33,
+    "reach_mm": 2.2,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 235.88,
+    "reach_mm": 10.9,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   },
+   {
+    "z_mm": 48.12,
+    "area_mm2": 56.33,
+    "reach_mm": 2.2,
+    "starts_in_air": false,
+    "supported_share": 0.0
+   }
+  ]
+ }
+}

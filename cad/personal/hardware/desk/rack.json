@@ -1,0 +1,196 @@
+{
+ "units": "mm",
+ "frame": "x along the rack, +y sheath exit, z up, z = 0 on the desk, origin at the rack centre",
+ "glb": "rack.glb is the same frame in metres",
+ "ports": {
+  "index_flex": {
+   "xyz": [
+    -145.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 6.75
+  },
+  "middle_flex": {
+   "xyz": [
+    -117.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 6.75
+  },
+  "ring_flex": {
+   "xyz": [
+    -89.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 6.75
+  },
+  "little_flex": {
+   "xyz": [
+    -61.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 6.75
+  },
+  "thumb_flex": {
+   "xyz": [
+    -33.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 6.75
+  },
+  "index_side": {
+   "xyz": [
+    43.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 3.25
+  },
+  "middle_side": {
+   "xyz": [
+    71.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 3.25
+  },
+  "ring_side": {
+   "xyz": [
+    99.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 3.25
+  },
+  "little_side": {
+   "xyz": [
+    127.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 3.25
+  },
+  "thumb_side": {
+   "xyz": [
+    155.54,
+    38.5,
+    57.0
+   ],
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 3.25
+  }
+ },
+ "bounds_mm": [
+  [
+   -182.58,
+   -37.5,
+   0.0
+  ],
+  [
+   182.58,
+   40.5,
+   66.3
+  ]
+ ],
+ "bounds_note": "hardware only: each drawn sheath ends at its port, so start yours there",
+ "sheath_mm": {
+  "od": 2.0,
+  "id": 1.0,
+  "line": 0.5
+ },
+ "port_y_adjust_mm": [
+  -3.0,
+  3.5
+ ],
+ "servo_ids": {
+  "index_flex": 1,
+  "middle_flex": 2,
+  "ring_flex": 3,
+  "little_flex": 4,
+  "thumb_flex": 5,
+  "index_side": 6,
+  "middle_side": 7,
+  "ring_side": 8,
+  "little_side": 9,
+  "thumb_side": 10
+ },
+ "counts": {
+  "frame": 2,
+  "bar_flex": 1,
+  "bar_side": 1,
+  "keeper_flex_front": 1,
+  "keeper_flex_rear": 1,
+  "keeper_side_front": 1,
+  "keeper_side_rear": 1,
+  "cover_flex": 1,
+  "cover_side": 1,
+  "spool_flex": 5,
+  "spool_side": 5,
+  "slider": 10,
+  "tray": 1
+ },
+ "first_fit_counts": {
+  "cell_frame": 1,
+  "cell_bar": 1,
+  "cell_keeper_front": 1,
+  "cell_keeper_rear": 1,
+  "cell_cover": 1,
+  "spool_flex": 1,
+  "spool_side": 1,
+  "slider": 1
+ }
+}
