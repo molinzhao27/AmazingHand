@@ -363,8 +363,8 @@
       ],
       "thumb": [
         36.0,
-        0.0,
-        0.0
+        3.0,
+        15.5
       ]
     },
     "pull_from_rest_mm": {
@@ -372,7 +372,7 @@
       "middle_flex": 0.0,
       "ring_flex": 0.0,
       "little_flex": 0.0,
-      "thumb_flex": -1.2162,
+      "thumb_flex": -0.0116,
       "index_side": 0.0,
       "middle_side": 0.0,
       "ring_side": 0.0,
@@ -384,7 +384,7 @@
       "middle_flex": 180.4692,
       "ring_flex": 163.9687,
       "little_flex": 135.9179,
-      "thumb_flex": 114.743,
+      "thumb_flex": 113.5384,
       "index_side": 83.7557,
       "middle_side": 84.9866,
       "ring_side": 79.1613,
@@ -413,9 +413,9 @@
         -54.217
       ],
       "thumb": [
-        -29.855,
-        78.203,
-        -96.851
+        -19.38,
+        77.561,
+        -94.616
       ]
     }
   },
@@ -447,8 +447,8 @@
       ],
       "thumb": [
         36.0,
-        0.0,
-        0.0
+        3.0,
+        15.5
       ]
     },
     "pull_from_rest_mm": {
@@ -456,7 +456,7 @@
       "middle_flex": 16.1493,
       "ring_flex": 14.6181,
       "little_flex": 11.3079,
-      "thumb_flex": -1.2162,
+      "thumb_flex": -0.0116,
       "index_side": 0.0,
       "middle_side": 0.0,
       "ring_side": 0.0,
@@ -468,7 +468,7 @@
       "middle_flex": 164.3199,
       "ring_flex": 149.3506,
       "little_flex": 124.61,
-      "thumb_flex": 114.743,
+      "thumb_flex": 113.5384,
       "index_side": 83.7557,
       "middle_side": 84.9866,
       "ring_side": 79.1613,
@@ -497,9 +497,9 @@
         -27.177
       ],
       "thumb": [
-        -29.855,
-        78.203,
-        -96.851
+        -19.38,
+        77.561,
+        -94.616
       ]
     }
   },
@@ -615,8 +615,8 @@
       ],
       "thumb": [
         36.0,
-        0.0,
-        0.0
+        3.0,
+        15.5
       ]
     },
     "pull_from_rest_mm": {
@@ -624,7 +624,7 @@
       "middle_flex": 16.1493,
       "ring_flex": 14.6181,
       "little_flex": 11.3079,
-      "thumb_flex": -1.2162,
+      "thumb_flex": -0.0116,
       "index_side": 0.0,
       "middle_side": 0.0,
       "ring_side": 0.0,
@@ -636,7 +636,7 @@
       "middle_flex": 164.3199,
       "ring_flex": 149.3506,
       "little_flex": 124.61,
-      "thumb_flex": 114.743,
+      "thumb_flex": 113.5384,
       "index_side": 83.7557,
       "middle_side": 84.9866,
       "ring_side": 79.1613,
@@ -665,9 +665,9 @@
         -27.177
       ],
       "thumb": [
-        -29.855,
-        78.203,
-        -96.851
+        -19.38,
+        77.561,
+        -94.616
       ]
     }
   }

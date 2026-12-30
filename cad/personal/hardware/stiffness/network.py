@@ -1,4 +1,4 @@
-"""Independent hand-scale check: the nine truss members as 3-D beams, no mesh.
+"""Independent hand-scale check: the twelve truss members as 3-D beams, no mesh.
 
 Repeats the centerlines in ../bridge.py. ROOTS are the `root` values of
 knuckles.module.build / thumb.module.build at commit 6b3e7cf.
@@ -48,7 +48,7 @@ def member(a, b, sec, E, G):
     x = (b - a) / L
     w = np.array([1.0, 0, 0]) - x[0] * x  # width direction, level in the hand
     if np.linalg.norm(w) < 0.2:
-        raise ValueError("Member runs along the width direction")
+        w = np.array([0.0, 1, 0]) - x[1] * x  # round transverse tie
     w /= np.linalg.norm(w)
     R = np.array([x, w, np.cross(x, w)])
     A, Iw, Ih, J = sec
@@ -92,10 +92,13 @@ def compliance(E_axial, E_cross, wall, core, targets):
     for l, r in ties():
         for n, t in (l, r):
             on_rail[n][t] = None
-    rail = octagon(8.5, 6.4, wall, core)
+    distals = {}
     roots = {}
     for n in LONG:
-        a, b = map(np.array, RAILS[n])
+        depth = 2.5 if n == "little" else 3.5
+        rail = octagon(8.5, 6.4 + depth, wall, core)
+        offset = np.array([0, 0, depth * 0.5])
+        a, b = np.array(RAILS[n]) + offset
         start = a + (b - a) * (11.4 - a[1]) / (b[1] - a[1])  # leaves the heel at 11.4
         prev = add(start, True)
         for t in sorted(on_rail[n]):
@@ -104,8 +107,18 @@ def compliance(E_axial, E_cross, wall, core, targets):
             prev = k
         mid = add(b)
         members.append((prev, mid, rail, E_axial))
-        roots[n] = add(ROOTS[n])
-        members.append((mid, roots[n], rail, E_axial))
+        end = np.array(ROOTS[n]) + offset
+        distals[n] = add(0.3 * b + 0.7 * end)
+        roots[n] = add(end)
+        members.append((mid, distals[n], rail, E_axial))
+        members.append((distals[n], roots[n], rail, E_axial))
+    # The diagonal web connections are approximated at the new neutral
+    # axes. The round distal braces run through those axes in the CAD.
+    r = 2.8
+    area = np.pi * (r**2 - (1 - core) * max(0.0, r - wall)**2)
+    I = np.pi * (r**4 - (1 - core) * max(0.0, r - wall)**4) / 4
+    for a, b in itertools.pairwise(LONG):
+        members.append((distals[a], distals[b], (area, I, I, 2 * I), E_cross))
     for (l, s), (r, t) in ties():
         members.append(
             (on_rail[l][s], on_rail[r][t], octagon(6, 4.7, wall, core), E_cross)
@@ -119,7 +132,7 @@ def compliance(E_axial, E_cross, wall, core, targets):
     C[np.ix_(free, free)] = np.linalg.inv(K[np.ix_(free, free)])
     out = {}
     for n in LONG:
-        d = np.asarray(targets[n]) - ROOTS[n]
+        d = np.asarray(targets[n]) - pts[roots[n]]
         H = np.eye(6)  # wrench at target -> wrench at root
         H[3:, :3] = np.array([[0, -d[2], d[1]], [d[2], 0, -d[0]], [-d[1], d[0], 0]])
         i = 6 * roots[n]

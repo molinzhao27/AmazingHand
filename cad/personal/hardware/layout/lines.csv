@@ -1,0 +1,11 @@
+id,channel,wrist_x,wrist_z,sheath_mm,hand_braid_rough_mm,drive_braid_rough_mm,spring_braid_rough_mm,mu_012_drive_N,estimated_mm,upper_mm,remaining_mm,nominal_issues,adverse_issues
+1,index_flex,-24,0,398.6,750,420,0,7.5185,22.9935,23.1733,3.7481,,drum travel & coupler travel & release window
+2,middle_flex,24,7.2,409.6,780,420,0,8.1576,25.8202,26.0434,0.878,,drum travel & coupler travel & release window
+3,ring_flex,24,3.6,396.3,750,420,0,7.3122,23.5423,23.7125,3.2089,,drum travel & coupler travel & release window
+4,little_flex,24,0,385.6,710,420,0,6.1861,19.5914,19.7167,7.2047,,drum travel & release window
+5,thumb_flex,-24,7.2,375.3,670,420,0,3.61,8.1086,8.1684,18.7529,,
+6,index_side,-24,-3.6,379.2,650,270,260,7.6517,7.6197,7.7505,5.2116,,drum travel
+7,middle_side,-24,3.6,391.4,660,270,260,7.6517,6.6714,6.8578,6.1043,,
+8,ring_side,24,-3.6,382.4,650,270,260,7.6517,6.4637,6.6182,6.3439,,
+9,little_side,24,-7.2,391.4,650,270,260,7.6517,7.5049,7.6921,5.2701,,drum travel
+10,thumb_side,-24,-7.2,425.9,640,420,0,7.2636,8.8378,9.0667,3.8954,,drum travel & release window

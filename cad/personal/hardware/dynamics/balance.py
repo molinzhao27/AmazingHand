@@ -174,17 +174,15 @@ def run(path, out):
     b.m = mujoco.MjModel.from_xml_path(str(out / "trimmed.xml"))
     b.d = mujoco.MjData(b.m)
     check.rest(b)
-    # Release the thumb while keeping its swing on the outer stop. The
-    # desired zero bend may miss if an elastic goes slack near extension.
+    # Retain a little bend while the thumb swings clear. At full pay-out
+    # the simulation loaded the extension stop during the whole finger fold.
     presets_by_tension = {
         "rest": REST,
-        "clear": np.r_[REST[:4], 0.0],
-        "folded": np.r_[CLOSED[:4], 0.0],
+        "clear": np.r_[REST[:4], 1.26],
+        "folded": np.r_[CLOSED[:4], 1.26],
         "fist": CLOSED,
     }
     ctrl = {k: control(b, poses[k], v) for k, v in presets_by_tension.items()}
-    for name in ["clear", "folded"]:
-        ctrl[name][4] = b.m.actuator_ctrlrange[4, 0]
     if np.linalg.norm(ctrl["rest"]) > 1.0e-4:
         raise ValueError(("wrong rest", ctrl["rest"]))
     info = {"input": b.source, "rest_N": REST, "fist_N": CLOSED, "trials": {}}

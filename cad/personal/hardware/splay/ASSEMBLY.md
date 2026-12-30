@@ -45,17 +45,22 @@ Servo off, plug out.
 4. Back the drum off 1.5 mm of line (26 deg at 3.25 mm). That slack lets the finger reach its rest stop.
 5. Trim the tails so they cannot reach the wheel.
 
-## Tune
+## Tune by hand
 
-1. Start with a low torque limit, about 5 % (near 25 N at stall figures). It protects the line. It is not what limits the finger.
-2. Step the servo in until the finger touches its spread stop. If the gap is already open, enter the scale reading as
-   `scale_at_spread_stop_N`. If it is still closed, the pull is under 7.1 N: leave `null`.
-3. Go on until the gap is about 1.7 mm (stroke + 10 mm of line). Lift the hand on edge and check that the finger stays on its stop.
-   If it does not, add travel up to the full setting in `settings.csv`. If that is not enough, straighten the sheath or soften the return cord.
-4. Save this count as SPREAD. Save the slack position from step 4 above as REST. No position in between is meaningful.
-5. Keep at least 2 mm of travel left (first mark from the rear wall).
-6. Cycle 20 times. The finger must reach both stops every time and the reading should repeat within about 0.5 N.
-7. Read the scale again after a day under use. A lower reading means the sheath has shortened: add travel.
+Keep the drive disconnected. Clamp the module to the board, guard the spring and use a force gauge on the input
+line. The gauge reads tension even when the module gap is shut. Back off fully before adjusting a clamp.
+
+1. Take up slack slowly. Record the travel and gauge reading when the finger reaches its stop. Stop at
+   binding, clamp movement, damage or a rise in force without movement. If the gap opens before the stop,
+   record the actual scale reading as `scale_at_spread_stop_N`. Otherwise leave it null.
+2. Check that releasing returns the finger to rest, then repeat with the hand on edge and with the glove.
+   If reach is inconsistent, check the line ends, friction, bend radius and return cord before adding travel.
+3. Record REST and SPREAD as measured distances. Leave at least 2 mm of drawbar travel in reserve. Cycle
+   by hand 20 times, looking for repeatability within 0.5 N. Recheck after a day for creep.
+4. The calculations in `settings.csv` use a sample sheath. The longer settings can exceed rack travel.
+   Treat them as scenarios only. The spring has a finite stroke and a hard stop. It cannot provide
+   independent overload protection. Require a separate tested mechanical release and the
+   [electrical checks](../electrical/BRINGUP.md) before considering powered movement.
 
 ## Better numbers for `bench.json`
 
@@ -68,5 +73,6 @@ Servo off, plug out.
 
 ## Release
 
-**Servo off first.** Hold the plug, pull it 2.5 mm towards the hand, lift, and let it ease towards the module. The finger returns to rest.
-To reset: servo to REST, plug back in its seat, cage between the SET marks.
+Isolate power and remove stored line tension before servicing. With the drive line slack and spring
+retained, hold the plug, draw it 2.5 mm towards the hand and lift it out. Before refitting verify that
+the cage slides freely. Restore the plug and check the cage between the SET marks with the finger at rest.

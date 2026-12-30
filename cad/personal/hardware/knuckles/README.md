@@ -65,7 +65,7 @@ For the palm:
 - **Stops:** 0.1 mm of print error on a stop face shifts it by about 0.8 deg. File to suit.
 - **Play:** without `play_screw` set, the gaps allow about 2.4 deg of tilt, near 4 to 5 mm at the fingertip.
 - **Strength, hand calculation only:** 5 N across a straight fingertip gives up to 18 MPa in the base and
-  15 MPa in the clevis, where it pulls the layers apart. Treat 5 N as the ceiling until a sample is broken.
+  15 MPa in the clevis, where it pulls the layers apart. This example excludes the palm. It gives no allowable load. Start with an unloaded trial and [test the rails](../stiffness/README.md) separately.
 - **Return cord:** the pull above ignores friction. Set 2.5 to 3 N at rest. The cord has only 9 mm of free
   length and stretches a further 1.6 mm at full index spread, so its pull rises as the finger opens.
 - **Not modelled:** friction, wear, creep of the cord, glove stiffness. Spread is outward only; fingers do not

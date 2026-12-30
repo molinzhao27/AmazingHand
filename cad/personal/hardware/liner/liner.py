@@ -1,7 +1,7 @@
 """Removable foam palm pad and optional back sheet for the open right hand.
 
-    PY=/Users/molin/AmazingHand/.venv/bin/python
-    $PY liner.py [--cad /Users/molin/AmazingHand/cad/personal]     # about 50 s
+    PY=python
+    $PY liner.py [--cad PATH_TO_PERSONAL]     # about 50 s
 
 Reads --cad only (code, hand_10.json, palm STL, part meshes, skin_*.npz). Writes pads.json (outlines),
 pads.svg, pads_letter.pdf, preview.png, pads.stl and report.json here. Then run check.py.
@@ -23,7 +23,7 @@ from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser()
-ap.add_argument("--cad", type=Path, default=Path("/Users/molin/AmazingHand/cad/personal"))
+ap.add_argument("--cad", type=Path, default=HERE.parents[1])
 CAD = ap.parse_known_args()[0].cad.resolve()
 sys.path.insert(0, str(CAD))
 sys.dont_write_bytecode = True

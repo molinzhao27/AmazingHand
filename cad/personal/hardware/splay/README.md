@@ -14,8 +14,8 @@ purpose, the finger lands on its own stop, and the spring takes up the rest. Fou
 2. **Your spare 10 mm covers all four fingers with the hand level.** Index falls 0.6 N short when the hand is on edge and has to lift the
    finger. Keep its sheath bends to about 90 deg in total and it has 0.7 N to spare.
 3. **Put the modules on the rack's own board and run the line bare from drum to module.** A 200 mm sheath there costs about 1.3 mm.
-4. **The finger cannot be pulled harder than the spring at its end stop:** 15.6 N, up to 17.8 N with spring tolerances. That limit is
-   mechanical. It does not protect the servo's side of the line.
+4. **Use a separate overload release.** The static spring model reaches 15.6 N at its stop, up to 17.8 N
+   with tolerances. It cannot account for jams, failed parts or dynamic loads. The input also needs protection.
 
 ## How it works
 
@@ -23,7 +23,7 @@ purpose, the finger lands on its own stop, and the spring takes up the rest. Fou
 - **Above 7.1 N the gap opens** and pull rises by only 0.37 N per mm of gap (0.27 N per mm of line with the sheath).
 - **Scale:** the wheel's spring-side face against the marks reads newtons. *It counts only while the gap is open. Closed means anything from 0 to 7.1 N.*
 - **End stop:** the drawbar meets the housing's rear wall 1.1 mm before the spring could go solid, even with the finger line jammed.
-- **Release, servo off:** pull the yellow plug 2.5 mm towards the hand (about 1 N more than the reading) and lift. The finger returns by its own cord.
+- **Service plug:** isolate power, slacken the line and follow the [removal steps](ASSEMBLY.md).
 
 ## Force, deflection and travel
 
@@ -67,14 +67,12 @@ sheath 1250 mm. Put readings in `bench.json` and run `settings.py`; `ASSEMBLY.md
 
 ## Parts
 
-Per module: five PETG prints, 25 g and 1 h 20 min, no supports; one spring; M2 and M3 screws (`hardware.json`). Only the springs
-need buying: [Lee LC 026E 14 M](https://www.leespring.com/product/compression-spring-lc026e14m-music-wire), 4 plus a spare. I have no list of your
-assortment, so check it has M2x16. Size: 117 x 22 x 27 mm, line 10.6 mm above the board, fits the 28 mm lanes.
+Per module: five PETG prints, 25 g and 1 h 20 min, no supports; one spring; M2 and M3 screws (`hardware.json`). The spring candidate is [Lee LC 026E 14 M](https://www.leespring.com/product/compression-spring-lc026e14m-music-wire), one for a first test. Check your assortment for M2x16. Size: 117 x 22 x 27 mm, line 10.6 mm above the board, fits the 28 mm lanes.
 
 ## Limits
 
 - **No strength claims.** Clamp grip, printed parts, knots and sheath ends are untested. At 10 N the PTFE wall carries 4 MPa and will creep, so re-read the scale after a day.
-- **Cap the servo torque.** At 3.25 mm an STS3215-C001 pulls about 120 N at rated and 500 N at stall. Past the end stop all of that goes into the
+- **Do not rely on a servo setting to limit tension.** At 3.25 mm an STS3215-C001 pulls about 120 N at rated and 500 N at stall. Past the end stop all of that goes into the
   servo line, its clamp and the rear wall.
 - Never seat or lift the plug while the servo moves.
 - The rod guides the spring, which is long enough to bow. Rubbing there will make readings differ slightly between pulling and releasing.
@@ -83,7 +81,7 @@ assortment, so check it has M2x16. Size: 117 x 22 x 27 mm, line 10.6 mm above th
 ## Rebuild
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
+PY=python
 $PY module.py          # stl/, step/, module.json
 $PY settings.py        # settings.json, settings.csv
 $PY check.py           # 43 checks, report.json

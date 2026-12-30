@@ -52,7 +52,7 @@ def off(b, digits=NAMES):
     return max(max(abs(q(b, n)[0]), np.abs(q(b, n)[1] - b.geo[n].rest).max()) for n in digits)
 
 
-def go(b, ctrl, ramp=0.2, limit=4.0, trace=None):
+def go(b, ctrl, ramp=0.2, limit=4.0, trace=None, sample=None):
     """Move the spools, then wait until every hinge has stopped."""
     start, ctrl = b.d.ctrl.copy(), np.asarray(ctrl, float)
     dt, chunk = b.m.opt.timestep, 10
@@ -61,6 +61,8 @@ def go(b, ctrl, ramp=0.2, limit=4.0, trace=None):
     for i in range(round(limit / dt / chunk)):
         b.d.ctrl[:] = start + (ctrl - start) * min(1, (i + 1) / steps)
         mujoco.mj_step(b.m, b.d, chunk)
+        if sample is not None:
+            sample()
         if trace is not None:
             trace.append(off(b))
         still = still + 1 if i >= steps and np.abs(b.d.qvel).max() < 1e-4 else 0

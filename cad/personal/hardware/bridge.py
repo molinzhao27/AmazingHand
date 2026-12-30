@@ -81,6 +81,11 @@ def truss(data):
         "little": [(20.5, 8.8, 7.6), (30.0, 38.0, 5.7)],
         "thumb": [(-24.6, 2.9, -2.3)],
     }
+    # Keep the palmar edge of each rail at the old height to preserve
+    # the ten exposed tendon runs. Put extra depth on the dorsal side.
+    # The little finger has less room under the curved glove.
+    extra = dict(index=3.5, middle=3.5, ring=3.5, little=2.5)
+    ties = {}
     for n, end in roots.items():
         path = [*rails[n], end]
         for i, (a, b) in enumerate(pairwise(path)):
@@ -90,7 +95,13 @@ def truss(data):
                 a = a - 0.8 * (b - a) / np.linalg.norm(b - a)
             if abs(b[1] - a[1]) < 0.01:
                 raise ValueError((n, a, b))
-            yield beam(a, b, 8.5 if n != "thumb" else 7.4, 6.4 if n != "thumb" else 5.2)
+            if n == "thumb":
+                yield beam(a, b, 7.4, 5.2)
+                continue
+            rise = np.array([0, 0, extra[n] / 2])
+            yield beam(a + rise, b + rise, 8.5, 6.4 + extra[n])
+        if n != "thumb":
+            ties[n] = 0.30 * np.asarray(path[1]) + 0.70 * end + rise
     for left, right in pairwise(NAMES[:4]):
         if left in roots and right in roots:
             a = np.array(rails[left][0])
@@ -98,6 +109,9 @@ def truss(data):
             c = np.array(rails[right][0])
             d = np.array(rails[right][1])
             yield beam(0.59 * a + 0.41 * b, 0.1 * c + 0.9 * d, 6.0, 4.7)
+            # A second row shares bending load between finger roots while
+            # leaving the knuckle pins and return clamps accessible.
+            yield rod(ties[left], ties[right], 5.6)
 
 
 def palm(data, modules):

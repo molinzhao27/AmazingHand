@@ -76,7 +76,7 @@ Power off, by hand. Do it in this order and stop at the first failure.
 It also passes: straight fitting path with the hand held still, 2.6 cm² resting on the rails, thread path, PDF bars and outline areas, SVG page scale.
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
+PY=python
 $PY -B liner.py && $PY -B check.py     # under a minute; reads the parent checkout, --cad to change
 ```
 

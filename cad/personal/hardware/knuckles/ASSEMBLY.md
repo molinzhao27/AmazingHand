@@ -37,13 +37,16 @@ Use the [knuckle hardware list](hardware.json) and the [index test piece](../tri
    | Ring | 12 mm | 0.87 mm |
    | Little | 10 mm | 1.41 mm |
 
-5. **Bend line.** With the press support removed, thread the finger through the central base and clevis holes
-   and on to the appropriate wrist port. Confirm free sliding through the full spread range.
-6. **Play screw.** Turn the M2 × 5 at the centre of the plate until the tongue stops rocking. Back off until it swings freely.
-7. **Return clamp.** The M2 × 4 socket sits as deep as 12.3 mm inside a 2.2 mm bore. Use a straight 0.9 mm
+5. **Play screw.** Turn the M2 × 5 at the centre of the plate until the tongue stops rocking. Back off until it swings freely.
+6. **Return clamp.** The M2 × 4 socket sits as deep as 12.3 mm inside a 2.2 mm bore. Use a straight 0.9 mm
    driver with at least 16 mm of narrow reach. The short end of an L key may bottom out on the plastic.
    Try the 2.5–3 N return bias on the bench and adjust to the lowest repeatable setting. Tighten just enough
    to hold the elastic. Leave the tail intact until repeated cycling is complete.
+
+7. Fit the other bases and thumb block. Finish both thumb screws, the opposition line and the thumb elastic.
+8. **Thread the five bend lines last.** Remove all press tools first. Feed each from the fingertip through the
+   base, fixed guide and correct wrist port using a leader. Check for free travel while spreading. See the
+   [complete order and tool clearances](../access/README.md).
 
 ## Check before the glove goes on
 
@@ -54,5 +57,5 @@ Use the [knuckle hardware list](hardware.json) and the [index test piece](../tri
 - After 200 cycles, look at the line where it enters each lug, the two dowel holes and the plate roots.
 
 Before removal, slacken the lines, free the return cord and withdraw the bend line from below the pivot. Back off the play screw.
-Support the upper plate around the opening. Use a short guided 0.9 mm drift in the palm-side hole to start the dowel.
+Support the upper plate around the opening. Use a stepped drift with a guided Ø0.9 × 5.5 mm tip and Ø1.8 mm shank in the palm-side hole to start the dowel.
 Stop if it binds or the drift bends. Slide the base out once the dowel is free.

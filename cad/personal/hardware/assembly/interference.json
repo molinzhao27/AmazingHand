@@ -9,8 +9,8 @@
   },
   "evaluated": {
     "poses": 193,
-    "rigid_booleans": 3033,
-    "cord_points": 1787680
+    "rigid_booleans": 3160,
+    "cord_points": 1786848
   },
   "volume_tolerance_mm3": 0.001,
   "interferences": {},

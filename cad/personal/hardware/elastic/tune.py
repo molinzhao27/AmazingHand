@@ -245,7 +245,7 @@ def main():
         for n in S.FLEXOR:
             for q in S.spans(n, a.scale):
                 print(f"{n:7}{q['span']:4} stretched {q['length'][0]:6.2f} -> {q['length'][1]:6.2f} mm, force {q['force'][0]:5.2f} -> {q['force'][1]:5.2f} N,"
-                      f" straight {q['straight']:6.2f}, at stop {q['stop']:6.2f}" + (f", span {q['shift']:.1f} mm shorter than the model's" if q["shift"] else ""))
+                      f" straight {q['straight']:6.2f}, at stop {q['stop']:6.2f}")
         return
     if a.what == "window":
         with ProcessPoolExecutor(5) as pool:  # digits are independent

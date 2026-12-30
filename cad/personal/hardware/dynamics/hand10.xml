@@ -42,10 +42,10 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <site name="index_mcp_f0" pos="0 -0.00477490314 -0.003676"/>
 <site name="index_mcp_e0" pos="0 -0.00477490314 0.003676"/>
 <site name="index_mcp_es" pos="0 0 0.011028"/>
-<site name="index_mcp_c0" pos="0 -0.013 0.003676"/>
+<site name="index_mcp_c0" pos="0 -0.00697490314 0.003676"/>
 <geom name="index_mcp_drum" class="drum" size="0.003326" fromto="-0.002 0 0 0.002 0 0"/>
 <body name="index_proximal" pos="0 0 0"><inertial mass="0.0056732894" pos="-1.377786917e-05 0.02451392583 0.0001520489163" fullinertia="1.168359837e-06 1.185134001e-07 1.195136637e-06 6.937070621e-11 2.686849561e-10 -2.399904822e-09"/>
-<joint name="index_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000485017" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
+<joint name="index_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000570853" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
 <geom name="index_proximal" class="look" type="capsule" rgba="0.33 0.57 0.75 1" fromto="0 0.002 0 0 0.0403885 0" size="0.0051084"/>
 <site name="index_mcp_f1" pos="0 0.003806609433 -0.003676"/>
 <site name="index_mcp_e1" pos="0 0.003195498048 0.003676"/>
@@ -86,10 +86,10 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <site name="middle_mcp_f0" pos="0 -0.005180897606 -0.004536"/>
 <site name="middle_mcp_e0" pos="0 -0.005180897606 0.004536"/>
 <site name="middle_mcp_es" pos="0 0 0.013608"/>
-<site name="middle_mcp_c0" pos="0 -0.013 0.004536"/>
+<site name="middle_mcp_c0" pos="0 -0.007380897606 0.004536"/>
 <geom name="middle_mcp_drum" class="drum" size="0.004186" fromto="-0.002 0 0 0.002 0 0"/>
 <body name="middle_proximal" pos="0 0 0"><inertial mass="0.0076707782" pos="-9.68350319e-06 0.02561269757 0.0001462993369" fullinertia="1.867376149e-06 1.97359537e-07 1.906871778e-06 1.708486461e-10 3.005191891e-10 -4.473206268e-09"/>
-<joint name="middle_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000694268" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
+<joint name="middle_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000800459" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
 <geom name="middle_proximal" class="look" type="capsule" rgba="0.38 0.66 0.58 1" fromto="0 0.002 0 0 0.0434198 0" size="0.0058824"/>
 <site name="middle_mcp_f1" pos="0 0.004697165503 -0.004536"/>
 <site name="middle_mcp_e1" pos="0 0.003943084643 0.004536"/>
@@ -130,10 +130,10 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <site name="ring_mcp_f0" pos="0 -0.004982037736 -0.004106"/>
 <site name="ring_mcp_e0" pos="0 -0.004982037736 0.004106"/>
 <site name="ring_mcp_es" pos="0 0 0.012318"/>
-<site name="ring_mcp_c0" pos="0 -0.013 0.004106"/>
+<site name="ring_mcp_c0" pos="0 -0.007182037736 0.004106"/>
 <geom name="ring_mcp_drum" class="drum" size="0.003756" fromto="-0.002 0 0 0.002 0 0"/>
 <body name="ring_proximal" pos="0 0 0"><inertial mass="0.0061412626" pos="1.270436212e-05 0.02374613409 0.0001496163686" fullinertia="1.269157452e-06 1.379286872e-07 1.298087051e-06 -1.277941364e-10 -2.880838804e-10 -2.881751527e-09"/>
-<joint name="ring_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000598661" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
+<joint name="ring_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000700589" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
 <geom name="ring_proximal" class="look" type="capsule" rgba="0.80 0.62 0.35 1" fromto="0 0.002 0 0 0.0396716 0" size="0.0054954"/>
 <site name="ring_mcp_f1" pos="0 0.004251887468 -0.004106"/>
 <site name="ring_mcp_e1" pos="0 0.003569291345 0.004106"/>
@@ -174,10 +174,10 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <site name="little_mcp_f0" pos="0 -0.004624391852 -0.003375"/>
 <site name="little_mcp_e0" pos="0 -0.004624391852 0.003375"/>
 <site name="little_mcp_es" pos="0 0 0.010125"/>
-<site name="little_mcp_c0" pos="0 -0.013 0.003375"/>
+<site name="little_mcp_c0" pos="0 -0.006824391852 0.003375"/>
 <geom name="little_mcp_drum" class="drum" size="0.003025" fromto="-0.002 0 0 0.002 0 0"/>
 <body name="little_proximal" pos="0 0 0"><inertial mass="0.00369856" pos="2.282064851e-05 0.01909027425 0.0001659109475" fullinertia="4.909272856e-07 6.301920466e-08 5.030372856e-07 -9.708605781e-11 -2.536107064e-10 -1.223484552e-09"/>
-<joint name="little_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000461432" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
+<joint name="little_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000561894" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
 <geom name="little_proximal" class="look" type="capsule" rgba="0.72 0.45 0.47 1" fromto="0 0.002 0 0 0.0305931 0" size="0.0048375"/>
 <site name="little_mcp_f1" pos="0 0.003494914809 -0.003375"/>
 <site name="little_mcp_e1" pos="0 0.00293384274 0.003375"/>
@@ -244,22 +244,22 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <tendon>
 <spatial name="index_flex"><site site="index_flex_eq0_palm"/><site site="index_flex_eq0"/><pulley divisor="1"/><site site="index_mcp_f0"/><site site="index_mcp_f1"/><site site="index_pip_f0"/><site site="index_pip_f1"/><site site="index_dip_f0"/><site site="index_dip_f1"/></spatial>
 <spatial name="index_side"><site site="index_side_eq0_palm"/><site site="index_side_eq0"/></spatial>
-<spatial name="index_mcp_elastic" stiffness="598.2120399" springlength="0 0.03343296134" rgba="0.2 0.6 0.3 1"><site site="index_mcp_c0"/><site site="index_mcp_e0"/><geom geom="index_mcp_drum" sidesite="index_mcp_es"/><site site="index_mcp_e1"/><site site="index_mcp_c1"/></spatial>
+<spatial name="index_mcp_elastic" stiffness="704.0796588" springlength="0 0.02840587673" rgba="0.2 0.6 0.3 1"><site site="index_mcp_c0"/><site site="index_mcp_e0"/><geom geom="index_mcp_drum" sidesite="index_mcp_es"/><site site="index_mcp_e1"/><site site="index_mcp_c1"/></spatial>
 <spatial name="index_pip_elastic" stiffness="620.8564853" springlength="0 0.0322135638" rgba="0.2 0.6 0.3 1"><site site="index_pip_c0"/><site site="index_pip_e0"/><geom geom="index_pip_drum" sidesite="index_pip_es"/><site site="index_pip_e1"/><site site="index_pip_c1"/></spatial>
 <spatial name="index_dip_elastic" stiffness="1147.155499" springlength="0 0.01743442804" rgba="0.2 0.6 0.3 1"><site site="index_dip_c0"/><site site="index_dip_e0"/><geom geom="index_dip_drum" sidesite="index_dip_es"/><site site="index_dip_e1"/><site site="index_dip_c1"/></spatial>
 <spatial name="middle_flex"><site site="middle_flex_eq0_palm"/><site site="middle_flex_eq0"/><pulley divisor="1"/><site site="middle_mcp_f0"/><site site="middle_mcp_f1"/><site site="middle_pip_f0"/><site site="middle_pip_f1"/><site site="middle_dip_f0"/><site site="middle_dip_f1"/></spatial>
 <spatial name="middle_side"><site site="middle_side_eq0_palm"/><site site="middle_side_eq0"/></spatial>
-<spatial name="middle_mcp_elastic" stiffness="562.3802553" springlength="0 0.03556312621" rgba="0.2 0.6 0.3 1"><site site="middle_mcp_c0"/><site site="middle_mcp_e0"/><geom geom="middle_mcp_drum" sidesite="middle_mcp_es"/><site site="middle_mcp_e1"/><site site="middle_mcp_c1"/></spatial>
+<spatial name="middle_mcp_elastic" stiffness="648.3983803" springlength="0 0.03084523436" rgba="0.2 0.6 0.3 1"><site site="middle_mcp_c0"/><site site="middle_mcp_e0"/><geom geom="middle_mcp_drum" sidesite="middle_mcp_es"/><site site="middle_mcp_e1"/><site site="middle_mcp_c1"/></spatial>
 <spatial name="middle_pip_elastic" stiffness="571.233717" springlength="0 0.0350119389" rgba="0.2 0.6 0.3 1"><site site="middle_pip_c0"/><site site="middle_pip_e0"/><geom geom="middle_pip_drum" sidesite="middle_pip_es"/><site site="middle_pip_e1"/><site site="middle_pip_c1"/></spatial>
 <spatial name="middle_dip_elastic" stiffness="1076.374803" springlength="0 0.01858088831" rgba="0.2 0.6 0.3 1"><site site="middle_dip_c0"/><site site="middle_dip_e0"/><geom geom="middle_dip_drum" sidesite="middle_dip_es"/><site site="middle_dip_e1"/><site site="middle_dip_c1"/></spatial>
 <spatial name="ring_flex"><site site="ring_flex_eq0_palm"/><site site="ring_flex_eq0"/><pulley divisor="1"/><site site="ring_mcp_f0"/><site site="ring_mcp_f1"/><site site="ring_pip_f0"/><site site="ring_pip_f1"/><site site="ring_dip_f0"/><site site="ring_dip_f1"/></spatial>
 <spatial name="ring_side"><site site="ring_side_eq0_palm"/><site site="ring_side_eq0"/></spatial>
-<spatial name="ring_mcp_elastic" stiffness="591.8231185" springlength="0 0.03379388093" rgba="0.2 0.6 0.3 1"><site site="ring_mcp_c0"/><site site="ring_mcp_e0"/><geom geom="ring_mcp_drum" sidesite="ring_mcp_es"/><site site="ring_mcp_e1"/><site site="ring_mcp_c1"/></spatial>
+<spatial name="ring_mcp_elastic" stiffness="692.5864159" springlength="0 0.02887726288" rgba="0.2 0.6 0.3 1"><site site="ring_mcp_c0"/><site site="ring_mcp_e0"/><geom geom="ring_mcp_drum" sidesite="ring_mcp_es"/><site site="ring_mcp_e1"/><site site="ring_mcp_c1"/></spatial>
 <spatial name="ring_pip_elastic" stiffness="620.5750598" springlength="0 0.03222817238" rgba="0.2 0.6 0.3 1"><site site="ring_pip_c0"/><site site="ring_pip_e0"/><geom geom="ring_pip_drum" sidesite="ring_pip_es"/><site site="ring_pip_e1"/><site site="ring_pip_c1"/></spatial>
 <spatial name="ring_dip_elastic" stiffness="1133.210768" springlength="0 0.01764896749" rgba="0.2 0.6 0.3 1"><site site="ring_dip_c0"/><site site="ring_dip_e0"/><geom geom="ring_dip_drum" sidesite="ring_dip_es"/><site site="ring_dip_e1"/><site site="ring_dip_c1"/></spatial>
 <spatial name="little_flex"><site site="little_flex_eq0_palm"/><site site="little_flex_eq0"/><pulley divisor="1"/><site site="little_mcp_f0"/><site site="little_mcp_f1"/><site site="little_pip_f0"/><site site="little_pip_f1"/><site site="little_dip_f0"/><site site="little_dip_f1"/></spatial>
 <spatial name="little_side"><site site="little_side_eq0_palm"/><site site="little_side_eq0"/></spatial>
-<spatial name="little_mcp_elastic" stiffness="675.1627093" springlength="0 0.0296224891" rgba="0.2 0.6 0.3 1"><site site="little_mcp_c0"/><site site="little_mcp_e0"/><geom geom="little_mcp_drum" sidesite="little_mcp_es"/><site site="little_mcp_e1"/><site site="little_mcp_c1"/></spatial>
+<spatial name="little_mcp_elastic" stiffness="822.1588607" springlength="0 0.02432619893" rgba="0.2 0.6 0.3 1"><site site="little_mcp_c0"/><site site="little_mcp_e0"/><geom geom="little_mcp_drum" sidesite="little_mcp_es"/><site site="little_mcp_e1"/><site site="little_mcp_c1"/></spatial>
 <spatial name="little_pip_elastic" stiffness="816.3375718" springlength="0 0.02449966863" rgba="0.2 0.6 0.3 1"><site site="little_pip_c0"/><site site="little_pip_e0"/><geom geom="little_pip_drum" sidesite="little_pip_es"/><site site="little_pip_e1"/><site site="little_pip_c1"/></spatial>
 <spatial name="little_dip_elastic" stiffness="1408.046005" springlength="0 0.01420408135" rgba="0.2 0.6 0.3 1"><site site="little_dip_c0"/><site site="little_dip_e0"/><geom geom="little_dip_drum" sidesite="little_dip_es"/><site site="little_dip_e1"/><site site="little_dip_c1"/></spatial>
 <spatial name="thumb_flex"><site site="thumb_flex_eq0_palm"/><site site="thumb_flex_eq0"/><pulley divisor="1"/><site site="thumb_mcp_f0"/><site site="thumb_mcp_f1"/><site site="thumb_ip_f0"/><site site="thumb_ip_f1"/></spatial>

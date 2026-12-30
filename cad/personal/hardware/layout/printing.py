@@ -1,0 +1,48 @@
+"""Make reslice-tested Kobra X projects for desk hardware missing from the hand plates."""
+
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+import tempfile
+from printing import check_slicing as slicer
+from hardware.frames import write
+from .paths import HW, HERE
+
+OUT = HERE / "plates"
+JOBS = {
+    "rear_comb": [HERE / "stl/rear_comb.stl"],
+    "front_comb": [HERE / "stl/front_comb.stl"],
+    "spring_module": sorted((HW / "splay/stl").glob("*.stl")),
+    "one_release": sorted((HW / "release/stl").glob("*.stl")),
+    "first_shuttles": sorted((HW / "release/stl").glob("*_*.stl")),
+}
+
+
+def run(n):
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d)
+        project = slicer.job(n, JOBS[n], False, path, False)
+        bad = [k for k, v in project["checks"].items() if not v]
+        project["part_grams"] = round(
+            project["grams_total"] - project["grams_brim"] - project["grams_support"], 2
+        )
+        print(
+            n,
+            project["time"],
+            project["part_grams"],
+            project["slicer_warnings"],
+            "failures",
+            bad,
+            flush=True,
+        )
+        if bad:
+            raise RuntimeError(f"Withholding {n} because {bad}")
+        (OUT / (n + ".3mf")).write_bytes((path / n / "clean.3mf").read_bytes())
+        return project
+
+
+if __name__ == "__main__":
+    assert all(len(JOBS[k]) == v for k, v in zip(JOBS, [1, 1, 5, 6, 4]))
+    OUT.mkdir(exist_ok=True)
+    with ProcessPoolExecutor(3) as pool:
+        projects = dict(zip(JOBS, pool.map(run, JOBS)))
+    write(HERE / "printing.json", projects)

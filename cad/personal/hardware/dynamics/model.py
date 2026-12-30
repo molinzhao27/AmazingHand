@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[1] / "digits")]
 import interfaces as side  # noqa: E402
 from digits import digit  # noqa: E402
+from hardware.anchors import knot_y  # noqa: E402
 from mechanism import dimensions  # noqa: E402
 
 NAMES = side.NAMES
@@ -35,7 +36,7 @@ ASSUMED = dict(
     print_density=0.0,  # kg/m3 override. Zero uses measured slicer output by part family.
     hold_n=2.0,  # flexor tension at rest, the README's tuning value
     elastic_ea_n=20.0,  # cord force per unit strain; stiffness = this / free length
-    knot_y_mm=-13.0,  # rear end of the MCP span, in the tab's knot seat
+    knot_offset_mm=0.0,  # offset from the actual knot bearing face
     side_return_nmm=30.0,  # inward torque of the side spring at rest
     side_rate_nmm_deg=0.3,  # and its rise per degree outwards
     line_n_per_mm=10.0,  # line, sheath and servo in series
@@ -88,7 +89,7 @@ def design(path=None, **assume):
         if [d.lengths, d.widths] != [links[n]["lengths_mm"], links[n]["widths_mm"]]:
             raise ValueError(f"{n}: links.json is stale, rerun links.py")
         dims = digit.Dims(d.lengths, d.widths)
-        clamps = [(a.knot_y_mm, dims.line_r[0])] + [digit._clamp(dims, j) for j in range(dims.n)]
+        clamps = [(knot_y(n, dims) + a.knot_offset_mm, dims.line_r[0])] + [digit._clamp(dims, j) for j in range(dims.n)]
         h, t = hinge[n], hinge[n]["table"]
         spans = [side.fit(t[:, 0], t[:, k]) for k in (1, 2)]
         for (_, err), what in zip(spans, ("side", "flex")):

@@ -17,14 +17,13 @@ HERE = Path(__file__).resolve().parent
 PERSONAL = HERE.parents[1]
 sys.path.insert(0, str(PERSONAL))
 from digits import digit  # noqa: E402
+from hardware.anchors import knot_y  # noqa: E402
 from mechanism import dimensions  # noqa: E402
 
 TARGETS = HERE.parent / "dynamics/spring_targets.csv"
 JOINTS = ("mcp", "pip", "dip")
 # flexor tension used by ../dynamics/balance.py for the two poses, at the finger
 FLEXOR = {n: (2.0, t) for n, t in zip(("index", "middle", "ring", "little"), (4.8, 4.8, 4.6, 4.0))} | {"thumb": (1.2, 2.65)}
-MODEL_ANCHOR = digit.TAB_Y[0] + 3  # where ../dynamics/model.py ties the cord, y from the MCP pin
-
 LAYER, LAYERS, WIDTH = 0.2, (3, 4, 5), (0.70, 1.10)  # two clean beads per layer: slicing.json
 EDGE = 0.0429  # mm: the slicer lays LAYER * (width - EDGE) per layer (rounded bead edges), fitted to slicing.json
 LAND, TAPER = 1.5, 2.0  # half length of the full section at a clamp, and the run down to the thinner neighbour
@@ -40,10 +39,7 @@ def area(w, n):
 
 def anchor(name):
     """Front wall of the pocket that holds the strand's head. Fingers use the knuckle module's base, the thumb digits/digit.py's."""
-    d = dims(name)
-    if name == "thumb":
-        return MODEL_ANCHOR
-    return -(((d.R[0] + digit.RADIAL_GAP) ** 2 - d.line_r[0] ** 2) ** 0.5) - 2.2  # knuckles/module.py: knot1
+    return knot_y(name, dims(name))
 
 
 @lru_cache
@@ -59,12 +55,11 @@ def spans(name, scale=1.0):
     scale < 1 lowers the flexor tension the hand is tuned for; the part of each force that carries weight stays.
     """
     d, rest, out = dims(name), dimensions()[name].rest, []
-    shift = anchor(name) - MODEL_ANCHOR
     with open(TARGETS, newline="") as fh:
         rows = {r["joint"]: {k: float(v) for k, v in r.items() if k != "joint"} for r in csv.DictReader(fh)}
     keys = [k for k in rows if k.startswith(name + "_")]
     for j, key in enumerate(keys):
-        r, cut = rows[key], shift if j == 0 else 0.0
+        r = rows[key]
         reach = lambda a: digit.elastic_at(d, j, a)[0]
         straight = r["rest_span_mm"] - reach(rest[j]) + reach(0)
         fist = brentq(lambda a: straight + reach(a) - reach(0) - r["fist_span_mm"], 0, d.flex_max[j] + 1)
@@ -78,9 +73,8 @@ def spans(name, scale=1.0):
         least = (pull(a0 + h) - pull(a0 - h)) / (reach(a0 + h) - reach(a0 - h))
         k = (force[1] - force[0]) / (r["fist_span_mm"] - r["rest_span_mm"])
         arm = digit.elastic_at(d, j, a0)[1]
-        out.append(dict(deg_per_n=np.degrees(1 / arm / (k - least)) if k > least else np.inf, span=key.split("_")[1], length=(r["rest_span_mm"] - cut, r["fist_span_mm"] - cut), force=tuple(force),
-                        straight=straight - cut, stop=straight + reach(d.flex_max[j]) - reach(0) - cut,
-                        shift=cut))
+        out.append(dict(deg_per_n=np.degrees(1 / arm / (k - least)) if k > least else np.inf, span=key.split("_")[1], length=(r["rest_span_mm"], r["fist_span_mm"]), force=tuple(force),
+                        straight=straight, stop=straight + reach(d.flex_max[j]) - reach(0)))
     return out
 
 

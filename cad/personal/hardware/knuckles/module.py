@@ -28,6 +28,7 @@ from OCP.gp import gp_Trsf
 
 from digits import digit as dg
 from mechanism import dimensions
+from hardware.anchors import knot_y
 
 NAMES = ("index", "middle", "ring", "little")
 
@@ -190,8 +191,8 @@ def _base(g):
     body = body.fuse(_tongue(g)).clean()
     part = dg._parent_side(d, 0, body)  # ears, slot, flexion and extension stops, pin 0 bore
 
-    slot = -(((g.R + dg.RADIAL_GAP) ** 2 - g.r**2) ** 0.5)  # y where both finger lines leave
-    knot1 = slot + g.P - 2.2  # elastic's knot pocket, front wall
+    slot = dg._guide_y(d, 0)[0]  # y where both finger lines leave
+    knot1 = knot_y(g.name, d) + g.P  # elastic's knot pocket, front wall
     zr, pw, pl = -g.r, POCKET[0] / 2, POCKET[1]
     mouth = DISC_R + DISC_GAP
     tools = [

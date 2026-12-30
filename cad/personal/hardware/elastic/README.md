@@ -33,9 +33,9 @@ The strands in `out/` are trial shapes that assume 48 or 52 MPa. That stiffness 
 4. **Clamp position matters as much as the section.** Marks off by 0.3 mm move the index DIP rest force by 35 to 54 %; 0.1 mm by about 15 %.
    Width off by 0.04 mm costs 5 to 10 %. One newton at rest turns a finger joint 16 to 29 deg. Always finish with the angle trim on the
    existing jig (`calibrate.py finger`).
-5. **The model's MCP spans are too long.** It ties the cord 13 mm behind the MCP pin, as on the old finger base. The knuckle
-   module's knot pocket ends 6.8 to 7.4 mm behind it, confirmed on the four printed-base STLs. The four finger MCP spans are 5.6 to 6.2 mm
-   shorter, so for the same force and rate their relaxed length is shorter by the same amount. `tune.py` corrects this. The CSV is unchanged. The thumb is right.
+5. **Use the correct anchor.** The four knuckle pockets end 6.8 to 7.4 mm behind the pin. The thumb uses the old
+   13 mm tab seat. The CAD, model and fitting tool now share [one dimension](../anchors.py).
+   The spans in the CSV already account for the different seats. Do not subtract another allowance.
 
 **Practical alternative:** a bought 1 mm cord of one gauge, near 26 to 34 N per unit strain for the fingers, with its marks placed by
 `tune.py cord`. It misses the fist by up to 15 % but needs no TPU printing. Try it first if a cord in that range turns up.

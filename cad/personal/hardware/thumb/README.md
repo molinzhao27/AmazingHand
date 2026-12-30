@@ -65,17 +65,19 @@ under the rear face, about 200 mm2.
 1. Try the dowel first: firm in the fork (3.0 in CAD), free in the tongue (3.2). Ream if needed.
 2. Finish the thumb with its base, pins and elastic, outside the carrier.
 3. Put the tongue in the fork and press the dowel in from the outer side.
-4. Run the flexor through the fork eyelet, the carrier tube, the base and the thumb. Slide the base into the socket and bolt it.
+4. Once the four long fingers are pinned, slide the thumb base into the socket. Fit the two M2×16 screws
+   from the palm side with plain nuts on the back. Keep the bend line out of the hinge during assembly.
 5. Run the opposition line through its eyelet into the palmar pocket. Knot it behind the washer.
 6. Push both ends of the elastic from the rear through the two web holes, over the tongue and out of the dorsal window. Pull
-   evenly and pinch them with the set screw.
+   evenly and pinch them with the set screw. Use a wire loop at the inner hole.
+7. With all pins and clamps in place, thread the five bend lines last. Feed from the thumb tip through the
+   base, carrier tube, fixed fork eyelet and heel. See the [assembly order](../access/README.md).
 
 ## Limits
 
 - **Opposition is weak.** 20 N on the line gives roughly 1 N at the thumb tip.
 - The elastic needs at least 0.7 N per strand to hold up the thumb, before any friction. Aim for about 2 N and measure.
-- Hand estimate for 5 N sideways at the tip: 12 MPa in the tongue, across the layers, and 8 MPa under the dowel. Test before
-  loading harder, and do not use the stops to carry an impact.
+- Hand estimate for 5 N sideways at the tip: 12 MPa in the tongue, across the layers, and 8 MPa under the dowel. This estimate is no rating. Keep loads off the stops and check the hinge unloaded first.
 - The rest stop has no adjustment. Shim or file its two dorsal faces.
 - Line friction, wear, creep, print tolerance and the glove around the moving thumb are not checked.
 - Fist gaps use convex hulls of the cores, index and middle only. The new finger modules need their own check.

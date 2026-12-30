@@ -1,0 +1,280 @@
+{
+  "rack_to_hand_y_mm": 675.0,
+  "start_arc_y_mm": 338.0,
+  "end_arc_y_mm": 630.0,
+  "worst_pair": "thumb_flex/middle_side",
+  "min_gap_bound_mm": 1.509,
+  "tube_OD_mm": 2.0,
+  "biggest_sample_mm": 0.0735,
+  "lines": {
+    "index_flex": {
+      "port_mm": [
+        -145.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        -24.0,
+        0.0
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 398.61,
+      "turn_deg": 72.33,
+      "min_radius_mm": 99.91,
+      "vertical_offset_mm": 0.0
+    },
+    "middle_flex": {
+      "port_mm": [
+        -117.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        24.0,
+        7.2
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 409.59,
+      "turn_deg": 81.03,
+      "min_radius_mm": 81.05,
+      "vertical_offset_mm": 4.2
+    },
+    "ring_flex": {
+      "port_mm": [
+        -89.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        24.0,
+        3.6
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 396.3,
+      "turn_deg": 70.73,
+      "min_radius_mm": 99.53,
+      "vertical_offset_mm": 1.7
+    },
+    "little_flex": {
+      "port_mm": [
+        -61.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        24.0,
+        0.0
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 385.6,
+      "turn_deg": 62.92,
+      "min_radius_mm": 103.14,
+      "vertical_offset_mm": -6.4
+    },
+    "thumb_flex": {
+      "port_mm": [
+        -33.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        -24.0,
+        7.2
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 375.34,
+      "turn_deg": 52.56,
+      "min_radius_mm": 89.85,
+      "vertical_offset_mm": 14.4
+    },
+    "index_side": {
+      "port_mm": [
+        43.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        -24.0,
+        -3.6
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 379.24,
+      "turn_deg": 53.67,
+      "min_radius_mm": 133.7,
+      "vertical_offset_mm": 2.2
+    },
+    "middle_side": {
+      "port_mm": [
+        71.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        -24.0,
+        3.6
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 391.35,
+      "turn_deg": 75.22,
+      "min_radius_mm": 75.84,
+      "vertical_offset_mm": 15.7
+    },
+    "ring_side": {
+      "port_mm": [
+        99.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        24.0,
+        -3.6
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 382.39,
+      "turn_deg": 63.28,
+      "min_radius_mm": 92.81,
+      "vertical_offset_mm": -11.8
+    },
+    "little_side": {
+      "port_mm": [
+        127.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        24.0,
+        -7.2
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 391.35,
+      "turn_deg": 75.54,
+      "min_radius_mm": 78.6,
+      "vertical_offset_mm": -15.3
+    },
+    "thumb_side": {
+      "port_mm": [
+        155.54,
+        57.0
+      ],
+      "hand_port_mm": [
+        -24.0,
+        -7.2
+      ],
+      "embedded_mm": 25.5,
+      "sheath_mm": 425.9,
+      "turn_deg": 90.35,
+      "min_radius_mm": 70.5,
+      "vertical_offset_mm": -4.7
+    }
+  },
+  "combs": {
+    "rear_comb": {
+      "width_mm": 238.0,
+      "min_tube_air_mm": 0.645,
+      "station_y_mm": 450.0,
+      "through_centers_xz_mm": {
+        "index_flex": [
+          -105.614,
+          81.309
+        ],
+        "middle_flex": [
+          -71.044,
+          87.431
+        ],
+        "ring_flex": [
+          -52.242,
+          84.012
+        ],
+        "little_flex": [
+          -33.44,
+          75.584
+        ],
+        "thumb_flex": [
+          -30.406,
+          96.555
+        ],
+        "index_side": [
+          21.353,
+          82.094
+        ],
+        "middle_side": [
+          40.155,
+          96.535
+        ],
+        "ring_side": [
+          74.725,
+          69.572
+        ],
+        "little_side": [
+          93.527,
+          65.258
+        ],
+        "thumb_side": [
+          96.561,
+          74.74
+        ]
+      }
+    },
+    "front_comb": {
+      "width_mm": 128.0,
+      "min_tube_air_mm": 0.638,
+      "station_y_mm": 544.0,
+      "through_centers_xz_mm": {
+        "index_flex": [
+          -49.418,
+          115.524
+        ],
+        "middle_flex": [
+          -5.601,
+          124.12
+        ],
+        "ring_flex": [
+          0.255,
+          119.546
+        ],
+        "little_flex": [
+          6.111,
+          111.103
+        ],
+        "thumb_flex": [
+          -25.995,
+          131.165
+        ],
+        "index_side": [
+          -9.875,
+          114.197
+        ],
+        "middle_side": [
+          -4.02,
+          129.216
+        ],
+        "ring_side": [
+          39.798,
+          104.526
+        ],
+        "little_side": [
+          45.654,
+          99.262
+        ],
+        "thumb_side": [
+          13.548,
+          106.583
+        ]
+      }
+    }
+  },
+  "support_solids": 13,
+  "datums": {
+    "board": [
+      -200.0,
+      200.0,
+      -55.0,
+      765.0,
+      -12.0,
+      0.0
+    ],
+    "shelf": [
+      -186.0,
+      186.0,
+      52.0,
+      334.0,
+      42.3,
+      46.3
+    ],
+    "spring_shim_mm": 0.10000000000000142,
+    "releases_y_mm": 204.0,
+    "spring_wall_y_mm": 170.0,
+    "axis_z_mm": 57.0
+  }
+}

@@ -59,6 +59,7 @@ def pockets():
         y, r = np.arange(-9.5, -4.5, 0.05), g.dims.line_r[0]
         wall = m.contains(np.c_[np.full(len(y), 1.3), y, np.full(len(y), r)])
         a = S.anchor(n)
+        assert abs(g.clamps[0][0] - a) < 1e-6, (n, "model anchor")
         ring = np.array([[0.8 * np.cos(t), a + 1.0, r + 0.8 * np.sin(t)] for t in np.linspace(0, 6.2, 12)])
         head = np.array([[x, a - v, r - 0.7 + z] for x in (-1.6, 0, 1.6) for v in (0.05, 2.35) for z in (0, 2.0)])
         out[n] = dict(wall_y=round(float(y[wall][0]), 2), used=round(a, 2), bore_open=bool(not m.contains(ring).any()), head_fits=bool(not m.contains(head).any()))

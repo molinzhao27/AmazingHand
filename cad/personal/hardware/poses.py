@@ -92,7 +92,9 @@ def presets(kin):
         "ring": np.r_[0.0, 75.0, 94.0, 66.0],
         "little": np.r_[0.0, 73.0, 91.0, 63.0],
     }
-    clear_thumb = np.r_[kin.interfaces["thumb"]["limits"][1], 0.0, 0.0]
+    # Keep the thumb flexor lightly engaged during opposition. Full release
+    # made the proximal link press on its extension stop in the forward run.
+    clear_thumb = np.r_[kin.interfaces["thumb"]["limits"][1], 3.0, 15.5]
     clear = {**kin.rest, "thumb": clear_thumb}
     folded = {**closed, "thumb": clear_thumb}
     fist = {**closed, "thumb": opposition(kin, folded)}

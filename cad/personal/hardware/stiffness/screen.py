@@ -6,6 +6,7 @@ Every number scales: deflection with load / modulus, stress with load.
 """
 
 import json
+import itertools
 import os
 import re
 import sys
@@ -16,7 +17,6 @@ from pathlib import Path
 for v in ("OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS"):
     os.environ.setdefault(v, "4")
 
-import itertools
 
 import numpy as np
 import trimesh as tm
@@ -39,8 +39,6 @@ BASE = {
     "core": 0.25,
     "hold": "face",
     "shift": 0.0,
-    "tie": 0,
-    "deep": 0,
 }
 CASES = {
     "nominal": {},
@@ -58,10 +56,6 @@ CASES = {
     "layers_as_stiff": {"k": 3, "ratio": 1.0},
     "layers_half_as_stiff": {"k": 3, "ratio": 0.5},
     "four_screws_only": {"k": 3, "hold": "screws"},
-    # Shapes that do not exist in CAD, to rank fixes
-    "whatif_tie_5mm": {"k": 3, "tie": 5.0},
-    "whatif_rails_2mm_deeper": {"k": 3, "deep": 2.0},
-    "whatif_both": {"k": 3, "tie": 5.0, "deep": 2.0},
 }
 
 
@@ -82,27 +76,9 @@ def load_inputs():
     return m, joints, tips, lines
 
 
-def tie_segments():
-    """Hypothetical ties between neighbouring rails, 70 % of the way from elbow to root."""
-    p = [
-        np.array(network.RAILS[n][1]) * 0.3 + np.array(network.ROOTS[n]) * 0.7
-        for n in network.LONG
-    ]
-    return list(itertools.pairwise(p))
-
-
 def to_segment(p, a, b):
     t = np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
     return np.linalg.norm(p - a - t[..., None] * (b - a), axis=-1)
-
-
-def deeper_rail(c, n, more):
-    """The same octagon, stretched `more` mm toward the back of the hand."""
-    path = np.array([*network.RAILS[n], network.ROOTS[n]], dtype=float)
-    x, z = (c[:, i] - np.interp(c[:, 1], path[:, 1], path[:, i]) for i in (0, 2))
-    top = z - np.clip(z, 0, more)
-    inside = (abs(x) < 4.25) & (top < 3.2) & (abs(x) + top < 4.25 + 3.2 - 1.6)
-    return inside & (z > 0) & (c[:, 1] > path[0, 1]) & (c[:, 1] < path[-1, 1])
 
 
 def supports(kind):
@@ -145,14 +121,6 @@ def wrench(force, at, ref):
 def build(mesh, joints, opt):
     fe.FINE = opt["fine"]
     solid, lo = fe.fine_grid(mesh, opt["shift"])
-    if opt["tie"] or opt["deep"]:
-        c = lo + (np.indices(solid.shape).reshape(3, -1).T + 0.5) * fe.FINE
-        extra = np.zeros(len(c), bool)
-        for a, b in tie_segments() if opt["tie"] else ():
-            extra |= to_segment(c, a, b) < opt["tie"] / 2
-        for n in network.LONG if opt["deep"] else ():
-            extra |= deeper_rail(c, n, opt["deep"])
-        solid |= extra.reshape(solid.shape)
     scale = fe.scale_field(solid, opt["wall"], opt["core"])
     D = fe.elasticity(opt["E"], opt["ratio"])
     model = fe.Model(
@@ -236,6 +204,13 @@ def load_cases(lines, tips, seat):
         cases[f"1N line {k}"] = lw(k, 1.0)
     # Flexor pulls of 2 N are the return-tuning bias. 10 N is about grip_n / friction
     # in ../selection/results.json, the hand-side pull for 1 N at a pad.
+    for pose, loads in [
+        ("rest", [2, 2, 2, 2, 1.2]),
+        ("fist", [4.8, 4.8, 4.6, 4, 2.65]),
+    ]:
+        cases[f"bench {pose} flexors only"] = sum(
+            lw(n + "_flex", t) for n, t in zip(DIGITS, loads)
+        )
     cases["bench A: ten lines at 2 N"] = sum(lw(k, 2.0) for k in lines)
     cases["bench B: five flexors 10 N, no contact"] = sum(
         lw(n + "_flex", 10.0) for n in DIGITS
@@ -258,7 +233,14 @@ def region(p):
         return "thumb fork"
     best = min(
         (min(to_segment(p, *map(np.array, s)) for s in itertools.pairwise(r)), n, r)
-        for n, r in ((n, [*network.RAILS[n], network.ROOTS[n]]) for n in network.LONG)
+        for n, r in (
+            (
+                n,
+                np.array([*network.RAILS[n], network.ROOTS[n]])
+                + [0, 0, 1.25 if n == "little" else 1.75],
+            )
+            for n in network.LONG
+        )
     )
     if p[1] > best[2][-1][1] - 1:
         return best[1] + " clevis"
@@ -488,31 +470,25 @@ def run_case(name):
 
 def main():
     names = sys.argv[1:] or list(CASES)
-    lines = load_inputs()[3]
-    report = {"nominal_inputs": BASE, "runs": {}}
-    # Four at a time: the nominal run needs about 8 GB, the rest 1 to 6 GB.
-    with ProcessPoolExecutor(4) as pool:
+    (HW.parents[0] / "out").mkdir(exist_ok=True)
+    import hashlib
+
+    report = {
+        "mesh_sha256": hashlib.sha256(
+            (HW / "assembly/stl/palm_10.stl").read_bytes()
+        ).hexdigest(),
+        "nominal_inputs": BASE,
+        "runs": {},
+    }
+    # Limit concurrent fine-mesh solves on a laptop.
+    with ProcessPoolExecutor(2) as pool:
         for name, (run, extra) in zip(names, pool.map(run_case, names)):
             report.update(extra)
             report["runs"][name] = run
-    report["whatif_tie_center_to_nearest_line_mm"] = {
-        f"{l}-{r}": min(
-            (
-                float(
-                    to_segment(
-                        a + np.linspace(0, 1, 400)[:, None] * (b - a), g[1], g[2]
-                    ).min()
-                ),
-                k,
-            )
-            for k, g in lines.items()
-        )
-        for (l, r), (a, b) in zip(zip(network.LONG, network.LONG[1:]), tie_segments())
-    }
     out = (
         HERE / "results.json"
         if names == list(CASES)
-        else Path("/tmp/stiffness_partial.json")
+        else HW.parents[0] / "out/stiffness_partial.json"
     )
     # One line per innermost record keeps the diff readable and the file small.
     text = json.dumps(tidy(report), indent=1)
