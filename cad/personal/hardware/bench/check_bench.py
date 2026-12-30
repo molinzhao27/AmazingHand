@@ -62,14 +62,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slice", action="store_true")
     args = ap.parse_args()
-    from mechanism import dimensions
-    from palm import skeleton
+    from palm import rod as segment
 
     made = b.build()
     adapter, cap_r, upright, base = (made[k] for k in ("sheath_adapter", "sheath_cap", "stand_upright", "stand_base"))
     caps = [cap_r, b.turned(cap_r, 180)]
     fitting, stand = [adapter, *caps], [upright, base]
-    palm = skeleton(dimensions())
+    hardware = PERSONAL / "hardware/assembly"
+    palm = cq.importers.importStep(str(hardware/"hand_10.step")).solids().vals()[0]
+    layout = json.loads((hardware/"hand_10.json").read_text())
     ports, bolts, rear_bolts = b.ports(), b.four(*b.PALM_BOLT), b.four(b.STAND_BOLT, b.STAND_BOLT)
 
     # ---- Parts against each other and the real palm
@@ -94,9 +95,15 @@ def main():
     # ---- Ten lines and sheaths
     line = [b.rod(b.LINE, x, z, -120, 11.39) for x, z in ports]
     record("ten_lines_pass_adapter_and_heel", max(hit(s, [palm, *fitting, *stand]) for s in line) < EPS, count=len(line))
-    beyond = [[x, z] for x, z in ports if hit(b.rod(b.LINE, x, z, 11.4, 20), [palm]) > EPS]
-    report["ports_closed_behind_the_heel_in_current_palm"] = beyond
-    print("info ports closed behind the heel in the current palm:", beyond)
+    runs = layout["approach"]["guides"]
+    expected = sorted(tuple(row["path_mm"][0][::2]) for row in runs.values())
+    if expected != sorted(tuple(p) for p in ports):
+        raise ValueError("Wrist ports do not match the hand")
+    gaps = {}
+    for name,row in runs.items():
+        _,start,end = row["path_mm"]
+        gaps[name] = round(segment(start,end,b.LINE).distance(palm),4)
+    record("ten_runs_clear_to_the_knuckles", min(gaps.values()) > 0.09, radial_gap_mm=gaps)
     worst = {t: max(hit(b.turned(s, t), [b.turned(adapter, t), *stand]) for s in sheaths) for t in TURNS}
     pushed = [b.rod(b.SHEATH_OD, x, z, b.STOP_Y + 1, -5).intersect(adapter).Volume() for x, z in ports]
     record("ten_sheaths_reach_their_stops", max(worst.values()) < EPS, overlap_mm3_by_turn=worst)

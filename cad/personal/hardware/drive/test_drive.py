@@ -94,7 +94,7 @@ def overhangs(m, layer=0.2):
             for g in getattr(fresh, "geoms", [fresh]):
                 if g.area < 0.05:
                     continue
-                pts = [g.representative_point(), *(g.exterior.interpolate(t, True) for t in np.linspace(0, 1, 40))]
+                pts = [g.representative_point(), *(g.exterior.interpolate(t, normalized=True) for t in np.linspace(0, 1, 40))]
                 grid = np.stack(np.meshgrid(*[np.linspace(g.bounds[i], g.bounds[i + 2], 25) for i in (0, 1)]), -1).reshape(-1, 2)
                 pts += [q for q in map(Point, grid) if g.contains(q)]
                 reach = max(below.distance(q) for q in pts)

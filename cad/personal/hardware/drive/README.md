@@ -1,4 +1,6 @@
-# Remote tendon drive
+# Optional SCS0009 micro drive
+
+Keep this option for a spare SCS0009 on a light, unloaded test. The main hand uses the [STS3215-C001 desk drive](../desk/). The horns, settings and bus protocol differ. Do not mix the two or buy both kits.
 
 Ten identical pull channels on the desk: two removable banks of five SCS0009 servos. Each spool pulls one
 0.5 mm line through a 2 mm sheath, and the elastic in the digit pulls it back. Nothing is mounted on the wrist.
@@ -54,7 +56,7 @@ slots are 2.0, 2.1, 2.2 and 2.3 mm, left to right. Set `HORN_CLEAR` and `SHEATH_
 3. Thread the line up through the spool's eyelet. Tie a figure-eight knot or fit a crimp, and seat it in the recess.
    It must not pull through.
 4. Seat the horn arm in the spool. Fit the M2x8 from above and an M2 nut under the arm.
-5. Set the servo to position **102**. Press the horn on so the M2 screw head lines up with the released notch,
+5. With power removed and the line unloaded, align the M2 screw head with the released notch,
    the one at the rear, next to the text. The front right notch is full pull. One spline tooth is 18°, so it may be
    up to 9° off. Correct that in software. Fit the M2x4 centre screw through the bore.
 6. Put an M3 nut in the sheath stop from below and start the M3x20. Lower the stop into its channel.
@@ -64,29 +66,24 @@ slots are 2.0, 2.1, 2.2 and 2.3 mm, left to right. Set `HORN_CLEAR` and `SHEATH_
 A bank sits on its rack with four M3x12. Screw the rack down or clamp its rear lip. Servo leads run under the deck
 and through the side windows, with tie slots at the back.
 
-## Adjust
+## Adjust on a detached spool
 
-1. Start with the M3x20 backed out and the servo at 102.
-2. Take up the coarse slack at the digit end.
-3. Turn the M3x20 in until the line is just straight. One turn is 0.5 mm. More preload than that uses up spring force.
-4. Step towards **922** (240°) with a low torque limit. **The count should rise as the line winds in.** If it does not, stop
-   and reverse the direction in software.
-5. Measure the line pulled in: 24.6 to 25.7 mm over the full 240°.
+Keep the hand disconnected. Mark the released position, measure take-up by hand on a loose test line and check the direction before attaching anything. The M3×20 adjuster moves 0.5 mm per full turn. The nominal 240° stroke should take up about 25.1 mm. The electrical reference is for a separate SCS bus. Do not copy a position count or travel from another drive.
 
 ## Limits
 
 - **The middle finger is tight.** Its hard limits need 24.3 mm of the 25.13 mm, before line stretch and sheath squash.
   The others need 12.2 to 22.2 mm. If it falls short, that channel can go to 270° (28.3 mm) without overwrap.
 - **There is no mechanical end stop.** The spool turns freely all the way round, so the limits must be in software.
-- **Set a torque limit.** Stall pulls 38 N. The digit was only calculated at 2 N, and the servo output has no bearing.
-- Splay and opposition travel are not known here. Each of those channels also has 25.13 mm.
+- **Use an independent force limit before powered tests.** The stall calculation gives about 38 N. The digit was only calculated at 2 N, and the servo output has no bearing.
+- See the [ten-channel travel table](../assembly/postures.json) for the moving bases. A short sideways stroke uses only a small part of this drum.
 - Load figures in the tests are hand calculations. Knot strength, creep, wear and friction are untested.
 - `scs0009.stl` leaves out the gear cover that the Feetech drawing shows, so the clearance check adds it.
 
 ## Rebuild and check
 
 ```sh
-PY=/Users/molin/AmazingHand/.venv/bin/python
+PY=python
 $PY build_drive.py                 # stl/, step/, assembly.glb, drive.json
 $PY -m pytest -q test_drive.py     # 33 checks
 $PY check_slicing.py               # Kobra X, PETG, writes slicing.json

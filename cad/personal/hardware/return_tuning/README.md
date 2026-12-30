@@ -3,11 +3,13 @@
 The elastic straightens the finger, so the curve needs a steady pull on the flexor. This jig supplies that pull at the
 desk end, measures it, and lets go in one move. **Designed, checked in CAD and sliced. Nothing is printed, loaded or measured.**
 
+[Print the 1:1 alignment guide](../../../../output/pdf/jig_alignment.pdf) at actual size. Check its 50 mm bar with a ruler before lining up the index.
+
 ![top view](drawing.svg)
 
 ## What to expect
 
-1. **It works without a servo, but it blocks straightening.** A grounded spring cannot tell "relaxed" from "straighten".
+1. **The spring biases the finger without a servo and blocks straightening while engaged.** A grounded spring cannot tell "relaxed" from "straighten".
    With it engaged the finger moves between rest and closed only. See [Straightening](#straightening).
 2. **The cord inside the finger matters more than the spring.** At rest each cord span may be stretched at most 7 to 10 mm
    (thumb base 3.5 mm) or the joint snaps shut or open. That limit does not depend on the bias. Aim for 3 to 4 mm. No desk-end part can fix a cord that is too soft.
@@ -54,7 +56,7 @@ desk end, measures it, and lets go in one move. **Designed, checked in CAD and s
 
 | qty | part |
 |---|---|
-| 1 each | PETG: `rail`, `mount_index`, `tensioner`, `shuttle`, `slider`, `knob`, `link_45`. About 57 g, 2 h 56 min, no supports, 0.16 mm, 4 walls, 40 % |
+| 1 each | PETG: `rail`, `mount_index`, `tensioner`, `shuttle`, `slider`, `knob`, `link_45`. About 57 g, 2 h 51 min, no supports, 0.16 mm, 4 walls, 40 % |
 | 1 | index finger from `../../digits/bench/`, with its pins and three M2x4 set screws |
 | 2 (1 spare) | extension spring [Lee LE 016B 03 M](https://www.leespring.com/product/extension-spring-le016b03m-music-wire): 4.78 mm OD, 25.4 mm free, 0.081 N/mm, 0.36 N initial, 5.34 N max, 87 mm max length. [Stainless version](https://www.leespring.com/product/extension-spring-le016b03s-stainless-steel): 0.067 N/mm, 4.45 N max |
 | 2 + 2 | M2x16 socket head and nut (tab, same as the hand) |

@@ -30,12 +30,21 @@
   "pass": true,
   "count": 10
  },
- "ports_closed_behind_the_heel_in_current_palm": [
-  [-24.0, 3.6],
-  [-24.0, 7.2],
-  [24.0, 3.6],
-  [24.0, 7.2]
- ],
+ "ten_runs_clear_to_the_knuckles": {
+  "pass": true,
+  "radial_gap_mm": {
+   "index_flex": 0.2664,
+   "middle_flex": 0.2849,
+   "ring_flex": 0.39,
+   "little_flex": 0.4226,
+   "thumb_flex": 0.9882,
+   "index_side": 0.2497,
+   "middle_side": 0.4761,
+   "ring_side": 0.4481,
+   "little_side": 0.292,
+   "thumb_side": 0.9855
+  }
+ },
  "ten_sheaths_reach_their_stops": {
   "pass": true,
   "overlap_mm3_by_turn": {

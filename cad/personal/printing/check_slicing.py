@@ -52,17 +52,21 @@ JOBS = {  # name: (files, supports)
 HAND = ("open_palm", "fingers_19", "wrist_A_B")
 
 
-def layout(files, folder):
+def layout(files, folder, width=170):
     """Shelf-pack the parts, unrotated, round the bed centre with room for separate brims."""
     parts = sorted(((f, trimesh.load(f)) for f in files), key=lambda p: -p[1].extents[1])
     spots, x, y, row = [], 0.0, 0.0, 0.0
     for f, m in parts:
         w, d = m.extents[:2]
-        if x and x + w > 170:
+        if x and x + w > width:
             x, y, row = 0.0, y + row + GAP, 0.0
         spots.append((x, y))
         x, row = x + w + GAP, max(row, d)
     far = np.max([np.add(s, m.extents[:2]) for s, (_, m) in zip(spots, parts)], axis=0)
+    if far.max() + GAP > BED:
+        if width < BED - GAP:
+            return layout(files, folder, BED - GAP)
+        raise ValueError(f"Plate is too large for the Kobra X with a brim: {far}")
     out = {}
     for s, (f, m) in zip(spots, parts):
         m.apply_translation([*(np.array(s) + BED / 2 - far / 2 - m.bounds[0, :2]), -m.bounds[0, 2]])

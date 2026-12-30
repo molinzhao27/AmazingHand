@@ -89,7 +89,7 @@ Ports are numbered from the palm side to the back: T1 to T5 on the thumb side, L
 
 ## Limits
 
-- **Four palm ports are closed further in.** In the present `palm.py`, struts block x = ±24 at z = 3.6 and 7.2 just behind the heel (y about 12.4). The adapter serves all ten, but the new palm must open these four before ten lines can run.
+- The ten-line [open palm](../assembly/stl/palm_10.stl) clears all ten approaches. The older five-line palm blocks four at its struts. Follow the [port map](../assembly/hand_10.json) and check that the moving lines slide freely before tensioning them.
 - **Sheath ends:** the stop carries about 2.0 mm² of sheath. That is 7.5 MPa at 15 N and 20 MPa at 40 N, enough for plain PTFE to creep. Cut the ends square, and add metal end ferrules for high loads. A ferrule must stay under 2.3 mm outside.
 - **Grip** of the clamp on slippery PTFE is untested. It only resists pulling out. Line tension pushes the sheath into its stop.
 - **Bends:** keep sheaths at 40 mm radius or more, a working value to confirm with the real sheath. Support the bundle near hand height so it does not hang from the caps.
@@ -98,7 +98,7 @@ Ports are numbered from the palm side to the back: T1 to T5 on the thumb side, L
 
 ## Rebuild
 
-With the project's Python environment, from this folder:
+Build the ten-line hand first. Use the project's Python environment from this folder.
 
 ```sh
 python bench.py                 # STL, STEP, manifest

@@ -1,14 +1,14 @@
-# Which servo to buy first, and for the ten-motion desk rack
+# Servo selection for the ten-motion hand
 
-Checked 2026-12-29. Paper study only: nothing bought, powered or measured.
+The calculations below compare drives with **the same idealized 6 mm drum**. This study predates the moving knuckles. Use the [assembled hand](../assembly/hand_10.json) and the [desk rack](../desk/) for the actual routes, travel and drum radii. Prices are snapshots from 29 December 2026. The hardware is untested.
 
-## Decision
+## Buy in stages
 
-- **First servo: one Feetech SCS0009**, on the index flexor of the bench finger. The printed fit module already targets it, it can close the finger on paper, and its 38 N stall pull at a 6 mm spool limits the damage a mistake can do. Do not buy ten.
-- **Long-term rack: ten Feetech STS3215-C001** (1:345, 7.4 V type) on a 6 V rail. It needs its own fit module. Use a 6.5 mm effective radius for the five flexors and 3 mm for the four splay lines. Set opposition once the thumb base exists.
-- **A finer servo does not fix short splay.** The sheath moves the line more than any of these servos does. Design at least 5 mm of line travel into the splay joint first.
+First build and pull one index finger by hand. Measure its force and travel with the intended tube, return elastic and skin. Then trial **one Feetech STS3215-C001** (1:345, 7.4 V version) at 6 V on a guarded bench. If successful, add a second identical unit to test splay and coupling on that same finger. Only scale up after checking the electrical design and every mechanical limit. Ten nominal 55 g units put about 550 g of motors on the desk.
 
-Why not a mixed rack: the rack sits on the desk, so servo size and weight cost nothing. Six STS3215 plus four SCS0009 saves about $44 at Seeed prices, but adds a second register layout and a second module.
+There is no need to buy SCS0009s for this design. They are useful if already available for a small unloaded test. The bigger drive has a magnetic encoder, more angular resolution and more torque margin at the same supply voltage. Using a single family keeps the bus and spare parts simple.
+
+The lateral joints move only a short distance. Housing motion, lost motion at the drum and line stretch all matter. Measure these at the finger. Extra encoder resolution alone cannot correct slack.
 
 ## Servos
 
@@ -26,9 +26,9 @@ Torque in kg·cm. "Pull" is newtons at a 6 mm radius, rated / stall. Plan sustai
 | Command range | 300° | 360°, ±7 turns | 360°, ±7 turns | 360°, ±7 turns |
 | Gear backlash | ≤0.5° | ≤0.5° | ≤0.5° | not published |
 | Connector | 5264-3P, TTL, 1 Mbps | same | same | 5264-3P, 1 Mbps |
-| US price seen | $9.00 Seeed, $15.99 OpenELAB (in stock) | $36.99 Babsco (in stock) | $20.00 Seeed, $26.99 Babsco (in stock) | $19.99 Hiwonder |
+| US price seen | $9.00 Seeed, $15.99 OpenELAB | $36.99 Babsco | $20.00 Seeed, $26.99 Babsco | $19.99 Hiwonder |
 
-- The ±7-turn count is lost at power-off. One turn at 6 mm is 37.7 mm, so no motion here needs multi-turn.
+- A turn at 6 mm takes up 37.7 mm. Stay in single-turn mode and check the zero after every power cycle.
 - STS3032-C001 is the drop-in-sized upgrade for the SCS0009, but it is 3.25 mm taller, has another spline and costs more than an STS3215.
 - **Hiwonder is not verified as Feetech-compatible.** Connector, default baud rate and centering command look alike, but Hiwonder's page does not claim compatibility. Older models such as HTS-20H use 115200 baud and 0-1000 steps over 240°, a different protocol. No rated torque, so it is not a candidate.
 
@@ -65,17 +65,17 @@ An STS3215 cuts the step to 0.02-0.09° and the load to 8-23%. The last two colu
 
 - **Friction.** MM-Hand measured 0.21 for plain PTFE tube, 0.12 for a spring tube and 0.09 for Shimano housing, all with 1 mm Dyneema. A catheter study found 0.04 for UHMWPE in medical PTFE. None used a 0.5 mm line in 2 x 1 mm sheath.
 - **Line stiffness** (8000 N) is a guess. The line material is not chosen.
-- **Splay and opposition geometry** is not in the CAD. The 20° sweep, 96 mm reach and doubling spring are placeholders.
+- **Splay and opposition geometry** in this sizing study uses a 20° sweep, 96 mm reach and a spring force that doubles. These assumptions are for sensitivity analysis only.
 - **Pad force** uses the worst joint, so it reads low where a joint rests on its stop. No glove stiffness, gravity or speed.
 
-**First bench test:** pull the bench finger closed through the real 1.25 m sheath with a hanging weight or spring scale, at 90°, 180° and 360° of bend. If the servo end needs more than 12 N to close, skip the SCS0009 on flexors and go straight to one STS3215-C001.
+## First measurements and limits
 
-## Limits for whoever builds it
+Pull the finger through the intended sheath with a force gauge, starting without the glove. Record cable travel, tension in both directions and return error. Repeat with the white cover and with different cable bends. The curves in this study assume a 1.25 m route with no load-dependent bending or housing compression.
 
-- Before any STS3215 pulls a finger, cap its torque. A 40 N starting cap at 6 mm is about 15% of its 6 V stall. The line and printed parts have no measured strength yet.
-- Rated current for ten is 5 A at 6 V. All ten stalled is 20 A, so stagger moves and fuse the rail.
-- Keep SCS and STS servos on separate buses; `FIVE_FINGER.md` already notes the different register layouts.
-- The 12 V STS3215 uses the same plug. Never put a 12 V or a charged 2S (8.4 V) supply on these servos.
+- Never use a calculated torque percentage as a guaranteed force or current limit. The strength of the line anchors, printed pivots and sheath seats remains unknown. Start with the [passive test](../return_tuning/).
+- Ten STS units draw a nominal 5 A at rated load or 20 A at stall at 6 V. See [power design and limitations](../electrical/README.md). Protect against restarting under load. Cutting power alone may leave the hand closed.
+- Use separate adapters for SCS and STS. Their register maps and byte order differ. Verify each servo model, voltage, ID and direction on its own.
+- The 12 V STS3215 variant uses the same plug. Neither a 12 V source nor a fully charged 2S battery at 8.4 V belongs on a C001 bus.
 
 ## Where published data disagree
 
@@ -109,4 +109,4 @@ Seeed prices come from its own product PDFs and search listings; its live pages 
 
 Friction: [MM-Hand, Fig. 9](https://arxiv.org/pdf/2604.17245) · [catheter robot](https://pmc.ncbi.nlm.nih.gov/articles/PMC12308731/)
 
-Rerun: `/Users/molin/AmazingHand/.venv/bin/python study.py` (about 2 s, rewrites `results.json`).
+Rerun: `python study.py` (about 2 s, rewrites `results.json`).

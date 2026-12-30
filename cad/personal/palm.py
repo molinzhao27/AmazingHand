@@ -169,7 +169,7 @@ def cord_relief(d):
     return rod(start, end, CORD_RELIEF_D)
 
 
-def skeleton(specs):
+def heel_stock():
     # A rounded heel with a central bus window. The diagonal struts are
     # on the back, leaving the palmar side clear for the flexor fan.
     heel = (
@@ -178,7 +178,6 @@ def skeleton(specs):
         .fillet(7.2)
         .val()
     )
-    solids = []
     tools = [box(0, 5, 0, 16.4, 16, 12.4)]
     for x in (-18, 18):
         for z in (-8, 8):
@@ -186,6 +185,12 @@ def skeleton(specs):
     for x in (-24, 24):
         for z in (-7.2, -3.6, 0, 3.6, 7.2):
             tools.append(rod((x, -1, z), (x, PLATE + 1, z), 2.6))
+    return heel, tools
+
+
+def skeleton(specs):
+    heel, tools = heel_stock()
+    solids = []
     # Each row runs from the heel towards its own knuckle. A high
     # diagonal on either side resists splay while leaving an open back.
     for start, end, w, h in [
