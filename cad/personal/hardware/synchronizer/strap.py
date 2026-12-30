@@ -35,6 +35,10 @@ CHILD_DEG = digit.DORSAL_SPLIT + 1  # where a dorsal line enters the next bone, 
 # Lee Spring LEM050AB 03 M, music wire. Catalogue values read on 29 Dec 2026. initial = tension at which the coils part.
 SPRING = dict(part="Lee Spring LEM050AB 03 M", od=3.51, wire=0.48, free=16.99, max_length=27.79, max_load=12.01,
               rate=0.94, initial=1.77, initial_tol=0.36)
+# The little finger has no room for that one. Lee catalogue page 245 (PDF page 10): 1.60 lb, 0.20 lb, 4.10 lb/in, 0.840 in.
+# Lee gives +-10 % on the rate and +-0.13 mm on the outside. initial_tol is assumed, in the same proportion as above.
+LITTLE_SPRING = dict(part="Lee Spring LE 016A 002 M", od=3.18, wire=0.41, free=12.70, max_length=21.34, max_load=7.12,
+                     rate=0.718, initial=0.89, initial_tol=0.18)
 BRAID_K = 40.0  # N/mm for 80 mm of braid and its knots. EA 3000 to 8000 N (../transmission) gives 37 to 98 without knots
 
 
@@ -110,6 +114,16 @@ NONE = Cord(0.0)
 
 def fitted(**kw):
     return Cord(BRAID_K, SPRING["initial"], SPRING["rate"], **kw)
+
+
+def spring_for(n):
+    return LITTLE_SPRING if n == "little" else SPRING
+
+
+def fitted_for(n, **kw):
+    """The cord with the spring that finger really has. Same as fitted() for the index, middle and ring."""
+    s = spring_for(n)
+    return Cord(BRAID_K, s["initial"], s["rate"], **kw)
 
 
 class Statics:

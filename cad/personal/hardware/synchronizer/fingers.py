@@ -1,17 +1,18 @@
-"""Optional check cord cartridges for the middle and ring fingers. The index stays with cad.py.
+"""Optional check cord cartridges for the middle, ring and little fingers. The index stays with cad.py.
 
     cd cad/personal
     PY=/Users/molin/AmazingHand/.venv/bin/python
-    PYTHONPATH=. $PY hardware/synchronizer/fingers.py          # stl/ and step/, about 20 s
-    PYTHONPATH=. $PY hardware/synchronizer/check_fingers.py    # every check, fingers.json
+    PYTHONPATH=. $PY hardware/synchronizer/fingers.py [name ...]   # stl/ and step/, about 20 s
+    PYTHONPATH=. $PY hardware/synchronizer/check_fingers.py        # every check, fingers.json
 
-Same cord law (strap.Path3), braid, spring and clamp screw as the index. Only the side, the trough and the fingertip
-screw are fitted to each bone. The cord takes the side away from that finger's dorsal clamp screws.
-Starts from the committed base and rounded links and only removes material. The little finger has no room for this
-spring: see little_room().
+Same cord law (strap.Path3), braid and clamp screw as the index. Only the side, the trough and the fingertip screw
+are fitted to each bone. Middle and ring take the index's spring. The little finger's bone is too short for it and
+takes strap.LITTLE_SPRING. The cord takes the side away from that finger's dorsal clamp screws.
+Starts from the committed base and rounded links and only removes material.
 """
 
 import json
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import cached_property
@@ -23,7 +24,7 @@ from cadquery import Solid, Vector, Wire
 from scipy.optimize import brentq
 
 import cad
-from strap import BRAID, CHILD_DEG, DIP_FLOOR, DIP_Z, HERE, SPRING, Path3, digit, poses
+from strap import BRAID, CHILD_DEG, DIP_FLOOR, DIP_Z, HERE, Path3, digit, spring_for
 from build_hand import Part
 from hardware.anchors import extension_limit
 from hardware.frames import ASM
@@ -32,7 +33,7 @@ from hardware.wear.lips import link
 from mechanism import dimensions
 
 rod, box, BONES = cad.rod, cad.box, cad.BONES
-HOLE, RIB, POCKET_D, KNOT_D, KNOT_DEEP, RECESS_D = cad.HOLE, cad.RIB, cad.POCKET_D, cad.KNOT_D, cad.KNOT_DEEP, cad.RECESS_D
+HOLE, RIB, KNOT_D, KNOT_DEEP, RECESS_D = cad.HOLE, cad.RIB, cad.KNOT_D, cad.KNOT_DEEP, cad.RECESS_D
 HEAD_D, HEAD_H, SCREW_L = 3.8, 1.3, 4.0  # M2x4 cheese head, ISO 1207
 MIN_WALL = 0.65  # the thinnest wall of the index trial
 
@@ -40,22 +41,28 @@ MIN_WALL = 0.65  # the thinnest wall of the index trial
 @dataclass(frozen=True)
 class Fit:
     screw_side: int  # X side of the dorsal clamp screws; the cord takes the other one
+    mcp_x: float  # cord sideways from the middle plane, at the MCP and at the narrower PIP and DIP
     cord_x: float
     trough_x: float
     hole: float  # side hole and screw, from the DIP pin
     screw: float
     screw_z: float
     recess: float  # floor of the screw recess, from the middle plane
+    trough_d: float = cad.POCKET_D
 
 
-FITS = {"middle": Fit(-1, 2.3, 4.2, 10.3, 13.9, 0.3, 3.6), "ring": Fit(1, 2.3, 4.2, 10.3, 13.5, 0.3, 3.4)}
+FITS = {
+    "middle": Fit(-1, 2.3, 2.3, 4.2, 10.3, 13.9, 0.3, 3.6),
+    "ring": Fit(1, 2.3, 2.3, 4.2, 10.3, 13.5, 0.3, 3.4),
+    "little": Fit(1, 2.3, 2.05, 3.75, 9.0, 12.5, 0.3, 2.5, 3.7),
+}
 
 
 class Cartridge:
     """One finger. Everything is drawn with the cord at +X, then mirrored if it belongs on the other side."""
 
     def __init__(self, name):
-        self.name, self.f = name, FITS[name]
+        self.name, self.f, self.spring = name, FITS[name], spring_for(name)
         self.s = -self.f.screw_side
         self.spec = dimensions()[name]
         self.D = digit.Dims(self.spec.lengths, self.spec.widths)
@@ -63,8 +70,8 @@ class Cartridge:
         self.rest = np.array(self.spec.rest, float)
         self.lo = np.array([extension_limit(name, j) for j in range(3)])
         self.hi = np.array(self.D.flex_max)
-        self.rear = -K.SPECS[name].pivot + (4.9**2 - self.f.cord_x**2) ** 0.5  # curved wall of the base's socket
-        self.inner = self.f.trough_x - POCKET_D / 2 + SPRING["od"] / 2  # spring axis: the pull seats it on the inner wall
+        self.rear = -K.SPECS[name].pivot + (4.9**2 - self.f.mcp_x**2) ** 0.5  # curved wall of the base's socket
+        self.inner = self.f.trough_x - self.f.trough_d / 2 + self.spring["od"] / 2  # spring axis: the pull seats it on the inner wall
         self.hole = (self.D.piv[2] + self.f.hole, self.f.screw_z)
         self.screw_y = self.D.piv[2] + self.f.screw
 
@@ -84,17 +91,17 @@ class Cartridge:
         """Distance of the two spring hooks from the bone's MCP mouth. The cord also runs sideways to the spring."""
         L = self.seat
         near, far = L["near"] if near is None else near, L["far"] if far is None else far
-        side = self.inner - self.f.cord_x
+        side_a, side_b = self.inner - self.f.mcp_x, self.inner - self.f.cord_x
         a, b = self.shift(q)
-        along = lambda d, grow: ((np.hypot(d, side) + grow) ** 2 - side**2) ** 0.5
-        return along(near, a), L["room"] - along(far, -b)
+        along = lambda d, grow, side: ((np.hypot(d, side) + grow) ** 2 - side**2) ** 0.5
+        return along(near, a, side_a), L["room"] - along(far, -b, side_b)
 
     @cached_property
     def seat(self):
         """Spring at rest and its trough, which leaves SPARE at both ends over the whole joint range."""
         a, b = (np.array(p) for p in self.path.bone_runs()[0])
         room = np.linalg.norm(b - a)
-        body = SPRING["free"] + 2 * SPRING["wire"]
+        body = self.spring["free"] + 2 * self.spring["wire"]
         out = dict(a=a, b=b, u=(b - a) / room, room=room, body=body)
         self.__dict__["seat"] = out  # hooks() reads the lengths above
 
@@ -102,13 +109,17 @@ class Cartridge:
             far = room - near - body
             return self.hooks(self.lo, near, far)[0] - cad.SPARE, self.hooks(self.hi, near, far)[1] + cad.SPARE
 
-        near = brentq(lambda d: sum(ends(d)) - room, 5, room - body - 8)  # the same wall at both ends
+        # Hooks that would just reach the mouths bound the search. Then the same wall at both ends.
+        least = lambda grow, side: ((grow + side) ** 2 - side**2) ** 0.5 + 1e-6
+        first = least(-self.shift(self.lo)[0], self.inner - self.f.mcp_x)
+        last = room - body - least(self.shift(self.hi)[1], self.inner - self.f.cord_x)
+        near = brentq(lambda d: sum(ends(d)) - room, first, last)
         return out | dict(near=near, far=room - near - body, trough=ends(near))
 
     # ------------------------------------------------------------ cuts
-    def flare(self, p, into):
-        x, y, z = self.at(p)
-        return Solid.makeCone(1.0, HOLE / 2 - 0.05, 1.3, Vector(x, y - into * 0.3, z), Vector(0, into, 0))
+    def flare(self, p, into, x=None):
+        x, y, z = self.at(p, x)
+        return Solid.makeCone(min(1.0, x - 1.25), HOLE / 2 - 0.05, 1.3, Vector(x, y - into * 0.3, z), Vector(0, into, 0))
 
     def shoulder(self, j, floor):
         D = self.D
@@ -117,18 +128,18 @@ class Cartridge:
         ring = digit._cyl_x(D.piv[j], D.R[j] + 1, RIB, edge).cut(digit._cyl_x(D.piv[j], floor, RIB - 1, edge + 1))
         return ring.cut(digit._sector(D.piv[j], a0, a1))
 
-    def funnel(self, mouth, end):
-        p, q = self.at(mouth), self.at(end, (self.f.cord_x + self.inner) / 2 + 0.3)
+    def funnel(self, mouth, end, x):
+        p, q = self.at(mouth, x), self.at(end, (x + self.inner) / 2 + 0.3)
         v = Vector(*(q - p))
         return Solid.makeCone(HOLE / 2, 0.95, v.Length, Vector(*p), v)
 
     @cached_property
     def trough(self):
-        L, x = self.seat, self.f.trough_x
+        L, x, d = self.seat, self.f.trough_x, self.f.trough_d
         p0, p1 = (L["a"] + L["u"] * s for s in L["trough"])
-        n = np.array([-L["u"][1], L["u"][0]]) * POCKET_D / 2
+        n = np.array([-L["u"][1], L["u"][0]]) * d / 2
         side = Wire.makePolygon([Vector(x, *map(float, v)) for v in (p0 - n, p1 - n, p1 + n, p0 + n)], close=True)
-        return rod(self.at(p0, x), self.at(p1, x), POCKET_D).fuse(Solid.extrudeLinear(side, [], Vector(10, 0, 0))).clean()
+        return rod(self.at(p0, x), self.at(p1, x), d).fuse(Solid.extrudeLinear(side, [], Vector(10, 0, 0))).clean()
 
     @cached_property
     def cuts(self):
@@ -138,12 +149,12 @@ class Cartridge:
         r0, slot = D.line_r[0], digit._guide_y(D, 0)[0]
         q0, q1 = (L["a"] + L["u"] * s for s in (L["trough"][0] + 1, L["trough"][1] - 1))
         entry = (D.piv[2] + DIP_Z * tan(radians(CHILD_DEG)), DIP_Z)
-        (hy, z), y, k = self.hole, self.screw_y, f.recess
+        (hy, z), y, k, m = self.hole, self.screw_y, f.recess, f.mcp_x
         return {
-            "base": {"tunnel": rod(self.at((slot + 1, -r0)), self.at((self.rear - 2, -r0)), HOLE), "mouth": self.flare((slot, -r0), -1),
-                     "knot": rod(self.at((self.rear + KNOT_DEEP, -r0)), self.at((self.rear - 2, -r0)), KNOT_D)},
-            "proximal": {"groove": self.shoulder(0, r0 - digit.CHANNEL_D / 2), "mouth_a": self.flare(a, 1), "mouth_b": self.flare(b, -1),
-                         "trough": self.trough, "funnel_a": self.funnel(a, q0), "funnel_b": self.funnel(b, q1)},
+            "base": {"tunnel": rod(self.at((slot + 1, -r0), m), self.at((self.rear - 2, -r0), m), HOLE), "mouth": self.flare((slot, -r0), -1, m),
+                     "knot": rod(self.at((self.rear + KNOT_DEEP, -r0), m), self.at((self.rear - 2, -r0), m), KNOT_D)},
+            "proximal": {"groove": self.shoulder(0, r0 - digit.CHANNEL_D / 2), "mouth_a": self.flare(a, 1, m), "mouth_b": self.flare(b, -1),
+                         "trough": self.trough, "funnel_a": self.funnel(a, q0, m), "funnel_b": self.funnel(b, q1, f.cord_x)},
             "middle": {"groove": self.shoulder(1, D.line_r[1] - digit.CHANNEL_D / 2), "mouth_c": self.flare(c, 1),
                        "mouth_d": self.flare(d, -1), "tunnel": rod(self.at(c), self.at(d), HOLE)},
             "distal": {"groove": self.shoulder(2, DIP_FLOOR), "mouth": self.flare(entry, 1), "tunnel": rod(self.at(entry), self.at(self.hole), HOLE),
@@ -170,11 +181,11 @@ class Cartridge:
         """Bone and solid of each bought part at rest, straight frame, true side."""
         L, (_, z), y = self.seat, self.hole, self.screw_y
         s0 = L["a"] + L["u"] * L["near"]
-        k, r0 = self.f.recess + BRAID, self.D.line_r[0]
+        k, r0, m = self.f.recess + BRAID, self.D.line_r[0], self.f.mcp_x
         screw = rod((k, y, z), (k + HEAD_H, y, z), HEAD_D).fuse(rod((k - SCREW_L, y, z), (k, y, z), 1.55))
         rear = self.rear + KNOT_DEEP
-        out = {"spring": (1, rod(self.at(s0, self.inner), self.at(s0 + L["u"] * L["body"], self.inner), SPRING["od"])),
-               "clamp_screw": (3, screw), "knot": (0, rod(self.at((rear - 1.4, -r0)), self.at((rear, -r0)), 1.5))}
+        out = {"spring": (1, rod(self.at(s0, self.inner), self.at(s0 + L["u"] * L["body"], self.inner), self.spring["od"])),
+               "clamp_screw": (3, screw), "knot": (0, rod(self.at((rear - 1.4, -r0), m), self.at((rear, -r0), m), 1.5))}
         return {k: (b, self.sided(s)) for k, (b, s) in out.items()}
 
     def turn(self, p, q, upto):
@@ -203,9 +214,9 @@ class Cartridge:
         L, D = self.seat, self.D
         (a, _), (_, d) = self.path.bone_runs()
         r0, slot = D.line_r[0], digit._guide_y(D, 0)[0]
-        near, far = self.hooks(q)
+        (near, far), m = self.hooks(q), self.f.mcp_x
         hook = lambda s: self.turn(self.at(L["a"] + L["u"] * s, self.inner), q, 1)
-        first = [self.at((self.rear + KNOT_DEEP, -r0)), self.at((slot, -r0)), self.turn(self.at(a), q, 1), hook(near)]
+        first = [self.at((self.rear + KNOT_DEEP, -r0), m), self.at((slot, -r0), m), self.turn(self.at(a, m), q, 1), hook(near)]
         second = [hook(far)] + [self.turn(p, q, 1) for p in self.wrap(1, q)] + [self.turn(self.at(d), q, 2)]
         second += [self.turn(p, q, 2) for p in self.wrap(2, q)][1:] + [self.turn(self.at(self.hole), q, 3)]
         return [np.array(x) * [self.s, 1, 1] for x in (first, second)]
@@ -219,37 +230,8 @@ class Cartridge:
         """Cord, spring and fasteners at joint angles q. The spring is drawn at its true, stretched length."""
         first, second = self.line(q)
         out = {"cord_a": cad.tube(first, braid), "cord_b": cad.tube(second, braid),
-               "spring": rod(tuple(first[-1]), tuple(second[0]), SPRING["od"] - 0.02)}
+               "spring": rod(tuple(first[-1]), tuple(second[0]), self.spring["od"] - 0.02)}
         return out | {k: self.pose(s, q, b) for k, (b, s) in self.bits.items() if k != "spring"}
-
-
-def little_room(wall=0.65):
-    """The same spring in the little finger, at its best: rounded trough ends and `wall` mm left to both joints.
-
-    Returns the spare travel at each end of the spring, mm. The index trial was given 0.6. Negative: it jams.
-    """
-    spec = dimensions()["little"]
-    D, r = digit.Dims(spec.lengths, spec.widths), POCKET_D / 2
-    path, rest = Path3(D), np.array(spec.rest, float)
-    a, b = (np.array(p) for p in path.bone_runs()[0])
-    room, body = np.linalg.norm(b - a), SPRING["free"] + 2 * SPRING["wire"]
-    u, c = (b - a) / room, lambda j, x: path.crossing(j, x)[0]
-    clear = [D.R[j] + digit.RADIAL_GAP + wall for j in (0, 1)]
-
-    def spare(x, cord_x, qs):
-        dx = max(0.0, x - D.t[1] / 2 - digit.SIDE_GAP)  # the slot for the PIP tongue is narrower than the trough
-        lo = brentq(lambda s: np.hypot(*(a + u * s)) - clear[0] - r, 0, 12) - r
-        hi = brentq(lambda s: np.hypot(*(a + u * s - (D.piv[1], 0))) - clear[1] + wall - ((r + wall) ** 2 - dx**2) ** 0.5, room / 2, room) + r
-        axis = x - r + SPRING["od"] / 2
-        near = min(c(0, rest[0]) - c(0, q[0]) for q in qs)
-        far = max(sum(c(j, q[j]) - c(j, rest[j]) for j in (1, 2)) for q in qs)
-        hook = lambda d, grow, side: ((np.hypot(d, side) + grow) ** 2 - side**2) ** 0.5
-        left = lambda e: room - body - hook(lo + e, -near, axis - 2.3) - hook(room - hi + e, far, axis - cord_x)
-        return brentq(left, -1, 3)
-
-    full = [np.array([extension_limit("little", 0), 0, 0]), np.array(D.flex_max)]
-    tries = [(x, cx) for x in (3.5, 3.6, 3.7, 3.8, 3.95) for cx in (2.05, 2.15)]
-    return dict(whole_joint_range=max(spare(*t, full) for t in tries), eight_hand_poses=max(spare(*t, list(poses("little").values())) for t in tries))
 
 
 def print_frame(name, bone):
@@ -290,7 +272,6 @@ def export(name):
 
 
 if __name__ == "__main__":
-    with ProcessPoolExecutor(2) as pool:
-        for row in pool.map(export, FITS):
+    with ProcessPoolExecutor(3) as pool:
+        for row in pool.map(export, sys.argv[1:] or FITS):
             print(*row)
-    print("little finger, spare spring travel, mm:", little_room())

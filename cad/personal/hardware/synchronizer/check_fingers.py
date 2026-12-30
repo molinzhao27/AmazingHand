@@ -1,4 +1,4 @@
-"""Do the middle and ring check cord cartridges fit the finished hand, and do they slice?
+"""Do the middle, ring and little check cord cartridges fit the finished hand, and do they slice?
 
     cd cad/personal && export PYTHONPATH=. PY=/Users/molin/AmazingHand/.venv/bin/python
     $PY hardware/synchronizer/check_fingers.py            # fit, fingers.json
@@ -22,7 +22,8 @@ import trimesh as tm
 
 import cad
 import fingers as F
-from strap import A, BRAID, HERE, M, NONE, SPRING, Statics, digit, fitted, hand, into_mujoco, poses
+import study
+from strap import A, BRAID, HERE, M, NONE, SPRING, Statics, digit, fitted_for, hand, into_mujoco, poses
 from hardware import cords
 from hardware.access import audit
 from hardware.access.probes import EPS, FINGERS, K, META, link_frame, move, placed, reach
@@ -104,7 +105,7 @@ def bench(name):
     opened = {k: np.subtract(*c.hooks(q)[::-1]) - L["body"] for k, q in {**poses(name), "MCP open, rest bent": [c.lo[0], 100, 75]}.items()}
     # Same law as the simulation: the drawn cord against Path3, and Path3 inside MuJoCo.
     law = {k: opened[k] - (c.path(q) - c.path(c.rest)) for k, q in poses(name).items()}
-    _, tendon = into_mujoco(A.trimmed(A.REFERENCE_K), fitted(), name)
+    _, tendon = into_mujoco(A.trimmed(A.REFERENCE_K), fitted_for(name), name)
     return dict(parts=parts, walls_mm=walls(c), bought_parts_outside_outline_mm3=outside,
                 section_kept=dict(zip(("area", "finger_bending", "sideways_bending"), kept)),
                 trough_mm=L["trough"][1] - L["trough"][0], least_spare_travel_mm=spare, spring_open_mm=opened,
@@ -127,7 +128,7 @@ def test_poses():
             out[f"{k}, spread {s:.0%}"] = {n: np.r_[K.interfaces[n]["limits"][1] * s, v[1:]] if n in FINGERS else v for n, v in p.items()}
     hard = {"MCP held": (28, 90, 60), "middle joints bent": (10, 100, 75), "all joints at the end": (90, 100, 75)}
     for k, q in hard.items():
-        for one in ("middle", "ring"):  # neighbours stay at rest, or all bend alike
+        for one in F.FITS:  # neighbours stay at rest, or all bend alike
             out[f"{one}, {k}"] = {**HAND["rest"], one: np.r_[0.0, q]}
         out[f"all, {k}"] = {**HAND["rest"], **{n: np.r_[0.0, q] for n in FINGERS}}
     return out
@@ -266,11 +267,11 @@ def effect(name):
     def worst(s):
         i, want = M.NAMES.index(name), poses(name)
         return {p: max(s.drift(s.settle(hand()[1][p][i], o, start=want[p]), want[p]) for o in M.GRAVITY) for p in ("rest", "straight", "fist")}
-    return dict(no_cord=worst(Statics(NONE, name)), with_cord=worst(Statics(fitted(), name)))
+    return dict(no_cord=worst(Statics(NONE, name)), with_cord=worst(Statics(fitted_for(name), name)))
 
 
 def slice_all():
-    with ProcessPoolExecutor(2) as pool:
+    with ProcessPoolExecutor(3) as pool:
         plates = dict(zip(F.FITS, pool.map(sliced, F.FITS)))
     ok = all(all(p["checks"].values()) for p in plates.values())
     write(HERE / "fingers_slicing.json", dict(scope="Sliced only, nothing printed. No supports.", ok=ok, plates=plates,
@@ -279,16 +280,54 @@ def slice_all():
     raise SystemExit(not ok)
 
 
+def blocked(name):
+    """An object stops the proximal bone. Longest and hardest the spring can then be pulled, and the curl line it takes.
+
+    The joint stops end the motion, so this is a limit for any curl force. The cord is taken as rigid and set 0.2 mm
+    tight, the spring 10 % stiff and at the top of its initial tension. Stresses: Wahl for the coils, bending at the loop,
+    against 2211 / d^0.145 MPa for music wire (ASTM A228, minimum).
+    """
+    c, s = cartridge(name), F.spring_for(name)
+    stops = c.hi + digit.STOP_GAP
+    open_at = lambda m: float(np.subtract(*c.hooks([m, *stops[1:]])[::-1]) - c.seat["body"])
+    room, d, D = s["max_length"] - s["free"], s["wire"], s["od"] - s["wire"]
+    C, su = D / d, 2211 / d**0.145
+    st, rows = Statics(fitted_for(name), name), {}
+    plain = Statics(NONE, name)
+    for m in (c.lo[0], 10, 24, 45):
+        need = {}
+        for label, x in (("cord", st), ("no_cord", plain)):
+            q, wrap, end = [m, 35, 15], None, None
+            for u in np.arange(0, 30, 0.2):
+                q = x.settle(u, "none", start=q, mcp=m)
+                f = x.flexor(q, u)
+                wrap = f if wrap is None and q[1] >= 80 and q[2] >= 50 else wrap
+                if q[1] >= c.hi[1] - 0.5 and q[2] >= c.hi[2] - 0.5:
+                    end = f
+                    break
+            need[label] = dict(curl_N_for_pip80_dip50=wrap, curl_N_at_both_stops=end)
+        rows[f"MCP held at {m:g}"] = dict(spring_opens_mm=open_at(m), load_N=s["initial"] + s["rate"] * open_at(m), **need)
+    x = max(r["spring_opens_mm"] for r in rows.values())
+    hard = s["initial"] + s["initial_tol"] + 1.1 * s["rate"] * (x + 0.2)
+    peak = study.free_travel(st)
+    return dict(spring=s, rows=rows, worst_open_mm=x, share_of_allowed_stretch=x / room, share_when_set_0p2_tight=(x + 0.2) / room,
+                worst_load_N=s["initial"] + s["rate"] * x, share_of_allowed_load=(s["initial"] + s["rate"] * x) / s["max_load"],
+                worst_load_with_tolerances_N=hard, share_of_allowed_load_with_tolerances=hard / s["max_load"],
+                coil_stress_share_of_strength=8 * hard * D / np.pi / d**3 * ((4 * C - 1) / (4 * C - 4) + 0.615 / C) / su,
+                loop_stress_share_of_strength=hard * (16 * D / np.pi / d**3 * (4 * C * C - C - 1) / (4 * C * (C - 1)) + 4 / np.pi / d**2) / su,
+                most_cord_pull_posing_freely_N=peak["cord_n"], most_extra_curl_pull_posing_freely_N=peak["extra_flexor_n"])
+
+
 def main():
     with ProcessPoolExecutor(6) as pool:
-        jobs = {f.__name__: {n: pool.submit(f, n) for n in F.FITS} for f in (bench, access, files, effect, controls)}
+        jobs = {f.__name__: {n: pool.submit(f, n) for n in F.FITS} for f in (bench, access, files, effect, controls, blocked)}
         solids = {k: v for part in pool.map(meshes, ("index", *F.FITS)) for k, v in part.items()}
         rep = {n: {k: v[n].result() for k, v in jobs.items()} for n in F.FITS}
     with ProcessPoolExecutor(6, initializer=load, initargs=(solids,)) as crew:
         rows = list(crew.map(in_hand, test_poses().items()))
     hits = {k: v for _, h, _ in rows for k, v in h.items()}
     near = {k: min((n[k], label) for label, _, n in rows) for k in rows[0][2]}
-    little = F.little_room()
+    held = {n: rep[n]["blocked"] for n in F.FITS}
     b = [rep[n]["bench"] for n in F.FITS]
     checks = dict(
         starts_from_the_approved_parts=all(abs(p["start_error_mm3"]) < 0.02 for r in b for p in r["parts"].values()),
@@ -296,7 +335,9 @@ def main():
         walls_as_index_or_thicker=min(v for r in b for v in r["walls_mm"].values()) >= F.MIN_WALL - 1e-6,
         spring_and_screw_inside_the_old_outline=max(v for r in b for v in r["bought_parts_outside_outline_mm3"].values()) < 1e-3,
         spring_free_over_the_whole_joint_range=min(r["least_spare_travel_mm"] for r in b) > 0.55,
-        spring_within_rating=max(v for r in b for v in r["spring_open_mm"].values()) < SPRING["max_length"] - SPRING["free"],
+        spring_under_80_percent_of_its_stretch=max(r["share_when_set_0p2_tight"] for r in held.values()) < 0.8,
+        spring_load_within_rating_with_tolerances=max(r["share_of_allowed_load_with_tolerances"] for r in held.values()) < 1,
+        spring_shut_while_posing=all(r["most_cord_pull_posing_freely_N"] < r["spring"]["initial"] - r["spring"]["initial_tol"] for r in held.values()),
         cord_follows_the_simulated_law=max(abs(v) for r in b for v in r["drawn_cord_minus_law_mm"].values()) < 0.05
         and max(r["mujoco_length_law_error_mm"] for r in b) < 1e-4,
         nothing_overlaps_in_any_pose=not hits,
@@ -306,11 +347,10 @@ def main():
         print_files_closed=all(p["closed"] and p["on_bed"] and p["size_change_mm"] < 0.05 for n in F.FITS for p in rep[n]["files"].values()))
     checks = {k: bool(v) for k, v in checks.items()}
     write(HERE / "fingers.json", dict(
-        scope="Middle and ring check cord cartridges. Calculated from CAD. Nothing printed, threaded or loaded.",
+        scope="Middle, ring and little check cord cartridges. Calculated from CAD. Nothing printed, threaded or loaded.",
         checks=checks, poses_checked=len(rows), overlaps_mm3=hits, least_gap_mm_up_to_3=near,
-        little_finger=dict(published=False, reason="spare spring travel at each end, mm; the index trial was given 0.6", **little),
         fingers=rep))
-    print(json.dumps(dict(checks=checks, near=near, hits=dict(list(hits.items())[:20]), little=little), indent=1, default=str))
+    print(json.dumps(dict(checks=checks, near=near, hits=dict(list(hits.items())[:20]), blocked={n: {k: v for k, v in r.items() if k not in ("spring", "rows")} for n, r in held.items()}), indent=1, default=str))
     raise SystemExit(not all(checks.values()))
 
 

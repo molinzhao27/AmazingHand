@@ -1,12 +1,14 @@
 {
-  "scope": "Middle and ring check cord cartridges. Calculated from CAD. Nothing printed, threaded or loaded.",
+  "scope": "Middle, ring and little check cord cartridges. Calculated from CAD. Nothing printed, threaded or loaded.",
   "checks": {
     "starts_from_the_approved_parts": true,
     "only_removes_material": true,
     "walls_as_index_or_thicker": true,
     "spring_and_screw_inside_the_old_outline": true,
     "spring_free_over_the_whole_joint_range": true,
-    "spring_within_rating": true,
+    "spring_under_80_percent_of_its_stretch": true,
+    "spring_load_within_rating_with_tolerances": true,
+    "spring_shut_while_posing": true,
     "cord_follows_the_simulated_law": true,
     "nothing_overlaps_in_any_pose": true,
     "probes_do_collide": true,
@@ -14,7 +16,7 @@
     "clamp_screw_open_on_the_bench": true,
     "print_files_closed": true
   },
-  "poses_checked": 33,
+  "poses_checked": 36,
   "overlaps_mm3": {},
   "least_gap_mm_up_to_3": {
     "other digit": [
@@ -33,12 +35,6 @@
       3.0,
       "all, MCP held"
     ]
-  },
-  "little_finger": {
-    "published": false,
-    "reason": "spare spring travel at each end, mm; the index trial was given 0.6",
-    "whole_joint_range": 0.11576751942804088,
-    "eight_hand_poses": 0.5983224078270166
   },
   "fingers": {
     "middle": {
@@ -227,6 +223,80 @@
           "knot 0.6 mm forwards": true
         },
         "knot_overlap_while_sliding_on_mm3": 0.0
+      },
+      "blocked": {
+        "spring": {
+          "part": "Lee Spring LEM050AB 03 M",
+          "od": 3.51,
+          "wire": 0.48,
+          "free": 16.99,
+          "max_length": 27.79,
+          "max_load": 12.01,
+          "rate": 0.94,
+          "initial": 1.77,
+          "initial_tol": 0.36
+        },
+        "rows": {
+          "MCP held at -1": {
+            "spring_opens_mm": 8.348841800821312,
+            "load_N": 9.617911292772032,
+            "cord": {
+              "curl_N_for_pip80_dip50": 8.332018779457993,
+              "curl_N_at_both_stops": 11.226128857389426
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 4.052690899043643,
+              "curl_N_at_both_stops": 5.985189624773184
+            }
+          },
+          "MCP held at 10": {
+            "spring_opens_mm": 7.4225216591086856,
+            "load_N": 8.747170359562164,
+            "cord": {
+              "curl_N_for_pip80_dip50": 7.8643157112032185,
+              "curl_N_at_both_stops": 10.54939355193265
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 4.075067220025151,
+              "curl_N_at_both_stops": 6.225260347406898
+            }
+          },
+          "MCP held at 24": {
+            "spring_opens_mm": 6.128274751674656,
+            "load_N": 7.530578266574176,
+            "cord": {
+              "curl_N_for_pip80_dip50": 7.247467080663792,
+              "curl_N_at_both_stops": 9.893139640146298
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 4.057448463318092,
+              "curl_N_at_both_stops": 6.033875760609007
+            }
+          },
+          "MCP held at 45": {
+            "spring_opens_mm": 3.984129013125319,
+            "load_N": 5.515081272337799,
+            "cord": {
+              "curl_N_for_pip80_dip50": 6.134227855882937,
+              "curl_N_at_both_stops": 8.816029677853317
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 4.076892831719643,
+              "curl_N_at_both_stops": 6.246147396056079
+            }
+          }
+        },
+        "worst_open_mm": 8.348841800821312,
+        "share_of_allowed_stretch": 0.7730409074834548,
+        "share_when_set_0p2_tight": 0.7915594260019732,
+        "worst_load_N": 9.617911292772032,
+        "share_of_allowed_load": 0.8008252533532083,
+        "worst_load_with_tolerances_N": 10.969502422049235,
+        "share_of_allowed_load_with_tolerances": 0.9133640651165058,
+        "coil_stress_share_of_strength": 0.3854508853668085,
+        "loop_stress_share_of_strength": 0.7302738105027295,
+        "most_cord_pull_posing_freely_N": 1.2528935337627445,
+        "most_extra_curl_pull_posing_freely_N": 0.9278023359084386
       }
     },
     "ring": {
@@ -242,7 +312,7 @@
           "proximal": {
             "approved_mm3": 5918.8768,
             "start_error_mm3": -1.0459540135343559e-05,
-            "removed_mm3": 548.3919323942418,
+            "removed_mm3": 548.3919323942891,
             "added_mm3": 0.0,
             "solids": 1
           },
@@ -265,12 +335,12 @@
           "base: tunnel to curl line": 0.8999999999999998,
           "base: plastic the knot bears on": 2.0913007337370693,
           "base: knot seat to spread line pocket": 2.3000000000000003,
-          "proximal: trough to centre tunnels": 1.4638585407291327,
-          "proximal: trough to MCP socket": 2.704421442745615,
-          "proximal: trough to PIP slot": 3.718810126071077,
-          "proximal: trough to PIP dowel": 8.571391670932853,
-          "proximal: trough to dorsal clamp": 2.95089034365249,
-          "proximal: funnels to centre tunnels": 0.9086713459403529,
+          "proximal: trough to centre tunnels": 1.46385854072915,
+          "proximal: trough to MCP socket": 2.7044214427459794,
+          "proximal: trough to PIP slot": 3.718810126070695,
+          "proximal: trough to PIP dowel": 8.571391670932465,
+          "proximal: trough to dorsal clamp": 2.950890343652489,
+          "proximal: funnels to centre tunnels": 0.908671345940352,
           "middle: tunnel to centre tunnels": 0.8999999999999998,
           "middle: tunnel to dowels": 3.174596914631485,
           "middle: tunnel to dorsal clamp": 1.7499999999999998,
@@ -289,33 +359,33 @@
         "section_kept": {
           "area": 0.8680916036359019,
           "finger_bending": 0.8949265988420172,
-          "sideways_bending": 0.7644576436437107
+          "sideways_bending": 0.7644576436437186
         },
-        "trough_mm": 26.86795100311121,
-        "least_spare_travel_mm": 0.5999999999999979,
+        "trough_mm": 26.86795100311122,
+        "least_spare_travel_mm": 0.5999999999999996,
         "spring_open_mm": {
-          "rest": -3.552713678800501e-15,
-          "straight": -0.38836010009391586,
-          "spread": -0.38836010009391586,
-          "curl": 0.08131371929571074,
-          "clear": -3.552713678800501e-15,
-          "folded": 0.016850283639396224,
-          "fist": 0.016850283639396224,
-          "point": 0.016850283639396224,
-          "MCP open, rest bent": 7.717951003111214
+          "rest": 0.0,
+          "straight": -0.3883601000939194,
+          "spread": -0.3883601000939194,
+          "curl": 0.08131371929571429,
+          "clear": 0.0,
+          "folded": 0.016850283639410435,
+          "fist": 0.016850283639410435,
+          "point": 0.016850283639410435,
+          "MCP open, rest bent": 7.717951003111221
         },
         "drawn_cord_minus_law_mm": {
-          "rest": -3.552713678800501e-15,
-          "straight": 0.032788439822876825,
-          "spread": 0.032788439822876825,
-          "curl": -0.007207840347625449,
-          "clear": -3.552713678800501e-15,
-          "folded": 0.02143730514519504,
-          "fist": 0.02143730514519504,
-          "point": 0.02143730514519504
+          "rest": 0.0,
+          "straight": 0.03278843982287327,
+          "spread": 0.03278843982287327,
+          "curl": -0.007207840347621897,
+          "clear": 0.0,
+          "folded": 0.02143730514520925,
+          "fist": 0.02143730514520925,
+          "point": 0.02143730514520925
         },
         "mujoco_length_law_error_mm": 6.394884621840902e-14,
-        "cord_length_mm": 72.4868845496764
+        "cord_length_mm": 72.48688454967639
       },
       "access": {
         "finger alone": {
@@ -430,6 +500,345 @@
           "knot 0.6 mm forwards": true
         },
         "knot_overlap_while_sliding_on_mm3": 0.0
+      },
+      "blocked": {
+        "spring": {
+          "part": "Lee Spring LEM050AB 03 M",
+          "od": 3.51,
+          "wire": 0.48,
+          "free": 16.99,
+          "max_length": 27.79,
+          "max_load": 12.01,
+          "rate": 0.94,
+          "initial": 1.77,
+          "initial_tol": 0.36
+        },
+        "rows": {
+          "MCP held at -1": {
+            "spring_opens_mm": 7.807600840788531,
+            "load_N": 9.109144790341219,
+            "cord": {
+              "curl_N_for_pip80_dip50": 7.665375366799115,
+              "curl_N_at_both_stops": 10.880408435426475
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 3.83591581179007,
+              "curl_N_at_both_stops": 6.0691909154448425
+            }
+          },
+          "MCP held at 10": {
+            "spring_opens_mm": 6.958447088193651,
+            "load_N": 8.310940262902031,
+            "cord": {
+              "curl_N_for_pip80_dip50": 7.286774400786189,
+              "curl_N_at_both_stops": 10.503695459774168
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 3.8305499270231707,
+              "curl_N_at_both_stops": 5.970204016378567
+            }
+          },
+          "MCP held at 24": {
+            "spring_opens_mm": 5.772801065158557,
+            "load_N": 7.1964330012490425,
+            "cord": {
+              "curl_N_for_pip80_dip50": 6.695138290124934,
+              "curl_N_at_both_stops": 9.619224015276611
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 3.8410895382556447,
+              "curl_N_at_both_stops": 6.280249129223357
+            }
+          },
+          "MCP held at 45": {
+            "spring_opens_mm": 3.80926890153491,
+            "load_N": 5.350712767442815,
+            "cord": {
+              "curl_N_for_pip80_dip50": 5.773556275023662,
+              "curl_N_at_both_stops": 8.527296170595651
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 3.809222402312418,
+              "curl_N_at_both_stops": 5.787954857626259
+            }
+          }
+        },
+        "worst_open_mm": 7.807600840788531,
+        "share_of_allowed_stretch": 0.7229260037767158,
+        "share_when_set_0p2_tight": 0.7414445222952343,
+        "worst_load_N": 9.109144790341219,
+        "share_of_allowed_load": 0.7584633464064295,
+        "worst_load_with_tolerances_N": 10.409859269375339,
+        "share_of_allowed_load_with_tolerances": 0.8667659674750491,
+        "coil_stress_share_of_strength": 0.3657859142142403,
+        "loop_stress_share_of_strength": 0.693016629465654,
+        "most_cord_pull_posing_freely_N": 0.9747574073709586,
+        "most_extra_curl_pull_posing_freely_N": 0.7194795406263665
+      }
+    },
+    "little": {
+      "bench": {
+        "parts": {
+          "base": {
+            "approved_mm3": 1636.2871,
+            "start_error_mm3": -8.782319355304935e-06,
+            "removed_mm3": 6.00757594349875,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "proximal": {
+            "approved_mm3": 3473.0812,
+            "start_error_mm3": 1.6639273781038355e-06,
+            "removed_mm3": 345.4169467439838,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "middle": {
+            "approved_mm3": 1388.8809,
+            "start_error_mm3": 1.8862335082303616e-05,
+            "removed_mm3": 45.53437374290888,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "distal": {
+            "approved_mm3": 1221.3175,
+            "start_error_mm3": 7.630184654772165e-06,
+            "removed_mm3": 80.79271591490578,
+            "added_mm3": 0.0,
+            "solids": 1
+          }
+        },
+        "walls_mm": {
+          "base: tunnel to curl line": 0.8999999999999998,
+          "base: plastic the knot bears on": 1.7489466175344668,
+          "base: knot seat to spread line pocket": 2.0000000000000004,
+          "proximal: trough to centre tunnels": 1.1278440951755062,
+          "proximal: trough to MCP socket": 1.0705573687619074,
+          "proximal: trough to PIP slot": 2.4051319472796218,
+          "proximal: trough to PIP dowel": 6.698829767148556,
+          "proximal: trough to dorsal clamp": 2.3379933527417873,
+          "proximal: funnels to centre tunnels": 0.6634849335635812,
+          "middle: tunnel to centre tunnels": 0.6499999999999998,
+          "middle: tunnel to dowels": 2.4557639871041177,
+          "middle: tunnel to dorsal clamp": 1.4999999999999998,
+          "distal: groove floor to dowel": 0.6499999999999999,
+          "distal: tunnel to dorsal elastic": 0.7378744900359776,
+          "distal: tunnel to flexor pocket": 1.1104978639000787,
+          "distal: screw to flexor pocket": 1.1284356734870642,
+          "distal: screw to dorsal elastic and clamp": 2.0020399732833116,
+          "distal: side hole to screw": 2.150000000000003,
+          "rib between the two grooves": 0.7
+        },
+        "bought_parts_outside_outline_mm3": {
+          "spring": 0.0,
+          "clamp_screw": 0.0
+        },
+        "section_kept": {
+          "area": 0.8623881697204907,
+          "finger_bending": 0.8975887658387202,
+          "sideways_bending": 0.7549663138143721
+        },
+        "trough_mm": 21.23023876157944,
+        "least_spare_travel_mm": 0.6000000000000001,
+        "spring_open_mm": {
+          "rest": 1.7763568394002505e-15,
+          "straight": -0.6547662872692683,
+          "spread": -0.6547662872692683,
+          "curl": -0.17174704945034236,
+          "clear": 1.7763568394002505e-15,
+          "folded": 0.011908638423577145,
+          "fist": 0.011908638423577145,
+          "point": 0.011908638423577145,
+          "MCP open, rest bent": 6.510238761579441
+        },
+        "drawn_cord_minus_law_mm": {
+          "rest": 1.7763568394002505e-15,
+          "straight": 0.019147813778186418,
+          "spread": 0.019147813778186418,
+          "curl": 0.004202296309006925,
+          "clear": 1.7763568394002505e-15,
+          "folded": 0.03807475983836639,
+          "fist": 0.03807475983836639,
+          "point": 0.03807475983836639
+        },
+        "mujoco_length_law_error_mm": 4.263256414560601e-14,
+        "cord_length_mm": 57.54134329640887
+      },
+      "access": {
+        "finger alone": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "straight": {
+          "4 mm": [
+            12.46,
+            "ring_middle"
+          ],
+          "10 mm": [
+            12.25,
+            "ring_middle"
+          ]
+        },
+        "rest, index folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest, middle folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest, ring folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest, all others folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        }
+      },
+      "files": {
+        "base": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            17.6997623,
+            22.7160969,
+            10.4500008
+          ],
+          "size_change_mm": 1.9073486328125e-06,
+          "volume_mm3": 1630.4144751232873
+        },
+        "proximal": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            12.2813673,
+            46.2391853,
+            10.399518
+          ],
+          "size_change_mm": 9.5367431640625e-07,
+          "volume_mm3": 3125.945706437768
+        },
+        "middle": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            10.7983065,
+            27.6734219,
+            9.7000008
+          ],
+          "size_change_mm": 9.5367431640625e-07,
+          "volume_mm3": 1342.590819026461
+        },
+        "distal": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            10.0813484,
+            25.2713966,
+            9.6450682
+          ],
+          "size_change_mm": 1.9073486328125e-06,
+          "volume_mm3": 1140.1883099013958
+        }
+      },
+      "effect": {
+        "no_cord": {
+          "rest": 16.787660790642516,
+          "straight": 0.38356565705889045,
+          "fist": 3.143221198184607
+        },
+        "with_cord": {
+          "rest": 0.8733996882830845,
+          "straight": 0.38356565705889045,
+          "fist": 2.237967645886147
+        }
+      },
+      "controls": {
+        "must_collide": {
+          "spring 0.4 mm inwards": true,
+          "cord 0.6 mm inwards": true,
+          "knot 0.6 mm forwards": true
+        },
+        "knot_overlap_while_sliding_on_mm3": 0.0
+      },
+      "blocked": {
+        "spring": {
+          "part": "Lee Spring LE 016A 002 M",
+          "od": 3.18,
+          "wire": 0.41,
+          "free": 12.7,
+          "max_length": 21.34,
+          "max_load": 7.12,
+          "rate": 0.718,
+          "initial": 0.89,
+          "initial_tol": 0.18
+        },
+        "rows": {
+          "MCP held at -1": {
+            "spring_opens_mm": 6.5911803259654285,
+            "load_N": 5.6224674740431775,
+            "cord": {
+              "curl_N_for_pip80_dip50": 5.488868645393595,
+              "curl_N_at_both_stops": 8.74642072824751
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 3.41299085670493,
+              "curl_N_at_both_stops": 5.706101583718713
+            }
+          },
+          "MCP held at 10": {
+            "spring_opens_mm": 5.892672872646919,
+            "load_N": 5.120939122560488,
+            "cord": {
+              "curl_N_for_pip80_dip50": 5.309794151154168,
+              "curl_N_at_both_stops": 8.325263035237327
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 3.3922673972247246,
+              "curl_N_at_both_stops": 5.44590259139661
+            }
+          },
+          "MCP held at 24": {
+            "spring_opens_mm": 4.912695415347319,
+            "load_N": 4.417315308219375,
+            "cord": {
+              "curl_N_for_pip80_dip50": 4.910494673605015,
+              "curl_N_at_both_stops": 8.105828290169324
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 3.403493156871285,
+              "curl_N_at_both_stops": 5.546316330747725
+            }
+          },
+          "MCP held at 45": {
+            "spring_opens_mm": 3.282783696022179,
+            "load_N": 3.2470386937439244,
+            "cord": {
+              "curl_N_for_pip80_dip50": 4.355269495284098,
+              "curl_N_at_both_stops": 7.5688661907715
+            },
+            "no_cord": {
+              "curl_N_for_pip80_dip50": 3.4019922279126007,
+              "curl_N_at_both_stops": 5.522099785406239
+            }
+          }
+        },
+        "worst_open_mm": 6.5911803259654285,
+        "share_of_allowed_stretch": 0.7628680932830356,
+        "share_when_set_0p2_tight": 0.7860162414311839,
+        "worst_load_N": 5.6224674740431775,
+        "share_of_allowed_load": 0.7896723980397721,
+        "worst_load_with_tolerances_N": 6.433674221447496,
+        "share_of_allowed_load_with_tolerances": 0.9036059299785808,
+        "coil_stress_share_of_strength": 0.31961247150650096,
+        "loop_stress_share_of_strength": 0.6075842230908429,
+        "most_cord_pull_posing_freely_N": 0.5438642688251605,
+        "most_extra_curl_pull_posing_freely_N": 0.38707299287459307
       }
     }
   }
