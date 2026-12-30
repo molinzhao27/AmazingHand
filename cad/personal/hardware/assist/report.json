@@ -1,0 +1,362 @@
+{
+  "scope": "Nominal CAD. No friction, braid stretch, print error, glove or load test.",
+  "poses": 176,
+  "tests": {
+    "poses": 176,
+    "rigid_booleans": 3597,
+    "cord_points": 1637453
+  },
+  "rigid_or_main_line_interference": {},
+  "assist_line_interference": {},
+  "assist_line_air_mm": {
+    "index_assist": {
+      "own_link": {
+        "air_mm": -0.0001,
+        "at": "little spread 12, MCP 75"
+      },
+      "palm_10": {
+        "air_mm": 0.123,
+        "at": "rest"
+      },
+      "index_base": {
+        "air_mm": 0.3468,
+        "at": "rest-straight@0.250"
+      }
+    },
+    "middle_assist": {
+      "own_link": {
+        "air_mm": -0.0001,
+        "at": "little spread 12, MCP 75"
+      },
+      "palm_10": {
+        "air_mm": 0.1943,
+        "at": "little spread 12, MCP 75"
+      },
+      "middle_base": {
+        "air_mm": 0.3559,
+        "at": "little spread 12, MCP 75"
+      }
+    },
+    "ring_assist": {
+      "own_link": {
+        "air_mm": -0.0001,
+        "at": "little spread 12, MCP 75"
+      },
+      "palm_10": {
+        "air_mm": 0.3209,
+        "at": "rest"
+      },
+      "ring_base": {
+        "air_mm": 0.3515,
+        "at": "little spread 12, MCP 75"
+      }
+    },
+    "little_assist": {
+      "own_link": {
+        "air_mm": -0.0001,
+        "at": "little spread 12, MCP 75"
+      },
+      "palm_10": {
+        "air_mm": 0.0665,
+        "at": "little spread 12, MCP 75"
+      },
+      "little_base": {
+        "air_mm": 0.3435,
+        "at": "rest-straight@0.125"
+      }
+    }
+  },
+  "closest_centrelines": {
+    "index_flex/index_assist": {
+      "mm": 1.951,
+      "at": "folded"
+    },
+    "ring_flex/ring_assist": {
+      "mm": 2.024,
+      "at": "rest-grip_target@0.375"
+    },
+    "little_flex/little_assist": {
+      "mm": 2.028,
+      "at": "rest-straight@0.062"
+    },
+    "middle_flex/middle_assist": {
+      "mm": 2.052,
+      "at": "rest-grip_target@0.875"
+    },
+    "ring_side/little_assist": {
+      "mm": 3.264,
+      "at": "straight-spread@0.062"
+    },
+    "ring_assist/little_assist": {
+      "mm": 3.332,
+      "at": "rest"
+    },
+    "index_assist/middle_assist": {
+      "mm": 3.4,
+      "at": "rest"
+    }
+  },
+  "virtual_work": {
+    "largest_arm_error_mm": 0.0,
+    "largest_drawn_length_error_mm": 0.00038
+  },
+  "stroke_from_rest_mm": {
+    "index_assist": [
+      -1.839,
+      7.588
+    ],
+    "middle_assist": [
+      -2.566,
+      8.975
+    ],
+    "ring_assist": [
+      -2.513,
+      8.449
+    ],
+    "little_assist": [
+      -2.319,
+      7.718
+    ]
+  },
+  "arms_mm": {
+    "rest": {
+      "index_assist": 6.046,
+      "middle_assist": 6.676,
+      "ring_assist": 6.253,
+      "little_assist": 5.62
+    },
+    "straight": {
+      "index_assist": 5.836,
+      "middle_assist": 6.688,
+      "ring_assist": 6.264,
+      "little_assist": 5.538
+    },
+    "spread": {
+      "index_assist": 5.846,
+      "middle_assist": 6.691,
+      "ring_assist": 6.266,
+      "little_assist": 5.547
+    },
+    "curl": {
+      "index_assist": 7.106,
+      "middle_assist": 7.71,
+      "ring_assist": 7.494,
+      "little_assist": 7.027
+    },
+    "clear": {
+      "index_assist": 6.046,
+      "middle_assist": 6.676,
+      "ring_assist": 6.253,
+      "little_assist": 5.62
+    },
+    "folded": {
+      "index_assist": 6.731,
+      "middle_assist": 7.977,
+      "ring_assist": 7.625,
+      "little_assist": 7.023
+    },
+    "fist": {
+      "index_assist": 6.731,
+      "middle_assist": 7.977,
+      "ring_assist": 7.625,
+      "little_assist": 7.023
+    },
+    "point": {
+      "index_assist": 5.836,
+      "middle_assist": 7.977,
+      "ring_assist": 7.625,
+      "little_assist": 7.023
+    },
+    "grip_target": {
+      "index_assist": 6.26,
+      "middle_assist": 6.754,
+      "ring_assist": 6.652,
+      "little_assist": 5.757
+    }
+  },
+  "largest_spread_arm_mm": 0.301,
+  "grip_target": {
+    "index_assist": {
+      "mcp_arm_mm": 6.26,
+      "pull_from_rest_mm": 0.387,
+      "mcp_torque_Nmm_at_7N_before_friction": 43.8
+    },
+    "middle_assist": {
+      "mcp_arm_mm": 6.754,
+      "pull_from_rest_mm": 1.043,
+      "mcp_torque_Nmm_at_7N_before_friction": 47.3
+    },
+    "ring_assist": {
+      "mcp_arm_mm": 6.652,
+      "pull_from_rest_mm": 1.193,
+      "mcp_torque_Nmm_at_7N_before_friction": 46.6
+    },
+    "little_assist": {
+      "mcp_arm_mm": 5.757,
+      "pull_from_rest_mm": 0.221,
+      "mcp_torque_Nmm_at_7N_before_friction": 40.3
+    }
+  },
+  "wrist": {
+    "index": {
+      "sheath_in_palm_mm3": 0.0,
+      "sheath_in_sheath_adapter_mm3": 0.0,
+      "sheath_in_stand_upright_mm3": 0.0,
+      "clamp_squeeze_mm3": 1.659,
+      "stop_overlap_mm2": 2.01,
+      "sheath_solid_mm2": 2.36
+    },
+    "middle": {
+      "sheath_in_palm_mm3": 0.0,
+      "sheath_in_sheath_adapter_mm3": 0.0,
+      "sheath_in_stand_upright_mm3": 0.0,
+      "clamp_squeeze_mm3": 1.659,
+      "stop_overlap_mm2": 2.01,
+      "sheath_solid_mm2": 2.36
+    },
+    "ring": {
+      "sheath_in_palm_mm3": 0.0,
+      "sheath_in_sheath_adapter_mm3": 0.0,
+      "sheath_in_stand_upright_mm3": 0.0,
+      "clamp_squeeze_mm3": 1.659,
+      "stop_overlap_mm2": 2.01,
+      "sheath_solid_mm2": 2.36
+    },
+    "little": {
+      "sheath_in_palm_mm3": 0.0,
+      "sheath_in_sheath_adapter_mm3": 0.0,
+      "sheath_in_stand_upright_mm3": 0.0,
+      "clamp_squeeze_mm3": 1.659,
+      "stop_overlap_mm2": 2.01,
+      "sheath_solid_mm2": 2.36
+    },
+    "clamp_bar_in_palm_mm3": 0.0,
+    "adapter_in_palm_mm3": 0.0
+  },
+  "nominal_walls": {
+    "index": {
+      "lip_slot_to_main_mouth_mm": 0.5,
+      "lip_slot_to_main_tunnel_mm": 0.6,
+      "tunnel_to_main_tunnel_mm": 1.03,
+      "knot_pocket_to_main_tunnel_mm": 0.85,
+      "eyelet_hole_to_main_tunnel_mm": 1.0,
+      "knot_wall_behind_lip_mm": 8.5
+    },
+    "middle": {
+      "lip_slot_to_main_mouth_mm": 0.56,
+      "lip_slot_to_main_tunnel_mm": 0.84,
+      "tunnel_to_main_tunnel_mm": 1.79,
+      "knot_pocket_to_main_tunnel_mm": 0.85,
+      "eyelet_hole_to_main_tunnel_mm": 1.0,
+      "knot_wall_behind_lip_mm": 8.5
+    },
+    "ring": {
+      "lip_slot_to_main_mouth_mm": 0.53,
+      "lip_slot_to_main_tunnel_mm": 0.78,
+      "tunnel_to_main_tunnel_mm": 1.38,
+      "knot_pocket_to_main_tunnel_mm": 0.85,
+      "eyelet_hole_to_main_tunnel_mm": 1.0,
+      "knot_wall_behind_lip_mm": 8.5
+    },
+    "little": {
+      "lip_slot_to_main_mouth_mm": 0.58,
+      "lip_slot_to_main_tunnel_mm": 0.6,
+      "tunnel_to_main_tunnel_mm": 0.9,
+      "knot_pocket_to_main_tunnel_mm": 0.85,
+      "eyelet_hole_to_main_tunnel_mm": 1.0,
+      "knot_wall_behind_lip_mm": 8.5
+    }
+  },
+  "closest_taut_main_line": {
+    "index_assist": {
+      "mm": 1.531,
+      "line": "index_flex",
+      "at": "clear"
+    },
+    "middle_assist": {
+      "mm": 1.594,
+      "line": "middle_flex",
+      "at": "grip_target"
+    },
+    "ring_assist": {
+      "mm": 1.505,
+      "line": "ring_flex",
+      "at": "clear"
+    },
+    "little_assist": {
+      "mm": 1.613,
+      "line": "little_flex",
+      "at": "rest"
+    }
+  },
+  "depth_below_glove_target": {
+    "index_assist": {
+      "eyelet_mm": [
+        2.2,
+        "curl"
+      ],
+      "line_mm": [
+        3.26,
+        "folded"
+      ]
+    },
+    "middle_assist": {
+      "eyelet_mm": [
+        5.63,
+        "fist"
+      ],
+      "line_mm": [
+        3.22,
+        "point"
+      ]
+    },
+    "ring_assist": {
+      "eyelet_mm": [
+        6.65,
+        "folded"
+      ],
+      "line_mm": [
+        3.41,
+        "point"
+      ]
+    },
+    "little_assist": {
+      "eyelet_mm": [
+        3.1,
+        "folded"
+      ],
+      "line_mm": [
+        2.46,
+        "folded"
+      ]
+    }
+  },
+  "line_length_through_foam_pads_mm": {
+    "index_assist": 55.6,
+    "middle_assist": 50.2,
+    "ring_assist": 50.1,
+    "little_assist": 38.9
+  },
+  "bottle_air_at_target": {
+    "index": {
+      "line_mm": 9.63,
+      "eyelet_mm": 13.2,
+      "link_mm": 5.23
+    },
+    "middle": {
+      "line_mm": 8.71,
+      "eyelet_mm": 12.37,
+      "link_mm": 5.79
+    },
+    "ring": {
+      "line_mm": 7.36,
+      "eyelet_mm": 10.32,
+      "link_mm": 4.29
+    },
+    "little": {
+      "line_mm": 4.12,
+      "eyelet_mm": 8.75,
+      "link_mm": 2.04
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "index_proximal": {
+    "bone": 1,
+    "op": "replace",
+    "stl": "stl/index_proximal.stl",
+    "group": "link",
+    "volume_mm3": 5349.791
+  },
+  "index_assist_eyelet": {
+    "bone": 0,
+    "op": "union",
+    "stl": "stl/index_assist_eyelet.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 63.708
+  },
+  "index_assist_hole": {
+    "bone": 0,
+    "op": "subtract",
+    "stl": "stl/index_assist_hole.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 11.799
+  },
+  "middle_proximal": {
+    "bone": 4,
+    "op": "replace",
+    "stl": "stl/middle_proximal.stl",
+    "group": "link",
+    "volume_mm3": 7372.33
+  },
+  "middle_assist_eyelet": {
+    "bone": 0,
+    "op": "union",
+    "stl": "stl/middle_assist_eyelet.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 64.037
+  },
+  "middle_assist_hole": {
+    "bone": 0,
+    "op": "subtract",
+    "stl": "stl/middle_assist_hole.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 11.557
+  },
+  "ring_proximal": {
+    "bone": 7,
+    "op": "replace",
+    "stl": "stl/ring_proximal.stl",
+    "group": "link",
+    "volume_mm3": 5820.293
+  },
+  "ring_assist_eyelet": {
+    "bone": 0,
+    "op": "union",
+    "stl": "stl/ring_assist_eyelet.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 64.039
+  },
+  "ring_assist_hole": {
+    "bone": 0,
+    "op": "subtract",
+    "stl": "stl/ring_assist_hole.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 11.42
+  },
+  "little_proximal": {
+    "bone": 10,
+    "op": "replace",
+    "stl": "stl/little_proximal.stl",
+    "group": "link",
+    "volume_mm3": 3394.988
+  },
+  "little_assist_eyelet": {
+    "bone": 0,
+    "op": "union",
+    "stl": "stl/little_assist_eyelet.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 63.78
+  },
+  "little_assist_hole": {
+    "bone": 0,
+    "op": "subtract",
+    "stl": "stl/little_assist_hole.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 11.79
+  },
+  "assist_seats": {
+    "bone": 0,
+    "op": "union",
+    "stl": "stl/assist_seats.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 671.869
+  },
+  "assist_screw_access": {
+    "bone": 0,
+    "op": "subtract",
+    "stl": "stl/assist_screw_access.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 129.245
+  },
+  "assist_screw_pilot": {
+    "bone": 0,
+    "op": "subtract",
+    "stl": "stl/assist_screw_pilot.stl",
+    "target": "palm_10",
+    "group": "frame",
+    "volume_mm3": 19.302
+  },
+  "assist_sheath_clamp": {
+    "bone": 0,
+    "op": "add",
+    "stl": "stl/assist_sheath_clamp.stl",
+    "group": "carrier",
+    "volume_mm3": 187.917
+  },
+  "assist_clamp_screw": {
+    "bone": 0,
+    "op": "add",
+    "stl": "stl/assist_clamp_screw.stl",
+    "group": "steel",
+    "volume_mm3": 29.201
+  }
+}
