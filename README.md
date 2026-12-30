@@ -1,4 +1,14 @@
-## This fork: the 5-digit AmazingHand
+# A personal right hand for Talon
+
+A 199 mm right hand with an open palm frame, an adjustable finger profile and a removable white glove. The short adapter keeps Talon’s pitch and roll. The arm is shown clamped to the **right** edge of the desk.
+
+[Design and build notes](cad/personal/README.md) · [Life-size fit guide](output/pdf/right_hand_fit.pdf) · [First finger](cad/personal/digits/README.md) · [White glove](cad/personal/glove/README.md)
+
+![Right-side Talon with the personalized hand](cad/personal/renders/talon_right.png)
+
+The glove is a target silhouette. The mechanism has been modeled and sliced. A printed, tensioned finger is the next physical check.
+
+## Previous design with five pairs of palm servos
 
 This fork adds a pinky to the stock hand and rebuilds it around slim, styled 3-phalanx fingers and a powered 2-DOF wrist. The final version is the right hand `AH_Right_5F_3S_Wrist`.
 

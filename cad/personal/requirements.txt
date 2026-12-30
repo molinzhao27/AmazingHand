@@ -1,0 +1,19 @@
+# Tested with CPython 3.12. Blender runs in its own Python environment.
+cadquery==2.8.0
+trimesh==5.2.6
+numpy==2.5.5
+scipy==1.18.1
+fast-simplification==0.2.0
+networkx==3.7
+rtree==1.4.1
+scikit-image==0.26.0
+manifold3d==4.0.0
+libigl==2.6.3
+pymeshlab==2025.7.post1
+mujoco==4.2.0
+opencv-python-headless==5.1.0.95
+matplotlib==3.11.2
+Pillow==13.0.0
+shapely==2.2.0
+PyMuPDF==2.3
+reportlab==5.2.0

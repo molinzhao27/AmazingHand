@@ -1,4 +1,6 @@
-# AmazingHand on Talon
+# Earlier Talon study with five pairs of palm servos
+
+For the 199 mm version with an open palm, see the [personal hand](../cad/personal/README.md) and [removable adapter](../cad/personal/wrist/README.md). The dimensions, loads, pads and firmware settings below apply only to the earlier servo hand.
 
 Feasibility study for the five-digit right hand. No adapter CAD or hardware qualification yet.
 

@@ -14,11 +14,11 @@
    "wrist_A_B"
   ],
   "parts": 22,
-  "time": "9h 4m",
-  "grams_total": 128.72
+  "time": "9h 8m",
+  "grams_total": 129.71
  },
  "inputs": {
-  "commit": "243f659",
+  "commit": "f7a2f0c",
   "checks": {
    "assembly_has_the_20_expected_parts": true,
    "sizes_match_hardware_json": true,
@@ -39,7 +39,7 @@
    "assembly/stl/middle_distal.stl": "e6633b73fb00d9a4",
    "assembly/stl/middle_middle.stl": "800ec72dbc82515f",
    "assembly/stl/middle_proximal.stl": "dd30b3b9a46a72ac",
-   "assembly/stl/open_palm.stl": "cd9ead3126ccb1c7",
+   "assembly/stl/open_palm.stl": "5afc1f66a4aaee3a",
    "assembly/stl/ring_base.stl": "3eaa9f976043b736",
    "assembly/stl/ring_distal.stl": "5cfc6a7f7cbc1553",
    "assembly/stl/ring_middle.stl": "cf29e232684af2ab",
@@ -217,7 +217,7 @@
      "PETG"
     ],
     "resliced": {
-     "time": "56m 58s",
+     "time": "56m 57s",
      "grams_total": 14.07
     }
    }
@@ -244,7 +244,7 @@
     "thumb_distal",
     "thumb_proximal"
    ],
-   "time": "3h 57m 3s",
+   "time": "3h 57m 2s",
    "grams_total": 57.54,
    "grams_support": 0.0,
    "grams_brim": 1.21,
@@ -439,18 +439,18 @@
    "parts": [
     "open_palm"
    ],
-   "time": "3h 51m 37s",
-   "grams_total": 48.63,
-   "grams_support": 11.37,
-   "grams_brim": 0.07,
+   "time": "3h 55m 7s",
+   "grams_total": 49.62,
+   "grams_support": 12.4,
+   "grams_brim": 0.05,
    "printed_xy_mm": [
     [
-     80.0,
-     88.2
+     82.5,
+     88.6
     ],
     [
-     183.4,
-     150.3
+     183.1,
+     155.6
     ]
    ],
    "smallest_part_gap_mm": null,
@@ -482,7 +482,7 @@
       "area_mm2": 21.66,
       "reach_mm": 3.2,
       "starts_in_air": false,
-      "supported_share": 0.81
+      "supported_share": 0.7
      },
      {
       "z_mm": 41.88,
@@ -538,7 +538,7 @@
       "area_mm2": 8.42,
       "reach_mm": 2.7,
       "starts_in_air": false,
-      "supported_share": 0.35
+      "supported_share": 0.34
      },
      {
       "z_mm": 69.4,
@@ -602,35 +602,98 @@
     "placed_as_laid_out": true,
     "brims_separate": true,
     "no_unsupported_start_in_air": true,
-    "used_line_holes_clear": true,
+    "five_used_line_holes_clear": true,
+    "all_ten_line_holes_clear": true,
+    "blocker_keeps_other_supports": true,
+    "project_3mf_keeps_line_holes_clear": true,
     "project_3mf_clean": true,
     "project_3mf_reslices_the_same": true
    },
-   "support_in_line_holes": {
-    "used": [],
-    "spare": [
-     {
-      "hand_x_z_mm": [
-       -24,
-       3.6
-      ],
-      "up_to_mm": 11.4
-     },
-     {
-      "hand_x_z_mm": [
-       -24,
-       7.2
-      ],
-      "up_to_mm": 11.4
-     },
-     {
-      "hand_x_z_mm": [
-       24,
-       7.2
-      ],
-      "up_to_mm": 11.4
-     }
-    ]
+   "line_holes": [
+    {
+     "hand_x_z_mm": [
+      -24,
+      -7.2
+     ],
+     "in_use": true,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      -24,
+      -3.6
+     ],
+     "in_use": true,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      -24,
+      0
+     ],
+     "in_use": true,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      -24,
+      3.6
+     ],
+     "in_use": false,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      -24,
+      7.2
+     ],
+     "in_use": false,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      24,
+      -7.2
+     ],
+     "in_use": false,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      24,
+      -3.6
+     ],
+     "in_use": true,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      24,
+      0
+     ],
+     "in_use": true,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      24,
+      3.6
+     ],
+     "in_use": false,
+     "support_up_to_mm": null
+    },
+    {
+     "hand_x_z_mm": [
+      24,
+      7.2
+     ],
+     "in_use": false,
+     "support_up_to_mm": null
+    }
+   ],
+   "support_share_lost_to_blocker": {
+    "starting_in_air": 0.0,
+    "any_overhang": 0.11
    },
    "project_3mf": {
     "gcode_inside": false,
@@ -641,8 +704,8 @@
      "PETG"
     ],
     "resliced": {
-     "time": "3h 51m 37s",
-     "grams_total": 48.63
+     "time": "3h 55m 8s",
+     "grams_total": 49.62
     }
    }
   },

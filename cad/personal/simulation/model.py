@@ -159,7 +159,7 @@ def skin_xml(hand, step=1.4, faces=24000):
             f'vertweight="{vec(w[ids])}"/>'
         )
     text = (
-        f'<deformable><skin name="envelope" rgba="0.80 0.66 0.57 1" '
+        f'<deformable><skin name="envelope" rgba="0.92 0.93 0.92 1" '
         f'vertex="{vec(skin.mesh.vertices * MM)}" '
         f'face="{" ".join(map(str, skin.mesh.faces.ravel()))}">'
         + "".join(bones)
@@ -182,10 +182,12 @@ def xml(hand, springref=None, friction=0.0, gravity="palm_down", skin=""):
         )
         # Each digit sees the other four and external objects, never its own
         # overlapping joint volumes or the palm loft that contains its root.
-        bit = 0 if color == 'palm' else 4 << NAMES.index(color)
+        bit = 0 if color == "palm" else 4 << NAMES.index(color)
         mask = 2 if not bit else 126 ^ bit
-        return (f'<geom name="{name}" class="link" mesh="{name}" rgba="{COLORS[color]}" '
-                f'contype="{1 | bit}" conaffinity="{mask}"/>')
+        return (
+            f'<geom name="{name}" class="link" mesh="{name}" rgba="{COLORS[color]}" '
+            f'contype="{1 | bit}" conaffinity="{mask}"/>'
+        )
 
     palm = geom("palm", palm_mesh(hand), "palm")
     j = 0

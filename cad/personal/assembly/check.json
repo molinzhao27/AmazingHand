@@ -1,0 +1,74 @@
+{
+  "poses": 11,
+  "independent_moving_parts": {
+    "positions_per_digit": 21,
+    "capped_at_mm": 10.0,
+    "pairs": {
+      "index/middle": {
+        "mm": 9.0598,
+        "links": [
+          "index_proximal",
+          "middle_proximal"
+        ],
+        "fractions": [
+          0.8,
+          1.0
+        ]
+      },
+      "index/ring": {
+        "mm": 10.0
+      },
+      "index/little": {
+        "mm": 10.0
+      },
+      "index/thumb": {
+        "mm": 5.8939,
+        "links": [
+          "index_distal",
+          "thumb_distal"
+        ],
+        "fractions": [
+          1.0,
+          0.3
+        ]
+      },
+      "middle/ring": {
+        "mm": 7.0507,
+        "links": [
+          "middle_proximal",
+          "ring_proximal"
+        ],
+        "fractions": [
+          1.0,
+          0.05
+        ]
+      },
+      "middle/little": {
+        "mm": 10.0
+      },
+      "middle/thumb": {
+        "mm": 10.0
+      },
+      "ring/little": {
+        "mm": 7.0559,
+        "links": [
+          "ring_proximal",
+          "little_proximal"
+        ],
+        "fractions": [
+          1.0,
+          0.25
+        ]
+      },
+      "ring/thumb": {
+        "mm": 10.0
+      },
+      "little/thumb": {
+        "mm": 10.0
+      }
+    }
+  },
+  "interference_mm3": {},
+  "wrist_cut_excluded_mm": 0.2,
+  "outside_mm3": {}
+}

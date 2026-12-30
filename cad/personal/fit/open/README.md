@@ -1,6 +1,6 @@
 # Open-hand sizing (right hand, from photos)
 
-Independent fit from six open-hand photos. The photos are private and not in the repo; everything here is numbers only.
+Six views calibrate the same tabletop. Three back-of-hand views and one palm-up view constrain the open shape. Two side views provide additional cues. Only numerical observations are included.
 
 | File | What it is |
 | --- | --- |
@@ -31,7 +31,7 @@ knuckles with soft tissue 95.8 ± 2.8; wrist-crease breadth 67 ± 5. Thumb from 
 ## Evidence
 
 - **Registration:** 260 table-grain tracks tie all six views together (median error 0.9 px). The ruler ends land on the same table points in every view to about 1 mm.
-- **Ruler scale:** the ticks count half-inches from the lower dot and the last interval is oversized, so the "7½ in" line is really 7.62 in. The label is rounded; using it literally would shrink everything by 1.6%.
+- **Ruler scale:** the ticks count half-inches from the lower dot and the last interval is oversized, giving an estimated 7.62 in for the line labeled "7½ in". Using the label literally would reduce the estimates by 1.6%.
 - **Elevation:** the hand held still over the three dorsal shots (skin rays miss each other by 0.2 mm), so heights are triangulated. Table points used as a control come out at 0.0 to 0.2 mm. Reading straight off the table ruler overstates hand length by about 7 mm and wrist breadth by about 3 mm.
 - **Perspective:** camera tilt is 4 to 8 degrees and is solved, not assumed. Changing focal length from 1400 to 1650 px moves hand length by 0.2 mm.
 - **Cross-check:** the separate palm-up photo gives hand length 199 ± 8 and knuckle breadth 94 ± 3.

@@ -34,9 +34,7 @@ def compare(m, d, hand, pose):
     chord = np.linalg.norm(skew - np.eye(3), axis=(1, 2)) / np.sqrt(8)
     return dict(
         origin_mm=float(np.linalg.norm(pos - f[:, :3, 3], axis=1).max()),
-        tip_mm=float(
-            np.linalg.norm(tips - [marks[n][3] for n in NAMES], axis=1).max()
-        ),
+        tip_mm=float(np.linalg.norm(tips - [marks[n][3] for n in NAMES], axis=1).max()),
         rotation_deg=float((2 * np.arcsin(np.clip(chord, 0, 1))).max() * DEG),
     )
 
@@ -76,9 +74,7 @@ def release(m, d, hand, rest, seconds=3.0):
     final = compare(m, d, hand, "rest")
     return dict(
         start_joint_deg=float(np.abs(before - rest).max() * DEG),
-        start_tip_mm=[
-            round(float(v), 1) for v in np.linalg.norm(tips - goal, axis=1)
-        ],
+        start_tip_mm=[round(float(v), 1) for v in np.linalg.norm(tips - goal, axis=1)],
         settle_1deg_s=float((late[-1] + 1 if len(late) else 0) * m.opt.timestep),
         end_joint_deg=float(np.abs(d.qpos - rest).max() * DEG),
         end_tip_mm=final["tip_mm"],
@@ -113,28 +109,40 @@ def gap(m, d):
     return {"mm": round(float(best[0]), 2), "pair": best[1]}
 
 
-def independent_sweep(m,d,p,count=21):
+def independent_sweep(m, d, p, count=21):
     """Grid over independent pulls for all ten digit pairs, fixed rest bases.
 
     Each point interpolates joint angles on the spec arc. A separate
     integration test exercises the actual spool commands under gravity.
     """
-    ids = [[m.geom(f"{n}_{j}").id for j in (1,2,3)] for n in NAMES]
-    grid = np.linspace(0.,1., count)
-    ranges = np.repeat(np.arange(5),[3,3,3,3,2])
+    ids = [[m.geom(f"{n}_{j}").id for j in (1, 2, 3)] for n in NAMES]
+    grid = np.linspace(0.0, 1.0, count)
+    ranges = np.repeat(np.arange(5), [3, 3, 3, 3, 2])
     out = {}
-    for i,a in enumerate(NAMES):
-        for j,b in enumerate(NAMES[i+1:],i+1):
-            best=(1.,0.,0.)
+    for i, a in enumerate(NAMES):
+        for j, b in enumerate(NAMES[i + 1 :], i + 1):
+            best = (1.0, 0.0, 0.0)
             for x in grid:
                 for y in grid:
-                    u = x*(ranges==i) + y*(ranges==j)
-                    d.qpos[:] = p['rest'] + u*(p['flexed'] - p['rest'])
-                    mujoco.mj_fwdPosition(m,d)
-                    best = min(best,(min(mujoco.mj_geomDistance(m,d,s,t,0.3,None)
-                         for s in ids[i] for t in ids[j]),x,y))
-            out[a+'/'+b] = {'mm':round(float(best[0]/MM),3),
-                            'fractions':[round(float(z),2) for z in best[1:]]}
+                    u = x * (ranges == i) + y * (ranges == j)
+                    d.qpos[:] = p["rest"] + u * (p["flexed"] - p["rest"])
+                    mujoco.mj_fwdPosition(m, d)
+                    best = min(
+                        best,
+                        (
+                            min(
+                                mujoco.mj_geomDistance(m, d, s, t, 0.3, None)
+                                for s in ids[i]
+                                for t in ids[j]
+                            ),
+                            x,
+                            y,
+                        ),
+                    )
+            out[a + "/" + b] = {
+                "mm": round(float(best[0] / MM), 3),
+                "fractions": [round(float(z), 2) for z in best[1:]],
+            }
     return out
 
 
@@ -270,11 +278,15 @@ def diagnose(variant):
     checks["friction_is_dry"] = bool(stuck)
 
     r["independent_sweep"] = independent_sweep(m, d, p)
-    checks["digit_clearance"] = min(
-        r["gap_rest"]["mm"], r["gap_flexed"]["mm"],
-        *(v["min_digit_gap"]["mm"] for v in r["tendons"].values()),
-        *(v["mm"] for v in r["independent_sweep"].values())
-    ) > 0
+    checks["digit_clearance"] = (
+        min(
+            r["gap_rest"]["mm"],
+            r["gap_flexed"]["mm"],
+            *(v["min_digit_gap"]["mm"] for v in r["tendons"].values()),
+            *(v["mm"] for v in r["independent_sweep"].values()),
+        )
+        > 0
+    )
     r["checks"] = checks
     r["pass"] = all(checks.values())
     return r

@@ -18,9 +18,9 @@ Settings: Kobra X, 0.4 mm nozzle, Anycubic PETG preset (230 °C, textured plate 
 | `bench_index_coupon` | 4 index parts + coupon | none | 57 min | 14.1 g |
 | `wrist_A_B` | wrist A and B | none | 1 h 16 min | 22.6 g |
 | `fingers_19` | all finger and thumb parts | none | 3 h 57 min | 57.5 g |
-| `open_palm` | palm | tree, from the plate only, blocked in the spare line holes | 3 h 50 min | 48.5 g, 11.3 g of it support |
+| `open_palm` | palm | tree, from the plate only, blocked in the spare line holes | 3 h 55 min | 49.6 g, 12.4 g of it support |
 
-The whole hand is the last three plates: 22 parts, 9 h 3 min, 128.6 g. The bench plate is extra.
+The five-line test hand uses the last three plates for 22 parts, 9 h 8 min, 129.7 g. The bench plate is extra.
 
 ## Print order
 

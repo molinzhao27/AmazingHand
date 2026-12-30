@@ -5,7 +5,7 @@ import json
 import manifold3d as mf
 import numpy as np
 from components import Components
-from rig import HERE
+from rig import HERE, NAMES
 from surface import Skin
 
 
@@ -64,6 +64,46 @@ def solid(m):
     return result
 
 
+def pair_sweep(c, count=21, cutoff=10.0):
+    """Each moving digit follows its existing rest-to-curl arc independently.
+    This only compares moving solids across different digits, not fabric.
+    """
+    grids = [c.transforms(("rest", "curl", u)) for u in np.linspace(0, 1, count)]
+    clouds = {n: [] for n in NAMES}
+    for name, info in c.meta.items():
+        if info["bone"] == 0:
+            continue
+        shape = solid(c.meshes[name])
+        for k, T in enumerate(grids):
+            moved = shape.transform(T[info["bone"]][:3])
+            low, high = np.array(moved.bounding_box()).reshape(2, 3)
+            clouds[name.split("_")[0]].append((name, k, moved, low, high))
+    out = {"positions_per_digit": count, "capped_at_mm": cutoff, "pairs": {}}
+    for a, b in combinations(NAMES, 2):
+        best = cutoff
+        record = {}
+        starters = clouds[b]
+        low = np.stack([r[3] for r in starters])
+        high = np.stack([r[4] for r in starters])
+        for first, i, sa, lo, hi in clouds[a]:
+            nearest = np.maximum(np.maximum(low - hi, lo - high), 0)
+            for j in np.where(np.einsum("ij,ij->i", nearest, nearest) < best * best)[0]:
+                second, k, sb, _, _ = starters[j]
+                g = sa.min_gap(sb, best)
+                if g < best:
+                    best = g
+                    record = {
+                        "links": [first, second],
+                        "fractions": [
+                            round(i / (count - 1), 3),
+                            round(k / (count - 1), 3),
+                        ],
+                    }
+        out["pairs"][a + "/" + b] = dict(mm=round(best, 4), **record)
+        print(a, b, out["pairs"][a + "/" + b], flush=True)
+    return out
+
+
 def skin_check(m):
     import pymeshlab as ml
 
@@ -93,6 +133,7 @@ def main():
     poses = ["rest", *(("rest", "curl", i / 10) for i in range(1, 11))]
     report = {
         "poses": len(poses),
+        "independent_moving_parts": pair_sweep(c),
         "interference_mm3": intersections(c, poses),
         "wrist_cut_excluded_mm": 0.20,
         "outside_mm3": {},
@@ -115,10 +156,17 @@ def main():
         print("curl", i / 10, "outside", outside, flush=True)
         if outside:
             report["outside_mm3"][str(i / 10)] = outside
-    path = HERE / "out/assembly_check.json"
+    path = HERE / "assembly/check.json"
     path.write_text(json.dumps(report, indent=2) + "\n")
-    if report["interference_mm3"] or report["outside_mm3"]:
-        raise SystemExit("Review assembly_check.json before exporting")
+    if (
+        report["interference_mm3"]
+        or report["outside_mm3"]
+        or min(
+            row["mm"] for row in report["independent_moving_parts"]["pairs"].values()
+        )
+        <= 0
+    ):
+        raise SystemExit("Review assembly/check.json before exporting")
 
 
 if __name__ == "__main__":

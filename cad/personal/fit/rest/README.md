@@ -4,7 +4,7 @@ Joint angles for the hand's natural rest pose, solved from two photos (`relaxed`
 IMG_6879) and sized from four open-hand photos. The photos are private and not here; the picked pixels are in
 `observations.json`.
 
-**Use `relaxed` as the neutral pose.** `less_curled` is a more open alternative: MCP is the same, the PIP and DIP open.
+This fit calls the primary photo `relaxed`. The integrated hand uses it to set `rest` in [profile.json](../../profile.json), refined against the silhouettes. The profile's separate `relaxed` is an earlier shape study. The more open photo sets `easy`.
 
 | deg | relaxed MCP / PIP / DIP | total curl (5-95 %) | less_curled MCP / PIP / DIP | total curl (5-95 %) | seen in the photos |
 |---|---|---|---|---|---|

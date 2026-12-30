@@ -25,7 +25,7 @@ $PY -B make_wrist.py && $PY -B check_wrist.py /path/to/deskarm
 - Flat face at y = 0, up to 60 x 31 mm with 7 mm corners.
 - Four M3 at x = ±18, z = ±8. Screws are M3 x 10 from the arm side and reach 7.2 mm into the palm. Use a 2.62 mm pilot at least 8 mm deep (the arm's own size), or a trapped nut whose near face is 3.5 to 4.5 mm from y = 0.
 - Clear centre 16 x 12 mm (|x| < 8, |z| < 6) for the servo bus lead.
-- Tendons enter at x = ±24, z = 0, ±3.6, ±7.2. Keep those ten lines open for at least 10 mm, or use only the ones needed.
+- Tendons enter at x = ±24, z = 0, ±3.6, ±7.2. All ten pass through A and B. The five-line prototype uses five ports. Four of its unused ports end at braces just past the heel.
 - The Talon base rises to z = 37 on the back of the hand between y = -20.5 and y = -15. Keep any cuff or glove clear of it.
 
 ## Assembly
@@ -45,7 +45,7 @@ Sheaths (2 mm outside diameter) run straight along the thumb and pinky sides of 
 
 ## Print
 
-PETG, 0.2 mm layers, 4 walls, 40% infill. STL files are already oriented and need no support by design. They have not been sliced. Print `palm_stub` first to test the bolt pattern.
+The [Kobra X check](../printing/README.md) sliced both oriented wrist parts in PETG at 0.16 mm, 4 walls and 40% infill without supports. Use `palm_stub` to check the bolt pattern. Test the thread fit in scrap before assembling the palm.
 
 ## Assumptions and limits
 

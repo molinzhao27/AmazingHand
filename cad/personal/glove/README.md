@@ -1,8 +1,8 @@
 # Fabric skin for the robot right hand
 
-A removable white stretch glove for the 199 mm personal hand. It goes straight over the rigid printed cores: no TPU fingertip caps and no added grip coating.
+A removable white stretch glove for the 199 mm personal hand. The target is a continuous matte surface without TPU fingertip caps or coatings. The illustrated shape includes space around the rigid cores. Check the [measured slack and optional index lining](fit/README.md) before sewing a full glove.
 
-**Try a bought glove first.** Option 1 is an off-the-shelf seamless white knit glove. Option 2, if that wrinkles, pulls or slides, is the sewn pattern in this folder, printed at 1:1 on Letter paper.
+**Try a seamless white knit on the bench index first.** An [uncoated nylon liner](https://www.showagroup.com/eu-en/shop/b0610/) is a visual starting point. A white powder-free nitrile or latex exam glove can show how a smooth finish fits. Sharp hardware can tear the film. [Avoid latex if sensitive](https://www.fda.gov/medical-devices/personal-protective-equipment-infection-control/medical-gloves). Neither finish guarantees grip or cushioning. The [glove study](https://pubmed.ncbi.nlm.nih.gov/24013919/) illustrates how covers can add mechanical resistance. Its test materials differ from these trial gloves.
 
 ![pattern](out/full_pattern.png)
 
@@ -35,7 +35,7 @@ After a change to the hand, run `../pattern.py`, then these three. `../pattern.p
 
 | File | Use |
 |---|---|
-| [out/glove_letter.pdf](out/glove_letter.pdf) | Print this, 8 pages: 1 ruler check and sewing card, 2 to 4 test fingers and swatch strip, 5 and 6 trank, 7 fourchettes, 8 thumb |
+| [out/glove_letter.pdf](out/glove_letter.pdf) | 7 pages. Page 1 has rulers and instructions, 2–3 the test index sleeves and swatch, 4–5 the trank, 6–7 the fourchettes and thumb. |
 | [out/pages/](out/pages/) | The same pages as SVG, one Letter page each |
 | [out/full_pattern.svg](out/full_pattern.svg) | All pieces untiled, for a plotter, cutter or projector |
 | [out/report.txt](out/report.txt) | Finished sizes, seam lengths, stretch needed |
@@ -64,7 +64,7 @@ Buy a small amount of two or three of these. Names vary between shops, so the sw
 
 Avoid woven cloth, leather, and coated or fleece-backed fabric for this pattern.
 
-**Swatch test** (template on page 4). It is a simple comparison, not a lab test; [ASTM D2594](https://store.astm.org/d2594-20.html) is the formal method for stretch and growth of knits.
+**Swatch test** (template on page 3). It is a simple comparison, not a lab test; [ASTM D2594](https://store.astm.org/d2594-20.html) is the formal method for stretch and growth of knits.
 
 1. Cut one strip lengthwise and one crosswise from each cloth. Mark the two gauge lines 100 mm apart.
 2. Clip the top and hang 200 g from the full width of the bottom. After 1 minute measure between the lines. 128 mm means 28 % stretch.
@@ -77,21 +77,21 @@ This hand needs about **21 % along the finger** for a full bend, but only 5 % ar
 
 ## Test finger first
 
-Pages 2 to 4 have the middle finger in three girths: T-1 (1.00), T-2 (0.95), T-3 (0.90). Sew all three in the favourite cloth, and T-2 in each of the others. The fourchette ends bend towards the back at the tip; that is intended, so match them to the marks and do not trim them straight.
+Pages 2 and 3 have three girths for the same index used on the [bench](../digits/README.md). Try T-1 (1.00), T-2 (0.95), T-3 (0.90). Sew all three in the favourite cloth, and T-2 in each of the others. The fourchette ends bend towards the back at the tip; that is intended, so match them to the marks and do not trim them straight.
 
-With the finger powered, compare bare and covered:
+Cycle the bare finger by hand first. With power disconnected, add the sleeve and repeat. Stop if cloth touches a running cord, catches in a gap or pulls over hardware. Record both results.
 
 | Check | Pass |
 |---|---|
 | Rest pose | Finger rests where it did bare; no pull straight |
 | Full bend and straighten, 20 slow cycles | Same end positions; cloth does not creep off the tip |
-| Opens again when the tendon is released | The springs bring it back to the bare rest pose |
-| Tendon pull or motor current at full bend | Clearly within the margin you normally allow. Log it for each cloth |
+| Opens again when the tendon is released | The return matches the bare finger at the same preload. A slack flexor lets it straighten. |
+| Tendon pull | Record the force to reach the same marked pose bare and covered |
 | Fingertip | Seam over the highest point, no loose fold under the pad |
 | Inside of the joints | No fold trapped in a joint or link |
-| After 10 minutes of motion | Motors no hotter than you accept; cloth not bagging |
+| After 10 minutes of manual cycling | No bagging, fraying or trapped fabric |
 
-Pick the **largest** size that does not wrinkle badly, put its number in `fit.girth_scale` and print again.
+If all three sleeves bunch, stop. Use the [girth strip](fit/strips.svg) to measure the real finger and correct each shaft separately. A global shrink can make the thumb web and wrist too tight. Never let cloth span an open pinch gap without checking straightening as well as bending.
 
 ## Sew it
 

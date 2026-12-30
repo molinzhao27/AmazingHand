@@ -64,7 +64,7 @@
   },
   "fit": {
     "girth_scale": 0.95,
-    "test_finger": "middle",
+    "test_finger": "index",
     "test_girth_scales": [
       1.0,
       0.95,

@@ -15,8 +15,8 @@ from mathutils import Matrix, Vector
 HERE = Path(__file__).resolve().parent
 
 # Linear-light colours.
-WHITE = (.80,.81,.78)
-WALE = .78
+WHITE = (0.80, 0.81, 0.78)
+WALE = 0.78
 
 
 # ------------------------------------------------------------- node shorthand
@@ -36,7 +36,11 @@ class Nodes:
 
     def put(self, node, key, value):
         key = key.replace("_", " ")
-        socket = node.inputs[int(key[1:])] if key[0] == "i" and key[1:].isdigit() else node.inputs[key]
+        socket = (
+            node.inputs[int(key[1:])]
+            if key[0] == "i" and key[1:].isdigit()
+            else node.inputs[key]
+        )
         if isinstance(value, bpy.types.NodeSocket):
             self.tree.links.new(value, socket)
         elif isinstance(value, tuple) and len(value) == 3 and socket.type == "RGBA":
@@ -45,10 +49,14 @@ class Nodes:
             socket.default_value = value
 
     def attr(self, name, vector=False):
-        return self.new("ShaderNodeAttribute", 1 if vector else 2, {"attribute_name": name})
+        return self.new(
+            "ShaderNodeAttribute", 1 if vector else 2, {"attribute_name": name}
+        )
 
     def math(self, op, a, b=0.0, c=0.0, clamp=False):
-        return self.new("ShaderNodeMath", 0, {"operation": op, "use_clamp": clamp}, i0=a, i1=b, i2=c)
+        return self.new(
+            "ShaderNodeMath", 0, {"operation": op, "use_clamp": clamp}, i0=a, i1=b, i2=c
+        )
 
     def ramp(self, x, lo, hi, a=0.0, b=1.0):
         return self.new("ShaderNodeMapRange", 0, {"interpolation_type": "SMOOTHSTEP"},
@@ -75,13 +83,21 @@ def glove_material(maps, finish):
     n = Nodes(mat)
     above = lambda a: n.math("GREATER_THAN", a, 0.0)  # noqa: E731
     if finish == "film":
-        position=n.attr("rest_position",True)
-        grain=n.new("ShaderNodeTexNoise",0,Vector=position,Scale=13.,Detail=2.)
-        bump=n.new("ShaderNodeBump",0,Strength=.40,Distance=.032,Height=grain)
-        coat=n.new("ShaderNodeBsdfPrincipled",0,Base_Color=WHITE,Roughness=.45,
-                   Specular_IOR_Level=.43,Normal=bump,Subsurface_Weight=.15,Subsurface_Scale=.35)
-        out=n.tree.nodes.new("ShaderNodeOutputMaterial")
-        n.tree.links.new(coat,out.inputs["Surface"])
+        position = n.attr("rest_position", True)
+        grain = n.new("ShaderNodeTexNoise", 0, Vector=position, Scale=13.0, Detail=2.0)
+        bump = n.new("ShaderNodeBump", 0, Strength=0.40, Distance=0.032, Height=grain)
+        coat = n.new(
+            "ShaderNodeBsdfPrincipled",
+            0,
+            Base_Color=WHITE,
+            Roughness=0.45,
+            Specular_IOR_Level=0.43,
+            Normal=bump,
+            Subsurface_Weight=0.15,
+            Subsurface_Scale=0.35,
+        )
+        out = n.tree.nodes.new("ShaderNodeOutputMaterial")
+        n.tree.links.new(coat, out.inputs["Surface"])
         return mat
     thumb = above(n.attr("thumb"))
     cuff_d = n.attr("cuff")
@@ -92,7 +108,9 @@ def glove_material(maps, finish):
 
     # Every panel is cut from the same cloth with its own grain.
     def panel_uv(name):
-        side = n.pick(front, n.attr(f"uv_{name}_side", True), n.attr(f"uv_{name}_front", True))
+        side = n.pick(
+            front, n.attr(f"uv_{name}_side", True), n.attr(f"uv_{name}_front", True)
+        )
         return n.pick(back, side, n.attr(f"uv_{name}_back", True))
 
     uv = n.pick(thumb, panel_uv("hand"), panel_uv("thumb"))
@@ -106,7 +124,12 @@ def glove_material(maps, finish):
     def tile(name):
         image = bpy.data.images.load(str(maps / name))
         image.colorspace_settings.name = "Non-Color"
-        return n.new("ShaderNodeTexImage", 0, {"image": image, "interpolation": "Cubic"}, Vector=knit_uv)
+        return n.new(
+            "ShaderNodeTexImage",
+            0,
+            {"image": image, "interpolation": "Cubic"},
+            Vector=knit_uv,
+        )
 
     loops, tone = tile("knit_height.png"), tile("knit_tone.png")
 
@@ -118,14 +141,24 @@ def glove_material(maps, finish):
     loops = n.mix(cuff, loops, rib_tex)
 
     # A single white yarn. Variation is only the shadows in its weave.
-    value = n.ramp(loops,.05,.8,.70,1.04)
-    value = n.math("MULTIPLY",value,n.ramp(tone,.18,.78,.87,1.05))
-    cloth = n.new("ShaderNodeVectorMath",0,{"operation":"SCALE"},Vector=WHITE,Scale=value)
-    fine = n.new("ShaderNodeTexNoise",0,Vector=position,Scale=14,Detail=2.)
-    relief=n.math("MULTIPLY_ADD",loops,.26,n.math("MULTIPLY",fine,.025))
-    bump=n.new("ShaderNodeBump",0,Strength=.92,Distance=.93,Height=relief)
-    shader=n.new("ShaderNodeBsdfPrincipled",0,Base_Color=cloth,Roughness=.83,Normal=bump,
-                 Specular_IOR_Level=.23,Sheen_Weight=.25,Sheen_Roughness=.44)
+    value = n.ramp(loops, 0.05, 0.8, 0.70, 1.04)
+    value = n.math("MULTIPLY", value, n.ramp(tone, 0.18, 0.78, 0.87, 1.05))
+    cloth = n.new(
+        "ShaderNodeVectorMath", 0, {"operation": "SCALE"}, Vector=WHITE, Scale=value
+    )
+    fine = n.new("ShaderNodeTexNoise", 0, Vector=position, Scale=14, Detail=2.0)
+    relief = n.math("MULTIPLY_ADD", loops, 0.26, n.math("MULTIPLY", fine, 0.025))
+    bump = n.new("ShaderNodeBump", 0, Strength=0.92, Distance=0.93, Height=relief)
+    shader = n.new(
+        "ShaderNodeBsdfPrincipled",
+        0,
+        Base_Color=cloth,
+        Roughness=0.83,
+        Normal=bump,
+        Specular_IOR_Level=0.23,
+        Sheen_Weight=0.25,
+        Sheen_Roughness=0.44,
+    )
     out = n.tree.nodes.new("ShaderNodeOutputMaterial")
     n.tree.links.new(shader, out.inputs["Surface"])
     return mat
@@ -135,7 +168,10 @@ def plain(name, colour, rough, **kw):
     mat = bpy.data.materials.new(name)
     n = Nodes(mat)
     out = n.tree.nodes.new("ShaderNodeOutputMaterial")
-    n.tree.links.new(n.new("ShaderNodeBsdfPrincipled", 0, Base_Color=colour, Roughness=rough, **kw), out.inputs[0])
+    n.tree.links.new(
+        n.new("ShaderNodeBsdfPrincipled", 0, Base_Color=colour, Roughness=rough, **kw),
+        out.inputs[0],
+    )
     return mat
 
 
@@ -147,7 +183,10 @@ def world(p):
 
 
 def glove(data, maps, floor, finish):
-    v, f = world(data["film" if finish=="film" else "vertices"]) - [0, 0, floor], data["faces"]
+    v, f = (
+        world(data["film" if finish == "film" else "vertices"]) - [0, 0, floor],
+        data["faces"],
+    )
     mesh = bpy.data.meshes.new("Glove")
     mesh.vertices.add(len(v))
     mesh.vertices.foreach_set("co", v.astype("f4").ravel())
@@ -164,10 +203,12 @@ def glove(data, maps, floor, finish):
     for k in data.files:
         if k.startswith("uv_"):
             q = np.c_[data[k], np.zeros(len(v))].astype("f4")
-            mesh.attributes.new(k, "FLOAT_VECTOR", "POINT").data.foreach_set("vector", q.ravel())
+            mesh.attributes.new(k, "FLOAT_VECTOR", "POINT").data.foreach_set(
+                "vector", q.ravel()
+            )
     mesh.attributes.new("rest_position", "FLOAT_VECTOR", "POINT").data.foreach_set(
         "vector", data["vertices"].ravel())  # fmt: skip
-    mesh.materials.append(glove_material(maps,finish))
+    mesh.materials.append(glove_material(maps, finish))
     ob = bpy.data.objects.new("Glove", mesh)
     bpy.context.collection.objects.link(ob)
 
@@ -176,14 +217,19 @@ def sweep():
     """Seamless studio paper."""
     r, front, back, half = 260, -1500, 420, 1600
     line = [(front, 0)]
-    line += [(back + r * math.sin(a), r - r * math.cos(a)) for a in np.linspace(0, math.pi / 2, 48)]
+    line += [
+        (back + r * math.sin(a), r - r * math.cos(a))
+        for a in np.linspace(0, math.pi / 2, 48)
+    ]
     line += [(back + r, 1700)]
     verts = [(x, y, z) for y, z in line for x in (-half, half)]
     faces = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(line) - 1)]
     mesh = bpy.data.meshes.new("Sweep")
     mesh.from_pydata(verts, [], faces)
     mesh.polygons.foreach_set("use_smooth", [True] * len(faces))
-    mesh.materials.append(plain("Paper", (0.185,0.207,0.216), 0.9, Specular_IOR_Level=0.1))
+    mesh.materials.append(
+        plain("Paper", (0.185, 0.207, 0.216), 0.9, Specular_IOR_Level=0.1)
+    )
     bpy.context.collection.objects.link(bpy.data.objects.new("Sweep", mesh))
 
 
@@ -196,10 +242,14 @@ def aim(ob, at, up=(0, 0, 1)):
 def orbit(at, azimuth, elevation, distance):
     """Azimuth 0 looks at the back of the hand, negative is the thumb side."""
     a, e = math.radians(azimuth), math.radians(elevation)
-    return Vector(at) + distance * Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+    return Vector(at) + distance * Vector(
+        (math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))
+    )
 
 
-def softbox(name, at, azimuth, elevation, distance, size, watts, colour=(1, 1, 1), only=None):
+def softbox(
+    name, at, azimuth, elevation, distance, size, watts, colour=(1, 1, 1), only=None
+):
     light = bpy.data.lights.new(name, "AREA")
     light.shape, light.size, light.size_y = "RECTANGLE", *size
     light.energy, light.color = watts * 1e3, colour
@@ -218,17 +268,35 @@ def views(data, floor):
     thumb, index = marks[4], marks[0]
     return {
         # azimuth, elevation, target, distance, lens, size, f-stop, lights turned by
-        "side": (-89, 2, centre, 800, 145, (1480,1780), 35.0,-48),
+        "side": (-89, 2, centre, 800, 145, (1480, 1780), 35.0, -48),
         "hero": (-37, 10, centre + [0, 0, 1], 760, 140, (1600, 2000), 24.0, 0),
-        "closeup": (-98, 9, thumb[3] * 0.33 + index[2] * 0.67, 420, 135, (2000, 1600), 13.0, -40),
+        "closeup": (
+            -98,
+            9,
+            thumb[3] * 0.33 + index[2] * 0.67,
+            420,
+            135,
+            (2000, 1600),
+            13.0,
+            -40,
+        ),
         "palm": (-140, 8, centre + [0, 0, 1], 760, 140, (1600, 2000), 24.0, -100),
-        "macro": (-84, 14, index[2] * 0.55 + index[3] * 0.45, 420, 300, (2000, 1600), 16.0, -40),
+        "macro": (
+            -84,
+            14,
+            index[2] * 0.55 + index[3] * 0.45,
+            420,
+            300,
+            (2000, 1600),
+            16.0,
+            -40,
+        ),
     }
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--finish",choices=["knit","film"],default="knit")
+    p.add_argument("--finish", choices=["knit", "film"], default="knit")
     p.add_argument("--views", nargs="+", default=["hero", "closeup", "macro", "palm"])
     p.add_argument("--samples", type=int, default=256)
     p.add_argument("--scale", type=int, default=100, help="resolution percent")
@@ -237,7 +305,9 @@ def main():
     p.add_argument("--threads", type=int, default=8)
     p.add_argument("--cpu", action="store_true")
     p.add_argument("--save-blend", action="store_true")
-    args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
+    args = p.parse_args(
+        sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    )
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -264,12 +334,15 @@ def main():
 
     data = np.load(args.data / "glove.npz")
     floor = float(data["vertices"][:, 1].min())
-    glove(data, args.data, floor,args.finish)
+    glove(data, args.data, floor, args.finish)
     sweep()
     scene.world = bpy.data.worlds.new("Studio")
     scene.world.use_nodes = True
     fill = scene.world.node_tree.nodes["Background"]
-    fill.inputs[0].default_value, fill.inputs[1].default_value = (0.80, 0.88, 1.0, 1), 0.22
+    fill.inputs[0].default_value, fill.inputs[1].default_value = (
+        (0.80, 0.88, 1.0, 1),
+        0.22,
+    )
 
     camera = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
     scene.collection.objects.link(camera)
@@ -286,7 +359,17 @@ def main():
             bpy.data.objects.remove(ob)
         mid = (0, 0, 85)
         softbox("Key", mid, turn - 74, 34, 620, (300, 460), 7800, (1.0, 0.965, 0.92))
-        softbox("Rim", mid, turn + 128, 28, 560, (120, 520), 4600, (0.86, 0.94, 1.0), subject)
+        softbox(
+            "Rim",
+            mid,
+            turn + 128,
+            28,
+            560,
+            (120, 520),
+            4600,
+            (0.86, 0.94, 1.0),
+            subject,
+        )
         softbox("Front", mid, turn + 12, 20, 900, (600, 600), 2000, (0.93, 0.97, 1.0))
         softbox("Top", mid, turn, 84, 640, (420, 420), 1500)
         paper.rotation_euler[2] = math.radians(az)
@@ -298,7 +381,7 @@ def main():
         # Scene units are mm, so the metre-based aperture has to be scaled up.
         camera.data.dof.aperture_fstop = stop / 1000
         scene.render.resolution_x, scene.render.resolution_y = size
-        scene.view_settings.exposure = -0.45 if name in ("closeup", "macro") else -.35
+        scene.view_settings.exposure = -0.45 if name in ("closeup", "macro") else -0.35
         scene.render.filepath = str(args.out / f"{args.finish}_{name}.png")
         bpy.ops.render.render(write_still=True)
     if args.save_blend:

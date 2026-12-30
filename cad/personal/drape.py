@@ -27,7 +27,7 @@ def fit(skin, components, pose, allowance=0.84):
     supports = []
     for name, part in components.placed(pose).items():
         kind = components.meta[name]["kind"]
-        if kind not in ("link", "palm") and not name.startswith("thumb_bolt"):
+        if kind not in ("link", "palm", "M2"):
             continue
         if kind == "link":
             part = part.convex_hull
@@ -39,13 +39,8 @@ def fit(skin, components, pose, allowance=0.84):
         if kind == "palm":
             mask &= (original[:, 0] < -27) & (original[:, 1] > 32)
         if mask.any():
-            supports.append(
-                (
-                    mask,
-                    part,
-                    allowance if name.endswith(("proximal", "middle")) else 0.48,
-                )
-            )
+            margin = allowance if name.endswith(("proximal", "middle")) else 0.48
+            supports.append((mask, part, 0.7 if kind == "M2" else margin))
     for step in range(9):
         v = original + offset
         push = np.zeros_like(offset)

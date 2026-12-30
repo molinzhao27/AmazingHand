@@ -1,9 +1,7 @@
-"""Pattern, seams and knit maps for the fitted glove, from the current hand mesh.
+"""Generate the fit, surface texture and lighting maps for a single white liner.
 
-Reads ../out/slim_rest.stl (the shape that is rendered) and ../out/slim.npz (the
-same triangles in the flat spread pose plus skin weights, used only to lay the
-pattern out). Everything is derived from rig.py, so new geometry just reruns.
-The largest relief added to the source surface is about half a millimetre.
+Use the flat mesh for yarn coordinates and the posed mesh for shape. If the
+fitted clearance envelope is given, use its vertices for the posed surface.
 """
 
 import argparse
@@ -16,7 +14,6 @@ import trimesh as tm
 from PIL import Image
 from scipy.interpolate import PchipInterpolator
 from scipy.sparse import coo_matrix, vstack
-from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -46,84 +43,10 @@ def loop_operator(f, n):
          (np.r_[np.arange(n), a, b], np.r_[np.arange(n), b, a])), shape=(n, n))  # fmt: skip
     ab, bc, ca = (n + inverse.reshape(-1, 3)).T
     i, j, l = f.T
-    faces = np.vstack([np.c_[i, ab, ca], np.c_[ab, j, bc], np.c_[ca, bc, l], np.c_[ab, bc, ca]])
+    faces = np.vstack(
+        [np.c_[i, ab, ca], np.c_[ab, j, bc], np.c_[ca, bc, l], np.c_[ab, bc, ca]]
+    )
     return vstack([even, odd]).tocsr(), faces
-
-
-def isolines(points, faces, field, keep=None, level=0.0):
-    """Ordered polylines where the vertex field crosses a level."""
-    q = field - level
-    q = np.where(q == 0, 1e-9, q)
-    s = q[faces] > 0
-    cross = s.any(1) & ~s.all(1)
-    if keep is not None:
-        cross &= keep[faces].all(1)
-    f = faces[cross]
-    if not len(f):
-        return []
-    e = f[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 3, 2)
-    cut = (q[e[..., 0]] > 0) != (q[e[..., 1]] > 0)
-    e = np.sort(e[cut].reshape(-1, 2), axis=1)
-    unique, idx = np.unique(e, axis=0, return_inverse=True)
-    t = q[unique[:, 0]] / (q[unique[:, 0]] - q[unique[:, 1]])
-    p = points[unique[:, 0]] * (1 - t[:, None]) + points[unique[:, 1]] * t[:, None]
-    link = {}
-    for a, b in idx.reshape(-1, 2).tolist():
-        link.setdefault(a, []).append(b)
-        link.setdefault(b, []).append(a)
-    lines, seen = [], set()
-    for start in sorted(link, key=lambda i: (len(link[i]), i)):  # open ends first
-        if start in seen:
-            continue
-        chain, here = [start], start
-        seen.add(start)
-        while True:
-            nxt = [j for j in link[here] if j not in seen]
-            if not nxt:
-                break
-            here = nxt[0]
-            seen.add(here)
-            chain.append(here)
-        if len(chain) > 2 and start in link[here]:
-            chain.append(start)
-        lines.append(p[chain])
-    return lines
-
-
-def resample(p, step, smooth=1.2):
-    """Uniform arc length, with mesh-scale jitter removed."""
-    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
-    if d[-1] < 3 * step:
-        return np.empty((0, 3))
-    closed = np.linalg.norm(p[0] - p[-1]) < 1e-6
-    fine = np.arange(0, d[-1], 0.1)
-    q = np.array([np.interp(fine, d, p[:, k]) for k in range(3)]).T
-    n = min(int(3 * smooth / 0.1), (len(q) - 1) // 2)
-    if n > 1:
-        g = np.exp(-0.5 * (np.arange(-n, n + 1) * 0.1 / smooth) ** 2)
-        g /= g.sum()
-        if closed:
-            pad = np.vstack([q[-n:], q, q[:n]])
-        else:  # odd reflection keeps the ends in place
-            pad = np.vstack([2 * q[0] - q[n:0:-1], q, 2 * q[-1] - q[-2 : -n - 2 : -1]])
-        q = np.array([np.convolve(pad[:, k], g, "valid") for k in range(3)]).T
-    return q[:: max(1, round(step / 0.1))]
-
-
-def stitches(line, tree, verts, normals, length=1.75, gap=0.7, lift=0.05):
-    """Lock-stitch run: short lengths of thread whose ends dive into the cloth."""
-    p = resample(line, 0.1)
-    n, pitch = round(length / 0.1), round((length + gap) / 0.1)
-    out = []
-    for i in range(0, len(p) - n, pitch):
-        q = p[i : i + n + 1 : 2]
-        _, k = tree.query(q)
-        nn = normals[k]
-        # Follow the displaced cloth, not the smooth pattern line.
-        q = q + nn * np.einsum("ij,ij->i", verts[k] - q, nn)[:, None]
-        t = np.linspace(-1, 1, len(q))
-        out.append(q + nn * (lift - 0.30 * t**6)[:, None])
-    return out
 
 
 # ------------------------------------------------------------------- pattern
@@ -139,7 +62,9 @@ def pattern(hand, v, w):
         b = np.maximum(w[:, 1 + 3 * i : 4 + 3 * i], 0)
         total = b.sum(1)
         reach[:, i] = total
-        b = np.where(total[:, None] > 1e-5, b / np.maximum(total, 1e-5)[:, None], [1.0, 0, 0])
+        b = np.where(
+            total[:, None] > 1e-5, b / np.maximum(total, 1e-5)[:, None], [1.0, 0, 0]
+        )
         straight = np.zeros((n, 3))
         for j, offset in enumerate((0, l1, l1 + l2)):
             straight += b[:, j, None] * (
@@ -150,7 +75,9 @@ def pattern(hand, v, w):
 
     # Palm mid-height, the same construction as surface.palm.
     t, lo, hi, back, pad = (hand.sections / s).T
-    lo, hi, d, u = PchipInterpolator(t, np.array([lo, hi, back, pad]).T)(np.clip(y, 0, t[-1])).T
+    lo, hi, d, u = PchipInterpolator(t, np.array([lo, hi, back, pad]).T)(
+        np.clip(y, 0, t[-1])
+    ).T
     half = (hi - lo) / 2
     beyond = (x - (hi + lo) / 2) / half
     h = np.clip(beyond, -1, 1)
@@ -180,23 +107,20 @@ def pattern(hand, v, w):
     thumb = limit * (1 - k) + ring * k - 7 * k * (1 - k)
     ta = ty / lengths[THUMB]
     # The strip is on the web side only; the outer side is one plain seam.
-    web = (np.linalg.inv(frames[THUMB, 0])[:3, :3] @ (hand.roots["index"] - hand.roots["thumb"]))[0]
+    web = (
+        np.linalg.inv(frames[THUMB, 0])[:3, :3]
+        @ (hand.roots["index"] - hand.roots["thumb"])
+    )[0]
     inner = smoothstep(np.sign(web) * tx / 6 + 0.5)
-    g_thumb = 3.34 * inner * smoothstep((ta - 0.17) / 0.18) * (1 - smoothstep((ta - 0.45) / 0.37)) - 0.04
+    g_thumb = (
+        3.34
+        * inner
+        * smoothstep((ta - 0.17) / 0.18)
+        * (1 - smoothstep((ta - 0.45) / 0.37))
+        - 0.04
+    )
     thumb_back = tz + 0.6 - g_thumb
     thumb_front = -tz - 0.6 - g_thumb
-
-    # Dipped tip: an oblique cut, long on the pad and short on the nail side.
-    tip = np.full(n, -30.0)
-    owner = reach.argmax(1)
-    for i, name in enumerate(NAMES):
-        l3 = hand.lengths[name][2] / s
-        rr = hand.widths[name][3] / 2 / s
-        m = (owner == i) & (reach[:, i] > 0.5)
-        lx, ly, lz = local[m, i].T
-        low, high = 0.76 * l3, 0.10 * l3  # reach from the end on pad and nail sides
-        cut = ly - (lengths[i] - (low + high) / 2) - (low - high) / 2 * np.tanh(lz / rr * 1.15) / np.tanh(1.15)
-        tip[m] = cut
 
     # Knit coordinates in mm: wales run up each digit, courses run around it.
     grid = np.linspace(0, np.pi / 2, 400)
@@ -210,29 +134,31 @@ def pattern(hand, v, w):
     )
     uv = {}
     for key, sign in (("back", 1), ("front", -1)):
-        across = np.arctan2(local[:, :, 0], sign * local[:, :, 2]) * np.hypot(local[:, :, 0], local[:, :, 2])
+        across = np.arctan2(local[:, :, 0], sign * local[:, :, 2]) * np.hypot(
+            local[:, :, 0], local[:, :, 2]
+        )
         root = np.array([hand.roots[m] for m in NAMES]) / s
         uf = (share * (across[:, :4] + root[:4, 0])).sum(1)
         vf = (share * (local[:, :4, 1] + root[:4, 1])).sum(1)
-        uv["hand_" + key] = np.c_[(1 - into) * flat + into * uf, (1 - into) * y + into * vf]
+        uv["hand_" + key] = np.c_[
+            (1 - into) * flat + into * uf, (1 - into) * y + into * vf
+        ]
         uv["thumb_" + key] = np.c_[across[:, THUMB], ty]
     uv["hand_side"] = np.c_[height, uv["hand_back"][:, 1]]
     uv["thumb_side"] = np.c_[tz, ty]
 
-    # Three points on the back of the hand, running between the metacarpals.
-    roots = np.array([hand.roots[m][:2] for m in NAMES[:4]]) / s
-    mids = (roots[1:] + roots[:-1]) / 2
-    points = []
-    for mx, my in mids:
-        a = np.clip((y - 27) / (my - 16 - 27), -0.5, 1.5)
-        points.append(x - mx * (0.62 + 0.30 * a))
     return dict(
-        x=x, y=y, z=z, reach=reach, local=local, owner=owner, into=into, height=height,
-        hand_back=hand_back, hand_front=hand_front, gusset=gusset, thumb=thumb,
-        thumb_back=thumb_back, thumb_front=thumb_front, g_thumb=g_thumb, tip=tip,
-        cuff=CUFF - y, points=points, ends=mids[:, 1] - 16, uv=uv,
-        lengths=lengths, radii=radii,
-    )  # fmt: skip
+        x=x,
+        y=y,
+        reach=reach,
+        local=local,
+        hand_back=hand_back,
+        hand_front=hand_front,
+        thumb=thumb,
+        thumb_back=thumb_back,
+        thumb_front=thumb_front,
+        uv=uv,
+    )
 
 
 def relief(hand, c):
@@ -248,7 +174,13 @@ def relief(hand, c):
         for j, (joint, amp, span) in enumerate(((l1, 0.30, 5.6), (l1 + l2, 0.17, 3.8))):
             q = ly - joint + 0.5 * np.sin(0.45 * lx + 1.7 * i + j) + 0.02 * lx**2
             amp *= 0.55 if i == THUMB else 1.0
-            out += on * front * amp * gauss(q / span) * np.cos(2 * np.pi * q / (3.9 - 0.5 * j))
+            out += (
+                on
+                * front
+                * amp
+                * gauss(q / span)
+                * np.cos(2 * np.pi * q / (3.9 - 0.5 * j))
+            )
     return out
 
 
@@ -256,7 +188,9 @@ def ripple(p, seed=7, scale=17.0, octaves=14):
     """Smooth deterministic low-frequency noise, roughly in -1..1."""
     rng = np.random.default_rng(seed)
     k = rng.normal(size=(octaves, 3))
-    k *= (2 * np.pi / scale / np.linalg.norm(k, axis=1) * rng.uniform(0.6, 1.5, octaves))[:, None]
+    k *= (
+        2 * np.pi / scale / np.linalg.norm(k, axis=1) * rng.uniform(0.6, 1.5, octaves)
+    )[:, None]
     return np.sin(p @ k.T + rng.uniform(0, 6.28, octaves)).sum(1) / np.sqrt(octaves)
 
 
@@ -268,14 +202,16 @@ def build(args):
     tri = np.asarray(tm.load(stl, process=False).triangles)
     posed = np.asarray(skin.vertices(args.pose))
     if tri.shape[0] != len(f) or np.abs(tri - posed[f]).max() > 0.01:
-        raise SystemExit(f"{stl.name} and {args.variant}.npz disagree: rerun ../surface.py")
+        raise SystemExit(
+            f"{stl.name} and {args.variant}.npz disagree: rerun ../surface.py"
+        )
     rest = np.empty_like(posed)
     rest[f.ravel()] = tri.reshape(-1, 3)  # the exported STL is what gets rendered
 
     if args.cover:
         # Same topology, moved just enough to clear the mechanism.
         rest = np.load(args.cover)["vertices"].astype(float)
-        if rest.shape!=posed.shape or np.linalg.norm(rest-posed,axis=1).max()>6:
+        if rest.shape != posed.shape or np.linalg.norm(rest - posed, axis=1).max() > 6:
             raise ValueError("Regenerate the correct cover for this pose")
     data = np.hstack([skin.mesh.vertices, rest, skin.weights])
     for _ in range(args.levels):
@@ -291,26 +227,33 @@ def build(args):
     # No applied grip caps, decorative seams, back ridges or colour blocks.
     y = c["y"]
     cuff = CUFF - y
-    band = smoothstep(cuff / 4.)
-    az = np.arctan2(flat[:,2], flat[:,0]*.50)
-    fold = .76*relief(hand,c)
-    knit = .05*ripple(base)+fold
-    knit += .11*band*np.cos(az*92) + .08*band
-    knit += .16*gauss((y-.9)/.6) - .09*gauss((y-2.4)/.45)
-    film = .032*ripple(base) + 1.15*fold
-    film += .22*gauss((y-2.0)/.65)
-    fade = smoothstep((y-.1)/.5)
+    band = smoothstep(cuff / 4.0)
+    az = np.arctan2(flat[:, 2], flat[:, 0] * 0.50)
+    fold = 0.76 * relief(hand, c)
+    knit = 0.05 * ripple(base) + fold
+    knit += 0.11 * band * np.cos(az * 92) + 0.08 * band
+    knit += 0.16 * gauss((y - 0.9) / 0.6) - 0.09 * gauss((y - 2.4) / 0.45)
+    film = 0.032 * ripple(base) + 1.15 * fold
+    film += 0.22 * gauss((y - 2.0) / 0.65)
+    fade = smoothstep((y - 0.1) / 0.5)
     uv = c["uv"]
     np.savez(
-        args.out/"glove.npz",vertices=(base+normals*(fade*knit*s)[:,None]).astype("f4"),
-        film=(base+normals*(fade*film*s)[:,None]).astype("f4"),
-        faces=f.astype("i4"),thumb=c["thumb"].astype("f4"),
-        hand_back=c["hand_back"].astype("f4"), hand_front=c["hand_front"].astype("f4"),
-        thumb_back=c["thumb_back"].astype("f4"), thumb_front=c["thumb_front"].astype("f4"),
-        cuff=cuff.astype("f4"),rib=(az*92/(2*np.pi)).astype("f4"), height_y=y.astype("f4"),
+        args.out / "glove.npz",
+        vertices=(base + normals * (fade * knit * s)[:, None]).astype("f4"),
+        film=(base + normals * (fade * film * s)[:, None]).astype("f4"),
+        faces=f.astype("i4"),
+        thumb=c["thumb"].astype("f4"),
+        hand_back=c["hand_back"].astype("f4"),
+        hand_front=c["hand_front"].astype("f4"),
+        thumb_back=c["thumb_back"].astype("f4"),
+        thumb_front=c["thumb_front"].astype("f4"),
+        cuff=cuff.astype("f4"),
+        rib=(az * 92 / (2 * np.pi)).astype("f4"),
+        height_y=y.astype("f4"),
         landmarks=np.array([hand.landmarks(args.pose)[m] for m in NAMES], "f4"),
         frames=hand.frames(args.pose).astype("f4"),
-        **{"uv_"+k:q.astype("f4") for k,q in uv.items()})
+        **{"uv_" + k: q.astype("f4") for k, q in uv.items()},
+    )
     print(len(f), "triangles, seamless white knit or film")
 
 
@@ -326,7 +269,8 @@ def knit(path, wales=8, courses=10, px=112):
     a, d, r = 0.225, 0.15, 0.205  # loop swing, depth and yarn radius, in wales
     t = np.linspace(0, 2 * np.pi * wales, wales * 420, endpoint=False)
     jitter = lambda amp: sum(  # noqa: E731
-        amp * rng.normal() * np.sin(t / wales * k + rng.uniform(0, 6.28)) for k in range(1, 9)
+        amp * rng.normal() * np.sin(t / wales * k + rng.uniform(0, 6.28))
+        for k in range(1, 9)
     )
     R = int(r * px) + 2
     oy, ox = np.mgrid[-R : R + 1, -R : R + 1]
@@ -348,8 +292,13 @@ def knit(path, wales=8, courses=10, px=112):
             q = across[m]
             # Two-ply twist with finer filaments over it.
             lie = run[i] * 2 * np.pi
-            ply = 0.13 * np.abs(np.cos(lie * 1.55 + 1.5 * np.arcsin(np.clip(q, -1, 1)))) ** 0.6
-            hair = 0.022 * np.sin(lie * 3.1 + 17 * q) + 0.014 * np.sin(lie * 7.3 + 29 * q + row)
+            ply = (
+                0.13
+                * np.abs(np.cos(lie * 1.55 + 1.5 * np.arcsin(np.clip(q, -1, 1)))) ** 0.6
+            )
+            hair = 0.022 * np.sin(lie * 3.1 + 17 * q) + 0.014 * np.sin(
+                lie * 7.3 + 29 * q + row
+            )
             z = cz[i] + r * (np.sqrt(1 - dist[m] ** 2) + ply + hair)
             yy, xx = (oy[m] + iy) % h, (ox[m] + ix) % w
             better = z > height[yy, xx]
@@ -373,7 +322,10 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, default=HERE / "out")
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    wanted = [args.source / f"{args.variant}.npz", args.source / f"{args.variant}_{args.pose}.stl"]
+    wanted = [
+        args.source / f"{args.variant}.npz",
+        args.source / f"{args.variant}_{args.pose}.stl",
+    ]
     if not all(q.exists() for q in wanted):
         subprocess.run(
             [sys.executable, str(HERE.parent / "surface.py"), "--variant", args.variant, "--out", str(args.source)],
