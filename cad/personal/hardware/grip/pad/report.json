@@ -1,0 +1,172 @@
+{
+ "assist_routes": "hardware/assist",
+ "poses": 103,
+ "points": [
+  20312,
+  21351
+ ],
+ "core": {
+  "moving_mm": 2.038,
+  "moving_part": "ring_base",
+  "moving_pose": "rest>straight 0.00",
+  "line_mm": {
+   "index_assist": 1.57,
+   "index_flex": 3.37,
+   "index_side": 2.67,
+   "little_assist": 1.76,
+   "little_flex": 4.09,
+   "little_side": 3.6,
+   "middle_assist": 1.88,
+   "middle_flex": 1.55,
+   "middle_side": 2.16,
+   "ring_assist": 1.73,
+   "ring_flex": 3.71,
+   "ring_side": 2.11,
+   "thumb_flex": 10.77,
+   "thumb_side": 6.63
+  },
+  "line_worst": [
+   1.55,
+   "middle_flex",
+   "clear>folded 0.10"
+  ]
+ },
+ "face": {
+  "moving_mm": 1.653,
+  "moving_part": "little_proximal",
+  "moving_pose": "clear>folded 1.00",
+  "line_mm": {
+   "index_assist": 2.55,
+   "index_flex": 4.37,
+   "index_side": 3.71,
+   "little_assist": 2.48,
+   "little_flex": 3.37,
+   "little_side": 3.78,
+   "middle_assist": 5.36,
+   "middle_flex": 5.21,
+   "middle_side": 8.64,
+   "ring_assist": 4.84,
+   "ring_flex": 3.75,
+   "ring_side": 8.58,
+   "thumb_flex": 10.31,
+   "thumb_side": 6.89
+  },
+  "line_worst": [
+   2.475,
+   "little_assist",
+   "clear>folded 0.90"
+  ]
+ },
+ "core_to_fixed_mm": {
+  "palm_10": 0.086,
+  "index_pivot_pin": 6.122,
+  "index_return_clamp": 2.69,
+  "index_play_screw": 13.076,
+  "middle_pivot_pin": 6.332,
+  "middle_return_clamp": 1.579,
+  "middle_play_screw": 13.719,
+  "ring_pivot_pin": 6.395,
+  "ring_return_clamp": 1.383,
+  "ring_play_screw": 11.566,
+  "little_pivot_pin": 5.872,
+  "little_return_clamp": 2.946,
+  "little_play_screw": 11.819,
+  "thumb_hinge_pin": 14.068
+ },
+ "face_to_fixed_mm": 0.359,
+ "fork_to_rod_mm": 0.086,
+ "core_into_face_mm": -0.073,
+ "slide_in": {
+  "rest": {
+   "moving": 2.022,
+   "line": 1.527,
+   "palm": -0.497
+  },
+  "straight": {
+   "moving": 2.022,
+   "line": 1.527,
+   "palm": -0.497
+  }
+ },
+ "bottle": {
+  "gap_at_fitted_pose_mm": 0.848,
+  "first_touch_xyz": [
+   28.1,
+   78.6,
+   -16.4
+  ],
+  "fitted_skin_gap_mm": -0.0,
+  "bottle_centre_mm": [
+   0.0,
+   94.5,
+   -49.5
+  ],
+  "patch_when_face_squashed_mm": {
+   "0.25": {
+    "mm2": 12.0,
+    "x": [
+     25.9,
+     32.7
+    ],
+    "y": [
+     75.4,
+     83.9
+    ]
+   },
+   "0.5": {
+    "mm2": 34.0,
+    "x": [
+     23.8,
+     34.4
+    ],
+    "y": [
+     74.7,
+     85.0
+    ]
+   },
+   "1.0": {
+    "mm2": 112.0,
+    "x": [
+     16.1,
+     36.1
+    ],
+    "y": [
+     73.2,
+     86.0
+    ]
+   }
+  },
+  "target_xyz": [
+   32.0,
+   81.0,
+   -16.7
+  ],
+  "target_to_face_mm": 4.621
+ },
+ "skin_support": {
+  "bare": {
+   "median_mm": 10.42,
+   "deepest_mm": 23.19,
+   "cm2_deeper_than_1mm": 59.3,
+   "cm2_deeper_than_6mm": 49.9
+  },
+  "pad": {
+   "median_mm": 0.3,
+   "deepest_mm": 10.46,
+   "cm2_deeper_than_1mm": 16.0,
+   "cm2_deeper_than_6mm": 2.0
+  },
+  "region_cm2": 59.3,
+  "skin_within_0p6mm_of_face_cm2": 40.3,
+  "face_above_skin_max_mm": 0.08
+ },
+ "passed": {
+  "moving parts stay 1.2 mm off": true,
+  "all lines stay 1.5 mm off": true,
+  "no overlap with the frame": true,
+  "face sits on the core": true,
+  "slides in past lines and fingers": true,
+  "only the fork catch touches on the way in": true,
+  "bottle reaches the pad within 1 mm": true
+ }
+}

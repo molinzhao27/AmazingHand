@@ -1,0 +1,13 @@
+{
+ "palm_core": {
+  "bone": 0,
+  "op": "add",
+  "stl": "stl/palm_core.stl"
+ },
+ "palm_face": {
+  "bone": 0,
+  "op": "add",
+  "stl": "stl/palm_face.stl",
+  "soft": true
+ }
+}
