@@ -1,0 +1,13 @@
+{
+ "all_checks_pass": true,
+ "pairs_tested": 84,
+ "overlaps_mm3": {},
+ "size_mm": [
+  24.4,
+  43.0,
+  10.6
+ ],
+ "cm3": 6.2,
+ "peg_play_mm": 0.3,
+ "screw_bite_mm": 3.8
+}
