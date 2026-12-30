@@ -1,0 +1,130 @@
+{
+ "status": "Calculation from published numbers. No spring was bought, measured or fitted.",
+ "spring_room_mm": 25.5,
+ "catalog": {
+  "Lee LC 026E 12 M (now)": {
+   "rate": 0.473,
+   "ring_mm": 1.99,
+   "length_rest_mm": 23.51,
+   "length_stop_mm": 16.51,
+   "solid_mm": 6.07,
+   "force_normal_N": 7.61,
+   "force_stop_N": 10.21,
+   "force_stop_stiffest_N": 10.94,
+   "stress_stop_MPa": 852,
+   "worst_lane": "index_side, adverse",
+   "worst_pull_N": 9.17,
+   "worst_take_up_mm": 4.79,
+   "worst_spare_150_mm": 1.02,
+   "worst_spare_150_softest_mm": 0.49,
+   "normal_spare_120_mm": 4.14,
+   "failed": []
+  },
+  "Century 71041CS": {
+   "rate": 0.49,
+   "ring_mm": 1.48,
+   "length_rest_mm": 24.02,
+   "length_stop_mm": 17.02,
+   "solid_mm": 5.59,
+   "force_normal_N": 7.64,
+   "force_stop_N": 10.33,
+   "force_stop_stiffest_N": 11.07,
+   "stress_stop_MPa": 862,
+   "worst_lane": "index_side, adverse",
+   "worst_pull_N": 9.17,
+   "worst_take_up_mm": 4.62,
+   "worst_spare_150_mm": 1.18,
+   "worst_spare_150_softest_mm": 0.67,
+   "normal_spare_120_mm": 4.13,
+   "failed": []
+  },
+  "SPEC C0360-026-1500-M": {
+   "rate": 0.49,
+   "ring_mm": 1.48,
+   "length_rest_mm": 24.02,
+   "length_stop_mm": 17.02,
+   "solid_mm": 6.15,
+   "force_normal_N": 7.64,
+   "force_stop_N": 10.33,
+   "force_stop_stiffest_N": 11.07,
+   "stress_stop_MPa": 862,
+   "worst_lane": "index_side, adverse",
+   "worst_pull_N": 9.17,
+   "worst_take_up_mm": 4.62,
+   "worst_spare_150_mm": 1.18,
+   "worst_spare_150_softest_mm": 0.67,
+   "normal_spare_120_mm": 4.13,
+   "failed": []
+  },
+  "SPEC C0360-026-1500-S": {
+   "rate": 0.41,
+   "ring_mm": 4.23,
+   "length_rest_mm": 21.27,
+   "length_stop_mm": 14.27,
+   "solid_mm": 6.15,
+   "force_normal_N": 7.52,
+   "force_stop_N": 9.77,
+   "force_stop_stiffest_N": 10.46,
+   "stress_stop_MPa": 815,
+   "worst_lane": "index_side, adverse",
+   "worst_pull_N": 9.17,
+   "worst_take_up_mm": 5.53,
+   "worst_spare_150_mm": 0.28,
+   "worst_spare_150_softest_mm": -0.33,
+   "normal_spare_120_mm": 4.17,
+   "failed": ["2 mm take-up left in the worst case", "1 mm travel left, 150 degree servo, worst", "maker's shortest length kept in normal use", "maker's shortest length kept at the hard stop", "maker's load kept at the hard stop"]
+  },
+  "Lee LC 026E 12 S": {
+   "rate": 0.385,
+   "ring_mm": 5.32,
+   "length_rest_mm": 20.18,
+   "length_stop_mm": 13.18,
+   "solid_mm": 6.07,
+   "force_normal_N": 7.48,
+   "force_stop_N": 9.6,
+   "force_stop_stiffest_N": 10.26,
+   "stress_stop_MPa": 801,
+   "worst_lane": "index_side, adverse",
+   "worst_pull_N": 9.17,
+   "worst_take_up_mm": 5.88,
+   "worst_spare_150_mm": -0.08,
+   "worst_spare_150_softest_mm": -0.73,
+   "normal_spare_120_mm": 4.19,
+   "failed": ["2 mm take-up left in the worst case", "1 mm travel left, 150 degree servo, worst"]
+  }
+ },
+ "unrated_0p7x9_total_coils": {
+  "spring steel": {
+   "30 mm long": {
+    "coils": [8.25, 10.25],
+    "rate": [0.505, 0.666]
+   },
+   "35 mm long": {
+    "coils": [8.25, 10.75],
+    "rate": [0.476, 0.666]
+   },
+   "40 mm long": {
+    "coils": [10.75, 10.75],
+    "rate": [0.476, 0.476]
+   }
+  },
+  "stainless": {
+   "30 mm long": {
+    "coils": [7.5, 9.5],
+    "rate": [0.483, 0.658]
+   },
+   "35 mm long": {
+    "coils": [7.5, 9.5],
+    "rate": [0.483, 0.658]
+   },
+   "40 mm long": null
+  }
+ },
+ "unrated_0p7x9x35_must_measure": {
+  "rate_N_per_mm": [0.471, 0.671],
+  "extra_grams_from_hold_to_5_mm": [240, 342],
+  "ring_mm": [5.15, 0.78],
+  "grams_at_7_mm": [1040, 1183],
+  "stress_at_7_mm_MPa": [704, 801]
+ }
+}
