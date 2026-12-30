@@ -1,6 +1,6 @@
 """Power, wiring and pin checks for the ten-motor PWM hand. Never talks to a board.
 
-python power.py           # rebuild report.json, pins.csv, wires.csv, wiring.svg
+python power.py           # rebuild the tables, report.json, wiring.svg and layout.svg
 python power.py --check   # verify only
 """
 
@@ -8,12 +8,14 @@ import argparse
 import csv
 import io
 import json
-from math import hypot
 from pathlib import Path
+
+import layout as L
 
 HERE = Path(__file__).resolve().parent
 D = json.loads((HERE / "design.json").read_text(encoding="utf-8"))
 CH, SERVO, REG, PS = D["channels"], D["servo"], D["regulator"], D["supply"]
+W, STRANDS = D["wiring"], D["wiring"]["strands"]
 KGCM = 98.0665  # N mm
 
 
@@ -62,50 +64,97 @@ def bank(name):
     return [c for c, d in CH.items() if d["bank"] == name]
 
 
-def brick(amps):
-    """Rail amps to brick load. Low brick voltage gives the higher current."""
-    r = D["relay"]
-    v = PS["v"] * (1 - PS["tol"])
+def strand_ohm(use, metres):
+    """Several 22 AWG strands side by side."""
+    return ohm(W["awg"], metres) / STRANDS[use]
+
+
+def feed_ohm():
+    """Jack, both 12 V feed wires, input fuse and relay contact."""
+    r, w, f = D["relay"], D["wire"], D["fuse"]
+    j = D["panel"]["J0"]
+    n = 2 * strand_ohm("feed", L.control_run((j["x"], D["panel"]["y"][0] + 20), j["z"], "F0") / 1000)
+    return n + 2 * w["contact_ohm"] + f["input_ohm_assumed"] * f["hot_factor"] + f["holder_ohm"] + r["contact_ohm_max"]
+
+
+def brick(amps, tol=None):
+    """Rail amps to brick load, with the 12 V wiring loss. Low brick voltage gives the higher current."""
+    v = PS["v"] * (1 - (PS["tol"] if tol is None else tol))
     watts = amps * REG["v"] * (1 + REG["tol_assumed"]) / REG["efficiency_assumed"]
-    return {
-        "rail_a": amps,
-        "input_w": watts,
-        "input_a": watts / v + PS["v"] / r["coil_ohm"],
-    }
+    i = watts / v
+    for _ in range(50):
+        i = watts / (v - i * feed_ohm())
+    i += PS["v"] / D["relay"]["coil_ohm"]
+    return {"rail_a": amps, "input_w": i * v, "input_a": i}
 
 
 # ---- resistance from the regulator to one servo
-def drop_mm(channel):
-    x, y = D["drops"]["servo_xy"][channel]
-    bx, by = D["drops"]["board_xy"]
-    return (
-        hypot(x - bx, y - by) + D["drops"]["sled_slack_mm"] + D["drops"]["service_mm"]
-    )
+def tail_mm(channel):
+    return L.tail(channel, SERVO[kind(channel)]["lead_plan_mm"])
 
 
-def path_ohm(channel, protection="fuse"):
-    s, f = SERVO[kind(channel)], D["fuse"]
+def board_mm(channel):
+    """Fuse to header, and header to the GND bus, under the board."""
+    d = CH[channel]
+    x = D["board"]["header_x0"] + D["board"]["header_pitch"] * (d["lane"] - 1)
+    return L.on_board(L.centre(d["fuse"]), (x, D["board"]["header_y"]))
+
+
+def bus_ohm():
+    return strand_ohm("bus", W["bus_mm"] / 1000)
+
+
+def path_ohm(channel, protection="fuse", contact=None):
+    """Bus to servo and back. The longest published lead that would still need this lane's tail."""
+    m = kind(channel)
+    s, f, w = SERVO[m], D["fuse"], D["wire"]
     if protection == "fuse":
-        p = f["branch"][kind(channel)]["ohm"] * f["hot_factor"] + f["holder_ohm"]
+        p = f["branch"][m]["ohm"] * f["hot_factor"] + f["holder_ohm"]
     else:
-        p = D["ptc_alternative"][kind(channel)]["r1max_ohm"]
-    wires = 2 * ohm(
-        D["drops"]["awg"][kind(channel)], drop_mm(channel) / 1000
-    ) + 2 * ohm(s["lead_awg"], s["lead_m"])
-    return p + wires + 4 * D["wire"]["contact_ohm"]
+        p = D["ptc_alternative"][m]["r1max_ohm"]
+    size, t = "large" if m == "MG996R" else "small", tail_mm(channel)
+    lead = min(s["lead_m"], L.route(channel)["need"] / 1000) if t else s["lead_m"]
+    wires = (
+        2 * strand_ohm(size, (board_mm(channel) + t) / 1000)
+        + 2 * ohm(s["lead_awg"], lead)
+    )
+    c = w["contact_ohm"] if contact is None else contact
+    return p + wires + W["mated_contacts"] * c + W["solder_joints"] * w["joint_ohm"]
 
 
-def voltage(channel, bank_others_a, protection="fuse", state="start"):
+def voltage(channel, bank_others_a, protection="fuse", state="start", contact=None, rail_v=None):
     """Servo voltage with the regulator at the bottom of its assumed tolerance."""
-    v0 = REG["v"] * (1 - REG["tol_assumed"])
-    lead = 2 * ohm(REG["lead_awg"], REG["lead_m"])
+    v0 = REG["v"] * (1 - REG["tol_assumed"]) if rail_v is None else rail_v
+    lead = 2 * ohm(REG["lead_awg"], REG["lead_m"]) + 2 * bus_ohm()
     m = kind(channel)
     rail = v0 - lead * bank_others_a
-    r = lead + path_ohm(channel, protection)
+    r = lead + path_ohm(channel, protection, contact)
     if state == "start":
         motor = 6.0 / SERVO[m]["stall_a_6v"]
         return rail * motor / (motor + r)
     return rail - r * hold_a(channel, v0)
+
+
+def accept(hold):
+    """Readings that must hold on the real parts. Each comes from a limit in this design, not from a measurement."""
+    out, low = {}, SERVO["MG996R"]["v"][0]
+    big = [c for c in CH if kind(c) == "MG996R"]
+    rest = {c: sum(hold[k] for k in bank(CH[c]["bank"]) if k != c) for c in CH}
+    lead = 2 * ohm(REG["lead_awg"], REG["lead_m"]) + 2 * bus_ohm()
+    v0 = REG["v"] * (1 - REG["tol_assumed"])
+    out["MG996R start current, most A"] = min(min((v0 - lead * rest[c] - low) / (lead + path_ohm(c)) for c in big), min(REG["continuous_a"] - rest[c] for c in big))
+    motor = 6.0 / SERVO["MG996R"]["stall_a_6v"]
+    out["bank bus during a large start, least V"] = max(low * (motor + path_ohm(c)) / motor for c in big)
+    out["regulator output during a large start, least V"] = max(low * (motor + lead + path_ohm(c)) / motor + lead * rest[c] for c in big)
+    # Contact resistance at which the worst large lane just reaches 4.8 V
+    out["one mated plug contact, most ohm"] = min(D["wire"]["contact_ohm"] + (((v0 - lead * rest[c]) * motor / low) - motor - lead - path_ohm(c)) / W["mated_contacts"] for c in big)
+    f = D["fuse"]
+    out["MG90S hold average within one fuse group, most A"] = f["continuous_fraction"] * f["branch"]["MG90S"]["a"] / 3
+    small = sum(hold[c] for c in bank("A") if kind(c) == "MG90S")
+    out["MG996R hold with the small motors as estimated, most A"] = (f["continuous_fraction"] * REG["continuous_a"] - small) / 2
+    out["servo signal high at its header, V available"] = D["esp32"]["io_v"] * D["signal"]["pulldown_ohm"] / (D["signal"]["series_ohm"] + D["signal"]["pulldown_ohm"])
+    out["bank reading error of the controller, V"] = W["adc_error_v"]
+    return out
 
 
 # ---- run-permit relay. A small truth simulation of the drawn circuit
@@ -190,7 +239,9 @@ def calculate():
             sum(hold_a(c, v0, factor=1.0) for c in CH)
         ),
         "all ten holding": brick(total),
+        "holding, one large start": brick(total + large),
         "holding, two large start": brick(total + 2 * large),
+        "holding, two large start, brick at 12.0 V": brick(total + 2 * large, 0.0),
         "holding, two large and two small start": brick(total + 2 * large + 2 * small),
         "holding, all four large start": brick(total + 4 * large),
         "all ten stalled": brick(sum(stall.values())),
@@ -202,6 +253,7 @@ def calculate():
             "hold_v": voltage(c, others, state="hold"),
             "start_v": voltage(c, others),
             "start_v_with_ptc": voltage(c, others, "ptc"),
+
         }
     fuses = {}
     for f in sorted({d["fuse"] for d in CH.values()}):
@@ -235,7 +287,8 @@ def calculate():
                 "torque_share_of_stall": torque_kgcm(c) / stall_kgcm(kind(c), v0),
                 "hold_a": hold[c],
                 "stall_a": stall[c],
-                "drop_mm": drop_mm(c),
+                "lead_need_mm": L.route(c)["need"],
+                "tail_mm": tail_mm(c),
                 **volts[c],
                 "release_min_N": D["release_margin"] * D["line_N"][c],
             }
@@ -284,6 +337,8 @@ def calculate():
                 sum(hold_a(c, v0, factor=3.0) for c in CH)
             ),
         },
+        "accept_on_real_parts": accept(hold),
+        "wire_m": wire_m(),
         "cost_usd": cost(),
     }
     smalls = [f for f in fuses.values() if len(f["feeds"]) > 1]
@@ -296,11 +351,16 @@ def calculate():
         "bank covers one large motor starting while the rest hold": all(
             b["one_large_start_a"] <= REG["continuous_a"] for b in banks.values()
         ),
-        "brick covers a hold with any two motors starting": cases[
-            "holding, two large start"
-        ]["input_w"]
-        <= PS["rated_w"]
-        and cases["holding, two large start"]["input_a"] <= PS["rated_a"],
+        "brick covers a hold with one motor starting": cases[
+            "holding, one large start"
+        ]["input_a"]
+        <= PS["rated_a"],
+        "regulator offcuts cover both return buses": 2 * (W["bus_mm"] + 60) / 1000
+        <= 2 * (REG["lead_supplied_m"] - REG["lead_m"]),
+        "one wire kit covers every colour with 10 % spare": all(
+            n * 1.1 <= KIT_M for n in report["wire_m"].values()
+        ),
+        **{f"layout: {k}": v for k, v in L.checks().items()},
         "every servo keeps 4.8 V while starting": all(
             v["start_v"] >= SERVO[kind(c)]["v"][0] for c, v in volts.items()
         ),
@@ -330,8 +390,14 @@ def calculate():
         and 1 <= report["pwm"]["divider"] < 1024,
     }
     # Things the design does not meet. Kept apart so a pass cannot hide them.
-    b = D["budget_usd"]
     report["unmet"] = {
+        "brick stays within 5 A with two large motors starting during a hold": cases[
+            "holding, two large start"
+        ]["input_a"]
+        <= PS["rated_a"],
+        "planned stock leads reach the board without tails": not any(
+            tail_mm(c) for c in CH
+        ),
         "one regulator would cover a start during a full hold": total + large
         <= REG["continuous_a"],
         "brick covers two large and two small motors starting during a hold": cases[
@@ -352,36 +418,25 @@ def calculate():
         ),
         "release window is open at 9.6 N": D["release_margin"] * 9.6
         < D["release_ceiling_N"],
-        "low estimate fits the earlier electronics range": report["cost_usd"][
-            "electronics"
-        ][0]
-        <= b["electronics"][1],
-        "low estimate keeps the hand at 200 with its own brick": report["cost_usd"][
-            "hand_own_brick"
-        ][0]
-        <= 200.0,
-        "high estimate keeps the hand at 200 with its own brick": report["cost_usd"][
-            "hand_own_brick"
-        ][1]
+        "low estimate keeps the core hand at 200": report["cost_usd"]["core_hand"][0]
         <= 200.0,
     }
     return report
 
 
 def cost():
+    """This list against stage 4 of ../economy/bom.csv, which holds the rest of the hand."""
     with (HERE / "bom.csv").open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f))
-    b = D["budget_usd"]
-    own = [round(sum(float(r[k]) for r in rows), 2) for k in ("low_usd", "high_usd")]
-    hand = [
-        round(b["hand_own_brick"][i] - b["electronics"][i] + own[i], 2) for i in (0, 1)
-    ]
-    return {
-        "electronics": own,
-        "earlier_electronics": b["electronics"],
-        "hand_own_brick": hand,
-        "hand_spare_brick": [round(h - b["brick"], 2) for h in hand],
-    }
+        mine = list(csv.DictReader(f))
+    core = [r for r in L.rows("economy/bom.csv") if r["status"] == "core"]
+    out = {}
+    for i, k in enumerate(("low_usd", "high_usd")):
+        whole = sum(float(r[k]) * int(r["packs"]) for r in core)
+        old = sum(float(r[k]) * int(r["packs"]) for r in core if r["stage"] == "4 power")
+        own = sum(float(r[k]) for r in mine)
+        for name, v in (("this_list", own), ("economy_stage_4", old), ("economy_core", whole), ("core_hand", whole - old + own)):
+            out.setdefault(name, [0, 0])[i] = round(v, 2)
+    return out
 
 
 # ---- tables
@@ -439,59 +494,87 @@ def pins_csv():
     return table(rows)
 
 
+KIT_M = 3.05  # 10 ft of each colour
+
+
 def wires():
-    """(from, to, awg, colour, length mm)."""
+    """(from, to, awg, strands, colour, length mm, how)."""
+    p, aux = D["panel"], D["aux_pins"]
+    j0 = L.control_run((p["J0"]["x"], p["y"][0] + 20), p["J0"]["z"], "F0")
+    s1 = L.control_run(p["S1"]["xy"], 20, "K1")
+    s2 = L.control_run(p["S2"]["xy"], 20, "K1")
+    n, g, under = STRANDS, W["awg"], "under board"
+    offcut = "under board, cut-off regulator output lead"
+    own, short = "regulator's own lead", "regulator's own lead, cut to 120"
+
+    def gap(a, b):
+        return L.on_board(L.centre(a), L.centre(b))
+
     w = [
-        ("PS1 plug +", "J0 centre", "", "red", 0),
-        ("J0 centre", "F0", 18, "red", 200),
-        ("F0", "K1 contact in", 18, "red bus", 40),
-        ("K1 contact out", "U1 in +", 18, "red", 90),
-        ("K1 contact out", "U2 in +", 18, "red", 90),
-        ("J0 sleeve", "GND12 bus", 18, "black", 200),
-        ("GND12 bus", "U1 in -", 18, "black", 90),
-        ("GND12 bus", "U2 in -", 18, "black", 90),
-        ("F0", "S2 START", 22, "yellow", 250),
-        ("S2 START", "K1 coil +", 22, "yellow", 250),
-        ("K1 contact out", "D1 anode", 22, "yellow", 30),
-        ("D1 cathode", "K1 coil +", 22, "yellow", 30),
-        ("K1 coil -", "S1 STOP", 22, "yellow", 250),
-        ("S1 STOP", "Q1 collector", 22, "yellow", 250),
-        ("Q1 emitter", "GND12 bus", 22, "black", 30),
-        ("U1 out +", "BANK A bus", 20, "red", 120),
-        ("U2 out +", "BANK B bus", 20, "red", 120),
-        ("U1 out -", "GND bus", 20, "black", 120),
-        ("U2 out -", "GND bus", 20, "black", 120),
-        ("A1 GND", "GND bus", 22, "black", 150),
-        (f"A1 GPIO{D['aux_pins']['RUN_PERMIT']}", "Q1 base via 1k", 22, "blue", 150),
-        (f"A1 GPIO{D['aux_pins']['RAIL_A']}", "divider A", 22, "blue", 150),
-        (f"A1 GPIO{D['aux_pins']['RAIL_B']}", "divider B", 22, "blue", 150),
+        ("PS1 plug +", "J0 centre", "", "", "", 0, "brick's own cord"),
+        ("J0 centre", "F0", g, n["feed"], "red", j0, "harness"),
+        ("F0", "K1 contact in", g, n["feed"], "red", gap("F0", "K1"), under),
+        ("K1 contact out", "U1 in +", 18, 1, "red", 90, own),
+        ("K1 contact out", "U2 in +", 18, 1, "red", 90, own),
+        ("J0 sleeve", "GND12 bus", g, n["feed"], "black", j0, "harness"),
+        ("GND12 bus", "U1 in -", 18, 1, "black", 90, own),
+        ("GND12 bus", "U2 in -", 18, 1, "black", 90, own),
+        ("F0", "S2 START", g, 1, "yellow", s2, "harness"),
+        ("S2 START", "K1 coil +", g, 1, "yellow", s2, "harness"),
+        ("K1 contact out", "D1 anode", g, 1, "yellow", gap("K1", "Q1"), under),
+        ("D1 cathode", "K1 coil +", g, 1, "yellow", gap("K1", "Q1"), under),
+        ("K1 coil -", "S1 STOP", g, 1, "green", s1, "harness"),
+        ("S1 STOP", "Q1 collector", g, 1, "green", s1, "harness"),
+        ("Q1 emitter", "GND12 bus", g, 1, "black", 30, under),
+        ("U1 out +", "BANK A bus", 20, 1, "red", 120, short),
+        ("U2 out +", "BANK B bus", 20, 1, "red", 120, short),
+        ("U1 out -", "GND bus", 20, 1, "black", 120, short),
+        ("U2 out -", "GND bus", 20, 1, "black", 120, short),
+        ("A1 GND", "GND bus", g, 1, "black", 80, under),
+        (f"A1 GPIO{aux['RUN_PERMIT']}", "Q1 base via 1k", g, 1, "blue", gap("A1", "Q1"), under),
+        (f"A1 GPIO{aux['RAIL_A']}", "divider A", g, 1, "blue", gap("A1", "RD"), under),
+        (f"A1 GPIO{aux['RAIL_B']}", "divider B", g, 1, "blue", gap("A1", "RD"), under),
+        ("BANK A bus", "BANK A bus end", g, n["bus"], "red", W["bus_mm"], under),
+        ("BANK B bus", "BANK B bus end", g, n["bus"], "purple", W["bus_mm"], under),
+        ("GND bus", "GND bus end", 20, 2, "black", W["bus_mm"], offcut),
+        ("GND12 bus", "GND12 bus end", 20, 2, "black", 60, offcut),
     ]
     for f in sorted({d["fuse"] for d in CH.values()}):
         b = next(d["bank"] for d in CH.values() if d["fuse"] == f)
-        w.append((f"BANK {b} bus", f, 18, "red bus", 20))
+        w.append((f"BANK {b} bus", f, g, n["bus"], BANK_COLOUR[b], 20, under))
     for c, d in sorted(CH.items(), key=lambda i: i[1]["lane"]):
-        n = 10 * round(drop_mm(c) / 10)
-        g = D["drops"]["awg"][kind(c)]
+        k = n["large" if kind(c) == "MG996R" else "small"]
+        x = D["board"]["header_x0"] + D["board"]["header_pitch"] * (d["lane"] - 1)
+        t = tail_mm(c)
+        how = "tail" if t else "board header"
         w += [
-            (d["fuse"], f"P{d['lane']} V+ {c}", g, "red", n),
-            ("GND bus", f"P{d['lane']} GND {c}", g, "black", n),
-            (f"A1 GPIO{d['gpio']} via 470", f"P{d['lane']} SIG {c}", 22, "blue", n),
+            (d["fuse"], f"P{d['lane']} V+ {c}", g, k, BANK_COLOUR[d["bank"]], board_mm(c), under),
+            ("GND bus", f"P{d['lane']} GND {c}", g, k, "black", 20, under),
+            (f"A1 GPIO{d['gpio']} via 470", f"P{d['lane']} SIG {c}", g, 1, "blue", L.on_board(L.centre("A1"), (x, D["board"]["header_y"])), under),
         ]
+        if t:
+            w += [(f"P{d['lane']} {q} {c}", f"T{d['lane']} {q} {c}", g, m, col, t, how)
+                  for q, col, m in (("V+", BANK_COLOUR[d["bank"]], k), ("GND", "black", k), ("SIG", "white", 1))]
     return w
+
+
+BANK_COLOUR = {"A": "red", "B": "purple"}
+
+
+def wire_m():
+    """22 AWG to buy, metres per colour."""
+    out = {}
+    for _, _, g, k, colour, n, how in wires():
+        if g == W["awg"]:
+            out[colour] = out.get(colour, 0) + k * n / 1000
+    return dict(sorted(out.items()))
 
 
 def wires_csv():
     return table(
         [
-            {
-                "id": f"W{i:02d}",
-                "start": a,
-                "end": b,
-                "awg": g,
-                "colour": c,
-                "length_mm": n or "",
-            }
-            for i, (a, b, g, c, n) in enumerate(wires(), 1)
+            {"id": f"W{i:02d}", "start": a, "end": b, "awg": g, "strands": k, "colour": c, "length_mm": n or "", "where": how}
+            for i, (a, b, g, k, c, n, how) in enumerate(wires(), 1)
         ]
     )
 
@@ -547,7 +630,7 @@ def svg():
     text(
         30,
         57,
-        "Design only. Not built or powered. Wire list: wires.csv. Pins: pins.csv.",
+        "Design only. Not built or powered. Wire list: wires.csv. Pins: pins.csv. Places: layout.svg.",
         13,
     )
 
@@ -659,7 +742,7 @@ def svg():
     text(640, 690, "10 signals", 12, fill=SIG)
     box(700, 670, 150, 60, ["470 and 10k", "one pair per servo"])
     line(SIG, (850, 700), (1157, 700), (1157, 632), w=2)
-    text(870, 692, "to P1 to P10, one signal wire each", 12, fill=SIG)
+    text(870, 692, "to the P1 to P10 headers on the board edge", 12, fill=SIG)
     box(700, 760, 150, 60, ["Rail dividers", "33k over 10k"])
     line(SIG, (700, 790), (630, 790), w=2)
     text(870, 786, "from the BANK A and BANK B buses,", 12)
@@ -711,6 +794,9 @@ def outputs():
         "pins.csv": pins_csv(),
         "wires.csv": wires_csv(),
         "wiring.svg": svg(),
+        "layout.svg": L.svg(),
+        "leads.csv": table(L.leads()),
+        "drill.csv": table(L.drill()),
     }
 
 

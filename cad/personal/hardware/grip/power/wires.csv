@@ -1,60 +1,85 @@
-id,start,end,awg,colour,length_mm
-W01,PS1 plug +,J0 centre,,red,
-W02,J0 centre,F0,18,red,200
-W03,F0,K1 contact in,18,red bus,40
-W04,K1 contact out,U1 in +,18,red,90
-W05,K1 contact out,U2 in +,18,red,90
-W06,J0 sleeve,GND12 bus,18,black,200
-W07,GND12 bus,U1 in -,18,black,90
-W08,GND12 bus,U2 in -,18,black,90
-W09,F0,S2 START,22,yellow,250
-W10,S2 START,K1 coil +,22,yellow,250
-W11,K1 contact out,D1 anode,22,yellow,30
-W12,D1 cathode,K1 coil +,22,yellow,30
-W13,K1 coil -,S1 STOP,22,yellow,250
-W14,S1 STOP,Q1 collector,22,yellow,250
-W15,Q1 emitter,GND12 bus,22,black,30
-W16,U1 out +,BANK A bus,20,red,120
-W17,U2 out +,BANK B bus,20,red,120
-W18,U1 out -,GND bus,20,black,120
-W19,U2 out -,GND bus,20,black,120
-W20,A1 GND,GND bus,22,black,150
-W21,A1 GPIO16,Q1 base via 1k,22,blue,150
-W22,A1 GPIO34,divider A,22,blue,150
-W23,A1 GPIO35,divider B,22,blue,150
-W24,BANK A bus,F1,18,red bus,20
-W25,BANK A bus,F2,18,red bus,20
-W26,BANK A bus,F3,18,red bus,20
-W27,BANK B bus,F4,18,red bus,20
-W28,BANK B bus,F5,18,red bus,20
-W29,BANK B bus,F6,18,red bus,20
-W30,F6,P1 V+ thumb_side,22,red,310
-W31,GND bus,P1 GND thumb_side,22,black,310
-W32,A1 GPIO18 via 470,P1 SIG thumb_side,22,blue,310
-W33,F3,P2 V+ index_side,22,red,280
-W34,GND bus,P2 GND index_side,22,black,280
-W35,A1 GPIO23 via 470,P2 SIG index_side,22,blue,280
-W36,F6,P3 V+ middle_side,22,red,250
-W37,GND bus,P3 GND middle_side,22,black,250
-W38,A1 GPIO22 via 470,P3 SIG middle_side,22,blue,250
-W39,F3,P4 V+ thumb_flex,22,red,220
-W40,GND bus,P4 GND thumb_flex,22,black,220
-W41,A1 GPIO27 via 470,P4 SIG thumb_flex,22,blue,220
-W42,F1,P5 V+ index_flex,20,red,270
-W43,GND bus,P5 GND index_flex,20,black,270
-W44,A1 GPIO32 via 470,P5 SIG index_flex,22,blue,270
-W45,F4,P6 V+ middle_flex,20,red,260
-W46,GND bus,P6 GND middle_flex,20,black,260
-W47,A1 GPIO33 via 470,P6 SIG middle_flex,22,blue,260
-W48,F2,P7 V+ ring_flex,20,red,270
-W49,GND bus,P7 GND ring_flex,20,black,270
-W50,A1 GPIO25 via 470,P7 SIG ring_flex,22,blue,270
-W51,F5,P8 V+ little_flex,20,red,280
-W52,GND bus,P8 GND little_flex,20,black,280
-W53,A1 GPIO26 via 470,P8 SIG little_flex,22,blue,280
-W54,F3,P9 V+ ring_side,22,red,270
-W55,GND bus,P9 GND ring_side,22,black,270
-W56,A1 GPIO21 via 470,P9 SIG ring_side,22,blue,270
-W57,F6,P10 V+ little_side,22,red,300
-W58,GND bus,P10 GND little_side,22,black,300
-W59,A1 GPIO19 via 470,P10 SIG little_side,22,blue,300
+id,start,end,awg,strands,colour,length_mm,where
+W01,PS1 plug +,J0 centre,,,,,brick's own cord
+W02,J0 centre,F0,22,3,red,240,harness
+W03,F0,K1 contact in,22,3,red,40,under board
+W04,K1 contact out,U1 in +,18,1,red,90,regulator's own lead
+W05,K1 contact out,U2 in +,18,1,red,90,regulator's own lead
+W06,J0 sleeve,GND12 bus,22,3,black,240,harness
+W07,GND12 bus,U1 in -,18,1,black,90,regulator's own lead
+W08,GND12 bus,U2 in -,18,1,black,90,regulator's own lead
+W09,F0,S2 START,22,1,yellow,280,harness
+W10,S2 START,K1 coil +,22,1,yellow,280,harness
+W11,K1 contact out,D1 anode,22,1,yellow,50,under board
+W12,D1 cathode,K1 coil +,22,1,yellow,50,under board
+W13,K1 coil -,S1 STOP,22,1,green,230,harness
+W14,S1 STOP,Q1 collector,22,1,green,230,harness
+W15,Q1 emitter,GND12 bus,22,1,black,30,under board
+W16,U1 out +,BANK A bus,20,1,red,120,"regulator's own lead, cut to 120"
+W17,U2 out +,BANK B bus,20,1,red,120,"regulator's own lead, cut to 120"
+W18,U1 out -,GND bus,20,1,black,120,"regulator's own lead, cut to 120"
+W19,U2 out -,GND bus,20,1,black,120,"regulator's own lead, cut to 120"
+W20,A1 GND,GND bus,22,1,black,80,under board
+W21,A1 GPIO16,Q1 base via 1k,22,1,blue,60,under board
+W22,A1 GPIO34,divider A,22,1,blue,70,under board
+W23,A1 GPIO35,divider B,22,1,blue,70,under board
+W24,BANK A bus,BANK A bus end,22,3,red,110,under board
+W25,BANK B bus,BANK B bus end,22,3,purple,110,under board
+W26,GND bus,GND bus end,20,2,black,110,"under board, cut-off regulator output lead"
+W27,GND12 bus,GND12 bus end,20,2,black,60,"under board, cut-off regulator output lead"
+W28,BANK A bus,F1,22,3,red,20,under board
+W29,BANK A bus,F2,22,3,red,20,under board
+W30,BANK A bus,F3,22,3,red,20,under board
+W31,BANK B bus,F4,22,3,purple,20,under board
+W32,BANK B bus,F5,22,3,purple,20,under board
+W33,BANK B bus,F6,22,3,purple,20,under board
+W34,F6,P1 V+ thumb_side,22,1,purple,30,under board
+W35,GND bus,P1 GND thumb_side,22,1,black,20,under board
+W36,A1 GPIO18 via 470,P1 SIG thumb_side,22,1,blue,160,under board
+W37,P1 V+ thumb_side,T1 V+ thumb_side,22,1,purple,190,tail
+W38,P1 GND thumb_side,T1 GND thumb_side,22,1,black,190,tail
+W39,P1 SIG thumb_side,T1 SIG thumb_side,22,1,white,190,tail
+W40,F3,P2 V+ index_side,22,1,red,40,under board
+W41,GND bus,P2 GND index_side,22,1,black,20,under board
+W42,A1 GPIO23 via 470,P2 SIG index_side,22,1,blue,140,under board
+W43,P2 V+ index_side,T2 V+ index_side,22,1,red,180,tail
+W44,P2 GND index_side,T2 GND index_side,22,1,black,180,tail
+W45,P2 SIG index_side,T2 SIG index_side,22,1,white,180,tail
+W46,F6,P3 V+ middle_side,22,1,purple,50,under board
+W47,GND bus,P3 GND middle_side,22,1,black,20,under board
+W48,A1 GPIO22 via 470,P3 SIG middle_side,22,1,blue,130,under board
+W49,P3 V+ middle_side,T3 V+ middle_side,22,1,purple,170,tail
+W50,P3 GND middle_side,T3 GND middle_side,22,1,black,170,tail
+W51,P3 SIG middle_side,T3 SIG middle_side,22,1,white,170,tail
+W52,F3,P4 V+ thumb_flex,22,1,red,40,under board
+W53,GND bus,P4 GND thumb_flex,22,1,black,20,under board
+W54,A1 GPIO27 via 470,P4 SIG thumb_flex,22,1,blue,120,under board
+W55,P4 V+ thumb_flex,T4 V+ thumb_flex,22,1,red,160,tail
+W56,P4 GND thumb_flex,T4 GND thumb_flex,22,1,black,160,tail
+W57,P4 SIG thumb_flex,T4 SIG thumb_flex,22,1,white,160,tail
+W58,F1,P5 V+ index_flex,22,2,red,30,under board
+W59,GND bus,P5 GND index_flex,22,2,black,20,under board
+W60,A1 GPIO32 via 470,P5 SIG index_flex,22,1,blue,110,under board
+W61,F4,P6 V+ middle_flex,22,2,purple,30,under board
+W62,GND bus,P6 GND middle_flex,22,2,black,20,under board
+W63,A1 GPIO33 via 470,P6 SIG middle_flex,22,1,blue,90,under board
+W64,F2,P7 V+ ring_flex,22,2,red,40,under board
+W65,GND bus,P7 GND ring_flex,22,2,black,20,under board
+W66,A1 GPIO25 via 470,P7 SIG ring_flex,22,1,blue,80,under board
+W67,P7 V+ ring_flex,T7 V+ ring_flex,22,2,red,190,tail
+W68,P7 GND ring_flex,T7 GND ring_flex,22,2,black,190,tail
+W69,P7 SIG ring_flex,T7 SIG ring_flex,22,1,white,190,tail
+W70,F5,P8 V+ little_flex,22,2,purple,50,under board
+W71,GND bus,P8 GND little_flex,22,2,black,20,under board
+W72,A1 GPIO26 via 470,P8 SIG little_flex,22,1,blue,70,under board
+W73,F3,P9 V+ ring_side,22,1,red,110,under board
+W74,GND bus,P9 GND ring_side,22,1,black,20,under board
+W75,A1 GPIO21 via 470,P9 SIG ring_side,22,1,blue,70,under board
+W76,P9 V+ ring_side,T9 V+ ring_side,22,1,red,170,tail
+W77,P9 GND ring_side,T9 GND ring_side,22,1,black,170,tail
+W78,P9 SIG ring_side,T9 SIG ring_side,22,1,white,170,tail
+W79,F6,P10 V+ little_side,22,1,purple,140,under board
+W80,GND bus,P10 GND little_side,22,1,black,20,under board
+W81,A1 GPIO19 via 470,P10 SIG little_side,22,1,blue,80,under board
+W82,P10 V+ little_side,T10 V+ little_side,22,1,purple,160,tail
+W83,P10 GND little_side,T10 GND little_side,22,1,black,160,tail
+W84,P10 SIG little_side,T10 SIG little_side,22,1,white,160,tail

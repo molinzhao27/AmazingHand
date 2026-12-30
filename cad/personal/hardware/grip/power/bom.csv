@@ -1,16 +1,20 @@
 ref,item,qty,low_usd,high_usd,basis,link,note
-A1,Espressif ESP32-DevKitC-32E,1,10.20,10.20,budget study,https://www.mouser.com/en/ProductDetail/Espressif-Systems/ESP32-DevKitC-32E?qs=GedFDFLaBXFpgD0kAZWDrQ%3D%3D,USB powered. Its 5V pin stays empty
-PS1,Mean Well GST60A12-P1J 12 V 5 A brick,1,19.40,19.40,listed 2026-12-29,https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712,"Sager 19.40, Newark 21.58. Leave out only if a spare passes the same checks"
-U1 U2,Tempest TEM-SBEC-06A 5.5 V 6 A regulator,2,15.98,19.98,listed 2026-12-29,https://innov8tivedesigns.com/tempest-switching-bec-2-8s-6a.html,Sale 7.99 each. Regular 9.99. Cut the output lead to 120 mm and solder it
-J0,Tensility 54-00151 panel jack 5.5 x 2.1 mm 7.5 A,1,4.81,4.81,budget study,https://www.digikey.com/en/products/detail/tensility/54-00151/9829987,Pulling this plug is the physical disconnect
-K1,Omron G2R-1A-E DC12 relay 16 A,1,5.16,5.76,listed 2026-12-29,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1A-E-DC12/368726,"Heilind 5.16, Newark 5.76. PCB pins, drill the board"
-S1,Red 22 mm mushroom stop button normally closed latching,1,9.49,9.49,search snapshot,https://www.newegg.com/p/0R7-001A-00D09,Marketplace part. Listing and price came from a search extract and are not confirmed. Switches only the 44 mA coil. Prove the contact opens when pressed
-S2,E-Switch PS1024A start button normally open,1,1.49,1.49,listed 2026-12-29,https://www.futureelectronics.com/p/1143765,Newark price for the red one. Pick any colour except red if stocked
-F0-F6 holders,Keystone 3568 MINI fuse holder,7,9.17,9.17,budget study,https://www.digikey.com/en/products/detail/keystone-electronics/3568/2137306,1.31 each. Check pin spacing against the board
-F0-F6 fuses,"Littelfuse 297 MINI: four 3 A, two 2 A, one 5 A",7,3.29,4.70,listed 2026-12-29,https://www.digikey.com/en/products/detail/littelfuse-inc/0297003-U/3427703,About 0.47 each. High figure adds three spares
-C1 C2,Panasonic EEU-FR1C102 1000 uF 16 V,2,1.78,2.00,listed 2026-12-29,https://www.findchips.com/search/EEU-FR1C102,Newark 0.89 each
+A1,Espressif ESP32-DevKitC-32E,1,10.20,10.21,economy P1,https://www.mouser.com/en/ProductDetail/Espressif-Systems/ESP32-DevKitC-32E?qs=GedFDFLaBXFpgD0kAZWDrQ%3D%3D,USB powered. Its 5V pin stays empty
+PS1,Mean Well GST60A12-P1J 12 V 5 A brick,1,19.40,23.05,economy P2,https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712,Sealed desktop brick. No mains wiring. The cheaper surplus brick publishes no tolerance or overload behaviour
+CORD,C13 mains cord UL,1,3.82,6.00,economy P3,https://www.monoprice.com/product?p_id=5279,Ready made. The brick is sold without one
+USB,USB A to micro-B data cable 3 ft,1,2.95,2.95,economy P4,https://www.adafruit.com/product/592,Zero if you own one that carries data
+U1 U2,Tempest TEM-SBEC-06A 5.5 V 6 A regulator,2,15.98,19.98,page read 2026-12-29,https://innov8tivedesigns.com/tempest-switching-bec-2-8s-6a.html,Sale 7.99 each. Regular 9.99. 38 x 21 x 10 mm. Cut the output lead to 120 mm and solder it
+J0,Tensility 54-00151 panel jack 5.5 x 2.1 mm 7.5 A,1,4.25,4.81,economy P6,https://www.digikey.com/en/products/detail/tensility/54-00151/9829987,Panel 1.5 to 4.5 mm thick. The printed panel is 4 mm. Pulling this plug is the physical disconnect
+K1,Omron G2R-1A-E DC12 relay 16 A,1,5.16,7.00,listed 2026-12-29,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1A-E-DC12/368726,"Heilind 5.16, DigiKey up to 7.00. Drill the board for its pins"
+S1,Red latching stop button 22 mm hole SPDT 3 A,1,8.95,17.79,page read 2026-12-29,https://skycraftsurplus.com/products/spdt-latching-emergency-stop-switch-with-leds.html,Use the closed contact only. Leave its LED unconnected. Prove the contact opens when pressed. High is a Dayton 1NC at Zoro
+S2,E-Switch PS1024A start button normally open,1,1.49,1.89,economy P9,https://www.digikey.com/en/products/detail/e-switch/PS1024ARED/44577,7.2 mm hole. Pick any colour except red if stocked
+F0-F6 holders,Keystone 3568 MINI fuse holder,7,8.26,9.17,economy P10,https://www.digikey.com/en/products/detail/keystone-electronics/3568/2137306,Size not confirmed. The layout reserves 18 x 8 x 25 mm each
+F0-F6 fuses,"Littelfuse 297 MINI: four 3 A, two 2 A, one 5 A, three spares",10,4.10,4.70,economy P11,https://www.digikey.com/en/products/detail/littelfuse-inc/0297003-U/3427703,
+C1 C2,Panasonic EEU-FR1C102 1000 uF 16 V,2,1.78,2.00,economy P12,https://www.findchips.com/search/EEU-FR1C102,
 D1 D2 Q1,Two 1N4007 and one PN2222A,1,0.30,0.70,allowance,,Seal-in diode and coil diode and permit transistor
 R,"470 x10, 10k x13, 33k x2, 1k x1, 1 % metal film",1,1.50,3.00,allowance,,10k x13 = ten signal pull-downs + two dividers + one at Q1
-P1-P10,0.1 inch header strip cut to ten 3-pin plugs,1,1.00,3.50,allowance,,Rated 3 A per contact or more
-B1,Plain perfboard about 120 x 80 mm,1,4.00,7.00,allowance,,Not a printed circuit. Fused and return buses are 18 AWG copper soldered along the strip
-W,"18 AWG 1 m and 20 AWG 2 m in red and black, 22 AWG 4 m in three colours, heat shrink, ties",1,6.00,10.00,allowance,,Assumes some stock and a soldering iron
+P1-P10,0.1 inch header strip cut to ten 3-pin plugs,1,1.00,3.50,allowance,,"Rated 3 A per contact or more. A lane with a tail uses its three pins at the servo end of the tail"
+B1,Perfboard 120 x 80 mm double sided plated,1,2.95,5.45,economy P15 and savings,https://skycraftsurplus.com/products/4-11-16in-x-3-1-8in-12x-8cm-protoboard-double-sided.html,Not a custom circuit board. High is a 90 x 150 mm one that must be cut to 120 x 80
+W,"BNTECHGO 22 AWG silicone wire, 7 colours, 3.05 m each",1,12.48,12.48,economy P17,https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/,The only wire to buy. Replaces the separate 9.48 pack of 18 AWG and the 20 AWG
+HS,Heat shrink and 2.5 mm cable ties,1,2.00,4.00,economy P18,,
+PANEL,"Printed control panel and four board spacers, PETG",1,0.00,0.00,own filament,,"About 65 cm3. Fixed with four M3x16 left in the M3 kit and four 4x30 wood screws from the bench box"

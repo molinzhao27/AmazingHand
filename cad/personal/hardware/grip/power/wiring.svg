@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1000" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#111827">
 <rect width="1280" height="1000" fill="#fff"/>
 <text x="30" y="36" font-size="20" font-weight="700" text-anchor="start" fill="#111827">Ten-motor hand: power and signals</text>
-<text x="30" y="57" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Design only. Not built or powered. Wire list: wires.csv. Pins: pins.csv.</text>
+<text x="30" y="57" font-size="13" font-weight="400" text-anchor="start" fill="#111827">Design only. Not built or powered. Wire list: wires.csv. Pins: pins.csv. Places: layout.svg.</text>
 <rect x="30" y="85" width="130" height="70" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
 <text x="95.0" y="107.5" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">PS1 brick</text>
 <text x="95.0" y="124.5" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">12 V, 5 A</text>
@@ -174,7 +174,7 @@
 <text x="775.0" y="696.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">470 and 10k</text>
 <text x="775.0" y="713.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">one pair per servo</text>
 <polyline points="850,700 1157,700 1157,632" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round"/>
-<text x="870" y="692" font-size="12" font-weight="400" text-anchor="start" fill="#1d4ed8">to P1 to P10, one signal wire each</text>
+<text x="870" y="692" font-size="12" font-weight="400" text-anchor="start" fill="#1d4ed8">to the P1 to P10 headers on the board edge</text>
 <rect x="700" y="760" width="150" height="60" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
 <text x="775.0" y="786.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">Rail dividers</text>
 <text x="775.0" y="803.0" font-size="12" font-weight="400" text-anchor="middle" fill="#111827">33k over 10k</text>

@@ -45,7 +45,7 @@ def test_each_servo_is_fed_by_one_fuse_from_its_own_bank():
     for bank in "AB":
         seen = reach(f"BANK {bank} bus")
         fed = {n.split()[-1] for n in seen if " V+ " in n}
-        assert fed == set(p.bank(bank))
+        assert {c for c in fed if c in p.CH} == set(p.bank(bank))
         assert f"BANK {'B' if bank == 'A' else 'A'} bus" not in seen
         unfused = reach(f"BANK {bank} bus", FUSES)
         assert not [n for n in unfused if " V+ " in n]
@@ -75,7 +75,7 @@ def test_controller_is_not_powered_from_the_rails():
 def test_pins_table_matches_the_wire_list():
     rows = {r["signal"]: r for r in csv.DictReader(io.StringIO(p.pins_csv()))}
     for a, b in WIRES:
-        if " SIG " in b:
+        if " SIG " in b and b.startswith("P"):
             ch = b.split()[-1]
             assert a == f"A1 GPIO{rows[ch]['gpio']} via 470" and b.startswith(
                 rows[ch]["plug"] + " "
@@ -109,3 +109,55 @@ def test_drawing_is_valid_and_names_every_channel():
     text = " ".join(ET.fromstring(p.svg()).itertext())
     for c, d in p.CH.items():
         assert c in text and f"GPIO{d['gpio']}" in text
+
+
+def test_routes_match_the_rack_source():
+    """Cradle depth, tie holes and reserved space are copied numbers. Compare them with rack.py itself."""
+    import re
+
+    src = (p.HERE.parent / "rack/rack.py").read_text(encoding="utf-8")
+    rear = re.search(r'REAR = \{"large": (\S+), "small": (\S+)\}', src)
+    assert [float(v) for v in rear.groups()] == [p.W["cradle_rear_mm"][m] for m in ("MG996R", "MG90S")]
+    assert {q["channel"]: q["servo"] for q in p.L.RACK["lanes"]} == {c: p.kind(c) for c in p.CH}
+    assert {q["channel"]: q["lane"] for q in p.L.RACK["lanes"]} == {c: d["lane"] for c, d in p.CH.items()}
+    for q in p.L.RACK["lanes"]:
+        s = p.SERVO[q["servo"]]
+        assert s["drum_mm"] == q["drum_radius_mm"]
+
+
+def test_lane_1_route_by_hand():
+    """Case wrap 38.6, back to the tie row 7.9, across 143.4, loop 65.4 + 30, fixed run 43.5 + 9 + 25."""
+    assert abs(p.L.route("thumb_side")["need"] - (38.6 + 7.9 + 143.4 + 65.44 + 30 + 77.5)) < 0.1
+
+
+def test_every_lead_reaches_and_no_joint_moves():
+    for c in p.CH:
+        r = p.L.route(c)
+        for lead in range(195, 361, 5):
+            t = p.L.tail(c, lead)
+            assert lead + t >= r["need"]
+            assert t == 0 or t >= r["fixed"] + r["loop"] + 15
+
+
+def test_a_moved_part_is_caught(monkeypatch):
+    monkeypatch.setitem(p.L.B["parts"]["K1"], "box", [40, 2, 29, 13.5])
+    assert not p.L.checks()["board parts and screw heads do not overlap"]
+    monkeypatch.setitem(p.L.W["base_ties"], "controls", [112.0, -196.0])
+    assert not p.L.checks()["ties and panel screws can be reached between the blocks"]
+
+
+def test_12_v_wiring_loss_is_counted():
+    a = p.brick(5.0)["input_a"]
+    v = 12 * 0.97 - (a - 12 / 275) * p.feed_ohm()
+    assert abs((a - 12 / 275) * v - 5 * 5.5 * 1.03 / 0.85) < 1e-6
+
+
+def test_readme_quotes_the_current_numbers():
+    text = (p.HERE / "README.md").read_text(encoding="utf-8")
+    cost = R["cost_usd"]
+    want = [f"${a:.2f}–{b:.2f}" for a, b in (cost["this_list"], cost["core_hand"])]
+    want += [f"{b['hold_a']:.1f} A" for b in R["banks"].values()]
+    want += [f"{min(v['start_v'] for v in R['channels'].values()):.2f} V"]
+    want += [f"{R['brick'][k]['input_a']:.1f} A" for k in ("all ten holding", "holding, one large start", "holding, two large start")]
+    want += [f"| {r['plug'][1:]} | {r['need_mm']} | {r['tail_mm'] or 'none'} |" for r in p.L.leads()]
+    assert not [w for w in want if w not in text]

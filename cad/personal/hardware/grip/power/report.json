@@ -7,10 +7,11 @@
    "torque_share_of_stall": 0.14,
    "hold_a": 0.6326,
    "stall_a": 2.2229,
-   "drop_mm": 267.5127,
-   "hold_v": 5.1624,
-   "start_v": 4.8226,
-   "start_v_with_ptc": 4.1766,
+   "lead_need_mm": 228.9695,
+   "tail_mm": 0,
+   "hold_v": 5.1765,
+   "start_v": 4.8799,
+   "start_v_with_ptc": 4.2186,
    "release_min_N": 12.0
   },
   "middle_flex": {
@@ -19,10 +20,11 @@
    "torque_share_of_stall": 0.14,
    "hold_a": 0.6326,
    "stall_a": 2.2229,
-   "drop_mm": 264.0555,
-   "hold_v": 5.1626,
-   "start_v": 4.8231,
-   "start_v_with_ptc": 4.177,
+   "lead_need_mm": 266.6695,
+   "tail_mm": 0,
+   "hold_v": 5.1765,
+   "start_v": 4.8799,
+   "start_v_with_ptc": 4.2186,
    "release_min_N": 12.0
   },
   "ring_flex": {
@@ -31,10 +33,11 @@
    "torque_share_of_stall": 0.14,
    "hold_a": 0.6326,
    "stall_a": 2.2229,
-   "drop_mm": 269.4523,
-   "hold_v": 5.1623,
-   "start_v": 4.8224,
-   "start_v_with_ptc": 4.1765,
+   "lead_need_mm": 309.6379,
+   "tail_mm": 190,
+   "hold_v": 5.1716,
+   "start_v": 4.8653,
+   "start_v_with_ptc": 4.2077,
    "release_min_N": 12.0
   },
   "little_flex": {
@@ -43,10 +46,11 @@
    "torque_share_of_stall": 0.14,
    "hold_a": 0.6326,
    "stall_a": 2.2229,
-   "drop_mm": 282.8251,
-   "hold_v": 5.1618,
-   "start_v": 4.8208,
-   "start_v_with_ptc": 4.1752,
+   "lead_need_mm": 262.6379,
+   "tail_mm": 0,
+   "hold_v": 5.1759,
+   "start_v": 4.8779,
+   "start_v_with_ptc": 4.2172,
    "release_min_N": 12.0
   },
   "thumb_flex": {
@@ -55,10 +59,11 @@
    "torque_share_of_stall": 0.2845,
    "hold_a": 0.4907,
    "stall_a": 0.8447,
-   "drop_mm": 223.1415,
-   "hold_v": 5.1802,
-   "start_v": 5.092,
-   "start_v_with_ptc": 4.3774,
+   "lead_need_mm": 221.8695,
+   "tail_mm": 160,
+   "hold_v": 5.1749,
+   "start_v": 5.0889,
+   "start_v_with_ptc": 4.3742,
    "release_min_N": 10.0
   },
   "index_side": {
@@ -67,10 +72,11 @@
    "torque_share_of_stall": 0.2721,
    "hold_a": 0.4696,
    "stall_a": 0.8447,
-   "drop_mm": 275.9428,
-   "hold_v": 5.1833,
-   "start_v": 5.0875,
-   "start_v_with_ptc": 4.3741,
+   "lead_need_mm": 315.8695,
+   "tail_mm": 180,
+   "hold_v": 5.1738,
+   "start_v": 5.0778,
+   "start_v_with_ptc": 4.3659,
    "release_min_N": 9.5625
   },
   "middle_side": {
@@ -79,10 +85,11 @@
    "torque_share_of_stall": 0.2721,
    "hold_a": 0.4696,
    "stall_a": 0.8447,
-   "drop_mm": 247.2091,
-   "hold_v": 5.1847,
-   "start_v": 5.0899,
-   "start_v_with_ptc": 4.3758,
+   "lead_need_mm": 268.8695,
+   "tail_mm": 170,
+   "hold_v": 5.1738,
+   "start_v": 5.0778,
+   "start_v_with_ptc": 4.3659,
    "release_min_N": 9.5625
   },
   "ring_side": {
@@ -91,10 +98,11 @@
    "torque_share_of_stall": 0.2721,
    "hold_a": 0.4696,
    "stall_a": 0.8447,
-   "drop_mm": 267.642,
-   "hold_v": 5.1837,
-   "start_v": 5.0882,
-   "start_v_with_ptc": 4.3746,
+   "lead_need_mm": 235.7379,
+   "tail_mm": 170,
+   "hold_v": 5.1736,
+   "start_v": 5.0776,
+   "start_v_with_ptc": 4.3658,
    "release_min_N": 9.5625
   },
   "little_side": {
@@ -103,10 +111,11 @@
    "torque_share_of_stall": 0.2721,
    "hold_a": 0.4696,
    "stall_a": 0.8447,
-   "drop_mm": 298.3428,
-   "hold_v": 5.1822,
-   "start_v": 5.0857,
-   "start_v_with_ptc": 4.3728,
+   "lead_need_mm": 260.7379,
+   "tail_mm": 160,
+   "hold_v": 5.1698,
+   "start_v": 5.0713,
+   "start_v_with_ptc": 4.3611,
    "release_min_N": 9.5625
   },
   "thumb_side": {
@@ -115,10 +124,11 @@
    "torque_share_of_stall": 0.2845,
    "hold_a": 0.4907,
    "stall_a": 0.8447,
-   "drop_mm": 307.2062,
-   "hold_v": 5.1758,
-   "start_v": 5.0851,
-   "start_v_with_ptc": 4.3724,
+   "lead_need_mm": 362.8695,
+   "tail_mm": 190,
+   "hold_v": 5.168,
+   "start_v": 5.078,
+   "start_v_with_ptc": 4.3661,
    "release_min_N": 10.0
   }
  },
@@ -139,33 +149,43 @@
  "brick": {
   "nominal hold, allowance removed": {
    "rail_a": 2.7451,
-   "input_w": 18.2955,
-   "input_a": 1.6154
+   "input_w": 19.0979,
+   "input_a": 1.6407
   },
   "all ten holding": {
    "rail_a": 5.3903,
-   "input_w": 35.9245,
-   "input_a": 3.1299
+   "input_w": 37.6054,
+   "input_a": 3.2307
+  },
+  "holding, one large start": {
+   "rail_a": 6.9806,
+   "input_w": 49.039,
+   "input_a": 4.213
   },
   "holding, two large start": {
    "rail_a": 8.5709,
-   "input_w": 57.1228,
-   "input_a": 4.9511
+   "input_w": 60.7209,
+   "input_a": 5.2166
+  },
+  "holding, two large start, brick at 12.0 V": {
+   "rail_a": 8.5709,
+   "input_w": 60.5345,
+   "input_a": 5.0445
   },
   "holding, two large and two small start": {
    "rail_a": 9.3211,
-   "input_w": 62.1221,
-   "input_a": 5.3806
+   "input_w": 66.3218,
+   "input_a": 5.6977
   },
   "holding, all four large start": {
    "rail_a": 11.7516,
-   "input_w": 78.3211,
-   "input_a": 6.7723
+   "input_w": 84.8991,
+   "input_a": 7.2937
   },
   "all ten stalled": {
    "rail_a": 13.9599,
-   "input_w": 93.0387,
-   "input_a": 8.0367
+   "input_w": 102.3944,
+   "input_a": 8.7968
   }
  },
  "fuses": {
@@ -277,26 +297,45 @@
   },
   "allowance 3 instead of 2, all holding": {
    "rail_a": 8.0354,
-   "input_w": 53.5534,
-   "input_a": 4.6444
+   "input_w": 56.7582,
+   "input_a": 4.8761
   }
  },
+ "accept_on_real_parts": {
+  "MG996R start current, most A": 2.3245,
+  "bank bus during a large start, least V": 5.2155,
+  "regulator output during a large start, least V": 5.2637,
+  "one mated plug contact, most ohm": 0.0378,
+  "MG90S hold average within one fuse group, most A": 0.5,
+  "MG996R hold with the small motors as estimated, most A": 1.535,
+  "servo signal high at its header, V available": 3.1519,
+  "bank reading error of the controller, V": 0.26
+ },
+ "wire_m": {
+  "black": 2.52,
+  "blue": 1.25,
+  "green": 0.46,
+  "purple": 1.41,
+  "red": 2.57,
+  "white": 1.22,
+  "yellow": 0.66
+ },
  "cost_usd": {
-  "electronics": [
-   93.57,
-   111.2
+  "this_list": [
+   106.57,
+   138.68
   ],
-  "earlier_electronics": [
-   78.56,
-   91.56
+  "economy_stage_4": [
+   119.16,
+   149.71
   ],
-  "hand_own_brick": [
-   203.86,
-   239.49
+  "economy_core": [
+   250.32,
+   304.25
   ],
-  "hand_spare_brick": [
-   184.46,
-   220.09
+  "core_hand": [
+   237.73,
+   293.22
   ]
  },
  "checks": {
@@ -315,7 +354,19 @@
   "relay: controller reset or USB loss opens it": true,
   "bank holding stays below 75 % of 6 A": true,
   "bank covers one large motor starting while the rest hold": true,
-  "brick covers a hold with any two motors starting": true,
+  "brick covers a hold with one motor starting": true,
+  "regulator offcuts cover both return buses": true,
+  "one wire kit covers every colour with 10 % spare": true,
+  "layout: board parts and screw heads do not overlap": true,
+  "layout: board parts stay on the board": true,
+  "layout: board and its parts fit the rack's reserved space": true,
+  "layout: sled ties are the rack's own holes": true,
+  "layout: loop ties sit between the sled and the board": true,
+  "layout: new base holes miss every old hole and each other": true,
+  "layout: ties and panel screws can be reached between the blocks": true,
+  "layout: control panel misses board and sled and stays on the base": true,
+  "layout: switch and jack bodies fit under the panel": true,
+  "layout: wood is not pierced past the base edge": true,
   "every servo keeps 4.8 V while starting": true,
   "no servo above 6.0 V": true,
   "branch fuses carry the hold": true,
@@ -327,6 +378,8 @@
   "PWM step is finer than the servo dead band": true
  },
  "unmet": {
+  "brick stays within 5 A with two large motors starting during a hold": false,
+  "planned stock leads reach the board without tails": false,
   "one regulator would cover a start during a full hold": false,
   "brick covers two large and two small motors starting during a hold": false,
   "brick covers all four large motors starting during a hold": false,
@@ -334,8 +387,6 @@
   "a branch fuse opens on one stalled large motor": false,
   "resettable fuses would keep 4.8 V at a start": false,
   "release window is open at 9.6 N": false,
-  "low estimate fits the earlier electronics range": false,
-  "low estimate keeps the hand at 200 with its own brick": false,
-  "high estimate keeps the hand at 200 with its own brick": false
+  "low estimate keeps the core hand at 200": false
  }
 }

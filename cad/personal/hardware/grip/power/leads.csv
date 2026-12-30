@@ -1,0 +1,11 @@
+plug,channel,servo,sled_tie,need_mm,planned_stock_mm,tail_mm,tail_if_175,tail_if_250,tail_if_300,tail_if_320
+P1,thumb_side,MG90S,left,363,175,190,190,190,190,190
+P2,index_side,MG90S,left,316,175,180,180,180,180,0
+P3,middle_side,MG90S,left,269,175,170,170,170,0,0
+P4,thumb_flex,MG90S,left,222,175,160,160,0,0,0
+P5,index_flex,MG996R,left,229,300,0,150,0,0,0
+P6,middle_flex,MG996R,left,267,300,0,160,160,0,0
+P7,ring_flex,MG996R,right,310,300,190,190,190,190,0
+P8,little_flex,MG996R,right,263,300,0,180,180,0,0
+P9,ring_side,MG90S,right,236,175,170,170,0,0,0
+P10,little_side,MG90S,right,261,175,160,160,160,0,0
