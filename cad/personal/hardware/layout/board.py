@@ -59,7 +59,7 @@ def guide(title, y, w, bottom, top):
     return s.Solids()[0]
 
 
-def plate(name, dims, allholes):
+def plate(name, dims, allholes, export):
     x, X, y, Y, z, Z = dims
     slots = [(a, b, d) for p, _, a, b, d in allholes if p == name]
     assert all(min(a - x, X - a, b - y, Y - b) > d for a, b, d in slots)
@@ -71,6 +71,8 @@ def plate(name, dims, allholes):
     s = block(*dims).cut(*cuts).clean()
     if not s.isValid() or len(s.Solids()) != 1:
         raise ValueError(name)
+    if not export:
+        return s.Solids()[0]
     outer = (
         cq.Workplane("XY")
         .moveTo(x, y)
@@ -89,10 +91,10 @@ def plate(name, dims, allholes):
     return s.Solids()[0]
 
 
-def assemble():
+def assemble(export=False):
     drill = list(P.holes())
     for name, dims in (("board", P.board), ("shelf", P.shelf)):
-        yield name, plate(name, dims, drill)
+        yield name, plate(name, dims, drill, export)
     for title, y, w, low, high in P.slides:
         yield title + "_comb", guide(title, y, w, low, high)
     for i, (x, y) in enumerate(P.posts):
@@ -130,7 +132,7 @@ def main():
             )
     asm = cq.Assembly(name="bench_supports")
     data["combs"] = {}
-    for name, s in assemble():
+    for name, s in assemble(export=True):
         asm.add(s, name=name)
         if name.endswith("_comb"):
             y = next(f[1] for f in P.slides if name.startswith(f[0]))

@@ -120,6 +120,17 @@ def pack():
             meta["parts"].append(
                 dict(name=n, kind=k, bone=b, v=emit(m.vertices), f=emit(m.faces, "<u4"))
             )
+        liner = tm.load_mesh(ROOT / "liner/pads.stl")
+        liner = tm.graph.smooth_shade(liner, angle=0.5)
+        meta["parts"].append(
+            dict(
+                name="liner",
+                kind="liner",
+                bone=0,
+                v=emit(liner.vertices),
+                f=emit(liner.faces, "<u4"),
+            )
+        )
         for k, p in poses.items():
             a = np.load(BUILD / f"skin_{k}.npz")
             if k == "rest":
@@ -141,7 +152,10 @@ def install(web):
     if not (web / "vendor/three.module.js").is_file():
         raise ValueError("Choose the existing Deskworld web folder")
     spec = json.loads((PACK / "hardware.json").read_text())
-    js = (DIR / "motion.js").read_text() + "\n" + (DIR / "studio.js").read_text()
+    spec["bench"] = json.loads((PACK / "hand-bench.json").read_text())
+    js = "\n".join(
+        (DIR / module).read_text() for module in ("motion.js", "remote.js", "studio.js")
+    )
     if "WebSocket" in js or "http:" in js:
         raise ValueError("Use only static local assets")
     html = (
@@ -154,11 +168,11 @@ def install(web):
         if tag in html:
             raise ValueError("Bad page template")
     (PACK / "hardware.html").write_text(html)
-    for name in ["hardware.bin", "hardware.html"]:
+    for name in ["hardware.bin", "hand-bench.bin", "hardware.html"]:
         scratch = web / ("." + name + ".new")
         shutil.copyfile(PACK / name, scratch)
         scratch.replace(web / name)
-    print("Installed static hardware.html and hardware.bin")
+    print("Installed static hand and bench viewer")
 
 
 if __name__ == "__main__":
@@ -168,5 +182,8 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if not args.reuse:
         pack()
+        from ..layout.scene import main as pack_bench
+
+        pack_bench()
     if args.web:
         install(args.web)

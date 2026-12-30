@@ -16,12 +16,13 @@ const captions={
 }
 const names={straight:'Open',free:'Custom'}
 const label=n=>names[n]||n[0].toUpperCase()+n.slice(1)
-const color={link:0xf2f1e9,frame:0x386564,carrier:0x72a19a,pin:0x9eadad,steel:0x9eacab,wrist:0x344849,stand:0x526160,head:0xb3bdbd}
+const color={liner:0xf7f2df,link:0xf2f1e9,frame:0x386564,carrier:0x72a19a,pin:0x9eadad,steel:0x9eacab,wrist:0x344849,stand:0x526160,head:0xb3bdbd}
 const rig=mechanism(T,spec)
 let posture=Object.hasOwn(captions,qs.get('pose'))&&qs.get('pose')!=='free'?qs.get('pose'):'rest'
-let layer=qs.get('layer')==='knit'?'knit':'bare'
+let layer=['liner','knit'].includes(qs.get('layer'))?qs.get('layer'):'bare'
 let view=['studio','side','back','palm'].includes(qs.get('view'))?qs.get('view'):'studio'
-let bench=qs.get('bench')==='1', state=spec.poses[posture], running=0, focused=null, queued=false
+let full=qs.get('bench')==='full',remote
+let bench=full||qs.get('bench')==='1', state=spec.poses[posture], running=0, focused=null, queued=false
 const stage=$('stage'),canvas=$('hand'),scene=new T.Scene(),root=new T.Group()
 const parts=[],guides=[],skins={},inputs={},values={}
 let camera,controls,renderer,cover,ground
@@ -33,25 +34,27 @@ function draw() {
 function cameraView(v) {
   view=v
   const folded=posture==='fist'
-  const focus=bench?[0,57,-49]:[0,folded?48:posture==='rest'?77:84,folded?-29:-18]
+  const focus=full?[0,-314,-74]:bench?[0,57,-49]:[0,folded?48:posture==='rest'?77:84,folded?-29:-18]
   const dirs={studio:[-.55,.14,-1],palm:[0,0,-1],back:[0,0,1],side:[-1,0,0]}
   const factor=bench?1.35:1
   const span=folded&&!bench?182:(posture==='rest'&&!bench?251:276)
   const p=new T.Vector3(...focus).applyMatrix4(root.matrixWorld)
   const dir=new T.Vector3(...dirs[v]).transformDirection(root.matrixWorld)
   if(bench && v==='studio')dir.set(-.96,.68,.56).normalize()
+  if(full)dir.fromArray({studio:[-.91,.28,.72],back:[0,0,1],side:[-1,0,0],palm:[0,0,-1]}[v]).normalize()
   camera.up.set(0,1,0).transformDirection(root.matrixWorld)
   if(bench && v==='studio')camera.up.set(0,0,1)
+  if(full)camera.up.set(...(v==='studio'||v==='side'?[0,0,1]:[1,0,0]))
   // OrbitControls caches the original up axis. Reinitialize on a view
   // change so a palm, side or bench inspection orbits around the right axis.
   if (controls)controls.dispose()
   controls=new OrbitControls(camera,canvas)
   controls.minZoom=.55
-  controls.maxZoom=7
+  controls.maxZoom=full?13:7
   controls.addEventListener('change',draw)
   controls.addEventListener('start',()=>{for (const b of all('[data-cam]'))b.ariaPressed='false'})
   controls.target.copy(p)
-  camera.position.copy(p).addScaledVector(dir,.63)
+  camera.position.copy(p).addScaledVector(dir,full?1.65:.63)
   camera.zoom=1
   camera.userData.size=span*factor/1000
   resize()
@@ -62,7 +65,8 @@ function resize(){
   const w=stage.clientWidth, h=stage.clientHeight
   renderer.setSize(w,h,false)
   const ratio=w/h
-  const s=(camera.userData.size||.28)*Math.max(1,.7/ratio)/2
+  const s=full?Math.max(view==='studio'?.72:.57,(view==='studio'?1.1:1.02)/ratio)/2:
+    (camera.userData.size||.28)*Math.max(1,.7/ratio)/2
   Object.assign(camera,{left:-s*ratio,right:s*ratio,top:s,bottom:-s})
   camera.updateProjectionMatrix()
   draw()
@@ -111,10 +115,11 @@ function position(pose,skin=posture){
   cover.visible=clothed
   if (clothed)cover.geometry=skins[skin]
   for(const {ob,kind,bone} of parts){
-    ob.visible=kind==='stand'?bench:['wrist','head'].includes(kind)||!clothed
+    ob.visible=kind==='liner'?layer==='liner':kind==='stand'?bench:['wrist','head'].includes(kind)||!clothed
     ob.matrix.copy(transforms.frames[bone])
     ob.matrixWorldNeedsUpdate=true
   }
+  const pulls={}
   for(const {mesh,name,mat} of guides){
     mesh.visible=!clothed
     const points=transforms.lines[name].map(q=>new T.Vector3(...q))
@@ -127,10 +132,11 @@ function position(pose,skin=posture){
       mesh.setMatrixAt(i-1,new T.Matrix4().compose(a.clone().lerp(b,.5),rotation,new T.Vector3(r,h+.025,r)))
     }
     mesh.instanceMatrix.needsUpdate=true
-    const travel=rig.travel(name,transforms.lines[name])
+    const travel=pulls[name]=rig.travel(name,transforms.lines[name])
     values[name].textContent=(travel<-.005?'−':'')+Math.abs(travel).toFixed(2)
     inputs[name].setAttribute('aria-valuetext',values[name].textContent+' mm from rest')
   }
+  if(full&&remote)remote.update(pulls,focused)
   draw()
 }
 function chrome(){
@@ -138,7 +144,16 @@ function chrome(){
   $('tag').textContent=label(posture)
   $('caption').textContent=captions[posture]
   $('warning').hidden=!manual
-  $('stand').ariaPressed=String(bench)
+  $('stand').ariaPressed=String(bench&&!full)
+  $('full').ariaPressed=String(full)
+  $('hand').ariaLabel=full?'Ten desk motors connected to the right hand. Drag to rotate.':'Right robot hand. Drag to rotate.'
+  $('surface').textContent=full?'Ideal cable travel. Hold a slider to trace its line to the drum.':
+    layer==='liner'?'Removable palm pad · foam layers':''
+  $('surface').hidden=!$('surface').textContent
+  for(const button of all('[data-cam]')){
+    button.hidden=full&&button.dataset.cam==='palm'
+    if(button.dataset.cam==='back')button.textContent=full?'Overhead':'Back'
+  }
   $('inspector').textContent=layer==='knit'?'Fitted glove at the selected pose. Drag a slider to inspect the mechanism.':'Drag to move a finger. The thumb’s second line swings it across the palm.'
   for(const el of all('[data-pose]'))el.ariaPressed=String(el.dataset.pose===posture)
   for(const el of all('[data-layer]'))el.ariaPressed=String(el.dataset.layer===layer)
@@ -163,7 +178,7 @@ function adjust(n,k){
     for(let i=1;i<q.length;i++)q[i]=T.MathUtils.lerp(start[i],end[i],Math.abs(raw))
   }
   posture='free'
-  layer='bare'
+  if(layer==='knit')layer='bare'
   focused=n+'_'+k
   if(camera.userData.size<.24)cameraView(view)
   chrome()
@@ -202,7 +217,7 @@ function poseRoute(from,to){
 function setPose(next){
   const old=posture
   const path=poseRoute(old,next)
-  const skip=layer!=='bare'||running||old==='free'||!path.length||matchMedia('(prefers-reduced-motion: reduce)').matches
+  const skip=layer==='knit'||running||old==='free'||!path.length||matchMedia('(prefers-reduced-motion: reduce)').matches
   cancelAnimationFrame(running)
   posture=next
   focused=null
@@ -230,7 +245,33 @@ function setPose(next){
   }
   running=requestAnimationFrame(tick)
 }
+async function getEquipment(){
+  if(remote)return
+  $('full').disabled=true
+  $('full').textContent='Loading…'
+  try{
+    const res=await fetch('hand-bench.bin?rev='+spec.bench.revision)
+    if(!res.ok)throw Error('Bench geometry unavailable')
+    remote=remoteBench(T,spec.bench,await res.arrayBuffer(),geom)
+    remote.group.visible=false
+    root.add(remote.group)
+  }finally{
+    $('full').disabled=false
+    $('full').textContent='Full rig'
+  }
+}
 function setupBench(){
+  if(remote)remote.group.visible=full
+  if(full&&view==='palm')view='studio'
+  ground.position.set(0,full?-.3:0,full?-.027:0)
+  const key=scene.children.find(o=>o.isDirectionalLight)
+  if(key){
+    const size=full?.72:.32
+    Object.assign(key.shadow.camera,{left:-size,right:size,top:size,bottom:-size})
+    key.target.position.set(0,full?-.33:.02,.09)
+    key.target.updateMatrixWorld()
+    key.shadow.camera.updateProjectionMatrix()
+  }
   root.rotation.x=bench?0:Math.PI/2
   root.position.set(0,0,bench?.131:.02)
   root.updateMatrixWorld(true)
@@ -270,6 +311,7 @@ async function start(){
   if(!response.ok||data.byteLength!==spec.length)throw Error('Incomplete geometry. Reload the page.')
   build(data)
   controlsForDigits()
+  if(full)await getEquipment()
   setupBench()
   syncInputs(state)
   for(const el of all('[data-cam]'))el.onclick=()=>{ground.visible=!bench||el.dataset.cam==='studio'; cameraView(el.dataset.cam)}
@@ -285,7 +327,17 @@ async function start(){
     position(state)
     cameraView(view)
   }
-  $('stand').onclick=()=>{bench=!bench;setupBench()}
+  $('stand').onclick=()=>{bench=full||!bench;full=false;setupBench()}
+  $('full').onclick=async()=>{
+    if(!full){
+      try{await getEquipment()}
+      catch(e){$('surface').textContent=e.message+'. Reload to try again.';$('surface').hidden=false;return}
+    }
+    full=!full
+    bench=full
+    view='studio'
+    setupBench()
+  }
   new ResizeObserver(resize).observe(stage)
   $('loading').hidden=true
 }
