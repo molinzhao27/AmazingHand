@@ -163,8 +163,10 @@ class Finger:
         """Carriage travel from the unloaded rest pose, with stretch of both lines."""
         return float(self.share @ (self.pulls(q) + self.share * F / self.k))
 
-    def solve(self, up="neutral", *, F=None, x=None, mu=None, cord=strap.NONE, start=None, report=True):
-        """Settle at a carriage pull F or at a carriage travel x. Raises if no balance is found."""
+    def solve(self, up="neutral", *, F=None, x=None, mu=None, cord=strap.NONE, start=None, extra=0.0, report=True):
+        """Settle at a carriage pull F or at a carriage travel x. Raises if no balance is found.
+
+        mu < 0 is the pay-out stroke. extra: any further closing torque per joint, N mm."""
         if (F is None) == (x is None):
             raise ValueError("give either F or x")
         give = float(self.share @ (self.share / self.k))
@@ -173,7 +175,7 @@ class Finger:
             return F if x is None else max(0.0, (x - float(self.share @ self.pulls(q))) / give)
 
         def net(q, f):
-            t = f * self.lever(q, mu) - self.resist(q) - self.weight(q, up)
+            t = f * self.lever(q, mu) - self.resist(q) - self.weight(q, up) + extra
             if cord is not strap.NONE:
                 t = t - cord.force(self.f.tie(q) - self.f.l0) * self.f.tie.arms(q)
             return t
@@ -187,7 +189,7 @@ class Finger:
             """Implicit relaxation from the start pose, so it lands on a balance the finger can hold."""
             tau, h = 0.5, 1e-4
             t = net(q, pull(q))
-            for _ in range(400):
+            for _ in range(600):
                 r, stop = residual(q, t)
                 err = np.abs(r).max()
                 if err < 1e-5:
@@ -200,16 +202,19 @@ class Finger:
                     J[:, i] = (net(v, pull(v)) - t) / s
                 on = ~stop
                 dq = np.zeros(3)
-                dq[on] = np.linalg.solve(np.eye(on.sum()) / tau - J[np.ix_(on, on)], t[on])
+                K = -J[np.ix_(on, on)]
+                # Where the pose is unstable, damp enough to roll downhill, not onto the unstable balance.
+                damp = max(1 / tau, -2.0 * np.linalg.eigvals(K).real.min())
+                dq[on] = np.linalg.solve(damp * np.eye(on.sum()) + K, t[on])
                 dq *= min(1.0, 6.0 / max(np.abs(dq).max(), 1e-12))
                 q2 = np.clip(q + dq, self.lo, self.hi)
                 t2 = net(q2, pull(q2))
                 e2 = np.abs(residual(q2, t2)[0]).max()
                 if e2 < 3 * err + 0.5:
                     q, t = q2, t2
-                    tau = min(tau * (2.0 if e2 < err else 0.7), 1e6)
+                    tau = min(tau * 1.6, 1e6) if e2 < 1.5 * err else max(tau * 0.3, 1e-4)  # shrinks if a cord snaps between slack and taut
                 else:
-                    tau *= 0.25
+                    tau = max(tau * 0.25, 1e-4)
             return q, float(np.abs(residual(q, t)[0]).max())
 
         first = self.q["rest"] if start is None else np.asarray(start, float)

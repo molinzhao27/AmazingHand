@@ -2,6 +2,7 @@
 
     python design.py                                   inputs.json -> law.json, targets.csv
     python design.py --inputs my.json --out my_law.json
+    python design.py --distal ../distal/travel.json --assist ../../assist/paths.json     first copy new arms into the inputs
     python design.py trim --finger index --rest 25 34 14 --fist 86 95 60      new marks from measured angles
 
 Run from anywhere with the project Python. About 15 s. Nothing here talks to a motor.
@@ -11,6 +12,7 @@ import argparse
 import csv
 import json
 import os
+import re
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -66,8 +68,8 @@ def choose(f):
     rest, fist = f.lever(f.q["rest"]), f.lever(f.q["fist"])
     for extra in d["dip_extra_at_fist"]:  # take the smallest that works
         best = None
-        for F0 in np.arange(1.6, 4.61, 0.1):
-            for F1 in np.arange(1.6 * F0, 2.6 * F0, 0.1):
+        for F0 in np.arange(1.6, 4.01, 0.1):
+            for F1 in np.arange(1.7 * F0, 2.5 * F0, 0.1):
                 f.fit(F0 * rest, F1 * fist * [1, 1, 1 + extra])
                 if (f.rate <= 0).any() or not all(limits(f)[3].values()):
                     continue
@@ -162,25 +164,44 @@ def make(inputs):
 
 
 def trim(finger, measured, law, inputs):
-    """Correct the springs from angles read on the real finger, held on edge, with the design carriage pulls applied.
+    """Correct the springs from angles read on the real finger, its hinges upright.
 
-    The strips are taken as known (coupon test). Whatever the angles disagree with is put down to the lines:
-    each joint gets a factor on its line torque. measured = {"rest": [3 angles], "fist": [3 angles]}.
+    measured = {"rest": (three angles, carriage pull), "fist": (...)}. The strips are taken as known from a
+    coupon test, so whatever the angles disagree with is put down to the lines: each joint gets a factor on its
+    line torque. The angles need not be the wanted ones, only near them and clear of every stop.
     """
     f = load(finger, law, inputs)
+    r = law["fingers"][finger]
     torque, factor = {}, {}
-    for p, q in measured.items():
-        F, q = law["fingers"][finger]["pulls"][p]["carriage_N"], np.asarray(q, float)
-        if q.shape != (3,) or np.any(q <= f.lo + 0.5) or np.any(q >= f.hi - 0.5):
-            raise ValueError(f"{p}: a joint is on its stop, so its return cannot be read. Change that mark by 0.5 mm first and repeat")
-        factor[p] = f.resist(q) / (F * f.lever(q))
-        torque[p] = F * factor[p] * f.lever(f.q[p])
+    for p, (q, pull) in measured.items():
+        q = np.asarray(q, float)
+        if q.shape != (3,) or np.any(q <= f.lo + 1) or np.any(q >= f.hi - 1):
+            raise ValueError(f"{p}: a joint is on its stop, so its return cannot be read. Change the pull a little and read again")
+        factor[p] = f.resist(q) / (pull * f.lever(q))
+        torque[p] = r["pulls"][p]["carriage_N"] * factor[p] * f.lever(f.q[p])
+    torque["fist"][2] *= 1 + r["dip_extra_at_fist"]  # keep the steeper fingertip return
     old = f.free.copy(), (f.rate * f.free).copy()
     f.fit(torque["rest"], torque["fist"])
     if (f.rate <= 0).any() or (f.free <= 0).any():
         raise ValueError("The readings ask for a spring that softens. Recheck friction and the readings")
     return dict(line_torque_factor=factor, free_length_mm=f.free, mark_change_mm=f.free - old[0],
                 EA_N=f.rate * f.free, EA_change_pct=100 * (f.rate * f.free / old[1] - 1), rate_N_per_mm=f.rate)
+
+
+def take(path, distal=None, assist=None):
+    """Copy arm curves from the CAD studies into an inputs file."""
+    d = json.loads(path.read_text())
+    if distal:
+        for n, v in json.loads(distal.read_text())["digits"].items():
+            d["fingers"][n]["dip_arm_ratio"] = [[r["dip_deg"], round(r["arm_mm"][1] / r["arm_mm"][0], 4)] for r in v["dip_sweep_at_bottle"]]
+    if assist:
+        poses = json.loads(assist.read_text())["poses"].values()
+        for n in c.FINGERS:
+            rows = {round(float(p["angles_deg"][n][1]), 3): p["lines"][f"{n}_assist"]["mcp_arm_mm"] for p in poses if abs(p["angles_deg"][n][0]) < 1e-6}
+            d["fingers"][n]["assist_arm_mm"] = [[a, rows[a]] for a in sorted(rows)]
+    text = json.dumps(d, indent=2)
+    path.write_text(re.sub(r"\[\s+([^\[\]{}]*?)\s+\]", lambda m: "[" + " ".join(m[1].split()) + "]", text) + "\n")
+    c.read(path)
 
 
 def table(law, path):
@@ -198,18 +219,26 @@ def main():
     p.add_argument("what", nargs="?", default="law", choices=("law", "trim"))
     p.add_argument("--inputs", type=Path, default=c.HERE / "inputs.json")
     p.add_argument("--out", type=Path, default=c.HERE / "law.json")
+    p.add_argument("--distal", type=Path, help="grip/distal/travel.json, changes the inputs file")
+    p.add_argument("--assist", type=Path, help="assist/paths.json, changes the inputs file")
     p.add_argument("--finger", choices=c.FINGERS)
     for pose in ("rest", "fist"):
         p.add_argument("--" + pose, type=float, nargs=3, metavar=("MCP", "PIP", "DIP"))
+        p.add_argument(f"--{pose}-drum-N", type=float, help="drum line pull during that reading, default: the design pull")
     a = p.parse_args()
     if a.what == "trim":
         if not (a.finger and a.rest and a.fist):
             p.error("trim needs --finger, --rest and --fist")
         law = json.loads(a.out.read_text())
-        r = trim(a.finger, dict(rest=a.rest, fist=a.fist), law, law["inputs"])
+        per, pulls = law["inputs"]["equalizer"], law["fingers"][a.finger]["pulls"]
+        read = {q: (v, n * per["multiplier"] * per["efficiency"] if n else pulls[q]["carriage_N"])
+                for q, v, n in (("rest", a.rest, a.rest_drum_N), ("fist", a.fist, a.fist_drum_N))}
+        r = trim(a.finger, read, law, law["inputs"])
         for i, j in enumerate(c.JOINTS):
             print(f"{j}: relaxed length {r['free_length_mm'][i]:.2f} mm ({r['mark_change_mm'][i]:+.2f}), strip stiffness {r['EA_change_pct'][i]:+.0f} %")
         return
+    if a.distal or a.assist:
+        take(a.inputs, a.distal, a.assist)
     law = make(c.read(a.inputs))
     c.loaded.write(a.out, law)
     table(law, a.out.with_name(a.out.stem.replace("law", "targets") + ".csv"))
