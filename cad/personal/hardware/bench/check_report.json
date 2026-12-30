@@ -1,0 +1,219 @@
+{
+ "fitting_against_real_palm": {
+  "pass": true,
+  "contact_mm2": 1075
+ },
+ "parts_do_not_overlap": {
+  "pass": true,
+  "overlap_mm3": {
+   "cap/adapter": 0.0,
+   "fitting/stand": 0.0,
+   "upright/base": 0.0
+  }
+ },
+ "palm_screws_fit": {
+  "pass": true,
+  "into_palm_mm": 7.0,
+  "spare_pilot_mm": 1.6
+ },
+ "palm_screw_driver_on_the_stand": {
+  "pass": true,
+  "straight_path_d": 5.7,
+  "overlap_mm3_by_turn": {
+   "0": 0.0,
+   "90": 0.0,
+   "180": 0.0,
+   "270": 0.0
+  }
+ },
+ "ten_lines_pass_adapter_and_heel": {
+  "pass": true,
+  "count": 10
+ },
+ "ports_closed_behind_the_heel_in_current_palm": [
+  [-24.0, 3.6],
+  [-24.0, 7.2],
+  [24.0, 3.6],
+  [24.0, 7.2]
+ ],
+ "ten_sheaths_reach_their_stops": {
+  "pass": true,
+  "overlap_mm3_by_turn": {
+   "0": 0.0,
+   "90": 0.0,
+   "180": 0.0,
+   "270": 0.0
+  }
+ },
+ "ten_positive_stops": {
+  "pass": true,
+  "stop_y": -2.5,
+  "ledge_thickness_mm": 2.5,
+  "bearing_mm2": 2.01,
+  "pressure_mpa_at_15_and_40_n": [7.5, 19.9]
+ },
+ "bore_meets_line_hole": {
+  "pass": true,
+  "sheath_off_centre": 0.1499999999999999,
+  "least_ledge_width": 0.25
+ },
+ "clamp_squeeze": {
+  "pass": true,
+  "gap_mm": [1.749, 1.749, 1.749, 1.749, 1.749],
+  "bore_left_mm": 0.75,
+  "line_mm": 0.5
+ },
+ "cap_screws_and_driver": {
+  "pass": true,
+  "thread_in_adapter_mm": 7.0,
+  "overlap_mm3": 0.0
+ },
+ "stand_screws_and_driver": {
+  "pass": true,
+  "thread_in_adapter_mm": {
+   "M3x16": 6.2,
+   "M3x20": 10.2,
+   "M3x25": 15.2
+  }
+ },
+ "base_screws_nuts_and_driver": {
+  "pass": true,
+  "thread_past_nut_mm": 2.8,
+  "overlap_mm3": 0.0
+ },
+ "sheath_bends_40mm_clear_of_stand": {
+  "pass": true,
+  "least_gap_mm": {
+   "0": 6.13,
+   "90": 5.09
+  }
+ },
+ "sheaths_lift_out_of_the_stand": {
+  "pass": true,
+  "turns": "palm down or up; at 90 degrees five sheaths stay between the arms"
+ },
+ "bus_window_clear": {
+  "pass": true,
+  "size_mm": [16.4, 12.4]
+ },
+ "hand_clears_base": {
+  "pass": true,
+  "room_above_plate_mm": {
+   "rest_0": 62.3,
+   "rest_90": 77.0,
+   "rest_180": 106.3,
+   "rest_270": 65.7,
+   "curl_0": 46.6,
+   "curl_90": 77.1,
+   "curl_180": 106.3,
+   "curl_270": 67.4,
+   "spread_0": 96.2,
+   "spread_90": 62.1,
+   "spread_180": 106.4,
+   "spread_270": 32.2
+  },
+  "straight_fingers_down_mm": 13.0
+ },
+ "walls_at_least_two_lines": {
+  "pass": true,
+  "mm": {
+   "between_sheath_seats": 1.3,
+   "sheath_to_tool_bore": 1.7,
+   "sheath_to_outline": 2.96,
+   "sheath_to_side": 3.35,
+   "stand_pilot_to_tool_bore": 3.74,
+   "stand_pilot_to_window": 2.89,
+   "stand_pilot_to_face": 1.59,
+   "cap_pilot_to_tool_bore": 0.89,
+   "cap_pilot_to_face": 1.89,
+   "upright_arm_to_tool_path": 0.48
+  }
+ },
+ "stand_numbers": {
+  "pass": true,
+  "arm_bending_mpa_for_10_n_at_fingertip": 6.8,
+  "unclamped_tip_margin": 2.69,
+  "assumed_hand_g": 200.0
+ },
+ "file_port_coupon": {
+  "pass": true,
+  "size_mm": [15.5, 33.2, 20.0]
+ },
+ "file_sheath_adapter": {
+  "pass": true,
+  "size_mm": [57.0, 33.2, 20.0]
+ },
+ "file_sheath_cap": {
+  "pass": true,
+  "size_mm": [6.5, 33.2, 11.6]
+ },
+ "file_stand_upright": {
+  "pass": true,
+  "size_mm": [66.0, 139.4, 12.0]
+ },
+ "file_stand_base": {
+  "pass": true,
+  "size_mm": [120.0, 144.0, 30.0]
+ },
+ "file_step": {
+  "pass": true,
+  "solids": 5
+ },
+ "slice_coupon": {
+  "pass": true,
+  "time": "39m 54s",
+  "grams": 8.19,
+  "brim_g": 0.11,
+  "failed": [],
+  "warnings": [
+   "bed_temperature_too_high_than_filament"
+  ],
+  "bridges": []
+ },
+ "slice_adapter": {
+  "pass": true,
+  "time": "1h 24m 57s",
+  "grams": 21.9,
+  "brim_g": 0.1,
+  "failed": [],
+  "warnings": [
+   "bed_temperature_too_high_than_filament"
+  ],
+  "bridges": []
+ },
+ "slice_one_cap": {
+  "pass": true,
+  "time": "15m 31s",
+  "grams": 1.85,
+  "brim_g": 0.06,
+  "failed": [],
+  "warnings": [
+   "bed_temperature_too_high_than_filament"
+  ],
+  "bridges": []
+ },
+ "slice_upright": {
+  "pass": true,
+  "time": "1h 58m 54s",
+  "grams": 46.69,
+  "brim_g": 0.26,
+  "failed": [],
+  "warnings": [
+   "bed_temperature_too_high_than_filament"
+  ],
+  "bridges": []
+ },
+ "slice_base": {
+  "pass": true,
+  "time": "3h 39m 23s",
+  "grams": 90.74,
+  "brim_g": 0.34,
+  "failed": [],
+  "warnings": [
+   "bed_temperature_too_high_than_filament",
+   "not_support_traditional_timelapse"
+  ],
+  "bridges": []
+ },
+ "slice_settings": "Kobra X 0.4 nozzle, Anycubic PETG, 0.16 mm, 4 walls, 40 % infill, 3 mm brim, no supports"
+}

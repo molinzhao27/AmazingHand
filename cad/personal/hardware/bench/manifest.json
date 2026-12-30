@@ -1,0 +1,134 @@
+{
+ "units": "mm",
+ "frame": "hand: +X little side, +Y to the fingertips, +Z back of the hand, wrist face y = 0",
+ "transform": "p_hand = T @ [x, y, z, 1] of an STL point, one matrix per copy, rows first",
+ "parts": {
+  "port_coupon": {
+   "stl": "stl/port_coupon.stl",
+   "use": "test piece, not part of the assembly",
+   "quantity": 1,
+   "print_size_mm": [15.51, 33.2, 20.02],
+   "volume_cm3_each": 6.046,
+   "solid_petg_g_each": 7.7,
+   "T_hand_from_stl": []
+  },
+  "sheath_adapter": {
+   "stl": "stl/sheath_adapter.stl",
+   "use": "stays with the hand",
+   "quantity": 1,
+   "print_size_mm": [57.02, 33.2, 20.02],
+   "volume_cm3_each": 23.735,
+   "solid_petg_g_each": 30.1,
+   "T_hand_from_stl": [
+    [
+     [1.0, 0.0, 0.0, 0.0],
+     [0.0, 0.0, -1.0, 0.0],
+     [0.0, 1.0, 0.0, 0.0],
+     [0.0, 0.0, 0.0, 1.0]
+    ]
+   ]
+  },
+  "sheath_cap": {
+   "stl": "stl/sheath_cap.stl",
+   "use": "stays with the hand",
+   "quantity": 2,
+   "print_size_mm": [6.51, 33.2, 11.61],
+   "volume_cm3_each": 1.781,
+   "solid_petg_g_each": 2.3,
+   "T_hand_from_stl": [
+    [
+     [1.0, 0.0, 0.0, 27.25],
+     [0.0, 0.0, -1.0, -8.2],
+     [0.0, 1.0, 0.0, 0.0],
+     [0.0, 0.0, 0.0, 1.0]
+    ],
+    [
+     [-1.0, 0.0, 0.0, -27.25],
+     [0.0, 0.0, -1.0, -8.2],
+     [0.0, -1.0, 0.0, 0.0],
+     [0.0, 0.0, 0.0, 1.0]
+    ]
+   ]
+  },
+  "stand_upright": {
+   "stl": "stl/stand_upright.stl",
+   "use": "stand",
+   "quantity": 1,
+   "print_size_mm": [66.0, 139.4, 12.01],
+   "volume_cm3_each": 62.655,
+   "solid_petg_g_each": 79.6,
+   "T_hand_from_stl": [
+    [
+     [1.0, 0.0, 0.0, 0.0],
+     [0.0, 0.0, -1.0, -20.0],
+     [0.0, 1.0, 0.0, -55.3],
+     [0.0, 0.0, 0.0, 1.0]
+    ]
+   ]
+  },
+  "stand_base": {
+   "stl": "stl/stand_base.stl",
+   "use": "stand",
+   "quantity": 1,
+   "print_size_mm": [120.03, 144.03, 30.01],
+   "volume_cm3_each": 112.379,
+   "solid_petg_g_each": 142.7,
+   "T_hand_from_stl": [
+    [
+     [1.0, 0.0, 0.0, 0.0],
+     [0.0, 1.0, 0.0, 0.0],
+     [0.0, 0.0, 1.0, -131.0],
+     [0.0, 0.0, 0.0, 1.0]
+    ]
+   ]
+  }
+ },
+ "solid_petg_g": {
+  "on_the_hand": 34.7,
+  "stand": 222.3
+ },
+ "note": "Solid mass is an upper limit. Sliced mass is in check_report.json.",
+ "assembly_step": "step/hand_bench.step (hand frame, without port_coupon)",
+ "interface": {
+  "palm_face": "y = 0",
+  "palm_screws": {
+   "thread": "M3x10 button head, from behind",
+   "xz": [
+    [-18.0, -8.0],
+    [-18.0, 8.0],
+    [18.0, -8.0],
+    [18.0, 8.0]
+   ],
+   "into_palm_mm": 7.0
+  },
+  "ports": {
+   "xz": [
+    [-24.0, -7.2],
+    [-24.0, -3.6],
+    [-24.0, 0.0],
+    [-24.0, 3.6],
+    [-24.0, 7.2],
+    [24.0, -7.2],
+    [24.0, -3.6],
+    [24.0, 0.0],
+    [24.0, 3.6],
+    [24.0, 7.2]
+   ],
+   "sheath_stop_y": -2.5,
+   "seat_d": 2.3,
+   "line_hole_d": 1.2
+  },
+  "clear_window_xz": [16.4, 12.4],
+  "rear_face": "y = -20",
+  "rear_screws": {
+   "thread": "M3 into 2.62 mm pilots, 16.5 mm deep",
+   "xz": [
+    [-10.0, -10.0],
+    [-10.0, 10.0],
+    [10.0, -10.0],
+    [10.0, 10.0]
+   ]
+  },
+  "hand_axis_above_desk_mm": 131.0
+ }
+}
