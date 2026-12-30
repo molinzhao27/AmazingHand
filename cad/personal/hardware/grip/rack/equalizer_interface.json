@@ -1,0 +1,170 @@
+{
+ "status": "CAD and calculation only. Nothing printed or loaded. Unpowered.",
+ "frame": "+Y to the hand, y = 0 rear face, z = 0 mounting face, x = 0 body centreline. Mirrored unit: negate every x.",
+ "body_mm": {
+  "x": [
+   -17.0,
+   17.0
+  ],
+  "y": [
+   0,
+   154.5
+  ],
+  "z": [
+   0,
+   18.8
+  ],
+  "screw_heads_to_z": 20.8,
+  "keep_free_behind_rear_face": 10
+ },
+ "ports": {
+  "drum_line": {
+   "xyz": [
+    -5.7,
+    0,
+    8.7
+   ],
+   "direction_out": [
+    0,
+    -1,
+    0
+   ],
+   "bare_line": true
+  },
+  "assist": {
+   "xyz": [
+    -7.6,
+    154.5,
+    8.7
+   ],
+   "direction_out": [
+    0,
+    1,
+    0
+   ],
+   "sheath_stop_y": 146.5,
+   "sheath_od": 2.0
+  },
+  "main": {
+   "xyz": [
+    11.4,
+    154.5,
+    12.0
+   ],
+   "direction_out": [
+    0,
+    1,
+    0
+   ],
+   "sheath_stop_y": 146.5,
+   "sheath_od": 2.0
+  }
+ },
+ "screws_M3_through": {
+  "xy": [
+   [
+    -12.5,
+    4.5
+   ],
+   [
+    6.5,
+    4.5
+   ],
+   [
+    1.9,
+    116.0
+   ],
+   [
+    -13.0,
+    149.5
+   ],
+   [
+    4.0,
+    149.5
+   ]
+  ],
+  "hole_mm": 3.4,
+  "note": "Five. M3x25 with nut for up to 3.5 mm of plate, M3x30 up to 8 mm. They hold the lid as well."
+ },
+ "lanes": {
+  "drum_line_pitch_mm": 36.0,
+  "body_gap_mm": 2.0,
+  "mirrored": [
+   "index"
+  ],
+  "rack_x_of_drum_line": {
+   "index": -18.0,
+   "middle": 18.0,
+   "ring": 54.0,
+   "little": 90.0
+  },
+  "rack_x_z_of_tube_exits_from_drum_line_height": {
+   "index": {
+    "assist": [
+     -16.1,
+     0
+    ],
+    "main": [
+     -35.1,
+     3.3
+    ]
+   },
+   "middle": {
+    "assist": [
+     16.1,
+     0
+    ],
+    "main": [
+     35.1,
+     3.3
+    ]
+   },
+   "ring": {
+    "assist": [
+     52.1,
+     0
+    ],
+    "main": [
+     71.1,
+     3.3
+    ]
+   },
+   "little": {
+    "assist": [
+     88.1,
+     0
+    ],
+    "main": [
+     107.1,
+     3.3
+    ]
+   }
+  }
+ },
+ "straight_run_mm": {
+  "total": 180.0,
+  "equalizer": 154.5,
+  "left_to_the_drum": 25.5
+ },
+ "ratio": {
+  "carriage_pull_over_drum_pull": 1.5,
+  "assist_share": 0.6,
+  "drum_mm_per_assist_mm": 0.8999999999999999,
+  "drum_mm_per_main_mm": 0.6000000000000001
+ },
+ "carriage_travel_mm": {
+  "front_stop": -1.5,
+  "work": [
+   0,
+   21.5
+  ],
+  "rear_stop": 22.5
+ },
+ "tendon_stroke_room_mm": {
+  "assist_and_main": [
+   -3.0,
+   33.5
+  ]
+ },
+ "release": "Inside the unit: one break pin in each tendon, downstream of every moving part. None in the drum line. Trial feature, not a safety device."
+}
