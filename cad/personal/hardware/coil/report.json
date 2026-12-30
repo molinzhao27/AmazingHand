@@ -1,0 +1,458 @@
+{
+ "status": "CAD and calculation only. Nothing cut, printed, fitted or pulled",
+ "coil": {
+  "part": "Lee LEC018A 24 S",
+  "od": 3.175,
+  "wire": 0.457,
+  "inside": 2.261,
+  "od_tolerance_assumed": 0.13,
+  "grams_all_ten": 88
+ },
+ "end_faces_y": {
+  "release": 320.0,
+  "coil_from": 320.3,
+  "coil_to": 654.2,
+  "wrist": 655.0
+ },
+ "clearances": {
+  "closest_pair": "thumb_flex/middle_side",
+  "at_y": 620.3,
+  "centres_mm": 3.51,
+  "gap_nominal_mm": 0.335,
+  "gap_two_largest_coils_mm": 0.205,
+  "wrist_pitch_gap_mm": [
+   0.425,
+   0.295
+  ],
+  "combs": [
+   {
+    "comb": "rear",
+    "drill_mm": 3.4,
+    "thinnest_web_mm": 6.43,
+    "between": "little_side/thumb_side",
+    "play_nominal_mm": 0.108,
+    "play_largest_coil_mm": 0.043
+   },
+   {
+    "comb": "rear",
+    "drill_mm": 3.5,
+    "thinnest_web_mm": 6.33,
+    "between": "little_side/thumb_side",
+    "play_nominal_mm": 0.158,
+    "play_largest_coil_mm": 0.093
+   },
+   {
+    "comb": "rear",
+    "drill_mm": 3.6,
+    "thinnest_web_mm": 6.23,
+    "between": "little_side/thumb_side",
+    "play_nominal_mm": 0.208,
+    "play_largest_coil_mm": 0.143
+   },
+   {
+    "comb": "front",
+    "drill_mm": 3.4,
+    "thinnest_web_mm": 1.34,
+    "between": "middle_flex/middle_side",
+    "play_nominal_mm": 0.106,
+    "play_largest_coil_mm": 0.041
+   },
+   {
+    "comb": "front",
+    "drill_mm": 3.5,
+    "thinnest_web_mm": 1.24,
+    "between": "middle_flex/middle_side",
+    "play_nominal_mm": 0.156,
+    "play_largest_coil_mm": 0.091
+   },
+   {
+    "comb": "front",
+    "drill_mm": 3.6,
+    "thinnest_web_mm": 1.14,
+    "between": "middle_flex/middle_side",
+    "play_nominal_mm": 0.206,
+    "play_largest_coil_mm": 0.141
+   }
+  ]
+ },
+ "palm_driver_room": {
+  "x-18 z-8": {
+   "tube_mm": 42.2,
+   "coil_mm": 39.1,
+   "largest_coil_mm": 38.8
+  },
+  "x-18 z+8": {
+   "tube_mm": null,
+   "coil_mm": null,
+   "largest_coil_mm": null
+  },
+  "x+18 z-8": {
+   "tube_mm": 61.8,
+   "coil_mm": 59.8,
+   "largest_coil_mm": 59.5
+  },
+  "x+18 z+8": {
+   "tube_mm": 46.5,
+   "coil_mm": 42.3,
+   "largest_coil_mm": 41.8
+  }
+ },
+ "solids": {
+  "coil_od_checked_mm": 3.3049999999999997,
+  "overlaps_mm3": {},
+  "stand_overlap_by_hand_turn_mm3": {
+   "0": 0.0,
+   "90": 0.0,
+   "180": 0.0,
+   "270": 0.0
+  },
+  "keeper_in_palm_driver_path_mm3": 0.0,
+  "keeper_on_adapter_mm2": 22.1,
+  "keeper_touches_cap_mm2": 0.0,
+  "washer_on_release_mm2": 12.4,
+  "washer_full_mm2": 15.8
+ },
+ "keeper_holes": [
+  {
+   "hole_mm": 2.1,
+   "web_mm": 1.5,
+   "lowest_crest_radius_mm": 1.178,
+   "last_turn_stays_on_metal": true,
+   "tube_play_mm": 0.05
+  },
+  {
+   "hole_mm": 2.2,
+   "web_mm": 1.4,
+   "lowest_crest_radius_mm": 1.128,
+   "last_turn_stays_on_metal": true,
+   "tube_play_mm": 0.1
+  },
+  {
+   "hole_mm": 2.3,
+   "web_mm": 1.3,
+   "lowest_crest_radius_mm": 1.079,
+   "last_turn_stays_on_metal": false,
+   "tube_play_mm": 0.15
+  },
+  {
+   "hole_mm": 2.4,
+   "web_mm": 1.2,
+   "lowest_crest_radius_mm": 1.028,
+   "last_turn_stays_on_metal": false,
+   "tube_play_mm": 0.2
+  },
+  {
+   "hole_mm": 2.5,
+   "web_mm": 1.1,
+   "lowest_crest_radius_mm": 0.978,
+   "last_turn_stays_on_metal": false,
+   "tube_play_mm": 0.25
+  }
+ ],
+ "keeper_seating": {
+  "thumb side, working pull, -1.36": {
+   "push_N": 33.7,
+   "off_centre_mm": -1.36,
+   "on_cap_N": 0.0,
+   "tilt_deg": 0.07,
+   "worst_axis_movement_mm": 0.006,
+   "peak_PETG_MPa": 2.5,
+   "strip_bending_MPa": 0.0
+  },
+  "thumb side, working pull, +0.00": {
+   "push_N": 33.7,
+   "off_centre_mm": 0.0,
+   "on_cap_N": 2.44,
+   "tilt_deg": 1.77,
+   "worst_axis_movement_mm": 0.036,
+   "peak_PETG_MPa": 14.3,
+   "strip_bending_MPa": 16.8
+  },
+  "thumb side, working pull, +1.36": {
+   "push_N": 33.7,
+   "off_centre_mm": 1.36,
+   "on_cap_N": 10.07,
+   "tilt_deg": 1.86,
+   "worst_axis_movement_mm": 0.033,
+   "peak_PETG_MPa": 13.0,
+   "strip_bending_MPa": 68.9
+  },
+  "little side, working pull, -1.36": {
+   "push_N": 37.0,
+   "off_centre_mm": -1.36,
+   "on_cap_N": 0.0,
+   "tilt_deg": 0.08,
+   "worst_axis_movement_mm": 0.006,
+   "peak_PETG_MPa": 2.4,
+   "strip_bending_MPa": 0.0
+  },
+  "little side, working pull, +0.00": {
+   "push_N": 37.0,
+   "off_centre_mm": 0.0,
+   "on_cap_N": 2.79,
+   "tilt_deg": 1.76,
+   "worst_axis_movement_mm": 0.036,
+   "peak_PETG_MPa": 14.0,
+   "strip_bending_MPa": 19.2
+  },
+  "little side, working pull, +1.36": {
+   "push_N": 37.0,
+   "off_centre_mm": 1.36,
+   "on_cap_N": 11.12,
+   "tilt_deg": 1.85,
+   "worst_axis_movement_mm": 0.032,
+   "peak_PETG_MPa": 12.7,
+   "strip_bending_MPa": 76.0
+  },
+  "all five at 12 N, +0.00": {
+   "push_N": 60.0,
+   "off_centre_mm": 0.0,
+   "on_cap_N": 5.71,
+   "tilt_deg": 1.72,
+   "worst_axis_movement_mm": 0.042,
+   "peak_PETG_MPa": 16.5,
+   "strip_bending_MPa": 39.3
+  },
+  "only the top line at 12 N, +0.00": {
+   "push_N": 12.0,
+   "off_centre_mm": 0.0,
+   "on_cap_N": 0.86,
+   "tilt_deg": 1.78,
+   "worst_axis_movement_mm": 0.035,
+   "peak_PETG_MPa": 16.4,
+   "strip_bending_MPa": 5.9
+  },
+  "all five at 12 N, +1.36": {
+   "push_N": 60.0,
+   "off_centre_mm": 1.36,
+   "on_cap_N": 18.9,
+   "tilt_deg": 1.81,
+   "worst_axis_movement_mm": 0.039,
+   "peak_PETG_MPa": 15.2,
+   "strip_bending_MPa": 128.4
+  },
+  "only the top line at 12 N, +1.36": {
+   "push_N": 12.0,
+   "off_centre_mm": 1.36,
+   "on_cap_N": 3.58,
+   "tilt_deg": 1.88,
+   "worst_axis_movement_mm": 0.032,
+   "peak_PETG_MPa": 14.7,
+   "strip_bending_MPa": 24.3
+  }
+ },
+ "travel": {
+  "index_flex": {
+   "desk_N": 7.54,
+   "lost_ptfe_mm": 1.97,
+   "lost_coil_mm": 0.52,
+   "drum_left_ptfe_mm": 6.43,
+   "drum_left_coil_mm": 7.89
+  },
+  "middle_flex": {
+   "desk_N": 8.18,
+   "lost_ptfe_mm": 2.18,
+   "lost_coil_mm": 0.57,
+   "drum_left_ptfe_mm": 3.56,
+   "drum_left_coil_mm": 5.17
+  },
+  "ring_flex": {
+   "desk_N": 7.32,
+   "lost_ptfe_mm": 1.91,
+   "lost_coil_mm": 0.51,
+   "drum_left_ptfe_mm": 5.9,
+   "drum_left_coil_mm": 7.3
+  },
+  "little_flex": {
+   "desk_N": 6.18,
+   "lost_ptfe_mm": 1.58,
+   "lost_coil_mm": 0.45,
+   "drum_left_ptfe_mm": 9.9,
+   "drum_left_coil_mm": 11.03
+  },
+  "thumb_flex": {
+   "desk_N": 3.6,
+   "lost_ptfe_mm": 0.91,
+   "lost_coil_mm": 0.34,
+   "drum_left_ptfe_mm": 21.45,
+   "drum_left_coil_mm": 22.02
+  },
+  "index_side": {
+   "desk_N": 7.65,
+   "lost_ptfe_mm": 1.94,
+   "lost_coil_mm": 0.49,
+   "drum_left_ptfe_mm": 5.21,
+   "drum_left_coil_mm": 6.67
+  },
+  "middle_side": {
+   "desk_N": 7.65,
+   "lost_ptfe_mm": 1.96,
+   "lost_coil_mm": 0.54,
+   "drum_left_ptfe_mm": 6.1,
+   "drum_left_coil_mm": 7.52
+  },
+  "ring_side": {
+   "desk_N": 7.65,
+   "lost_ptfe_mm": 1.94,
+   "lost_coil_mm": 0.52,
+   "drum_left_ptfe_mm": 6.34,
+   "drum_left_coil_mm": 7.76
+  },
+  "little_side": {
+   "desk_N": 7.65,
+   "lost_ptfe_mm": 1.96,
+   "lost_coil_mm": 0.54,
+   "drum_left_ptfe_mm": 5.27,
+   "drum_left_coil_mm": 6.69
+  },
+  "thumb_side": {
+   "desk_N": 7.29,
+   "lost_ptfe_mm": 2.0,
+   "lost_coil_mm": 0.56,
+   "drum_left_ptfe_mm": 3.89,
+   "drum_left_coil_mm": 5.33
+  }
+ },
+ "cut_list": {
+  "index_flex": {
+   "line": 1,
+   "release_x": -145.54,
+   "wrist_x": -24.0,
+   "wrist_z": 0.0,
+   "ptfe_mm": 398.6,
+   "space_on_axis_mm": 372.0,
+   "bend_allowance_mm": 1.72,
+   "coil_first_cut_mm": 373.3,
+   "coil_expected_mm": 370.2,
+   "turns": 810,
+   "expected_shim_mm": 0.13,
+   "min_radius_mm": 99.9
+  },
+  "middle_flex": {
+   "line": 2,
+   "release_x": -117.54,
+   "wrist_x": 24.0,
+   "wrist_z": 7.2,
+   "ptfe_mm": 409.6,
+   "space_on_axis_mm": 383.0,
+   "bend_allowance_mm": 1.92,
+   "coil_first_cut_mm": 384.1,
+   "coil_expected_mm": 380.7,
+   "turns": 833,
+   "expected_shim_mm": 0.38,
+   "min_radius_mm": 81.1
+  },
+  "ring_flex": {
+   "line": 3,
+   "release_x": -89.54,
+   "wrist_x": 24.0,
+   "wrist_z": 3.6,
+   "ptfe_mm": 396.3,
+   "space_on_axis_mm": 369.7,
+   "bend_allowance_mm": 1.68,
+   "coil_first_cut_mm": 371.0,
+   "coil_expected_mm": 367.9,
+   "turns": 805,
+   "expected_shim_mm": 0.14,
+   "min_radius_mm": 99.5
+  },
+  "little_flex": {
+   "line": 4,
+   "release_x": -61.54,
+   "wrist_x": 24.0,
+   "wrist_z": 0.0,
+   "ptfe_mm": 385.6,
+   "space_on_axis_mm": 359.0,
+   "bend_allowance_mm": 1.49,
+   "coil_first_cut_mm": 360.5,
+   "coil_expected_mm": 357.4,
+   "turns": 782,
+   "expected_shim_mm": 0.13,
+   "min_radius_mm": 103.1
+  },
+  "thumb_flex": {
+   "line": 5,
+   "release_x": -33.54,
+   "wrist_x": -24.0,
+   "wrist_z": 7.2,
+   "ptfe_mm": 375.3,
+   "space_on_axis_mm": 348.7,
+   "bend_allowance_mm": 1.25,
+   "coil_first_cut_mm": 350.5,
+   "coil_expected_mm": 347.3,
+   "turns": 760,
+   "expected_shim_mm": 0.17,
+   "min_radius_mm": 89.8
+  },
+  "index_side": {
+   "line": 6,
+   "release_x": 43.54,
+   "wrist_x": -24.0,
+   "wrist_z": -3.6,
+   "ptfe_mm": 379.2,
+   "space_on_axis_mm": 352.6,
+   "bend_allowance_mm": 1.27,
+   "coil_first_cut_mm": 354.4,
+   "coil_expected_mm": 351.0,
+   "turns": 768,
+   "expected_shim_mm": 0.4,
+   "min_radius_mm": 133.7
+  },
+  "middle_side": {
+   "line": 7,
+   "release_x": 71.54,
+   "wrist_x": -24.0,
+   "wrist_z": 3.6,
+   "ptfe_mm": 391.4,
+   "space_on_axis_mm": 364.8,
+   "bend_allowance_mm": 1.78,
+   "coil_first_cut_mm": 366.0,
+   "coil_expected_mm": 362.9,
+   "turns": 794,
+   "expected_shim_mm": 0.11,
+   "min_radius_mm": 75.8
+  },
+  "ring_side": {
+   "line": 8,
+   "release_x": 99.54,
+   "wrist_x": 24.0,
+   "wrist_z": -3.6,
+   "ptfe_mm": 382.4,
+   "space_on_axis_mm": 355.8,
+   "bend_allowance_mm": 1.5,
+   "coil_first_cut_mm": 357.3,
+   "coil_expected_mm": 354.2,
+   "turns": 775,
+   "expected_shim_mm": 0.11,
+   "min_radius_mm": 92.8
+  },
+  "little_side": {
+   "line": 9,
+   "release_x": 127.54,
+   "wrist_x": 24.0,
+   "wrist_z": -7.2,
+   "ptfe_mm": 391.4,
+   "space_on_axis_mm": 364.8,
+   "bend_allowance_mm": 1.79,
+   "coil_first_cut_mm": 366.0,
+   "coil_expected_mm": 362.9,
+   "turns": 794,
+   "expected_shim_mm": 0.1,
+   "min_radius_mm": 78.6
+  },
+  "thumb_side": {
+   "line": 10,
+   "release_x": 155.54,
+   "wrist_x": -24.0,
+   "wrist_z": -7.2,
+   "ptfe_mm": 425.9,
+   "space_on_axis_mm": 399.3,
+   "bend_allowance_mm": 2.14,
+   "coil_first_cut_mm": 400.2,
+   "coil_expected_mm": 397.1,
+   "turns": 869,
+   "expected_shim_mm": 0.03,
+   "min_radius_mm": 70.5
+  }
+ }
+}

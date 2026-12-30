@@ -1,0 +1,7 @@
+item,qty,spec,source,note
+Closed coil,10,"Lee LEC018A 24 S: 3.18 OD, 0.46 wire, 610 long, stainless",bought,"one per line, two do not fit in 610 mm. Order 11. Price and stock not checked"
+Keeper,2,"304 sheet 0.8, dxf/keeper.dxf, 7.7 x 18.4, five 2.2 holes at 3.6",cut or etched,same part both sides. Order 4
+Washer M2,10,"DIN 125 A stainless, 5.0 x 2.2 x 0.3",bought,"reject any that pass a 2.3 drill shank. Order 20"
+C-shim 0.1,10,"304 sheet 0.1, dxf/c_shim.dxf",cut or etched,order 20
+C-shim 0.2,20,"304 sheet 0.2, dxf/c_shim.dxf",cut or etched,order 30
+PTFE tube,10,"2 x 1 mm, lengths as before in cut_list.csv",already in the bench list,not an extra
