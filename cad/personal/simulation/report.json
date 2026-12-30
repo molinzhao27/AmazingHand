@@ -3,21 +3,21 @@
  "joints": 14,
  "variant": "slim",
  "fk_rest": {
-  "origin_mm": 3.063707175856201e-08,
-  "tip_mm": 4.5314828826236406e-08,
-  "rotation_deg": 3.419406336001263e-08
+  "origin_mm": 4.01140060024061e-08,
+  "tip_mm": 5.5988549843155136e-08,
+  "rotation_deg": 5.9291223771848774e-08
  },
  "fk_200_random": {
-  "origin_mm": 3.374178238487597e-08,
-  "tip_mm": 4.6863490366649995e-08,
-  "rotation_deg": 3.069911336716384e-08
+  "origin_mm": 3.4389461583536796e-08,
+  "tip_mm": 4.891986718785603e-08,
+  "rotation_deg": 3.024535450091464e-08
  },
  "root_depth_in_palm_mm": {
-  "index": 8.34,
-  "middle": 9.72,
-  "ring": 11.36,
-  "little": 7.14,
-  "thumb": 9.72
+  "index": 9.69,
+  "middle": 11.59,
+  "ring": 12.85,
+  "little": 7.02,
+  "thumb": 10.14
  },
  "hold": {
   "start_joint_deg": 2.74240019632323e-08,
@@ -29,202 +29,202 @@
    0.0
   ],
   "settle_1deg_s": 0.0,
-  "end_joint_deg": 5.603052779592338e-09,
-  "end_tip_mm": 4.669022026254465e-08,
+  "end_joint_deg": 4.526797603150624e-09,
+  "end_tip_mm": 4.711581570407241e-08,
   "tendon_force_max_n": 0.0
  },
  "spring_preload_deg": {
-  "index_mcp": -2.32,
-  "index_pip": -0.56,
-  "index_dip": -0.07,
-  "middle_mcp": -2.38,
-  "middle_pip": -0.54,
-  "middle_dip": -0.06,
-  "ring_mcp": -1.69,
-  "ring_pip": -0.33,
-  "ring_dip": -0.03,
-  "little_mcp": -0.66,
-  "little_pip": -0.07,
-  "little_dip": -0.0,
-  "thumb_mcp": 0.05,
-  "thumb_ip": 0.03
+  "index_mcp": -1.81,
+  "index_pip": -0.46,
+  "index_dip": -0.05,
+  "middle_mcp": -2.44,
+  "middle_pip": -0.64,
+  "middle_dip": -0.05,
+  "ring_mcp": -2.0,
+  "ring_pip": -0.52,
+  "ring_dip": -0.04,
+  "little_mcp": -1.02,
+  "little_pip": -0.2,
+  "little_dip": -0.01,
+  "thumb_mcp": -0.15,
+  "thumb_ip": -0.0
  },
  "release": {
   "tendon_flexed": {
-   "load_residual_deg_s": 4.92343409327987e-12,
-   "start_joint_deg": 35.97189041119287,
+   "load_residual_deg_s": 4.3008411230310726e-12,
+   "start_joint_deg": 39.9509043473036,
    "start_tip_mm": [
-    74.5,
+    59.0,
     75.2,
-    66.9,
-    47.8,
-    38.6
+    73.7,
+    59.0,
+    41.0
    ],
-   "settle_1deg_s": 0.209,
-   "end_joint_deg": 5.602874668530175e-09,
-   "end_tip_mm": 4.669018044178153e-08,
+   "settle_1deg_s": 0.212,
+   "end_joint_deg": 4.526797603150624e-09,
+   "end_tip_mm": 4.711570927876299e-08,
    "tendon_force_max_n": 0.0
   },
   "tips_1N_dorsal": {
-   "load_residual_deg_s": 7.58364864963191e-10,
-   "start_joint_deg": 31.977971613264273,
+   "load_residual_deg_s": 1.5510482272211338e-12,
+   "start_joint_deg": 32.07152475059919,
    "start_tip_mm": [
-    67.7,
-    78.6,
-    74.7,
-    33.3,
-    3.7
+    61.6,
+    85.9,
+    79.4,
+    52.4,
+    2.3
    ],
    "settle_1deg_s": 0.19,
-   "end_joint_deg": 5.603052779592338e-09,
-   "end_tip_mm": 4.669018044178153e-08,
+   "end_joint_deg": 4.526982075322149e-09,
+   "end_tip_mm": 4.711587003183368e-08,
    "tendon_force_max_n": 0.0
   },
   "tips_1N_palmar": {
-   "load_residual_deg_s": 3.149761625686184e-12,
-   "start_joint_deg": 18.94400056098983,
+   "load_residual_deg_s": 3.142630183494331e-12,
+   "start_joint_deg": 15.186868701802664,
    "start_tip_mm": [
-    34.7,
-    32.2,
-    22.6,
-    9.7,
-    2.0
+    27.0,
+    30.0,
+    26.7,
+    16.4,
+    1.5
    ],
-   "settle_1deg_s": 0.162,
-   "end_joint_deg": 5.603049599037656e-09,
-   "end_tip_mm": 4.6690368759602155e-08,
+   "settle_1deg_s": 0.148,
+   "end_joint_deg": 4.526972533658104e-09,
+   "end_tip_mm": 4.711576998280596e-08,
    "tendon_force_max_n": 0.0
   },
   "worst_of_20_random_starts": {
-   "end_joint_deg": 5.603049599037656e-09,
-   "settle_1deg_s": 0.251,
+   "end_joint_deg": 4.5269757142127855e-09,
+   "settle_1deg_s": 0.258,
    "tendon_force_max_n": 0.0
   }
  },
  "tendons": {
   "index": {
    "rest_deg": [
-    15.0,
+    18.0,
     29.0,
-    8.0
+    12.0
    ],
    "full_deg": [
-    46.6,
-    65.0,
-    30.4
+    39.8,
+    55.9,
+    30.2
    ],
-   "target_miss_deg": 0.39,
-   "travel_mm": 19.1,
-   "taut_by_mm": 9.6,
+   "target_miss_deg": 0.23,
+   "travel_mm": 18.0,
+   "taut_by_mm": 10.5,
    "monotone": true,
    "inside_limits": true,
    "cross_talk_deg": 0.0,
    "min_digit_gap": {
-    "mm": -2.01,
-    "pair": "index_3/thumb_3"
+    "mm": 1.97,
+    "pair": "middle_1/ring_1"
    },
    "below_cap": true
   },
   "middle": {
    "rest_deg": [
-    19.0,
-    33.0,
-    10.0
+    22.0,
+    31.0,
+    14.0
    ],
    "full_deg": [
     48.6,
-    68.0,
+    67.9,
     31.4
    ],
-   "target_miss_deg": 0.43,
-   "travel_mm": 19.8,
-   "taut_by_mm": 9.9,
+   "target_miss_deg": 0.42,
+   "travel_mm": 20.7,
+   "taut_by_mm": 10.3,
    "monotone": true,
    "inside_limits": true,
    "cross_talk_deg": 0.0,
    "min_digit_gap": {
-    "mm": 1.51,
+    "mm": 1.78,
     "pair": "middle_1/ring_1"
    },
    "below_cap": true
   },
   "ring": {
    "rest_deg": [
-    24.0,
-    38.0,
-    12.0
+    23.0,
+    32.0,
+    13.0
    ],
    "full_deg": [
-    51.7,
+    51.6,
     72.0,
     34.4
    ],
-   "target_miss_deg": 0.35,
-   "travel_mm": 20.8,
-   "taut_by_mm": 12.1,
+   "target_miss_deg": 0.41,
+   "travel_mm": 21.8,
+   "taut_by_mm": 10.9,
    "monotone": true,
    "inside_limits": true,
    "cross_talk_deg": 0.0,
    "min_digit_gap": {
-    "mm": 1.24,
-    "pair": "ring_2/little_3"
+    "mm": 1.97,
+    "pair": "middle_1/ring_1"
    },
    "below_cap": true
   },
   "little": {
    "rest_deg": [
-    29.0,
-    44.0,
-    15.0
+    24.0,
+    35.0,
+    18.0
    ],
    "full_deg": [
     55.8,
     74.0,
-    38.1
+    38.2
    ],
-   "target_miss_deg": 0.16,
-   "travel_mm": 21.9,
-   "taut_by_mm": 12.8,
+   "target_miss_deg": 0.22,
+   "travel_mm": 22.9,
+   "taut_by_mm": 11.4,
    "monotone": true,
    "inside_limits": true,
    "cross_talk_deg": 0.0,
    "min_digit_gap": {
-    "mm": 1.78,
+    "mm": 1.97,
     "pair": "middle_1/ring_1"
    },
    "below_cap": true
   },
   "thumb": {
    "rest_deg": [
-    19.0,
-    10.0
+    16.0,
+    15.0
    ],
    "full_deg": [
     43.9,
     45.1
    ],
-   "target_miss_deg": 0.12,
-   "travel_mm": 15.0,
-   "taut_by_mm": 7.5,
+   "target_miss_deg": 0.13,
+   "travel_mm": 15.7,
+   "taut_by_mm": 7.8,
    "monotone": true,
    "inside_limits": true,
    "cross_talk_deg": 0.0,
    "min_digit_gap": {
-    "mm": 1.78,
+    "mm": 1.97,
     "pair": "middle_1/ring_1"
    },
    "below_cap": true
   }
  },
  "gap_flexed": {
-  "mm": 0.92,
-  "pair": "middle_1/ring_2"
+  "mm": 2.05,
+  "pair": "index_1/middle_1"
  },
  "gap_rest": {
-  "mm": 1.78,
+  "mm": 1.97,
   "pair": "middle_1/ring_1"
  },
- "overcommand_deg": 1.90833280887811e-14,
+ "overcommand_deg": 2.5444437451708134e-14,
  "orientation_sag": {
   "preloaded": {
    "palm_down": {
@@ -232,50 +232,50 @@
     "end_tip_mm": 0.0
    },
    "palm_up": {
-    "end_joint_deg": 4.87,
-    "end_tip_mm": 8.94
+    "end_joint_deg": 5.0,
+    "end_tip_mm": 9.79
    },
    "fingers_up": {
-    "end_joint_deg": 1.48,
-    "end_tip_mm": 2.26
+    "end_joint_deg": 1.14,
+    "end_tip_mm": 1.68
    },
    "fingers_down": {
-    "end_joint_deg": 3.41,
-    "end_tip_mm": 6.64
+    "end_joint_deg": 3.62,
+    "end_tip_mm": 7.58
    },
    "thumb_up": {
-    "end_joint_deg": 2.38,
-    "end_tip_mm": 4.34
+    "end_joint_deg": 2.43,
+    "end_tip_mm": 4.72
    },
    "thumb_down": {
-    "end_joint_deg": 2.39,
-    "end_tip_mm": 4.36
+    "end_joint_deg": 2.45,
+    "end_tip_mm": 4.77
    }
   },
   "no_preload": {
    "palm_down": {
-    "end_joint_deg": 2.33,
-    "end_tip_mm": 4.22
+    "end_joint_deg": 2.38,
+    "end_tip_mm": 4.58
    },
    "palm_up": {
-    "end_joint_deg": 2.44,
-    "end_tip_mm": 4.47
+    "end_joint_deg": 2.5,
+    "end_tip_mm": 4.9
    },
    "fingers_up": {
-    "end_joint_deg": 1.23,
-    "end_tip_mm": 2.68
+    "end_joint_deg": 1.41,
+    "end_tip_mm": 3.29
    },
    "fingers_down": {
-    "end_joint_deg": 1.12,
-    "end_tip_mm": 2.48
+    "end_joint_deg": 1.29,
+    "end_tip_mm": 3.04
    },
    "thumb_up": {
-    "end_joint_deg": 0.9,
-    "end_tip_mm": 0.99
+    "end_joint_deg": 1.17,
+    "end_tip_mm": 1.31
    },
    "thumb_down": {
-    "end_joint_deg": 0.9,
-    "end_tip_mm": 0.99
+    "end_joint_deg": 1.17,
+    "end_tip_mm": 1.31
    }
   }
  },
@@ -292,48 +292,120 @@
    }
   },
   "2_mNm": {
-   "bound_deg": 1.2,
+   "bound_deg": 1.27,
    "tendon_flexed": {
-    "end_joint_deg": 1.15,
-    "end_tip_mm": 2.51
+    "end_joint_deg": 1.21,
+    "end_tip_mm": 2.39
    },
    "tips_1N_dorsal": {
-    "end_joint_deg": 1.15,
-    "end_tip_mm": 2.52
+    "end_joint_deg": 1.21,
+    "end_tip_mm": 2.4
    }
   },
   "5_mNm": {
-   "bound_deg": 3.0,
+   "bound_deg": 3.17,
    "tendon_flexed": {
-    "end_joint_deg": 2.86,
-    "end_tip_mm": 6.25
+    "end_joint_deg": 3.02,
+    "end_tip_mm": 5.94
    },
    "tips_1N_dorsal": {
-    "end_joint_deg": 2.87,
-    "end_tip_mm": 6.32
+    "end_joint_deg": 3.03,
+    "end_tip_mm": 6.0
    }
   },
   "10_mNm": {
-   "bound_deg": 6.0,
+   "bound_deg": 6.34,
    "tendon_flexed": {
-    "end_joint_deg": 5.72,
-    "end_tip_mm": 12.39
+    "end_joint_deg": 6.04,
+    "end_tip_mm": 11.78
    },
    "tips_1N_dorsal": {
-    "end_joint_deg": 5.74,
-    "end_tip_mm": 12.68
+    "end_joint_deg": 6.05,
+    "end_tip_mm": 12.05
    }
   },
   "20_mNm": {
-   "bound_deg": 12.0,
+   "bound_deg": 12.68,
    "tendon_flexed": {
-    "end_joint_deg": 11.42,
-    "end_tip_mm": 24.33
+    "end_joint_deg": 12.06,
+    "end_tip_mm": 23.13
    },
    "tips_1N_dorsal": {
-    "end_joint_deg": 11.49,
-    "end_tip_mm": 22.83
+    "end_joint_deg": 12.12,
+    "end_tip_mm": 21.89
    }
+  }
+ },
+ "independent_sweep": {
+  "index/middle": {
+   "mm": 1.963,
+   "fractions": [
+    0.0,
+    1.0
+   ]
+  },
+  "index/ring": {
+   "mm": 24.001,
+   "fractions": [
+    1.0,
+    0.55
+   ]
+  },
+  "index/little": {
+   "mm": 45.322,
+   "fractions": [
+    0.0,
+    0.0
+   ]
+  },
+  "index/thumb": {
+   "mm": 1.831,
+   "fractions": [
+    1.0,
+    0.35
+   ]
+  },
+  "middle/ring": {
+   "mm": 1.779,
+   "fractions": [
+    1.0,
+    0.0
+   ]
+  },
+  "middle/little": {
+   "mm": 23.322,
+   "fractions": [
+    1.0,
+    0.4
+   ]
+  },
+  "middle/thumb": {
+   "mm": 8.605,
+   "fractions": [
+    1.0,
+    0.85
+   ]
+  },
+  "ring/little": {
+   "mm": 2.005,
+   "fractions": [
+    1.0,
+    0.0
+   ]
+  },
+  "ring/thumb": {
+   "mm": 17.997,
+   "fractions": [
+    1.0,
+    1.0
+   ]
+  },
+  "little/thumb": {
+   "mm": 33.943,
+   "fractions": [
+    1.0,
+    1.0
+   ]
   }
  },
  "checks": {
@@ -343,7 +415,8 @@
   "release": true,
   "tendons": true,
   "bounded": true,
-  "friction_is_dry": true
+  "friction_is_dry": true,
+  "digit_clearance": true
  },
  "pass": true
 }
