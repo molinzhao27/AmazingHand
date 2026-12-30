@@ -1,11 +1,13 @@
 # /// script
 # requires-python = ">=3.12,<3.13"
-# dependencies = ["cadquery==2.5.2", "trimesh==4.6.8", "numpy", "scipy", "networkx"]
+# dependencies = ["cadquery==2.8.0", "trimesh==5.2.6", "numpy", "scipy", "networkx"]
 # ///
-"""Export the index bench prototype to bench/. Run: uv run --script build_bench.py [--slice]
+"""Export the hand's own index digit to bench/. Run: uv run --script build_bench.py [--slice]
 
-STLs lie palmar side down on z = 0, ready to print. --slice also slices the plate without supports
-in Anycubic Slicer Next (temp folder, nothing kept) as a printability check.
+Sizes, angles and screw side are those of build_hand.py, read from mechanism.dimensions(). The STLs
+lie palmar side down on z = 0, ready to print, and must match ../assembly/stl/index_*.stl, so run
+build_hand.py first after a design change. --slice also slices the plate without supports in PLA in
+Anycubic Slicer Next (temp folder, nothing kept) as a printability check.
 """
 
 import json
@@ -17,14 +19,17 @@ from math import atan2, cos, degrees, radians
 from pathlib import Path
 
 import cadquery as cq
+import numpy as np
 import trimesh
 from cadquery import Vector
 
-from digit import Dims, _box, _cyl_x, base_interface, build_digit, names, pose_digit, tendon_report
+from digit import Dims, _box, _cyl_x, base_interface, build_digit, names, pose_digit, step_link, tendon_report
 from render import render
 
-OUT = Path(__file__).resolve().parent / "bench"
-L, W, REST = [44, 25, 22], [18, 16, 15], [14, 27, 9]
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "bench"
+HAND_STL = HERE.parent / "assembly/stl"
+SCREW_SIDE = -1  # as build_hand.py uses for the index
 COUPON = (1.9, 2.0, 2.1, 2.2, 2.3)
 
 
@@ -94,22 +99,66 @@ def slice_check(stls):
             "grams": grab(r"; filament used \[g\] = ([^\n]+)")}
 
 
+def through_brep(s):
+    """Same BREP round trip as build_hand.py, so both tessellate to the same triangles."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = str(Path(tmp) / "part.brep")
+        s.exportBrep(path)
+        return cq.Shape.importBrep(path).Solids()[0]
+
+
+def match_hand(m, name):
+    """The bench part must be the hand's part: same bounds, same volume."""
+    ref = trimesh.load(HAND_STL / name)
+    dv, db = abs(m.volume - ref.volume), float(abs(m.bounds - ref.bounds).max())
+    if dv > 0.1 or db > 1e-3:
+        raise RuntimeError(f"{name} differs from the hand by {dv:.3f} mm3, bounds {db:.4f} mm")
+    return {"identical_triangles": bool(np.array_equal(m.triangles, ref.triangles)),
+            "volume_diff_mm3": round(dv, 4), "bounds_diff_mm": round(db, 5)}
+
+
+def export_step(parts, path):
+    """Write one STEP and reopen it: every solid back, valid, same volume and centre."""
+    asm = cq.Assembly(name=path.stem)
+    for k, s in parts.items():
+        asm.add(s, name=k)
+    asm.export(str(path))
+    back = cq.importers.importStep(str(path)).solids().vals()
+    if len(back) != len(parts):
+        raise RuntimeError(f"{path.name}: {len(back)} solids, expected {len(parts)}")
+    dv = [abs(a.Volume(1e-7) - b.Volume(1e-7)) for a, b in zip(parts.values(), back)]
+    dc = [(a.Center() - b.Center()).Length for a, b in zip(parts.values(), back)]
+    bad = [k for k, b, v, c in zip(parts, back, dv, dc) if not b.isValid() or v > 0.01 or c > 0.001]
+    if bad:
+        raise RuntimeError(f"{path.name}: {bad} changed in the round trip")
+    return {"solids": len(back), "all_valid": True, "max_volume_diff_mm3": float(f"{max(dv):.2g}"),
+            "max_centre_diff_mm": float(f"{max(dc):.2g}")}
+
+
 def main():
+    sys.path.insert(0, str(HERE.parent))
+    from mechanism import dimensions
+
     OUT.mkdir(exist_ok=True)
-    d, parts = Dims(L, W), build_digit(L, W, REST)
+    spec = dimensions()["index"]
+    L, W, REST = spec.parameters()
+    d, parts = Dims(L, W), build_digit(L, W, REST, screw_side=SCREW_SIDE)
     printed = {k: s for k, s in parts.items() if not k.startswith("pin")}
-    report, stls = {"lengths": L, "widths": W, "rest": REST, "print": {}}, []
-    for k, s in {**{k: on_bed(d, k, s) for k, s in printed.items()}, "pin_fit_coupon": coupon()}.items():
+    hand = lambda a: [a[0] - spec.seat_deg, *a[1:]]
+    report = {"lengths": L, "widths": W, "screw_side": SCREW_SIDE, "socket_pitch_deg": spec.seat_deg,
+              "rest": REST, "rest_in_hand": hand(REST), "curl": spec.curl, "curl_in_hand": hand(spec.curl),
+              "pin_lengths": d.pin_len, "print": {}, "match_assembly_stl": {}, "step": {}}
+    stls = []
+    for k, s in {**{k: on_bed(d, k, through_brep(s)) for k, s in printed.items()}, "pin_fit_coupon": coupon()}.items():
         f = OUT / f"index_{k}.stl" if k in printed else OUT / f"{k}.stl"
-        report["print"][k] = stats(write_stl(s, f))
+        m = write_stl(s, f)
+        report["print"][k] = stats(m)
+        if k in printed:
+            report["match_assembly_stl"][k] = match_hand(m, f.name)
         stls.append(f)
+    solids = {k: step_link(s) if k in names(d.n) else s for k, s in parts.items()}
     for label, ang in (("straight", [0, 0, 0]), ("rest", REST)):
-        asm = cq.Assembly(name=f"index_{label}")
-        for k, s in pose_digit(parts, L, ang).items():
-            asm.add(s, name=k)
-        asm.export(str(OUT / f"index_{label}.step"))
-    back = cq.importers.importStep(str(OUT / "index_straight.step"))
-    report["step_solids"] = back.solids().size()
+        report["step"][label] = export_step(pose_digit(solids, L, ang), OUT / f"index_{label}.step")
     report["base_interface"] = base_interface(L, W)
     report["lines_at_2N_flexor"] = tendon_report(L, W, REST)
     if "--slice" in sys.argv:
@@ -123,9 +172,9 @@ def main():
         s = on_bed(d, k, s)
         bed[k] = s.translate(Vector(y, 0, 0))
         y += 24
-    mid = (0, 36, 0)
-    render([((0, .5, .5, 1), pose_digit(parts, L, REST), (.75, -.45, .5), (0, 0, 1), (0, 32, -12), 36),
-            ((.5, .5, 1, 1), half, (1, 0, 0), (0, 0, 1), mid, 27),
+    mid = (0, 39.4, 0)
+    render([((0, .5, .5, 1), pose_digit(parts, L, REST), (-.75, -.45, .5), (0, 0, 1), (0, 32, -20), 42),
+            ((.5, .5, 1, 1), half, (1, 0, 0), (0, 0, 1), mid, 28),
             ((0, 0, .5, .5), bed, (.35, -.75, .6), (0, 0, 1), (36, 0, 5), 32),
             ((.5, 0, 1, .5), pose_digit(half, L, d.flex_max), (1, 0, 0), (0, 0, 1), (0, 0, -22), 34)],
            OUT / "preview.png")

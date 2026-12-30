@@ -1,43 +1,65 @@
 {
  "lengths": [
-  44,
-  25,
-  22
+  46.0645,
+  25.2408,
+  24.6098
  ],
  "widths": [
-  18,
-  16,
-  15
+  15.6,
+  15.15,
+  14.7
  ],
+ "screw_side": -1,
+ "socket_pitch_deg": 10,
  "rest": [
-  14,
-  27,
-  9
+  28,
+  29,
+  12
+ ],
+ "rest_in_hand": [
+  18,
+  29,
+  12
+ ],
+ "curl": [
+  50,
+  56,
+  30
+ ],
+ "curl_in_hand": [
+  40,
+  56,
+  30
+ ],
+ "pin_lengths": [
+  12,
+  12,
+  12
  ],
  "print": {
   "base": {
    "watertight": true,
-   "volume_cm3": 2.82,
-   "bed_contact_mm2": 127.3,
-   "overhang_past_50deg_mm2": 95.1
+   "volume_cm3": 1.96,
+   "bed_contact_mm2": 112.1,
+   "overhang_past_50deg_mm2": 74.9
   },
   "proximal": {
    "watertight": true,
-   "volume_cm3": 6.63,
-   "bed_contact_mm2": 322.1,
-   "overhang_past_50deg_mm2": 222.6
+   "volume_cm3": 5.44,
+   "bed_contact_mm2": 313.8,
+   "overhang_past_50deg_mm2": 200.6
   },
   "middle": {
    "watertight": true,
-   "volume_cm3": 2.87,
-   "bed_contact_mm2": 143.8,
-   "overhang_past_50deg_mm2": 156.6
+   "volume_cm3": 2.64,
+   "bed_contact_mm2": 142.7,
+   "overhang_past_50deg_mm2": 147.6
   },
   "distal": {
    "watertight": true,
-   "volume_cm3": 1.74,
-   "bed_contact_mm2": 80.7,
-   "overhang_past_50deg_mm2": 99.7
+   "volume_cm3": 1.81,
+   "bed_contact_mm2": 86.9,
+   "overhang_past_50deg_mm2": 99.0
   },
   "pin_fit_coupon": {
    "watertight": true,
@@ -46,27 +68,62 @@
    "overhang_past_50deg_mm2": 36.6
   }
  },
- "step_solids": 7,
+ "match_assembly_stl": {
+  "base": {
+   "identical_triangles": true,
+   "volume_diff_mm3": 0.0,
+   "bounds_diff_mm": 0.0
+  },
+  "proximal": {
+   "identical_triangles": true,
+   "volume_diff_mm3": 0.0,
+   "bounds_diff_mm": 0.0
+  },
+  "middle": {
+   "identical_triangles": true,
+   "volume_diff_mm3": 0.0,
+   "bounds_diff_mm": 0.0
+  },
+  "distal": {
+   "identical_triangles": true,
+   "volume_diff_mm3": 0.0,
+   "bounds_diff_mm": 0.0
+  }
+ },
+ "step": {
+  "straight": {
+   "solids": 7,
+   "all_valid": true,
+   "max_volume_diff_mm3": 0.00012,
+   "max_centre_diff_mm": 3.9e-07
+  },
+  "rest": {
+   "solids": 7,
+   "all_valid": true,
+   "max_volume_diff_mm3": 0.00012,
+   "max_centre_diff_mm": 3.9e-07
+  }
+ },
  "base_interface": {
   "tab_box_x": [
-   -7.8,
-   7.8
+   -6.6,
+   6.6
   ],
   "tab_box_y": [
    -16.0,
    -8.0
   ],
   "tab_box_z": [
-   -6.408,
-   6.708
+   -5.3759999999999994,
+   5.675999999999999
   ],
   "bolt_xy": [
    [
-    -5.1,
+    -3.8999999999999995,
     -12.0
    ],
    [
-    5.1,
+    3.8999999999999995,
     -12.0
    ]
   ],
@@ -74,77 +131,70 @@
   "flexor_exit": [
    0.0,
    -16.0,
-   -4.708
+   -3.6759999999999993
   ],
   "elastic_exit": [
    0.0,
    -16.0,
-   4.708
+   3.6759999999999993
   ],
-  "knuckle_radius": 6.708,
-  "palmar_clear_from_y": -6.707999999999999,
+  "knuckle_radius": 5.675999999999999,
+  "palmar_clear_from_y": -5.675999999999998,
   "pin_axis_access_d": 3.0,
   "clamp_screws_yz": {
    "proximal": [
-    24.8143401629686,
-    4.22299244226925
+    25.41361475328112,
+    3.5692467636735468
    ],
    "middle": [
-    58.95352732156236,
-    3.590799330069127
+    60.98508186396472,
+    3.368116438834063
    ],
    "distal": [
-    77.74624180171851,
-    3.418
+    79.94329794929664,
+    3.2889999999999997
    ]
   }
  },
  "lines_at_2N_flexor": [
   {
    "joint": 0,
-   "rest_deg": 14,
+   "rest_deg": 28,
    "flex_max_deg": 90.0,
-   "flexor_arm_mm": 5.29,
-   "elastic_arm_mm": 4.36,
-   "flexor_travel_rest_mm": 1.22,
-   "flexor_travel_full_mm": 9.56,
-   "elastic_stretch_rest_mm": 1.09,
-   "elastic_stretch_full_mm": 6.87,
-   "elastic_n_at_rest": 2.43,
-   "k_min_n_per_mm": 0.234
+   "flexor_arm_mm": 4.59,
+   "elastic_arm_mm": 3.33,
+   "flexor_travel_rest_mm": 2.03,
+   "flexor_travel_full_mm": 7.47,
+   "elastic_stretch_rest_mm": 1.66,
+   "elastic_stretch_full_mm": 5.26,
+   "elastic_n_at_rest": 2.76,
+   "k_min_n_per_mm": 0.285
   },
   {
    "joint": 1,
-   "rest_deg": 27,
+   "rest_deg": 29,
    "flex_max_deg": 100.0,
-   "flexor_arm_mm": 4.86,
-   "elastic_arm_mm": 3.5,
-   "flexor_travel_rest_mm": 2.06,
-   "flexor_travel_full_mm": 9.32,
-   "elastic_stretch_rest_mm": 1.68,
-   "elastic_stretch_full_mm": 6.14,
-   "elastic_n_at_rest": 2.78,
-   "k_min_n_per_mm": 0.308
+   "flexor_arm_mm": 4.49,
+   "elastic_arm_mm": 3.13,
+   "flexor_travel_rest_mm": 2.03,
+   "flexor_travel_full_mm": 8.46,
+   "elastic_stretch_rest_mm": 1.62,
+   "elastic_stretch_full_mm": 5.5,
+   "elastic_n_at_rest": 2.87,
+   "k_min_n_per_mm": 0.352
   },
   {
    "joint": 2,
-   "rest_deg": 9,
+   "rest_deg": 12,
    "flex_max_deg": 75.0,
-   "flexor_arm_mm": 3.67,
-   "elastic_arm_mm": 3.12,
-   "flexor_travel_rest_mm": 0.56,
-   "flexor_travel_full_mm": 5.31,
-   "elastic_stretch_rest_mm": 0.51,
-   "elastic_stretch_full_mm": 4.05,
-   "elastic_n_at_rest": 2.35,
-   "k_min_n_per_mm": 0.789
+   "flexor_arm_mm": 3.61,
+   "elastic_arm_mm": 2.94,
+   "flexor_travel_rest_mm": 0.72,
+   "flexor_travel_full_mm": 5.11,
+   "elastic_stretch_rest_mm": 0.65,
+   "elastic_stretch_full_mm": 3.88,
+   "elastic_n_at_rest": 2.46,
+   "k_min_n_per_mm": 0.332
   }
- ],
- "slice_no_supports": {
-  "ok": true,
-  "plates": 1,
-  "supports": false,
-  "time": "1h 1m 16s",
-  "grams": "16.23"
- }
+ ]
 }
