@@ -1,0 +1,2102 @@
+{
+  "status": "Sliced only, nothing printed",
+  "versions": {
+    "as_is": {
+      "time": "20m 41s",
+      "overhangs_reaching_2mm_or_starting_in_air": [],
+      "what": "first_print/1_lip_coupon",
+      "wall_drawn_min_mm": 0.54,
+      "layers_with_a_hole": 0,
+      "layers_where_the_beads_do_not_touch": 0,
+      "plastic_laid_over_room": [
+        0.91,
+        1.24
+      ],
+      "passes_at_z_1.8": 2.0,
+      "narrowest_bond_between_full_layers_mm": 0.6,
+      "lip_edges_turn_deg": {
+        "30_deg": [
+          25.8,
+          4.2
+        ],
+        "60_deg": [
+          27.2,
+          12.8,
+          10.5,
+          5.2,
+          4.2
+        ]
+      },
+      "layers": [
+        {
+          "z_mm": 0.84,
+          "length_mm": 1.1,
+          "drawn_min_mm": 0.54,
+          "drawn_mean_mm": 0.73,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            1.6,
+            2
+          ],
+          "plastic_laid_over_room": 0.9,
+          "mm_per_s": 69,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9,
+            "Gap infill": 0.0
+          }
+        },
+        {
+          "z_mm": 1.0,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.59,
+          "drawn_mean_mm": 0.8,
+          "beads_min_mm": 0.38,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.1,
+            3
+          ],
+          "plastic_laid_over_room": 0.95,
+          "mm_per_s": 90,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 0.6
+          }
+        },
+        {
+          "z_mm": 1.16,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.71,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            1.9,
+            2
+          ],
+          "plastic_laid_over_room": 1.01,
+          "mm_per_s": 88,
+          "bead_kinds_mm": {
+            "Outer wall": 3.7
+          }
+        },
+        {
+          "z_mm": 1.32,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.66,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.13,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.48,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.63,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.18,
+          "mm_per_s": 91,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.64,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.61,
+          "beads_min_mm": 0.61,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.22,
+          "mm_per_s": 97,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.8,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.6,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.24,
+          "mm_per_s": 104,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.96,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.62,
+          "drawn_mean_mm": 0.62,
+          "beads_min_mm": 0.62,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.2,
+          "mm_per_s": 106,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.12,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.67,
+          "drawn_mean_mm": 0.67,
+          "beads_min_mm": 0.67,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.11,
+          "mm_per_s": 114,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.28,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.76,
+          "drawn_mean_mm": 0.76,
+          "beads_min_mm": 0.76,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.97,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6
+          }
+        },
+        {
+          "z_mm": 2.44,
+          "length_mm": 1.7,
+          "drawn_min_mm": 0.91,
+          "drawn_mean_mm": 0.91,
+          "beads_min_mm": 0.91,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 84,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 1.7
+          }
+        }
+      ],
+      "braid_to_wall_mm": {
+        "least": 0.14,
+        "bottle": 0.14
+      }
+    },
+    "arachne": {
+      "time": "21m 1s",
+      "overhangs_reaching_2mm_or_starting_in_air": [],
+      "what": "whole part with the Arachne wall generator",
+      "wall_drawn_min_mm": 0.54,
+      "layers_with_a_hole": 0,
+      "layers_where_the_beads_do_not_touch": 0,
+      "plastic_laid_over_room": [
+        0.9,
+        1.05
+      ],
+      "passes_at_z_1.8": 1.0,
+      "narrowest_bond_between_full_layers_mm": 0.6,
+      "lip_edges_turn_deg": {
+        "30_deg": [
+          25.8,
+          4.2
+        ],
+        "60_deg": [
+          27.2,
+          12.8,
+          10.5,
+          5.2,
+          4.2
+        ]
+      },
+      "layers": [
+        {
+          "z_mm": 0.84,
+          "length_mm": 1.1,
+          "drawn_min_mm": 0.54,
+          "drawn_mean_mm": 0.73,
+          "beads_min_mm": 0.39,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            1.4,
+            2
+          ],
+          "plastic_laid_over_room": 0.97,
+          "mm_per_s": 101,
+          "bead_kinds_mm": {
+            "Outer wall": 1.7
+          }
+        },
+        {
+          "z_mm": 1.0,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.59,
+          "drawn_mean_mm": 0.8,
+          "beads_min_mm": 0.3,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            1.4,
+            2
+          ],
+          "plastic_laid_over_room": 1.0,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 2.8
+          }
+        },
+        {
+          "z_mm": 1.16,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.71,
+          "beads_min_mm": 0.61,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            1.4,
+            2
+          ],
+          "plastic_laid_over_room": 1.03,
+          "mm_per_s": 88,
+          "bead_kinds_mm": {
+            "Outer wall": 2.8
+          }
+        },
+        {
+          "z_mm": 1.32,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.66,
+          "beads_min_mm": 0.64,
+          "missing_slices": 0,
+          "passes": [
+            1,
+            1.5,
+            2
+          ],
+          "plastic_laid_over_room": 1.05,
+          "mm_per_s": 99,
+          "bead_kinds_mm": {
+            "Outer wall": 2.9
+          }
+        },
+        {
+          "z_mm": 1.48,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.63,
+          "beads_min_mm": 0.63,
+          "missing_slices": 0,
+          "passes": [
+            1,
+            1.0,
+            1
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 78,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9
+          }
+        },
+        {
+          "z_mm": 1.64,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.61,
+          "beads_min_mm": 0.61,
+          "missing_slices": 0,
+          "passes": [
+            1,
+            1.0,
+            1
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 65,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9
+          }
+        },
+        {
+          "z_mm": 1.8,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.6,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            1,
+            1.0,
+            1
+          ],
+          "plastic_laid_over_room": 0.9,
+          "mm_per_s": 92,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9
+          }
+        },
+        {
+          "z_mm": 1.96,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.62,
+          "drawn_mean_mm": 0.62,
+          "beads_min_mm": 0.62,
+          "missing_slices": 0,
+          "passes": [
+            1,
+            1.0,
+            1
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 89,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9
+          }
+        },
+        {
+          "z_mm": 2.12,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.67,
+          "drawn_mean_mm": 0.67,
+          "beads_min_mm": 0.67,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 113,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.28,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.76,
+          "drawn_mean_mm": 0.76,
+          "beads_min_mm": 0.76,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 84,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6
+          }
+        },
+        {
+          "z_mm": 2.44,
+          "length_mm": 1.7,
+          "drawn_min_mm": 0.91,
+          "drawn_mean_mm": 0.91,
+          "beads_min_mm": 0.91,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 70,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4
+          }
+        }
+      ],
+      "braid_to_wall_mm": {
+        "least": 0.14,
+        "bottle": 0.14
+      }
+    },
+    "thin_wall_on": {
+      "time": "20m 39s",
+      "overhangs_reaching_2mm_or_starting_in_air": [],
+      "what": "whole part with thin-wall detection",
+      "wall_drawn_min_mm": 0.54,
+      "layers_with_a_hole": 5,
+      "layers_where_the_beads_do_not_touch": 0,
+      "plastic_laid_over_room": [
+        0.49,
+        1.11
+      ],
+      "passes_at_z_1.8": 1.0,
+      "narrowest_bond_between_full_layers_mm": 0.35,
+      "lip_edges_turn_deg": {
+        "30_deg": [
+          25.8,
+          4.2
+        ],
+        "60_deg": [
+          27.2,
+          12.8,
+          10.5,
+          5.2,
+          4.2
+        ]
+      },
+      "layers": [
+        {
+          "z_mm": 0.84,
+          "length_mm": 1.1,
+          "drawn_min_mm": 0.54,
+          "drawn_mean_mm": 0.73,
+          "beads_min_mm": 0.22,
+          "missing_slices": 2,
+          "passes": [
+            0,
+            1.3,
+            2
+          ],
+          "plastic_laid_over_room": 0.65,
+          "mm_per_s": 134,
+          "bead_kinds_mm": {
+            "Outer wall": 1.4,
+            "Gap infill": 0.0
+          }
+        },
+        {
+          "z_mm": 1.0,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.59,
+          "drawn_mean_mm": 0.8,
+          "beads_min_mm": 0.48,
+          "missing_slices": 4,
+          "passes": [
+            0,
+            1.7,
+            3
+          ],
+          "plastic_laid_over_room": 0.76,
+          "mm_per_s": 137,
+          "bead_kinds_mm": {
+            "Outer wall": 2.7,
+            "Gap infill": 0.6
+          }
+        },
+        {
+          "z_mm": 1.16,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.71,
+          "beads_min_mm": 0.17,
+          "missing_slices": 5,
+          "passes": [
+            0,
+            1.2,
+            2
+          ],
+          "plastic_laid_over_room": 0.63,
+          "mm_per_s": 118,
+          "bead_kinds_mm": {
+            "Outer wall": 2.3
+          }
+        },
+        {
+          "z_mm": 1.32,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.66,
+          "beads_min_mm": 0.35,
+          "missing_slices": 3,
+          "passes": [
+            0,
+            1.2,
+            2
+          ],
+          "plastic_laid_over_room": 0.68,
+          "mm_per_s": 90,
+          "bead_kinds_mm": {
+            "Outer wall": 2.3
+          }
+        },
+        {
+          "z_mm": 1.48,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.63,
+          "beads_min_mm": 0.51,
+          "missing_slices": 7,
+          "passes": [
+            0,
+            0.8,
+            2
+          ],
+          "plastic_laid_over_room": 0.49,
+          "mm_per_s": 72,
+          "bead_kinds_mm": {
+            "Outer wall": 1.6
+          }
+        },
+        {
+          "z_mm": 1.64,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.61,
+          "beads_min_mm": 0.64,
+          "missing_slices": 0,
+          "passes": [
+            1,
+            1.0,
+            1
+          ],
+          "plastic_laid_over_room": 0.97,
+          "mm_per_s": 56,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9
+          }
+        },
+        {
+          "z_mm": 1.8,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.6,
+          "beads_min_mm": 0.63,
+          "missing_slices": 0,
+          "passes": [
+            1,
+            1.0,
+            1
+          ],
+          "plastic_laid_over_room": 0.96,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9
+          }
+        },
+        {
+          "z_mm": 1.96,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.62,
+          "drawn_mean_mm": 0.62,
+          "beads_min_mm": 0.65,
+          "missing_slices": 0,
+          "passes": [
+            1,
+            1.0,
+            1
+          ],
+          "plastic_laid_over_room": 0.96,
+          "mm_per_s": 84,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9
+          }
+        },
+        {
+          "z_mm": 2.12,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.67,
+          "drawn_mean_mm": 0.67,
+          "beads_min_mm": 0.67,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.11,
+          "mm_per_s": 114,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.28,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.76,
+          "drawn_mean_mm": 0.76,
+          "beads_min_mm": 0.76,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.97,
+          "mm_per_s": 86,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6
+          }
+        },
+        {
+          "z_mm": 2.44,
+          "length_mm": 1.7,
+          "drawn_min_mm": 0.91,
+          "drawn_mean_mm": 0.91,
+          "beads_min_mm": 0.91,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 84,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 1.7
+          }
+        }
+      ],
+      "braid_to_wall_mm": {
+        "least": 0.14,
+        "bottle": 0.14
+      }
+    },
+    "local_width": {
+      "time": "16m 37s",
+      "overhangs_reaching_2mm_or_starting_in_air": [],
+      "what": "0.32 mm walls in a box round the slot wall",
+      "wall_drawn_min_mm": 0.54,
+      "layers_with_a_hole": 0,
+      "layers_where_the_beads_do_not_touch": 0,
+      "plastic_laid_over_room": [
+        0.89,
+        0.92
+      ],
+      "passes_at_z_1.8": 2.0,
+      "narrowest_bond_between_full_layers_mm": 0.6,
+      "lip_edges_turn_deg": {
+        "30_deg": [
+          25.8,
+          4.2
+        ],
+        "60_deg": [
+          27.2,
+          12.8,
+          10.2,
+          5.5,
+          4.2
+        ]
+      },
+      "layers": [
+        {
+          "z_mm": 0.84,
+          "length_mm": 1.1,
+          "drawn_min_mm": 0.54,
+          "drawn_mean_mm": 0.73,
+          "beads_min_mm": 0.32,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.1,
+            3
+          ],
+          "plastic_laid_over_room": 0.81,
+          "mm_per_s": 47,
+          "bead_kinds_mm": {
+            "Outer wall": 2.0,
+            "Gap infill": 0.3
+          }
+        },
+        {
+          "z_mm": 1.0,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.59,
+          "drawn_mean_mm": 0.8,
+          "beads_min_mm": 0.32,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.2,
+            3
+          ],
+          "plastic_laid_over_room": 0.83,
+          "mm_per_s": 48,
+          "bead_kinds_mm": {
+            "Outer wall": 3.5,
+            "Gap infill": 0.7
+          }
+        },
+        {
+          "z_mm": 1.16,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.71,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.6,
+            3
+          ],
+          "plastic_laid_over_room": 0.9,
+          "mm_per_s": 60,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8,
+            "Gap infill": 1.1
+          }
+        },
+        {
+          "z_mm": 1.32,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.66,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.6,
+            3
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 58,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8,
+            "Gap infill": 1.0
+          }
+        },
+        {
+          "z_mm": 1.48,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.63,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.4,
+            3
+          ],
+          "plastic_laid_over_room": 0.9,
+          "mm_per_s": 58,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8,
+            "Gap infill": 0.8
+          }
+        },
+        {
+          "z_mm": 1.64,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.61,
+          "beads_min_mm": 0.61,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 53,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.8,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.6,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 60,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.96,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.62,
+          "drawn_mean_mm": 0.62,
+          "beads_min_mm": 0.62,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.89,
+          "mm_per_s": 61,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.12,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.67,
+          "drawn_mean_mm": 0.67,
+          "beads_min_mm": 0.67,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 67,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8,
+            "Gap infill": 1.9
+          }
+        },
+        {
+          "z_mm": 2.28,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.76,
+          "drawn_mean_mm": 0.76,
+          "beads_min_mm": 0.76,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 56,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6,
+            "Gap infill": 1.8
+          }
+        },
+        {
+          "z_mm": 2.44,
+          "length_mm": 1.7,
+          "drawn_min_mm": 0.91,
+          "drawn_mean_mm": 0.91,
+          "beads_min_mm": 0.91,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 51,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 1.7
+          }
+        }
+      ],
+      "braid_to_wall_mm": {
+        "least": 0.14,
+        "bottle": 0.14
+      }
+    },
+    "fine_layers": {
+      "time": "38m 9s",
+      "overhangs_reaching_2mm_or_starting_in_air": [],
+      "what": "whole part in 0.08 mm layers",
+      "wall_drawn_min_mm": 0.55,
+      "layers_with_a_hole": 0,
+      "layers_where_the_beads_do_not_touch": 1,
+      "plastic_laid_over_room": [
+        0.89,
+        1.29
+      ],
+      "passes_at_z_1.8": 2.0,
+      "narrowest_bond_between_full_layers_mm": 0.34,
+      "lip_edges_turn_deg": {
+        "30_deg": [
+          20.0,
+          6.5,
+          3.5
+        ],
+        "60_deg": [
+          20.0,
+          8.8,
+          6.5,
+          5.8,
+          5.2,
+          5.0,
+          4.5,
+          3.5,
+          0.8
+        ]
+      },
+      "layers": [
+        {
+          "z_mm": 0.84,
+          "length_mm": 1.3,
+          "drawn_min_mm": 0.55,
+          "drawn_mean_mm": 0.74,
+          "beads_min_mm": 0.18,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            1.6,
+            3
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 91,
+          "bead_kinds_mm": {
+            "Outer wall": 2.2,
+            "Gap infill": 0.2
+          }
+        },
+        {
+          "z_mm": 0.92,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.58,
+          "drawn_mean_mm": 0.84,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.96,
+          "mm_per_s": 84,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 0.4
+          }
+        },
+        {
+          "z_mm": 1.0,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.78,
+          "beads_min_mm": 0.5,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.1,
+            3
+          ],
+          "plastic_laid_over_room": 0.98,
+          "mm_per_s": 85,
+          "bead_kinds_mm": {
+            "Outer wall": 3.5,
+            "Gap infill": 0.6
+          }
+        },
+        {
+          "z_mm": 1.08,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.73,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.1,
+            3
+          ],
+          "plastic_laid_over_room": 1.02,
+          "mm_per_s": 82,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6,
+            "Gap infill": 0.3
+          }
+        },
+        {
+          "z_mm": 1.16,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.7,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.1,
+          "mm_per_s": 80,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.24,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.67,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.16,
+          "mm_per_s": 80,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.32,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.65,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.19,
+          "mm_per_s": 81,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.4,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.64,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.22,
+          "mm_per_s": 80,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.48,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.62,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.24,
+          "mm_per_s": 83,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.56,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.61,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.27,
+          "mm_per_s": 82,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.64,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.6,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.28,
+          "mm_per_s": 82,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.72,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.6,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.29,
+          "mm_per_s": 82,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.8,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.6,
+          "drawn_mean_mm": 0.6,
+          "beads_min_mm": 0.6,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.29,
+          "mm_per_s": 83,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.88,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.61,
+          "drawn_mean_mm": 0.61,
+          "beads_min_mm": 0.61,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.27,
+          "mm_per_s": 82,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.96,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.63,
+          "drawn_mean_mm": 0.63,
+          "beads_min_mm": 0.63,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.24,
+          "mm_per_s": 84,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.04,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.65,
+          "drawn_mean_mm": 0.65,
+          "beads_min_mm": 0.65,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.19,
+          "mm_per_s": 85,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.12,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.69,
+          "drawn_mean_mm": 0.69,
+          "beads_min_mm": 0.69,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.13,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.2,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.73,
+          "drawn_mean_mm": 0.73,
+          "beads_min_mm": 0.73,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.06,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6
+          }
+        },
+        {
+          "z_mm": 2.28,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.79,
+          "drawn_mean_mm": 0.79,
+          "beads_min_mm": 0.79,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.98,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6
+          }
+        },
+        {
+          "z_mm": 2.36,
+          "length_mm": 1.7,
+          "drawn_min_mm": 0.87,
+          "drawn_mean_mm": 0.87,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.89,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4
+          }
+        },
+        {
+          "z_mm": 2.44,
+          "length_mm": 1.7,
+          "drawn_min_mm": 0.97,
+          "drawn_mean_mm": 0.97,
+          "beads_min_mm": 0.97,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.93,
+          "mm_per_s": 76,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 1.7
+          }
+        }
+      ],
+      "braid_to_wall_mm": {
+        "least": 0.14,
+        "bottle": 0.14
+      }
+    },
+    "on_side": {
+      "time": "22m 15s",
+      "overhangs_reaching_2mm_or_starting_in_air": [
+        {
+          "z_mm": 3.64,
+          "area_mm2": 96.9,
+          "reach_mm": 10.7,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        },
+        {
+          "z_mm": 7.32,
+          "area_mm2": 0.06,
+          "reach_mm": 1.1,
+          "starts_in_air": true,
+          "supported_share": 0.0
+        },
+        {
+          "z_mm": 7.64,
+          "area_mm2": 50.91,
+          "reach_mm": 2.8,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ],
+      "what": "printed on its side"
+    },
+    "add_0.10": {
+      "time": "20m 38s",
+      "overhangs_reaching_2mm_or_starting_in_air": [],
+      "what": "slot wall 0.10 mm thicker on the slot side",
+      "wall_drawn_min_mm": 0.64,
+      "layers_with_a_hole": 0,
+      "layers_where_the_beads_do_not_touch": 1,
+      "plastic_laid_over_room": [
+        0.86,
+        1.06
+      ],
+      "passes_at_z_1.8": 2.0,
+      "narrowest_bond_between_full_layers_mm": 0.33,
+      "lip_edges_turn_deg": {
+        "30_deg": [
+          25.8,
+          4.2
+        ],
+        "60_deg": [
+          27.2,
+          12.8,
+          10.5,
+          5.2,
+          4.2
+        ]
+      },
+      "layers": [
+        {
+          "z_mm": 0.84,
+          "length_mm": 1.1,
+          "drawn_min_mm": 0.64,
+          "drawn_mean_mm": 0.83,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            1.8,
+            3
+          ],
+          "plastic_laid_over_room": 0.8,
+          "mm_per_s": 87,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9,
+            "Gap infill": 0.2
+          }
+        },
+        {
+          "z_mm": 1.0,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.69,
+          "drawn_mean_mm": 0.9,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.1,
+            3
+          ],
+          "plastic_laid_over_room": 0.86,
+          "mm_per_s": 81,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 0.5
+          }
+        },
+        {
+          "z_mm": 1.16,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.7,
+          "drawn_mean_mm": 0.81,
+          "beads_min_mm": 0.7,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.2,
+            3
+          ],
+          "plastic_laid_over_room": 0.93,
+          "mm_per_s": 92,
+          "bead_kinds_mm": {
+            "Outer wall": 3.7,
+            "Gap infill": 0.6
+          }
+        },
+        {
+          "z_mm": 1.32,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.7,
+          "drawn_mean_mm": 0.76,
+          "beads_min_mm": 0.7,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.98,
+          "mm_per_s": 86,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.48,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.7,
+          "drawn_mean_mm": 0.73,
+          "beads_min_mm": 0.7,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.02,
+          "mm_per_s": 90,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.64,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.7,
+          "drawn_mean_mm": 0.71,
+          "beads_min_mm": 0.71,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.05,
+          "mm_per_s": 96,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.8,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.7,
+          "drawn_mean_mm": 0.7,
+          "beads_min_mm": 0.7,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.06,
+          "mm_per_s": 103,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.96,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.72,
+          "drawn_mean_mm": 0.72,
+          "beads_min_mm": 0.72,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 1.03,
+          "mm_per_s": 105,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.12,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.77,
+          "drawn_mean_mm": 0.77,
+          "beads_min_mm": 0.77,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.96,
+          "mm_per_s": 113,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.28,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.86,
+          "drawn_mean_mm": 0.86,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.86,
+          "mm_per_s": 86,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6
+          }
+        },
+        {
+          "z_mm": 2.44,
+          "length_mm": 1.7,
+          "drawn_min_mm": 1.01,
+          "drawn_mean_mm": 1.01,
+          "beads_min_mm": 1.01,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 82,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 1.7
+          }
+        }
+      ],
+      "braid_to_wall_mm": {
+        "least": 0.04,
+        "bottle": 0.04
+      }
+    },
+    "add_0.20": {
+      "time": "20m 41s",
+      "overhangs_reaching_2mm_or_starting_in_air": [],
+      "what": "slot wall 0.20 mm thicker on the slot side",
+      "wall_drawn_min_mm": 0.74,
+      "layers_with_a_hole": 0,
+      "layers_where_the_beads_do_not_touch": 3,
+      "plastic_laid_over_room": [
+        0.85,
+        0.93
+      ],
+      "passes_at_z_1.8": 2.0,
+      "narrowest_bond_between_full_layers_mm": 0.42,
+      "lip_edges_turn_deg": {
+        "30_deg": [
+          25.8,
+          4.2
+        ],
+        "60_deg": [
+          27.2,
+          12.8,
+          10.5,
+          5.2,
+          4.2
+        ]
+      },
+      "layers": [
+        {
+          "z_mm": 0.84,
+          "length_mm": 1.1,
+          "drawn_min_mm": 0.74,
+          "drawn_mean_mm": 0.93,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.1,
+            3
+          ],
+          "plastic_laid_over_room": 0.75,
+          "mm_per_s": 105,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9,
+            "Gap infill": 0.5
+          }
+        },
+        {
+          "z_mm": 1.0,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.79,
+          "drawn_mean_mm": 1.0,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.1,
+            3
+          ],
+          "plastic_laid_over_room": 0.82,
+          "mm_per_s": 78,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 0.6
+          }
+        },
+        {
+          "z_mm": 1.16,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.8,
+          "drawn_mean_mm": 0.91,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.4,
+            3
+          ],
+          "plastic_laid_over_room": 0.88,
+          "mm_per_s": 94,
+          "bead_kinds_mm": {
+            "Outer wall": 3.7,
+            "Gap infill": 1.0
+          }
+        },
+        {
+          "z_mm": 1.32,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.8,
+          "drawn_mean_mm": 0.86,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.4,
+            3
+          ],
+          "plastic_laid_over_room": 0.9,
+          "mm_per_s": 89,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8,
+            "Gap infill": 0.7
+          }
+        },
+        {
+          "z_mm": 1.48,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.8,
+          "drawn_mean_mm": 0.83,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.89,
+          "mm_per_s": 90,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.64,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.8,
+          "drawn_mean_mm": 0.81,
+          "beads_min_mm": 0.81,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 96,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.8,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.8,
+          "drawn_mean_mm": 0.8,
+          "beads_min_mm": 0.8,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.93,
+          "mm_per_s": 103,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.96,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.82,
+          "drawn_mean_mm": 0.82,
+          "beads_min_mm": 0.82,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 105,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.12,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.87,
+          "drawn_mean_mm": 0.87,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.85,
+          "mm_per_s": 113,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.28,
+          "length_mm": 1.8,
+          "drawn_min_mm": 0.96,
+          "drawn_mean_mm": 0.96,
+          "beads_min_mm": 0.96,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 96,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6,
+            "Gap infill": 1.8
+          }
+        },
+        {
+          "z_mm": 2.44,
+          "length_mm": 1.7,
+          "drawn_min_mm": 1.11,
+          "drawn_mean_mm": 1.11,
+          "beads_min_mm": 1.11,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 82,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 1.7
+          }
+        }
+      ],
+      "braid_to_wall_mm": {
+        "least": -0.06,
+        "bottle": -0.06
+      }
+    },
+    "add_0.25": {
+      "time": "20m 43s",
+      "overhangs_reaching_2mm_or_starting_in_air": [],
+      "what": "slot wall 0.25 mm thicker, slot as narrow as its tunnel",
+      "wall_drawn_min_mm": 0.79,
+      "layers_with_a_hole": 0,
+      "layers_where_the_beads_do_not_touch": 5,
+      "plastic_laid_over_room": [
+        0.85,
+        0.92
+      ],
+      "passes_at_z_1.8": 2.0,
+      "narrowest_bond_between_full_layers_mm": 0.42,
+      "lip_edges_turn_deg": {
+        "30_deg": [
+          25.8,
+          4.2
+        ],
+        "60_deg": [
+          27.2,
+          12.8,
+          10.5,
+          5.2,
+          4.2
+        ]
+      },
+      "layers": [
+        {
+          "z_mm": 0.84,
+          "length_mm": 1.1,
+          "drawn_min_mm": 0.79,
+          "drawn_mean_mm": 0.98,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.71,
+          "mm_per_s": 103,
+          "bead_kinds_mm": {
+            "Outer wall": 1.9,
+            "Gap infill": 0.5
+          }
+        },
+        {
+          "z_mm": 1.0,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.84,
+          "drawn_mean_mm": 1.05,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.2,
+            3
+          ],
+          "plastic_laid_over_room": 0.81,
+          "mm_per_s": 77,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 0.7
+          }
+        },
+        {
+          "z_mm": 1.16,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.85,
+          "drawn_mean_mm": 0.96,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            0,
+            2.5,
+            3
+          ],
+          "plastic_laid_over_room": 0.87,
+          "mm_per_s": 97,
+          "bead_kinds_mm": {
+            "Outer wall": 3.7,
+            "Gap infill": 1.3
+          }
+        },
+        {
+          "z_mm": 1.32,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.85,
+          "drawn_mean_mm": 0.91,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.6,
+            3
+          ],
+          "plastic_laid_over_room": 0.89,
+          "mm_per_s": 93,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8,
+            "Gap infill": 1.2
+          }
+        },
+        {
+          "z_mm": 1.48,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.85,
+          "drawn_mean_mm": 0.88,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.7,
+            3
+          ],
+          "plastic_laid_over_room": 0.9,
+          "mm_per_s": 97,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8,
+            "Gap infill": 1.2
+          }
+        },
+        {
+          "z_mm": 1.64,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.85,
+          "drawn_mean_mm": 0.86,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.87,
+          "mm_per_s": 97,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.8,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.85,
+          "drawn_mean_mm": 0.85,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.87,
+          "mm_per_s": 104,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 1.96,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.87,
+          "drawn_mean_mm": 0.87,
+          "beads_min_mm": 0.42,
+          "missing_slices": 0,
+          "passes": [
+            2,
+            2.0,
+            2
+          ],
+          "plastic_laid_over_room": 0.85,
+          "mm_per_s": 106,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8
+          }
+        },
+        {
+          "z_mm": 2.12,
+          "length_mm": 1.9,
+          "drawn_min_mm": 0.92,
+          "drawn_mean_mm": 0.92,
+          "beads_min_mm": 0.92,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 114,
+          "bead_kinds_mm": {
+            "Outer wall": 3.8,
+            "Gap infill": 1.9
+          }
+        },
+        {
+          "z_mm": 2.28,
+          "length_mm": 1.8,
+          "drawn_min_mm": 1.01,
+          "drawn_mean_mm": 1.01,
+          "beads_min_mm": 1.01,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.91,
+          "mm_per_s": 98,
+          "bead_kinds_mm": {
+            "Outer wall": 3.6,
+            "Gap infill": 1.8
+          }
+        },
+        {
+          "z_mm": 2.44,
+          "length_mm": 1.7,
+          "drawn_min_mm": 1.16,
+          "drawn_mean_mm": 1.16,
+          "beads_min_mm": 1.16,
+          "missing_slices": 0,
+          "passes": [
+            3,
+            3.0,
+            3
+          ],
+          "plastic_laid_over_room": 0.92,
+          "mm_per_s": 84,
+          "bead_kinds_mm": {
+            "Outer wall": 3.4,
+            "Gap infill": 1.7
+          }
+        }
+      ],
+      "braid_to_wall_mm": {
+        "least": -0.11,
+        "bottle": -0.11
+      }
+    }
+  }
+}

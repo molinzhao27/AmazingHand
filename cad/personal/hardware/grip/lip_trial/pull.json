@@ -1,0 +1,386 @@
+{
+  "status": "Sliced and calculated only. Nothing printed or pulled. Stresses rank places in the part and are no strength.",
+  "sample_plate_checks_pass": true,
+  "stl_sha256_16": {
+    "index": "b4c67154d31f6feb",
+    "middle": "f5dba9d35e5458b2",
+    "ring": "963200fa78a73020",
+    "little": "efad4e960b055674",
+    "index_no_wall": "567071c9ac4898ec",
+    "index_weak": "4765143c1ec03fdc"
+  },
+  "working_pull_N": 7.9,
+  "sample_plate": {
+    "parts": [
+      "index",
+      "index_no_wall",
+      "index_weak",
+      "little",
+      "middle",
+      "ring"
+    ],
+    "time": "1h 23m 40s",
+    "grams_total": 21.28,
+    "grams_support": 0.0,
+    "grams_brim": 0.39,
+    "printed_xy_mm": [
+      [
+        69.4,
+        111.7
+      ],
+      [
+        191.0,
+        151.1
+      ]
+    ],
+    "smallest_part_gap_mm": 8.0,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {
+      "middle": [
+        {
+          "z_mm": 5.24,
+          "area_mm2": 20.7,
+          "reach_mm": 2.1,
+          "starts_in_air": false,
+          "supported_share": 0.0
+        }
+      ]
+    },
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "1h 23m 42s",
+        "grams_total": 21.28
+      }
+    }
+  },
+  "elastic": [
+    {
+      "sample": "index",
+      "case": "in the finger, bottle pose, both lines",
+      "assist_N": 7.9,
+      "main_N": 5.3,
+      "lip_force_N": [
+        -0.15,
+        1.07,
+        -4.02
+      ],
+      "bricks": 369847,
+      "loose_bricks": 0,
+      "steps": 1743,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 0.78,
+          "layers_slid_MPa": 0.46,
+          "along_the_beads_MPa": 0.42
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 1.52,
+          "layers_slid_MPa": 3.26,
+          "along_the_beads_MPa": 1.14
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 0.86,
+          "layers_slid_MPa": 1.14,
+          "along_the_beads_MPa": 1.14
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.62
+    },
+    {
+      "sample": "index_no_wall",
+      "case": "in the finger, bottle pose, both lines",
+      "assist_N": 7.9,
+      "main_N": 5.3,
+      "lip_force_N": [
+        -0.15,
+        1.07,
+        -4.02
+      ],
+      "bricks": 369081,
+      "loose_bricks": 0,
+      "steps": 1781,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 1.63,
+          "layers_slid_MPa": 0.37,
+          "along_the_beads_MPa": 0.32
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 1.64,
+          "layers_slid_MPa": 3.25,
+          "along_the_beads_MPa": 1.12
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 1.43,
+          "layers_slid_MPa": 1.5,
+          "along_the_beads_MPa": 1.47
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.08
+    },
+    {
+      "sample": "index",
+      "case": "clamped tail, 60 deg",
+      "assist_N": 7.9,
+      "main_N": 0.0,
+      "lip_force_N": [
+        0.07,
+        3.26,
+        -6.37
+      ],
+      "bricks": 244285,
+      "loose_bricks": 0,
+      "steps": 2763,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 1.51,
+          "layers_slid_MPa": 0.94,
+          "along_the_beads_MPa": 0.97
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 2.23,
+          "layers_slid_MPa": 3.57,
+          "along_the_beads_MPa": 1.55
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 0.83,
+          "layers_slid_MPa": 0.84,
+          "along_the_beads_MPa": 2.15
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.52
+    },
+    {
+      "sample": "index",
+      "case": "clamped tail, 30 deg",
+      "assist_N": 7.9,
+      "main_N": 0.0,
+      "lip_force_N": [
+        -0.16,
+        0.99,
+        -3.88
+      ],
+      "bricks": 244285,
+      "loose_bricks": 0,
+      "steps": 2813,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 0.72,
+          "layers_slid_MPa": 0.47,
+          "along_the_beads_MPa": 0.32
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 1.35,
+          "layers_slid_MPa": 3.19,
+          "along_the_beads_MPa": 1.21
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 0.61,
+          "layers_slid_MPa": 0.76,
+          "along_the_beads_MPa": 1.79
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.27
+    },
+    {
+      "sample": "middle",
+      "case": "clamped tail, 30 deg",
+      "assist_N": 7.9,
+      "main_N": 0.0,
+      "lip_force_N": [
+        0.35,
+        1.1,
+        -4.03
+      ],
+      "bricks": 320981,
+      "loose_bricks": 0,
+      "steps": 2972,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 0.42,
+          "layers_slid_MPa": 0.39,
+          "along_the_beads_MPa": 0.23
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 1.13,
+          "layers_slid_MPa": 3.02,
+          "along_the_beads_MPa": 1.07
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 0.48,
+          "layers_slid_MPa": 0.64,
+          "along_the_beads_MPa": 1.62
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.24
+    },
+    {
+      "sample": "ring",
+      "case": "clamped tail, 30 deg",
+      "assist_N": 7.9,
+      "main_N": 0.0,
+      "lip_force_N": [
+        -0.1,
+        1.03,
+        -3.96
+      ],
+      "bricks": 281835,
+      "loose_bricks": 0,
+      "steps": 2985,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 0.39,
+          "layers_slid_MPa": 0.31,
+          "along_the_beads_MPa": 0.24
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 1.26,
+          "layers_slid_MPa": 3.05,
+          "along_the_beads_MPa": 0.94
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 0.61,
+          "layers_slid_MPa": 0.69,
+          "along_the_beads_MPa": 1.64
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.27
+    },
+    {
+      "sample": "little",
+      "case": "clamped tail, 30 deg",
+      "assist_N": 7.9,
+      "main_N": 0.0,
+      "lip_force_N": [
+        0.13,
+        0.93,
+        -3.82
+      ],
+      "bricks": 217695,
+      "loose_bricks": 0,
+      "steps": 2689,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 0.61,
+          "layers_slid_MPa": 0.37,
+          "along_the_beads_MPa": 0.36
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 1.51,
+          "layers_slid_MPa": 2.88,
+          "along_the_beads_MPa": 1.11
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 0.73,
+          "layers_slid_MPa": 0.71,
+          "along_the_beads_MPa": 1.74
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.25
+    },
+    {
+      "sample": "index_no_wall",
+      "case": "clamped tail, 30 deg",
+      "assist_N": 7.9,
+      "main_N": 0.0,
+      "lip_force_N": [
+        -0.16,
+        0.99,
+        -3.88
+      ],
+      "bricks": 243540,
+      "loose_bricks": 0,
+      "steps": 2875,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 1.02,
+          "layers_slid_MPa": 0.48,
+          "along_the_beads_MPa": 0.47
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 1.45,
+          "layers_slid_MPa": 3.2,
+          "along_the_beads_MPa": 1.22
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 0.59,
+          "layers_slid_MPa": 0.76,
+          "along_the_beads_MPa": 1.79
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.05
+    },
+    {
+      "sample": "index_weak",
+      "case": "clamped tail, 30 deg",
+      "assist_N": 7.9,
+      "main_N": 0.0,
+      "lip_force_N": [
+        -0.16,
+        0.99,
+        -3.88
+      ],
+      "bricks": 234435,
+      "loose_bricks": 0,
+      "steps": 2829,
+      "peaks": {
+        "slot wall": {
+          "layers_pulled_apart_MPa": 0.76,
+          "layers_slid_MPa": 0.63,
+          "along_the_beads_MPa": 1.5
+        },
+        "lip and tunnel": {
+          "layers_pulled_apart_MPa": 5.26,
+          "layers_slid_MPa": 6.18,
+          "along_the_beads_MPa": 10.69
+        },
+        "elsewhere": {
+          "layers_pulled_apart_MPa": 0.6,
+          "layers_slid_MPa": 0.76,
+          "along_the_beads_MPa": 1.77
+        }
+      },
+      "pull_through_the_slot_wall_N": 0.05
+    }
+  ]
+}
