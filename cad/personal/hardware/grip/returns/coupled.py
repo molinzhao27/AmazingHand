@@ -110,8 +110,9 @@ def main_line(name):
     pulled = [a.antiderivative() for a in cut]
     turned = [CubicSpline(np.radians(g), t) for g, t in zip(grid, turn)]
     lo = f.lo
-    axes = (np.r_[lo[0], np.arange(max(np.ceil(lo[0] + 0.5), 1), 9, 2), 12.0, 16.0, 21.0], np.r_[lo[1], np.arange(0, 7, 1.0), 8.0, 10.0, PIP_FREE],
-            np.r_[lo[2], np.arange(3, 31, 3.0), 36.0, 45.0, 55.0, 65.0, f.hi[2]])
+    mcp = np.array([0, 1, 2, 4, 6, 9, 13, 21.0])
+    axes = (np.r_[lo[0], mcp[mcp > lo[0]]], np.r_[lo[1], np.arange(0, 7, 1.0), 8.0, 10.0, PIP_FREE],
+            np.r_[lo[2], 0, 1.5, 3, 6, 9, 12, 16, 20, 25, 30, 37, 45, 60, f.hi[2]])
     miss = np.zeros([len(a) for a in axes] + [7])
     r0 = np.radians(base)
     for i, q0 in enumerate(axes[0]):

@@ -1565,7 +1565,7 @@
         }
       },
       "rest_stiffness_Nmm_per_deg": 0.03554268642796191,
-      "leftover_carriage_N_allowed": 0.26725516086386564,
+      "leftover_carriage_N_allowed": 0.26725437376686184,
       "mujoco": {
         "index_mcp_elastic": {
           "stiffness_N_per_m": 1368.211161727313,
@@ -2208,7 +2208,7 @@
         }
       },
       "rest_stiffness_Nmm_per_deg": 0.03041245260424134,
-      "leftover_carriage_N_allowed": 0.3366897327219418,
+      "leftover_carriage_N_allowed": 0.3385506474928352,
       "mujoco": {
         "middle_mcp_elastic": {
           "stiffness_N_per_m": 1297.84695456466,
@@ -2851,7 +2851,7 @@
         }
       },
       "rest_stiffness_Nmm_per_deg": 0.03196247589869235,
-      "leftover_carriage_N_allowed": 0.41052220831176633,
+      "leftover_carriage_N_allowed": 0.41290684930903626,
       "mujoco": {
         "ring_mcp_elastic": {
           "stiffness_N_per_m": 1394.1569225352773,
@@ -3494,7 +3494,7 @@
         }
       },
       "rest_stiffness_Nmm_per_deg": 0.029204039545678136,
-      "leftover_carriage_N_allowed": 0.4436096044719422,
+      "leftover_carriage_N_allowed": 0.44653971549955096,
       "mujoco": {
         "little_mcp_elastic": {
           "stiffness_N_per_m": 1746.3243497381286,
