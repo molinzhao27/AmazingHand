@@ -239,8 +239,13 @@ def job(name, files, supports, root, save):
     with zipfile.ZipFile(folder / f"{name}.3mf") as z:
         warnings = re.findall(r'<warning msg="([^"]+)"', z.read("Metadata/slice_info.config").decode())
     air = {n: o for n, m in meshes.items() if (o := overhangs(m, support))}
-    where = [min((o.centroid.distance(Point(m.bounds[:, :2].mean(0))) for k, o in objects.items() if k.startswith(n + ".stl")),
-                 default=999) for n, m in meshes.items()]
+    # The slicer emits an XY convex hull. Compare like shapes, including
+    # orientation. An L-shaped rail's centroid is 10.7 mm off its box centre.
+    where = []
+    for n, mesh in meshes.items():
+        hull = MultiPoint(mesh.vertices[:, :2]).convex_hull
+        where.append(min((o.hausdorff_distance(hull) for k, o in objects.items()
+                          if k.startswith(n + ".stl")), default=999))
     support_g = sum(v for k, v in length.items() if k.startswith("Support")) * per_mm
     checks = {
         "part_count": len(objects) == len(files) == len(meshes),

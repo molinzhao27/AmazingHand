@@ -1,4 +1,145 @@
 {
+  "dummy_drum_mount": {
+    "parts": [
+      "dummy_servo"
+    ],
+    "time": "17m 31s",
+    "grams_total": 5.15,
+    "grams_support": 0.0,
+    "grams_brim": 0.09,
+    "printed_xy_mm": [
+      [
+        115.2,
+        105.9
+      ],
+      [
+        144.8,
+        153.9
+      ]
+    ],
+    "smallest_part_gap_mm": null,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {},
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "17m 31s",
+        "grams_total": 5.15
+      }
+    },
+    "part_grams": 5.06
+  },
+  "sheath_test": {
+    "parts": [
+      "end_drive",
+      "end_hand",
+      "gate",
+      "gate_b"
+    ],
+    "time": "1h 3m 54s",
+    "grams_total": 19.42,
+    "grams_support": 0.0,
+    "grams_brim": 0.25,
+    "printed_xy_mm": [
+      [
+        55.4,
+        120.4
+      ],
+      [
+        204.6,
+        139.6
+      ]
+    ],
+    "smallest_part_gap_mm": 8.0,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {},
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "1h 3m 54s",
+        "grams_total": 19.42
+      }
+    },
+    "part_grams": 19.17
+  },
   "rear_comb": {
     "parts": [
       "rear_comb"
@@ -73,7 +214,7 @@
     "parts": [
       "front_comb"
     ],
-    "time": "1h 55m 54s",
+    "time": "1h 55m 55s",
     "grams_total": 40.63,
     "grams_support": 0.0,
     "grams_brim": 0.47,
@@ -221,7 +362,7 @@
       "hand_cap",
       "lid"
     ],
-    "time": "2h 30m 11s",
+    "time": "2h 30m 13s",
     "grams_total": 44.98,
     "grams_support": 0.0,
     "grams_brim": 0.63,

@@ -9,6 +9,8 @@ from .paths import HW, HERE
 
 OUT = HERE / "plates"
 JOBS = {
+    "dummy_drum_mount": [HW / "drum_test/dummy_servo.stl"],
+    "sheath_test": sorted((HW / "sheaths/stl").glob("*.stl")),
     "rear_comb": [HERE / "stl/rear_comb.stl"],
     "front_comb": [HERE / "stl/front_comb.stl"],
     "spring_module": sorted((HW / "splay/stl").glob("*.stl")),
@@ -20,7 +22,12 @@ JOBS = {
 def run(n):
     with tempfile.TemporaryDirectory() as d:
         path = Path(d)
-        project = slicer.job(n, JOBS[n], False, path, False)
+        files = list(JOBS[n])
+        if n == "sheath_test":
+            gate = path / "gate_b.stl"
+            gate.write_bytes((HW / "sheaths/stl/gate.stl").read_bytes())
+            files.append(gate)
+        project = slicer.job(n, files, False, path, False)
         bad = [k for k, v in project["checks"].items() if not v]
         project["part_grams"] = round(
             project["grams_total"] - project["grams_brim"] - project["grams_support"], 2
@@ -41,7 +48,7 @@ def run(n):
 
 
 if __name__ == "__main__":
-    assert all(len(JOBS[k]) == v for k, v in zip(JOBS, [1, 1, 5, 6, 4]))
+    assert all(len(JOBS[k]) == v for k, v in zip(JOBS, [1, 3, 1, 1, 5, 6, 4], strict=True))
     OUT.mkdir(exist_ok=True)
     with ProcessPoolExecutor(3) as pool:
         projects = dict(zip(JOBS, pool.map(run, JOBS)))

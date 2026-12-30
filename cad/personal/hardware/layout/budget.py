@@ -47,7 +47,7 @@ MARGIN = 1.0
 SLACK = 1.5
 SPRING_GAP = 1.5
 AREA = pi * (2.0**2 - 1.0**2) / 4
-COMMON_TURN = 2 * transmission.WINDOW * 2 * pi / transmission.COUNTS
+WINDOWS = P.read("layout/windows.json")
 
 
 def mean_factor(w):
@@ -107,7 +107,9 @@ def analyze(c, mu, EA_N, PTFE_MPa, digit_turn_fraction, added_N, edge):
     slack = SLACK if c in P.splay else MARGIN
     total = geometric + stretch + shortening + spring + PLAY + slack
     bound = geometric + full_line + rigid_bound + spring + PLAY + slack
-    motor = min(r * COMMON_TURN, r * radians(transmission.MAX_TURN))
+    half_window = WINDOWS["half_turn_counts"][k]
+    sweep = 2 * half_window * 2 * pi / transmission.COUNTS
+    motor = r * min(sweep, radians(transmission.MAX_TURN))
     needed = desk * OVER_WORK
     travel = motor - bound
     release_slack = P.release["travel"]["useful"] - (bound - spring)
@@ -133,6 +135,7 @@ def analyze(c, mu, EA_N, PTFE_MPa, digit_turn_fraction, added_N, edge):
         play_mm=PLAY,
         total_mm=total,
         upper_mm=bound,
+        half_window_counts=half_window,
         drum_capacity_mm=motor,
         drum_left_mm=travel,
         coupler_left_mm=release_slack,

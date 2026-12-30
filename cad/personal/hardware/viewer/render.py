@@ -61,7 +61,7 @@ def model(pose, angle, position, finish, materials):
     mats = np.array(spec["frames"][pose])
     for item in spec["parts"]:
         k, n, bone = item["kind"], item["name"], item["bone"]
-        if k == "stand" or (finish and k not in ("wrist", "head")):
+        if k in ("stand", "liner") or (finish and k not in ("wrist", "head")):
             continue
         data = np.load(BUILD / "meshes" / f"{n}.npz")
         T = mats[bone]

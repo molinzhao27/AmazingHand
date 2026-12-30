@@ -1,0 +1,5 @@
+{
+  "scope": "Mechanical window for unpowered drum tests only",
+  "half_turn_counts": {"flex": 1430, "side": 1300},
+  "center_wrap_deg": {"flex": 195.0, "side": 188.0}
+}

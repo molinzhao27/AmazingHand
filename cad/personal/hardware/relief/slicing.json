@@ -46,7 +46,7 @@
     "shoe_left",
     "shoe_right"
    ],
-   "time": "4h 19m 58s",
+   "time": "4h 20m 0s",
    "grams_total": 94.88,
    "slicer_warnings": [
     "bed_temperature_too_high_than_filament"
@@ -60,7 +60,7 @@
     "brim_printed": true,
     "supports_as_planned": true,
     "on_bed": true,
-    "placed_as_laid_out": false,
+    "placed_as_laid_out": true,
     "brims_separate": true,
     "no_unsupported_start_in_air": true,
     "project_3mf_clean": true,

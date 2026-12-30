@@ -28,8 +28,9 @@ MOTION = json.loads((HW / "assembly/interference.json").read_text())["range_rela
 COUPLER = json.loads((HW / "release/release.json").read_text())["travel"]["useful"]
 
 TURN = 4096  # output-shaft steps per turn, used only to translate the rack's +-1300 into degrees
-HALF = {"flex": 1430, "side": 1300}  # D: recommended half range
-W0 = {"flex": 195.0, "side": 188.0}  # D: middle position
+WINDOWS = json.loads((HW / "layout/windows.json").read_text())
+HALF = WINDOWS["half_turn_counts"]
+W0 = WINDOWS["center_wrap_deg"]
 W_MIN = 60.0  # dead wrap the rack already insists on, desk/check_rack.py
 TOOTH = 3.6 / 2  # 25-tooth spline and four horn holes together index in 3.6 deg steps
 READ = {"flex": 2.0, "side": 3.0}  # I: reading the paper dial by eye, deg
@@ -227,6 +228,8 @@ def main():
         x = (-1 if kind == "flex" else 1) * R.MODULE_X + R.channels(R.N)[list(PORTS).index(c) % 5] + r
         ok[f"{c} leaves the drum in line with its port and release"] = bool(np.allclose([x, R.Z_LINE], [port["xyz"][0], port["xyz"][2]], atol=2e-3)
                                                                             and np.allclose(LAYOUT[c]["port_mm"], [x, R.Z_LINE], atol=2e-3) and port["direction"] == [0, 1, 0])
+        ok[f"{c} window matches routed budget"] = (b["half_window_counts"] == HALF[kind] and
+            abs(b["drum_capacity_mm"] - 4 * pi * HALF[kind] * r / TURN) < .0001)
         ok[f"{c} fits with losses"] = rows[c]["at_recommended"]["left_after_losses_mm"] > 1.0
     # need grows with tension: straight part of layout/budget.py, stretch and sheath squeeze both scale with it
     b = BUDGET["nominal"]["middle_flex"]

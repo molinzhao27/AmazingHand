@@ -199,8 +199,8 @@ function controlsForDigits(){
       input.setAttribute('aria-label',label(n)+' '+text)
       input.title=label(n)+' '+text
       input.oninput=()=>adjust(n,k)
-      input.onpointerdown=()=>{focused=id;position(state)}
-      input.onchange=input.onblur=()=>{focused=null;position(state)}
+      input.onfocus=input.onpointerdown=()=>{focused=id;position(state)}
+      input.onblur=()=>{focused=null;position(state)}
       value.setAttribute('for',id)
       row.append(input,value)
       $('lines').append(row)
