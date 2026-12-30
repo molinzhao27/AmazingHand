@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right hand | Supply list</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1000px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f8f7;color:#172d2a;padding:22px} h1{font-size:clamp(28px,5vw,39px);letter-spacing:-.04em;line-height:1.08;margin:.25em 0} p{margin:.45em 0 1em;max-width:78ch} b, h2, h3,strong{font-weight:620} small{font-size:12px;color:#506560}.eyebrow{color:#086559;font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.12em} .bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#fff;padding:16px;border:1px solid #dfe5e3;border-radius:14px}
+output{font-size:23px;letter-spacing:-.5px;font-weight:660;display:block} .money,output,#delta{font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}select,button,input[type=search]{font:inherit;color:inherit;border:1px solid #cbd8d4;border-radius:8px;padding:9px 12px;background:white;max-width:100%;cursor:pointer} button:hover{background:#e6efeb}
+#scope{font-weight:600}label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}input[type=checkbox]{accent-color:#116855;width:17px;height:17px;flex:none;margin:0} .cost{background:#155b50;border-radius:6px;color:white;padding:8px 14px} .cost:hover{background:#08443b}.note{font-size:13px;color:#49615b}.warn{padding:11px 13px;margin:16px 0;background:#f4ecdc;color:#654823;border-radius:9px;font-size:14px}
+h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:18px;margin:27px 0 9px;letter-spacing:-.3px}h2 .money{font-size:14px;white-space:nowrap}section{background:white;border:1px solid #dce6e1;border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:start;gap:10px;border-bottom:1px solid #e5ede9;padding:16px}.row:last-child{border:none}.row>input{margin-top:4px}
+.row label{font-size:15px;font-weight:600;display:block}.row .note{margin-top:4px}.row .need{margin-top:3px;font-size:14px} .row .money{font-size:15px;font-weight:560}.stock{background:#eef3f0;color:#526762}.stock .money{text-decoration:line-through;font-weight:400}
+a{color:#086559;font-size:13px;font-weight:520;text-underline-offset:3px;display:inline-block;margin:7px 15px 0 0}a:hover{color:#011d1a}hr{border:none;border-top:1px solid #d6e4df;margin-top:30px} summary{cursor:pointer;font-weight:600}details{margin-top:16px}footer{color:#405a54;margin:26px 0;font-size:13px}progress{width:170px;accent-color:#176252;vertical-align:middle;display:block;margin-top:4px}
+@media(max-width:610px){body{padding:14px}.row{padding:13px;grid-template-columns:20px minmax(0,1fr);gap:5px 8px}.row .money{grid-column:2;font-size:14px}.bar{gap:16px}.controls>*{font-size:14px}h2{font-size:16px}.row label{overflow-wrap:anywhere}h2 .money{font-size:13px}}
+@media print{body{background:white;padding:0;font-size:10pt}.controls,#saved{display:none} .row{break-inside:avoid}h2{break-after:avoid}section{overflow:visible}progress{display:none}a{margin-top:2px}}
+</style>
+<header><span class="eyebrow">199 mm right hand &nbsp; / &nbsp; 14 cords</span>
+<h1>What do I need to buy?</h1>
+<p class="note">Check off supplies already on hand to remove their cost. Prices cover whole packs. Amazon searches are marked separately from the seller used for the estimate.</p></header>
+<div class="warn"><b>Start with the pin and lip coupon.</b> The powered bottle grip still needs tested anchors and release links. These estimates are for planning. No orders will be placed.</div>
+<div class="bar">
+<div><small>Remaining estimate · USD</small><output id="total" aria-live="polite"></output></div>
+<div><small>Supplies on hand</small><div id="delta"></div><progress id="meter" max="100" aria-label="Share of items already on hand"></progress></div>
+<div><small>Need to source</small><div id="count"></div></div></div>
+<div class="controls">
+<select id="scope" aria-label="Build through"><option value="1">01 &nbsp; Pin and lip coupon</option><option value="2">02 &nbsp; Through the index trial</option><option value="4">03 &nbsp; Covered hand and wrist</option><option value="8" selected>04 &nbsp; Ten-drive desk build</option><option value="9">05 &nbsp; Include check tools</option></select>
+<button id="reuse">Try workshop spares</button>
+<button id="reset">Clear all checks</button>
+<button class="cost" id="print">Print list</button>
+</div>
+<div class="controls"><input id="search" type="search" placeholder="Find a part" aria-label="Find a part">
+<label><input id="needed" type="checkbox">Hide supplies on hand</label>
+<label id="springRow"><input id="experimental" type="checkbox">Try the $3.15 spring pack instead</label></div>
+<div class="note" id="saved"></div>
+<p class="note">Filters change which items you see. The estimate always covers the selected build stage. Whole-hand stock includes the wrist screws, a full assortment of pins and enough tube for the horizontal desk.</p>
+<main id="items"></main>
+<details><summary>Scope and unpriced equipment</summary><p>Prices are US examples around December 29, 2026. Filament, shipping, taxes and future revisions are excluded. Stand materials are free only with offcuts. The upright dead-weight station is a separate test. The two spring choices are alternatives. The trial pack needs four measured samples that pass preload, stroke and sag checks.</p><p>Allow for calibration masses, drivers, drill bits, a punch, saw, printer, glue, sandpaper, clamps, calipers and eye protection. Before a powered test, arrange access to soldering equipment, a current-limited supply, a scope and temperature measurement. A release that protects all lines has not been qualified.</p></details>
+<footer>The stocked-workshop shortcut checks only the supplies listed in the cost guide. Check your actual bins and untick anything you need. Never count fasteners already assigned to the arm.</footer>
+<script id="supply" type="application/json">__JSON__</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el('supply').textContent), storeKey='right-hand-14-supply-v1'
+const format=n=>'$'+(n/100).toFixed(2), range=(a,b)=>format(a)+(b!==a?'–'+format(b):'')
+let have=new Set()
+try{const saved=JSON.parse(localStorage.getItem(storeKey)||'[]');if(Array.isArray(saved))have=new Set(saved)}catch{}
+const make=(tag,cls,text)=>{const element=document.createElement(tag);if(cls)element.className=cls;if(text!==undefined)element.textContent=text;return element}
+const link=(url,title)=>{const a=make('a','',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function show(focusId){
+  const n=Number(el('scope').value), search=el('search').value.trim().toLowerCase()
+  const active=data.groups.slice(0,n), rows=data.rows.filter(r=>active.includes(r.group)).map(r=> {
+    if(r.id==='D6' && el('experimental').checked)return {...r,low:data.spring,high:data.spring,
+      item:'Trial pack · unverified spring rate',need:'0.7 × 9 × 35 mm spring steel, 10 pieces',
+      note:'Price may apply to a different size. Test four in their own cartridges. Return to catalog springs if they fail.',
+      source:'https://www.ebay.com/itm/204235423105',amazon:'https://www.amazon.com/s?k=compression+spring+0.7+9+35mm+steel'}
+    return r
+  })
+  const sum=(array,prop)=>array.reduce((v,r)=>v+(have.has(r.id)?0:r[prop]),0)
+  const lo=sum(rows,'low')
+  el('total').textContent=range(lo,sum(rows,'high'))
+  const owned=rows.filter(r=>have.has(r.id))
+  el('meter').value=owned.length/rows.length*100
+  el('delta').textContent=range(...['low','high'].map(key=>owned.reduce((a,r)=>a+r[key],0)))+' in stock'
+  el('count').textContent=rows.filter(p=>!have.has(p.id)).length+' of '+rows.length+' items'
+  el('springRow').style.display=n>4?'':'none'
+  const root=el('items')
+  root.replaceChildren()
+  for(const g of active){
+    const all=rows.filter(p=>p.group===g)
+    const visible=all.filter(r=>(!el('needed').checked||!have.has(r.id))&&
+      (!search||[r.id,r.item,r.need,r.note,r.group].join(' ').toLowerCase().includes(search)))
+    if(!visible.length)continue
+    const header=make('h2','',g),box=make('section')
+    header.append(make('span','money',range(sum(all,'low'),sum(all,'high'))))
+    root.append(header,box)
+    for(const r of visible){
+      const row=make('div','row'), input=make('input')
+      input.type='checkbox';input.id='p-'+r.id.replaceAll(' ','-');input.checked=have.has(r.id)
+      input.addEventListener('change',()=>{if(input.checked)have.add(r.id);else have.delete(r.id);show(input.id)})
+      if(input.checked)row.classList.add('stock')
+      const main=make('div'), title=make('label','',r.id+'  ·  '+r.item);title.htmlFor=input.id
+      main.append(title,make('div','need',r.need),make('div','note',r.note))
+      if(r.source&&r.match==='search')main.append(link(r.source,'Source'))
+      main.append(link(r.amazon,'Amazon '+r.match))
+      row.append(input,main,make('div','money',range(r.low,r.high)));box.append(row)
+    }
+  }
+  if(!root.children.length)root.append(make('p','note','No matching items. Clear the filter or check the build stage.'))
+  try{localStorage.setItem(storeKey,JSON.stringify([...have]));el('saved').textContent='Checks saved in this browser.'}catch{el('saved').textContent='Checks will last for this session only.'}
+  if(focusId)el(focusId)?.focus({preventScroll:true})
+}
+for(const id of ['scope','experimental','needed','search'])el(id).addEventListener('input',()=>show())
+el('reuse').onclick=()=>{have=new Set(data.reuse);show()}
+el('reset').onclick=()=>{have.clear();el('experimental').checked=el('needed').checked=false;el('search').value='';show()}
+el('print').onclick=()=>window.print()
+show()
+</script>
+</html>

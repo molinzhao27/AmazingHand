@@ -1,0 +1,97 @@
+{
+  "by_section": {
+    "Pin and lip": [
+      1697,
+      1697
+    ],
+    "Index trial": [
+      1957,
+      2196
+    ],
+    "Rest of hand": [
+      3725,
+      5525
+    ],
+    "White skin": [
+      1748,
+      3649
+    ],
+    "Desktop mechanics": [
+      3814,
+      4404
+    ],
+    "Ten motors": [
+      3550,
+      5018
+    ],
+    "Electronics": [
+      10657,
+      13868
+    ],
+    "Bench stock": [
+      0,
+      4800
+    ],
+    "Check tools": [
+      1200,
+      6059
+    ]
+  },
+  "coupon": [
+    1697,
+    1697
+  ],
+  "index": [
+    3654,
+    3893
+  ],
+  "hand_only": [
+    9127,
+    13067
+  ],
+  "bench_and_drives": [
+    27148,
+    41157
+  ],
+  "incl_listed_tools": [
+    28348,
+    47216
+  ],
+  "trial_springs": [
+    24467,
+    38256
+  ],
+  "reuse": [
+    19224,
+    23286
+  ],
+  "reuse_trial_springs": [
+    16543,
+    20385
+  ],
+  "spare_ids": [
+    "C3",
+    "C4",
+    "D1",
+    "D4",
+    "D5",
+    "E-B1",
+    "E-CORD",
+    "E-D1 D2 Q1",
+    "E-HS",
+    "E-P1-P10",
+    "E-R",
+    "E-USB",
+    "E-W",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H8",
+    "S4",
+    "W1",
+    "W2"
+  ],
+  "spring_trial_cents": 315,
+  "currency": "USD cents, whole line totals"
+}

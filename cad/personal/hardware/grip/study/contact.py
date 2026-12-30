@@ -69,7 +69,11 @@ class Case:
     # Start measuring slip before the supporting surface begins to descend.
     transfer_s: float = 0.5
     transfer_mm: float = 7.0
+    transfer_steps: int = 1
     noslip: int = 0
+    # For a pre-seated upright test only, include the actual opposition line
+    # and the thumb's modeled return. Other studies work from net seat torque.
+    opposition_nmm: float | None = None
 
 
 @lru_cache(maxsize=2)
@@ -233,13 +237,19 @@ def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
     if fit is None:
         fit = FITS[case.pose]
     if (
-        case.probes < 0
+        type(case.transfer_steps) is not int
+        or case.transfer_steps < 1
+        or case.probes < 0
         or case.probes > 25
         or case.patch_radius_mm <= 0
         or case.viscous_ns_m < 0
         or case.dt <= 0
         or case.mu < 0
         or case.mass <= 0
+        or (
+            case.opposition_nmm is not None
+            and (case.opposition_nmm < 0 or not np.isfinite(case.opposition_nmm))
+        )
         or case.line_n_mm < 0
         or min(case.seat_s, case.transfer_s, case.transfer_mm) < 0
     ):
@@ -297,6 +307,15 @@ def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
             )
             if k == 16:
                 j.set("range", vec([0, np.deg2rad(case.thumb_stop_deg)]))
+                if case.opposition_nmm is not None:
+                    # Add the fixed line torque to the return spring by
+                    # shifting its zero. No position actuator on this joint.
+                    rate0 = model.jnt_stiffness[k]
+                    j.set("stiffness", str(rate0))
+                    j.set(
+                        "springref",
+                        str(model.qpos_spring[k] + case.opposition_nmm * 0.001 / rate0),
+                    )
             elif case.free_side:
                 j.set("stiffness", str(model.jnt_stiffness[k]))
                 j.set("springref", str(model.qpos_spring[k]))
@@ -505,9 +524,17 @@ def settle(case, rig, fit, ctrl, m, d):
     settled.ctrl[:] = ctrl
     for i in range(count):
         u = (i + 1) / count
-        settled.mocap_pos[0] = (
-            origin + case.transfer_mm * 0.001 * u * u * (3 - 2 * u) * down
-        )
+        if case.transfer_steps > 1:
+            # Each card leaves a small drop followed by a dwell. Vary
+            # transfer time in the study because hand speed is unknown.
+            k = min(int(u * case.transfer_steps), case.transfer_steps - 1)
+            w = min(1.0, (u * case.transfer_steps - k) * 4.0)
+            advance = (k + w * w * (3 - 2 * w)) / case.transfer_steps
+            settled.mocap_pos[0] = origin + case.transfer_mm * 0.001 * advance * down
+        else:
+            settled.mocap_pos[0] = (
+                origin + case.transfer_mm * 0.001 * u * u * (3 - 2 * u) * down
+            )
         mj.mj_step(stage, settled)
         dz = (settled.qpos[bottle : bottle + 3] - before) * 1000
         axial = max(axial, abs(dz @ down))

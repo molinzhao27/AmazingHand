@@ -75,11 +75,11 @@ All 28 line passages are open in the sliced beads, with no support and nothing c
 | Main line, other links | 1.7 | 1.55 | 1.20 |
 | Elastic, links and base | 1.7 | 1.50 | 1.15 |
 
-- **Thin wall:** the drawn 0.5 mm wall between the assist slot and the main mouth is there in every layer, but in seven layers it is mostly **one 0.42 mm bead**. It is whole on screen. Its strength is unknown, which is why plate 1 exists.
+- **Thin wall.** The nominal 0.5 mm divider is present in every layer. The [detailed extrusion check](../lip_trial/README.md) found two overlapping passes giving about 0.6 mm of plastic through the narrow section. Print the coupon to check the edge that contacts the braid.
 - **Bridges:** the assist tunnel's ceiling has up to 5.3 mm of bead half over air. The main tunnel in the proximal link has 38 mm, as before. The fork roofs of the proximal and middle links reach 3.1 mm. Expect some droop and clear it by hand.
 - **1.2 mm elastic has no reserve.** Use 1.0 mm.
 - **Do not drill the 1.2 mm tunnels.** A bit would cut the slot wall or the pin wall in the fingertip.
-- **No shape change was needed.** If the coupon wall fails, the first thing to try is a 1.0 mm slot instead of 1.2 (`TROUGH` in `assist/cad.py`), which should thicken the wall by 0.1 mm. That is not modelled or sliced.
+- Keep the 1.2 mm slot. A trial with another 0.1 mm of divider left only 0.04 mm for the braid and the extrusion separated in one layer. If this coupon fails, stop and record the location. If it passes, the [disposable test samples](../lip_trial/README.md) let you investigate the load path separately. A passing coupon does not raise the 5 N limit.
 
 ## What was checked in CAD
 
