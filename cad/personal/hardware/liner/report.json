@@ -1,0 +1,256 @@
+{
+ "units": "mm",
+ "inputs_sha256": {
+  "hand_10.json": "6ca029c59e9cb0945623d21b0ecdcbeaa0369d696515d3a7446e12277dfc6fb9",
+  "palm_10.stl": "71a428dd29d0bf95731e3f3882393ed6cdd61aa5fb63c6ab7d958ac2124d2dc1",
+  "skin_rest.npz": "38a00136dfb4e9f74f0cd2464cec69939580537ff85eb33c231e2437d3602a3d",
+  "skin_straight.npz": "1ad04982a22b6c48b5288128cb53b69c3d2a0bec17592a4933949c4b3905572c",
+  "skin_spread.npz": "78fbdfe75c41c7f15accf7eefb9b2d7c7781c0723f55664036b956ee8edf535d",
+  "skin_curl.npz": "c734776fe4cb5b8175398410b0116435ab234de3a77cc3f877c2657978501dfd",
+  "skin_clear.npz": "ef0f84ed9e852ccfa2bc7c97ceb453567181483e5e29f72c1255576219edff13",
+  "skin_folded.npz": "e99e50475120e1911cbc8a98ae5c3be57e4b9d5ec01496ebcdc8a2b658bde8fb",
+  "skin_fist.npz": "28201e98c2221c870f813c886a2fda651f3646c6f356c00d731249455591b1aa",
+  "skin_point.npz": "388b84b13b7c07b19a36faa65669d710f8075bfc99fa941efa0f9205b0e4a641"
+ },
+ "palm_gap_bare": {
+  "rest": {
+   "area_mm2": 5012.32,
+   "median_mm": 11.99,
+   "deepest_mm": 23.18,
+   "area_deeper_than_mm2": {
+    "3": 4922.44,
+    "6": 4257.95,
+    "10": 3109.88
+   }
+  },
+  "spread": {
+   "area_mm2": 5010.3,
+   "median_mm": 12.04,
+   "deepest_mm": 23.2,
+   "area_deeper_than_mm2": {
+    "3": 4943.83,
+    "6": 4297.23,
+    "10": 3179.41
+   }
+  },
+  "fist": {
+   "area_mm2": 6063.07,
+   "median_mm": 9.29,
+   "deepest_mm": 23.1,
+   "area_deeper_than_mm2": {
+    "3": 5409.98,
+    "6": 4043.95,
+    "10": 2817.2
+   }
+  }
+ },
+ "palm_gap_with_pad": {
+  "rest": {
+   "area_mm2": 5012.32,
+   "median_mm": 3.13,
+   "deepest_mm": 8.34,
+   "area_deeper_than_mm2": {
+    "3": 2674.51,
+    "6": 243.53,
+    "10": 0.0
+   }
+  },
+  "spread": {
+   "area_mm2": 5010.3,
+   "median_mm": 3.23,
+   "deepest_mm": 8.33,
+   "area_deeper_than_mm2": {
+    "3": 2766.53,
+    "6": 242.19,
+    "10": 0.0
+   }
+  },
+  "fist": {
+   "area_mm2": 6063.07,
+   "median_mm": 2.73,
+   "deepest_mm": 8.34,
+   "area_deeper_than_mm2": {
+    "3": 2608.39,
+    "6": 188.89,
+    "10": 0.0
+   }
+  }
+ },
+ "cloth_sag_to_joint_nip": {
+  "index": {
+   "side": null,
+   "MCP": {
+    "sag_mm": 4.64,
+    "pose": "fist"
+   },
+   "PIP": {
+    "sag_mm": 1.02,
+    "pose": "folded"
+   },
+   "DIP": {
+    "sag_mm": 2.1,
+    "pose": "straight"
+   }
+  },
+  "middle": {
+   "side": null,
+   "MCP": {
+    "sag_mm": 3.71,
+    "pose": "straight"
+   },
+   "PIP": {
+    "sag_mm": 2.22,
+    "pose": "folded"
+   },
+   "DIP": {
+    "sag_mm": 2.1,
+    "pose": "spread"
+   }
+  },
+  "ring": {
+   "side": null,
+   "MCP": {
+    "sag_mm": 4.34,
+    "pose": "spread"
+   },
+   "PIP": {
+    "sag_mm": 0.91,
+    "pose": "folded"
+   },
+   "DIP": {
+    "sag_mm": 1.96,
+    "pose": "spread"
+   }
+  },
+  "little": {
+   "side": null,
+   "MCP": {
+    "sag_mm": 3.7,
+    "pose": "spread"
+   },
+   "PIP": {
+    "sag_mm": 2.37,
+    "pose": "straight"
+   },
+   "DIP": {
+    "sag_mm": 1.44,
+    "pose": "spread"
+   }
+  },
+  "thumb": {
+   "swing": {
+    "sag_mm": 2.9,
+    "pose": "folded"
+   },
+   "MCP": {
+    "sag_mm": 4.09,
+    "pose": "straight"
+   },
+   "IP": {
+    "sag_mm": 3.94,
+    "pose": "straight"
+   }
+  }
+ },
+ "palm_pad": {
+  "cm3": 39.13,
+  "layer_cm2": {
+   "M": 7.94,
+   "L1": 31.54,
+   "L2": 33.53,
+   "F1": 21.12,
+   "F2": 14.54,
+   "F3": 11.88,
+   "F4": 9.88
+  }
+ },
+ "back_sheet": {
+  "cm3": 5.22,
+  "cm2": 26.09,
+  "rail_to_skin_min": 2.52,
+  "rail_to_skin_median": 3.51
+ },
+ "grams_at_0.1_g_per_cm3": {
+  "palm_pad": 3.91,
+  "back_sheet": 0.52
+ },
+ "index_strip_1p5_below_skin": {
+  "rest": 1.24,
+  "straight": 1.34,
+  "spread": 1.34,
+  "curl": 0.76,
+  "clear": 1.24,
+  "folded": 0.17,
+  "fist": 0.17,
+  "point": 0.79
+ },
+ "checks": {
+  "poses": 57,
+  "points": 17240,
+  "moving_part_mm": 2.51,
+  "moving_part_at": "rest>straight 0.00",
+  "line_centre_mm": 3.0,
+  "moving_part_1mm_overcut": 1.56,
+  "line_centre_1mm_overcut": 2.17,
+  "still_part_mm": 0.07,
+  "below_skin_mm": 1.0,
+  "slide_out": {
+   "rest": {
+    "moving": 2.52,
+    "line": 3.0,
+    "fixed": 0.07
+   },
+   "straight": {
+    "moving": 2.52,
+    "line": 3.0,
+    "fixed": 0.07
+   },
+   "spread": {
+    "moving": 2.52,
+    "line": 3.0,
+    "fixed": 0.07
+   }
+  },
+  "rail_contact_mm2_at_0p6": 256.0,
+  "thread_holes": {
+   "A": {
+    "to_line": 8.67,
+    "to_rail": 3.85,
+    "to_foam_edge": 5.08
+   },
+   "B": {
+    "to_line": 15.64,
+    "to_rail": 5.46,
+    "to_foam_edge": 10.08
+   },
+   "loop_has_a_rail_or_tie_to_hold": true
+  },
+  "pdf": {
+   "pages": 1,
+   "size_mm": [
+    215.9,
+    279.4
+   ],
+   "bars_mm": [
+    100.0,
+    100.0
+   ],
+   "cut_paths": 9,
+   "worst_area_error_mm2": 0.02,
+   "edge_margin_mm": 10.9
+  },
+  "passed": {
+   "moving parts clear": true,
+   "lines clear": true,
+   "no overlap with still parts": true,
+   "inside every skin with cloth": true,
+   "goes in and out in one pose": true,
+   "stands on rails": true,
+   "thread holes": true,
+   "back sheet fits": true,
+   "pdf scale": true,
+   "pdf outlines": true,
+   "svg scale": true
+  }
+ }
+}
