@@ -1,7 +1,9 @@
 # Motion studio
 
-A static page for the ten-pull right hand. It sends nothing to a controller and models no force, friction or contact.
+A local preview of the 14-cord hand and earlier 10-cord reference. It sends nothing to a controller and models no force, friction or contact.
 
+- **Hand alone, 19 joints** uses the [bottle kit](../grip/README.md). Switch to the mechanism to see the 74 rigid parts, including the four backed-out load locks, then the foam view for all 19 soft shapes. The four purple lines are driven from the same drums as the corresponding orange lines. The cables use the nominal CAD tangents. Small contact corrections in the physical threading study are omitted. The white glove is the approved fitted surface, with no simulation of wrinkling or foam compression.
+- **Stand, Full rig or 10 pulls** switches to the earlier 10-cord reference. Don't use those lengths for the assisted hand. The header tells you which assembly is active.
 - **19 joints** turns each hinge on its own, in degrees. **10 pulls** previews the reference geometry, where one line moves all bends of a digit. The distances refer to that reference routing and exclude the experimental splitter.
 - The glove is the approved cover. Its 42,502 vertices are bent with the weights in `out/slim.npz`, plus corrections taken from the eight fitted poses. Those poses come back within 0.002 mm. The only added geometry is the 1.5 mm rolled hem.
 - The bottle uses the axis, centre, diameter and mass in [`grip/target.json`](../grip/target.json). Its height, ribs and cap are illustrative.

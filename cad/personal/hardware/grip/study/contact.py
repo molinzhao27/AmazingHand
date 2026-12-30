@@ -44,6 +44,7 @@ class Case:
     diameter_error_mm: float = 0.0
     # Scalar model of the effective line stiffness seen at the drum.
     line_n_mm: float = 1.75
+    viscous_ns_m: float = 1.0
     dt: float = 0.00025
     impratio: float = 2000.0
     offset_mm: float = 0.0
@@ -232,7 +233,11 @@ def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
     if fit is None:
         fit = FITS[case.pose]
     if (
-        case.dt <= 0
+        case.probes < 0
+        or case.probes > 25
+        or case.patch_radius_mm <= 0
+        or case.viscous_ns_m < 0
+        or case.dt <= 0
         or case.mu < 0
         or case.mass <= 0
         or case.line_n_mm < 0
@@ -336,7 +341,7 @@ def scene(case=Case(), rig=NOMINAL, with_mesh=False, fit=None):
             biastype="affine",
             biasprm="0 0 0"
             if case.no_pull
-            else vec([stiffness * (flex[:, i] @ q), -stiffness, -1.0]),
+            else vec([stiffness * (flex[:, i] @ q), -stiffness, -case.viscous_ns_m]),
             ctrlrange=vec([0, limit]),
             forcerange=vec([0, limit]),
         )
@@ -448,8 +453,8 @@ def settle(case, rig, fit, ctrl, m, d):
     mj.mj_resetDataKeyframe(stage, settled, 0)
     assert all(stage.joint(i).name == m.joint(i).name for i in range(m.njnt))
     # This mocap body carries the shelf only, never the bottle.
-    # Seat over the first half interval. These are equivalent input tensions,
-    # independent of the real drive's sequencing. Start with partial tension.
+    # Apply the selected staged or simultaneous ramp. Equivalent tensions are
+    # a preload assumption. They are not servo pulse or weight recommendations.
     peak, inputs = np.zeros(5), np.zeros(5)
     peaks = np.zeros(16)
     n = round(case.seat_s / case.dt)
@@ -675,12 +680,24 @@ def trial(
         "final_contact_n": normals,
         "final_side_deg": np.degrees(d.qpos[jidx]),
     }
+    # Conservative bound relative to a fixed catch. Add maxima even when
+    # translation and tilt peaks occur at different times. The cosmetic
+    # bottle has a solid, flat base. A real foot ring needs a fresh check.
+    result["max_bottom_drop_bound_mm"] = float(
+        worst
+        + (R * 1000 + case.diameter_error_mm / 2)
+        * np.sin(np.deg2rad(min(90.0, tilt_max)))
+    )
+    result["minimum_catch_clearance_bound_mm"] = (
+        3.0 - result["max_bottom_drop_bound_mm"]
+    )
     result["max_tip_n"] = float(force_totals[[3, 6, 9, 12, 15]].max())
     result["within_seat_estimates"] = bool(
         peak[:4].max() <= rig.max_side_nmm and peak[-1] <= rig.max_seat_nmm
     )
     result["screen"] = bool(
         result["max_2mm_5deg"]
+        and result["max_travel_mm"] <= 2.0
         and result["within_seat_estimates"]
         and not result["over_compressed"].size
         and result["max_tip_n"] <= 5.0

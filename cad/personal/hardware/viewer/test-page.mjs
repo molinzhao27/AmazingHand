@@ -86,6 +86,8 @@ try{
   }
   assert((await run(`return ${pressed}`)).includes('Glove'),'The glove comes off while posing')
   assert.notEqual(await shot('nineteen'),picture)
+  const revision="document.getElementById('hand').dataset.revision"
+  assert.equal(await run(`return ${revision}`),'installed')
   // The ten pulls still move the bends of a digit together.
   const pulled=await run(`document.querySelector('[data-mode=pulls]').click()
     const n=document.querySelectorAll('#lines input').length,e=document.getElementById('index_flex')
@@ -93,6 +95,7 @@ try{
     const side=document.getElementById('index_side');side.value=0;side.dispatchEvent(new Event('input'))
     e.value=1;e.dispatchEvent(new Event('input'));return [n,${angles},document.querySelector('output[for=index_flex]').textContent]`)
   assert.equal(pulled[0],10)
+  assert.equal(await run(`return ${revision}`),'reference')
   assert.deepEqual([1,2,3].map(i=>pulled[1]['joint-index-'+i]),[85,94,66])
   assert(Math.abs(pulled[2]-19.18)<.02)
   // From a custom pose to the bottle, with the animation.
@@ -107,6 +110,11 @@ try{
     const e=document.getElementById('joint-index-1');e.value=80;e.dispatchEvent(new Event('input'))
     return document.getElementById('surface').textContent`)
   assert.match(note,/^Index overlaps the bottle by .* not simulated/)
+  await open('?pose=bottle&layer=liner&mode=joints')
+  assert.equal(await run(`return ${revision}`),'installed')
+  await shot('installed-pads')
+  await run("document.querySelector('[data-layer=bare]').click()")
+  await shot('installed-bare')
   // Links shared earlier.
   for(const [query,...want] of [['?pose=fist&layer=knit&view=palm','Glove','Fist','Palm'],['?layer=liner&view=palm','Foam pad','Palm'],['?layer=bare','Mechanism'],['?bench=1','Stand'],['?bench=full','Full rig','10 pulls']]){
     await open(query)

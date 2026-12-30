@@ -9,7 +9,7 @@ Every friction number here is a guess until the calibrate rows are filled in.
 import csv
 import json
 import sys
-from math import radians
+from math import radians, isfinite
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -65,7 +65,7 @@ def checks():
     yield "plain_sliding_would_not_do", 0.3 * w / LOAD > 0.3, {"hidden_by_a_sled_without_marbles_N": round(0.3 * w, 2)}
 
 
-FIELDS = ["test", "pull_g", "scale_N", "slide_mm", "seconds", "stage", "track_shim_mm", "wrap", "notes"]
+FIELDS = ["test", "pull_g", "scale_N", "slide_mm", "seconds", "stage", "track_shim_mm", "wrap", "clear_of_stops", "seated", "notes"]
 BLANK = [dict(test="calibrate", pull_g=g) for g in (100, 200, 300, 400, 500, 600)]
 BLANK += [dict(test="empty_forward"), dict(test="empty_back"), dict(test="slack_hand", stage=0)]
 BLANK += [dict(test="slip", stage=s, track_shim_mm=0, wrap="plain") for s in (1, 2, 3)]
@@ -102,13 +102,23 @@ def judge(rows):
                 and all(r["wrap"] == v if k == "wrap" else number(r, k) == v for k, v in want.items())]
 
     bad = []
+    for row in rows:
+        for key in ("pull_g", "scale_N", "seconds", "slide_mm", "track_shim_mm", "stage"):
+            if str(row.get(key) or "").strip():
+                value=number(row,key)
+                if value is None or not isfinite(value) or value<0:
+                    bad.append(f"{row['test']} has an invalid {key}")
+        if row.get("test") in ("slip","hold") and number(row,"pull_g") is not None and number(row,"stage") not in range(1,5):
+            bad.append("Use only the four listed weight stages")
+    if not all(isfinite(a) for a in (slope, lost, worst)) or slope<=0:
+        return {"result":"no result, fix the controls","controls":["calibration must rise with added weight"]}
     out = {"newton_per_gram": round(slope, 5), "lost_N": round(lost, 3), "fit_error_N": round(worst, 3), "grams_for_5.20_N": round((LOAD + lost) / slope)}
     if not (0.75 * G / 1000 < slope < 1.02 * G / 1000 and -0.1 < lost < 0.5 and worst < 0.25):
         bad.append("calibration is off: look at the wheel, the marbles and the scale")
     ahead, back = ([number(r, "pull_g") for r in pick(t)] for t in ("empty_forward", "empty_back"))
     if not ahead or not back or max(ahead + back) > 40 or abs(max(ahead) - max(back)) > 25:
         bad.append("the empty sled must start below 40 g both ways, within 25 g of each other")
-    slack = [number(r, "pull_g") for r in pick("slack_hand")]
+    slack = [number(r, "pull_g") for r in pick("slack_hand",stage=0)]
     if not slack or max(slack) > 60:
         bad.append("a slack hand must let go below 60 g, otherwise the bottle is wedged")
     top = max([number(r, "stage") or 0 for r in pick("slip", wrap="plain", track_shim_mm=0)], default=0)
@@ -122,8 +132,24 @@ def judge(rows):
             bad.append("the slick bottle held almost as well: it is wedged, not gripped")
     else:
         bad.append("plain, shimmed and slick slip rows are needed at the same stage")
-    holds = pick("hold", wrap="plain")
-    good = [r for r in holds if pull(r) >= LOAD - 0.05 and (number(r, "seconds") or 0) >= HOLD_S and (99 if number(r, "slide_mm") is None else number(r, "slide_mm")) <= SLIP_MM]
+    for r in rows:
+        if r["test"] in ("slip","hold") and number(r,"pull_g") is not None:
+            if any((r.get(k) or "").strip().lower()!="yes" for k in ("clear_of_stops","seated")):
+                bad.append("Verify both stops are clear and the bottle and all three marbles stay seated throughout every reading.")
+                break
+    holds = pick("hold",wrap="plain",stage=top,track_shim_mm=0)
+    if len(holds)!=sum(1 for r in rows if r.get("test")=="hold") or top not in (3,4):
+        bad.append("Every hold must be complete, unshimmed and plain at the same stage (3 or 4) as both controls.")
+    if any(not pick("slip",wrap="plain",track_shim_mm=0,stage=i) for i in (1,2,3)):
+        bad.append("Record all three preliminary pulls.")
+    if any(number(r,"seconds") is None or number(r,"slide_mm") is None for r in holds):
+        bad.append("Record the time and absolute slide for each hold.")
+    calibrated=[number(r,"pull_g") for r in pick("calibrate") if number(r,"scale_N") is not None]
+    if any(not min(calibrated)<=number(r,"pull_g")<=max(calibrated) for r in holds):
+        bad.append("Calibrate across the weights actually used for each hold.")
+    if all(trio) and plain<LOAD:
+        bad.append("The unshimmed sample slipped below the target load. Reconcile the readings before claiming a hold.")
+    good = [r for r in holds if pull(r) >= LOAD and (number(r, "seconds") or 0) >= HOLD_S and (99 if number(r, "slide_mm") is None else number(r, "slide_mm")) <= SLIP_MM]
     out |= {"holds_passed": len(good), "holds_tried": len(holds), "controls": bad or "pass"}
     out["result"] = ("no result, fix the controls" if bad else "held 5.20 N sideways, three times" if len(good) == len(holds) >= 3 else "did not hold 5.20 N sideways")
     return out
@@ -137,7 +163,11 @@ def main(argv):
         return 0 if out["result"].startswith("held") else 2
     data = {"status": "Calculated with guessed friction. Nothing measured.", "stages_g": STAGES} | {n: v for n, _, v in checks()}
     (HERE / "loads.json").write_text(json.dumps(data, indent=1) + "\n")
-    with (HERE / "readings.csv").open("w", newline="") as h:
+    card=HERE/"readings.csv"
+    if card.exists():
+        print("Keeping the existing test card.",file=sys.stderr)
+        return 0
+    with card.open("x", newline="") as h:
         w = csv.DictWriter(h, FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(BLANK)

@@ -29,10 +29,14 @@ def main():
     # Each hinge anywhere in its own range, as the 19 sliders allow.
     for i in range(24):
         checks.append({n: np.array([rng.uniform(*x) for x in joint_limits(h, n)]) for n in h.specs})
+    from ..grip.kit.routing import Assist, route as distal, solve
+    hand=distal.kin()
+    assist=Assist(hand)
     refs = []
     for p in checks:
         pulls = {n:base[n]-length(paths.solve(h,n,p)[1]) for n in PORTS}
-        refs.append(dict(pose=p,pulls=pulls))
+        installed=solve(hand,assist,p)[1]
+        refs.append(dict(pose=p,pulls=pulls,installed={n:length(path) for n,path in installed.items()}))
     write(BUILD/"viewer"/"readback.json",refs)
 
 

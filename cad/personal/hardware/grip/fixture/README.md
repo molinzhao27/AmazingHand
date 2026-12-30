@@ -1,5 +1,7 @@
 # Sideways bottle pull on the flat bench
 
+**Set aside. Do not build this as a grip qualification test.** When the [free carriage rotates](../study/sled.py), the first stop can engage with only 1.97 mm of centre movement and before the pull starts. Hypothetical guide rails reduce the rotation but the predicted contact forces could lift one end of the bottle off its saddle. The [runs](../study/sled.json) fail even with free bottle roll. The motion below is preserved for troubleshooting the mechanism. Use the separate upright test plan for grip work.
+
 **A 565 g water weight pulls the real, full bottle sideways with 5.20 N while three marbles carry its weight.** The bottle is never lifted. Ten dead weights pull the hand lines, and one 40 mm slide slackens them all. No motors.
 
 **CAD and calculation only. Nothing has been built, loaded or measured.** Friction values are guesses until step A.
@@ -40,6 +42,8 @@ Holes: [holes.csv](holes.csv). Positions: [dimensions.json](dimensions.json) and
 
 **The bench base keeps its size and old holes.** It gains eight small ones. Do this before fitting drives, equalizers and beams: the seat blocks stand where beam C goes later.
 
+The [print projects](plates/) were sliced without support. One sled project, one single-wheel test, and two five-wheel batches make the complete set. Keep them out of the purchase and print queue.
+
 ## Build
 
 1. Line up the bench so its motor end is flush with the desk end. Clamp over **both middle feet**, x = ±179, y = −325. The slide covers the old rear clamp spot.
@@ -68,7 +72,7 @@ Holes: [holes.csv](holes.csv). Positions: [dimensions.json](dimensions.json) and
 
 ## Test
 
-Write into a copy of [readings.csv](readings.csv). Add water about 25 g at a time.
+Write into a copy of [readings.csv](readings.csv). For any slip or hold row, record `yes` for both `clear_of_stops` and `seated` only after verifying both pegs stayed clear and all three marbles and both bottle seats kept contact. A missing check invalidates the trial. Add water about 25 g at a time.
 
 **A. Fixture alone, hand open**
 

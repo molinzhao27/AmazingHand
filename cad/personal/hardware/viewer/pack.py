@@ -133,6 +133,41 @@ def mechanical(h, poses):
     )
 
 
+def bottle_kit(poses,emit):
+    """Use the same installed parts and disc guides as the 14-line CAD replay."""
+    from ..assist.geometry import Assist, FINGERS, LINE, LIP_RHO, BORE
+    from ..grip.kit.assembly import make
+    from ..grip.kit.routing import solve, route
+
+    h=route.kin()
+    a=Assist(h)
+    anchors={}
+    for n in FINGERS:
+        row=a.at[n]
+        knots=a._line(n,poses["rest"])[0]
+        u,y,z=row.knot
+        anchors[n]=dict(fixed=knots[:4],lip=row.lip_centre,disc=row.disc,
+                        radius=LIP_RHO+LINE,u=row.side*row.lip_u,
+                        knot=[row.side*u,y,z-BORE+LINE])
+    paths14={k:solve(h,a,q)[1] for k,q in poses.items()}
+    r={n:[[e.bone,*e.center,*e.axis,max(0.,e.radius-paths.LINE)]
+          for e in (route.rims(n[:-5]) if n.endswith("_flex") else paths.rounded(h,n))]
+          for n in PORTS}
+    pull={k:{n:length(paths14["rest"][n])-length(line) for n,line in v.items()} for k,v in paths14.items()}
+    parts=[]
+    for n,(group,b,m) in make(False).items():
+        # Kit meshes can use read-only memory views. The simplifier
+        # needs independent writable arrays in its native precision.
+        m=tm.Trimesh(np.array(m.vertices,dtype=np.float64,order="C",copy=True),
+                     np.array(m.faces,dtype=np.int64,order="C",copy=True),process=False)
+        if len(m.faces)>6200:
+            m=m.simplify_quadric_decimation(face_count=max(5400,len(m.faces)//4))
+        m=tm.graph.smooth_shade(m,angle=.59)
+        parts.append(dict(name=n,kind=group,bone=b,v=emit(m.vertices),f=emit(m.faces,"<u4")))
+    assert len(parts)==93 and all(len(lines)==14 for lines in paths14.values())
+    return dict(parts=parts,rims=r,cables=paths14,pulls=pull,assist=anchors)
+
+
 def pack():
     h = Kinematics(load_interfaces())
     poses = presets(h)
@@ -187,6 +222,7 @@ def pack():
                 raise ValueError("Skin topology mismatch")
             meta["skins"][k] = emit(a["v"])
         meta["glove"] = glove(emit)
+        meta["kit"] = bottle_kit(poses,emit)
         for k, p in poses.items():
             points = meta["cables"][k] = {}
             for name in PORTS:

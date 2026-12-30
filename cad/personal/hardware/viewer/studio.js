@@ -20,8 +20,10 @@ const hinges={finger:['Spread','Knuckle','Mid joint','Tip joint'],thumb:['Swing'
 const anatomy={finger:['sideways pivot','MCP bend','PIP bend','DIP bend'],thumb:['CMC opposition','MCP bend','IP bend']}
 const kind=n=>n==='thumb'?'thumb':'finger'
 const label=n=>names[n]||n[0].toUpperCase()+n.slice(1)
-const color={liner:0xf7f2df,link:0xf2f1e9,frame:0x386564,carrier:0x72a19a,pin:0x9eadad,steel:0x9eacab,wrist:0x3a4144,stand:0x526160,head:0xb3bdbd}
+const color={foam:0xe7daba,liner:0xf7f2df,link:0xf2f1e9,frame:0x386564,carrier:0x72a19a,pin:0x9eadad,steel:0x9eacab,wrist:0x3a4144,stand:0x526160,head:0xb3bdbd}
 const rig=mechanism(T,spec)
+const bottleRig=mechanism(T,{...spec,...spec.kit})
+const fittedHand=()=>mode==='joints'&&!bench&&!full
 let posture=Object.hasOwn(captions,qs.get('pose'))&&qs.get('pose')!=='free'?qs.get('pose'):'rest'
 // 'knit' is the glove's name in links shared before the material changed.
 const layers={bare:'bare',liner:'liner',glove:'glove',knit:'glove'}
@@ -112,7 +114,7 @@ function build(data){
     const metal=['pin','steel','head'].includes(k)
     finishes[k]=new T.MeshStandardMaterial({color:hex,metalness:metal?.84:.05,roughness:metal?.29:.47})
   }
-  for(const item of spec.parts){
+  for(const item of [...spec.parts,...spec.kit.parts.map(p=>({...p,installed:true}))]){
     const ob=new T.Mesh(geom(vp(item.v),ix(item.f)),finishes[item.kind])
     ob.name=item.name
     ob.matrixAutoUpdate=false
@@ -120,10 +122,11 @@ function build(data){
     root.add(ob)
     parts.push({...item,ob})
   }
-  for(const [name,pts] of Object.entries(spec.cables.rest)){
-    const type=name.endsWith('flex')?'flex':'side'
-    const mat=new T.MeshStandardMaterial({color:type==='flex'?0xf07121:0x06c0bf,roughness:.46})
-    const mesh=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,10),mat,pts.length-1)
+  for(const [name,pts] of Object.entries(spec.kit.cables.rest)){
+    const capacity=name.endsWith('_assist')?54:Math.max(pts.length,spec.cables.rest[name].length)-1
+    const type=name.split('_')[1]
+    const mat=new T.MeshStandardMaterial({color:type==='flex'?0xf07121:type==='assist'?0xb26de0:0x06c0bf,roughness:.46})
+    const mesh=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,10),mat,capacity)
     mesh.frustumCulled=false
     mesh.name=name
     root.add(mesh)
@@ -185,7 +188,7 @@ function mark(frames){
 const digits=['Palm',...spec.order.map(label)]
 function contact(){
   let note=full?'Taut line travel · no stretch. Drag a slider to trace its drum.':
-    layer==='liner'?'Removable palm pad · foam layers':''
+    layer==='liner'?fittedHand()?'19 soft pieces · palm saddle and grip pads':'Removable palm pad · foam layers':''
   if(prop){
     const gaps=bottle.gaps(glove.position,glove.digit)
     const least=Math.min(...gaps)
@@ -198,7 +201,9 @@ function contact(){
 function position(pose){
   state=pose
   const clothed=layer==='glove', routed=mode==='pulls'||!clothed||full
-  const transforms=rig.solve(pose,routed)
+  const installed=fittedHand()
+  const active=installed?bottleRig:rig
+  const transforms=active.solve(pose,routed)
   cover.visible=clothed
   if(clothed||prop){
     glove.shape(pose,transforms.frames)
@@ -208,17 +213,22 @@ function position(pose){
   bottle.group.visible=prop
   mark(transforms.frames)
   contact()
-  for(const {ob,kind,bone} of parts){
-    ob.visible=kind==='liner'?layer==='liner':kind==='stand'?bench:['wrist','head'].includes(kind)||!clothed
+  for(const {ob,kind,bone,installed:kitPart} of parts){
+    if(kitPart)ob.visible=installed&&!clothed&&(kind!=='foam'||layer==='liner')
+    else if(kind==='stand')ob.visible=bench
+    else if(['wrist','head'].includes(kind))ob.visible=!installed
+    else ob.visible=!installed&&!clothed&&(kind!=='liner'||layer==='liner')
     ob.matrix.copy(transforms.frames[bone])
     ob.matrixWorldNeedsUpdate=true
   }
+  for(const {mesh,name} of guides)mesh.visible=!clothed&&!!transforms.lines[name]
   if(!routed){draw();return}
   const pulls={}, traced=line(focused)
   for(const {mesh,name,mat} of guides){
-    mesh.visible=!clothed
+    if(!transforms.lines[name])continue
     const points=transforms.lines[name].map(q=>new T.Vector3(...q))
-    const selected=name===traced
+    mesh.count=points.length-1
+    const selected=name===traced||(name.endsWith("_assist")&&focused===name.split("_")[0]+":1")
     const r=selected?.53:.29
     mat.emissive.set(selected?mat.color:0).multiplyScalar(.52)
     for(let i=1;i<points.length;i++){
@@ -227,7 +237,8 @@ function position(pose){
       mesh.setMatrixAt(i-1,new T.Matrix4().compose(a.clone().lerp(b,.5),rotation,new T.Vector3(r,h+.025,r)))
     }
     mesh.instanceMatrix.needsUpdate=true
-    const travel=pulls[name]=rig.travel(name,transforms.lines[name])
+    if(installed)continue
+    const travel=pulls[name]=active.travel(name,transforms.lines[name])
     values[name].textContent=(travel<-.005?'−':'')+Math.abs(travel).toFixed(2)
     inputs[name].setAttribute('aria-valuetext',values[name].textContent+' mm from rest')
   }
@@ -242,6 +253,8 @@ function line(id){
 }
 function chrome(){
   $('tag').textContent=label(posture)
+  $('revision').textContent=fittedHand()?'199 mm · 14 cords · 10 drives':'199 mm · 10-cord reference'
+  $('hand').dataset.revision=fittedHand()?'installed':'reference'
   $('caption').textContent=captions[posture]
   $('stand').ariaPressed=String(bench&&!full)
   $('full').ariaPressed=String(full)
@@ -254,9 +267,10 @@ function chrome(){
   $('joints').hidden=mode!=='joints'
   $('lines').hidden=mode!=='pulls'
   $('unit').textContent=mode==='joints'?'degrees':'mm from rest'
-  $('inspector').innerHTML=mode==='joints'?
-    '<b>Kinematic only.</b> One bend line couples a digit’s joints in the ten-drive design.':
-    'Reference cable travel. One bend pull curls each digit. The thumb’s second pull swings it.'
+  $('inspector').innerHTML=fittedHand()?
+    (layer==='glove'?'Move each hinge independently. On the bench, one drive bends each finger.':'Orange bends the finger. Purple helps the knuckle bend. Teal controls spread or thumb opposition.') :
+    mode==='joints'?'Earlier stand and hand. Leave the bench view for the 14-cord assembly.':
+    'Earlier 10-cord routing. Choose 19 joints off the bench to inspect the new grip.'
   for(const el of all('[data-mode]'))el.ariaPressed=String(el.dataset.mode===mode)
   for(const el of all('[data-pose]'))el.ariaPressed=String(el.dataset.pose===posture)
   for(const el of all('[data-layer]'))el.ariaPressed=String(el.dataset.layer===layer)

@@ -19,6 +19,8 @@ def readings(slope=0.0093, lost=0.12, plain=640, shim=620, slick=300, slack=20, 
         for k in L.FIELDS:
             r.setdefault(k, "")
         t = r["test"]
+        if t in ("slip","hold"):
+            r.update(clear_of_stops="yes",seated="yes")
         if t == "calibrate":
             r["scale_N"] = slope * r["pull_g"] - lost
         elif t.startswith("empty"):
@@ -85,3 +87,26 @@ def test_high_saddle_hits_the_hand(monkeypatch):
 def test_the_old_rear_clamp_is_in_the_way(monkeypatch):
     monkeypatch.setattr(x, "CLAMPS", x.f.CLAMPS)
     assert "slide/clamp_0" in c.fits(0.0)[0][1]["overlap_mm3"]
+@pytest.mark.parametrize("fields", [
+    {"track_shim_mm": 0.6}, {"wrap": "slick"}, {"stage": 2}, {"stage": 5},
+    {"slide_mm": -1}, {"slide_mm":"nan"}, {"seconds":float("inf")}, {"pull_g":620},
+    {"pull_g": "missing"}, {"slide_mm":""}, {"seated":""}, {"clear_of_stops":"no"},
+])
+def test_inconsistent_or_invalid_holds_do_not_count(fields):
+    rows=readings()
+    rows[-1].update(fields)
+    assert L.judge(rows)["result"].startswith("no result")
+
+
+def test_flat_calibration_is_not_a_hold():
+    assert L.judge(readings(slope=0,hold=550))["result"].startswith("no result")
+
+
+def test_unexpected_extra_measurement_cannot_be_silently_skipped():
+    rows=readings()
+    rows.append(rows[-1] | {"pull_g":"", "slide_mm":6.0})
+    assert L.judge(rows)["result"].startswith("no result")
+
+
+def test_slip_at_low_force_invalidates_a_contradictory_hold():
+    assert L.judge(readings(plain=500,shim=495))["result"].startswith("no result")

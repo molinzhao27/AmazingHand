@@ -8,6 +8,11 @@ const {mechanism}=await import('data:text/javascript;base64,'+Buffer.from(motion
 const data=JSON.parse(readFileSync(new URL('../../out/hardware/viewer/hardware.json',import.meta.url),'utf8'))
 const rig=mechanism(T,data)
 console.log('Largest numerical disagreement, mm or matrix coefficient',rig.check())
+const installed=mechanism(T,{...data,...data.kit})
+assert.equal(data.kit.parts.length,93)
+assert.equal(data.kit.parts.filter(p=>p.kind==='foam').length,19)
+assert.equal(Object.keys(data.kit.cables.rest).length,14)
+console.log('14-line preset error',installed.check())
 const deskSource=readFileSync(new URL('remote.js',import.meta.url),'utf8')
 const {remoteBench}=await import('data:text/javascript;base64,'+Buffer.from(deskSource+'\nexport {remoteBench}').toString('base64'))
 const desk=JSON.parse(readFileSync(new URL('../../out/hardware/viewer/hand-bench.json',import.meta.url),'utf8'))
@@ -48,6 +53,13 @@ const refs=JSON.parse(readFileSync(new URL('../../out/hardware/viewer/readback.j
 let offset=0, sceneTime=performance.now(), rimError=0
 const worstBy={}
 for (const ref of refs) {
+  const kitLines=installed.solve(ref.pose).lines
+  assert.equal(Object.keys(kitLines).length,14)
+  for(const [k,points] of Object.entries(kitLines)){
+    const len=points.slice(1).reduce((s,v,i)=>s+new T.Vector3(...v).distanceTo(new T.Vector3(...points[i])),0)
+    const error=Math.abs(len-ref.installed[k])
+    assert(error<.025,`New cable ${k} diverged by ${error} mm`)
+  }
   const {frames,lines}=rig.solve(ref.pose)
   for(const [k,line] of Object.entries(lines)){
     const error=Math.abs(rig.travel(k,line)-ref.pulls[k])

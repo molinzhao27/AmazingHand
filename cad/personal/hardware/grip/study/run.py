@@ -27,6 +27,9 @@ def cases():
         ("double_mass", {"mass": M * 2}),
         ("narrow", {"diameter_error_mm": -1.0}),
         ("wide", {"diameter_error_mm": 1.0}),
+        ("one_mm_palm_shim", {"palm_backing_mm": 1.0}),
+        ("shim_and_mu06", {"palm_backing_mm": 1.0, "mu": 0.6}),
+        ("shim_and_double_mass", {"palm_backing_mm": 1.0, "mass": 2 * M}),
         ("slightly_off", {"step_out_mm": 1.0}),
         ("com_down", {"offset_mm": 15.0}),
         ("more_compliant", {"contact_time": 0.003}),
@@ -181,7 +184,7 @@ def main():
             r = row["result"]
             print(
                 row["label"],
-                f"{r['simulated_s']:.1f} s, {r['max_travel_mm']:.2f} mm, {r['max_angle_change_deg']:.1f} deg bend drift, {r['max_tilt_deg']:.2f} deg tilt, supports {r['within_seat_estimates']}",
+                f"{r['simulated_s']:.1f} s, {r['max_travel_mm']:.2f} mm travel, {r['max_axial_mm']:.2f} mm slip, {r['max_tilt_deg']:.2f} deg tilt, screen {r['screen']}",
                 flush=True,
             )
     (HERE / "trials.json").write_text(

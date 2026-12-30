@@ -1,0 +1,1248 @@
+[
+  {
+    "stage": 1,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      1.9012799,
+      1.9541208
+    ],
+    "max_roll": 0.0,
+    "max_lift": 1.0335595264496122,
+    "minimum_rolling_support_n": [
+      3.0146725,
+      0.9324307,
+      1.4455405
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -1.0017752,
+      -0.0669636,
+      0.5550252
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      3.7158985,
+      3.7158985,
+      3.7158985,
+      3.7158985,
+      1.8579492
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.8949999999999292,
+    "hold_seconds": 0.0,
+    "axial_mm": 3.765890296710841,
+    "peak_tip_n": 0.12057452063789081,
+    "peak_contact_n": [
+      0.0,
+      0.3243627,
+      0.2185932,
+      0.0,
+      0.2094125,
+      0.0,
+      0.0,
+      0.0893001,
+      0.0714758,
+      0.0,
+      0.0,
+      0.122091,
+      0.1205745,
+      0.0,
+      1.1167939,
+      0.0
+    ],
+    "peak_support_nmm": [
+      17.176198,
+      3.1941515,
+      2.629448,
+      3.8398421,
+      103.3220246
+    ],
+    "peak_drift_deg": 26.114289446207845,
+    "max_displacement_mm": 4.703017819595425,
+    "peg_travel_mm": 6.1307364446519985,
+    "max_yaw_deg": 0.8674407274353901,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 2,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      2.0417933,
+      1.9800662
+    ],
+    "max_roll": 0.0,
+    "max_lift": 0.46461558607627523,
+    "minimum_rolling_support_n": [
+      3.306092,
+      1.3062727,
+      1.2646661
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -0.0277669,
+      0.0541643,
+      -0.5009603
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      6.5028223,
+      6.5028223,
+      6.5028223,
+      6.5028223,
+      3.2514112
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.1450000000000001,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 1.505788955371503,
+    "peak_contact_n": [
+      0.0,
+      0.4147308,
+      0.5066276,
+      0.4141857,
+      0.0713622,
+      0.3553178,
+      0.1947618,
+      0.0,
+      0.3622921,
+      0.2260903,
+      0.0,
+      0.0,
+      0.4463622,
+      0.0,
+      0.7573174,
+      1.505789
+    ],
+    "peak_support_nmm": [
+      19.7970191,
+      12.5407385,
+      5.5793368,
+      6.8445432,
+      166.854819
+    ],
+    "peak_drift_deg": 11.557814496810025,
+    "max_displacement_mm": 2.1973410008400025,
+    "peg_travel_mm": 6.297670903732306,
+    "max_yaw_deg": 1.715335873148291,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 3,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      0.5989381,
+      1.414507
+    ],
+    "max_roll": 0.0,
+    "max_lift": 1.9828572634974955,
+    "minimum_rolling_support_n": [
+      2.4568881,
+      0.7794054,
+      1.2926433
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -0.1170599,
+      0.0263933,
+      0.4669995
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      5.5738477
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.09500000000000007,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 3.552689088531323,
+    "peak_contact_n": [
+      0.0,
+      0.4662078,
+      0.7239635,
+      0.7260471,
+      0.1311952,
+      0.287409,
+      0.5479049,
+      0.0494971,
+      0.5103288,
+      0.4168819,
+      0.0,
+      0.0,
+      0.6924021,
+      0.0,
+      0.6405859,
+      3.5526891
+    ],
+    "peak_support_nmm": [
+      36.1686434,
+      28.7221525,
+      7.7357511,
+      18.314727,
+      315.9804897
+    ],
+    "peak_drift_deg": 17.866497088033526,
+    "max_displacement_mm": 1.9716359565513133,
+    "peg_travel_mm": 6.307852727256184,
+    "max_yaw_deg": 1.8135353302239758,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 4,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      -2.5841995,
+      0.2589895
+    ],
+    "max_roll": 0.0,
+    "max_lift": 4.847692562645372,
+    "minimum_rolling_support_n": [
+      0.8572694,
+      0.6218407,
+      -0.6080551
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -0.3441439,
+      -0.6512189,
+      2.1062839
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      6.8744122
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.07000000000000005,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 6.36273979378542,
+    "peak_contact_n": [
+      0.0,
+      0.5732938,
+      0.85712,
+      1.4156699,
+      0.0,
+      0.4300646,
+      1.1096145,
+      0.0,
+      0.464464,
+      0.9575214,
+      0.0,
+      0.0,
+      1.0399704,
+      0.0,
+      1.4192999,
+      6.3627398
+    ],
+    "peak_support_nmm": [
+      69.3718574,
+      43.2103611,
+      18.777345,
+      32.6430411,
+      581.2432921
+    ],
+    "peak_drift_deg": 19.555656431520312,
+    "max_displacement_mm": 2.164462043832971,
+    "peg_travel_mm": 6.782497280993147,
+    "max_yaw_deg": 1.9165274289973628,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 3,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      0.6699926,
+      1.6183201
+    ],
+    "max_roll": 0.0,
+    "max_lift": 1.9327915259375315,
+    "minimum_rolling_support_n": [
+      2.4752266,
+      0.9557039,
+      1.1614287
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -0.0461745,
+      -0.0259488,
+      0.4318203
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.6,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      5.5738477
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.09500000000000007,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 3.6648871535787326,
+    "peak_contact_n": [
+      0.0,
+      1.5059311,
+      0.8051913,
+      0.7533626,
+      0.723096,
+      0.349619,
+      0.442472,
+      0.2559225,
+      0.7881981,
+      0.4182765,
+      0.0,
+      0.0494476,
+      0.5733471,
+      0.0,
+      0.578417,
+      3.6648872
+    ],
+    "peak_support_nmm": [
+      37.0619289,
+      18.2856355,
+      8.8259981,
+      16.9441199,
+      320.1445192
+    ],
+    "peak_drift_deg": 18.429997798706683,
+    "max_displacement_mm": 1.9917520941687274,
+    "peg_travel_mm": 6.382325945209449,
+    "max_yaw_deg": 1.82635217011157,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 3,
+    "guide_specs": [
+      1.25,
+      1.55
+    ],
+    "peak_guide_n": [
+      0.2924483,
+      1.55
+    ],
+    "margin_v_n": [
+      -0.5708668,
+      0.8987556
+    ],
+    "max_roll": 0.0,
+    "max_lift": 4.293270153258334,
+    "minimum_rolling_support_n": [
+      1.2396907,
+      -0.2773905,
+      -0.4624752
+    ],
+    "peak_side_to_normal": 0.7350797166282887,
+    "last_body_reaction_n": [
+      -5.1992999,
+      -0.2711989,
+      3.5037492
+    ],
+    "peak_guide_motion_mm": [
+      1.276569,
+      1.3933767
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.0,
+    "yaw_free": false,
+    "parallel_guides": true,
+    "constant_bend_pair_and_thumb_input_n": [
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      5.5738477
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": false,
+    "time_s": 31.400000000058917,
+    "hold_seconds": 30.000000000058915,
+    "axial_mm": 1.2482723263043756,
+    "peak_tip_n": 4.533518270428606,
+    "peak_contact_n": [
+      0.0,
+      0.6061272,
+      0.7905231,
+      0.6994068,
+      0.4900725,
+      0.5470717,
+      0.5886381,
+      0.3566884,
+      0.5103288,
+      0.5074223,
+      0.2008325,
+      0.0,
+      0.7380846,
+      0.0,
+      1.1412869,
+      4.5335183
+    ],
+    "peak_support_nmm": [
+      54.9709368,
+      50.810686,
+      44.8466052,
+      33.0325926,
+      470.5630215
+    ],
+    "peak_drift_deg": 13.273539250632963,
+    "max_displacement_mm": 1.4934488932059995,
+    "peg_travel_mm": 1.6999802949997136,
+    "max_yaw_deg": 0.19788533296047706,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 3,
+    "guide_specs": [
+      1.25,
+      1.55,
+      true
+    ],
+    "peak_guide_n": [
+      0.3570563,
+      1.4919481
+    ],
+    "margin_v_n": [
+      -0.2735342,
+      0.8732531
+    ],
+    "max_roll": 0.6184734341496433,
+    "max_lift": 3.776402980333847,
+    "minimum_rolling_support_n": [
+      1.561141,
+      0.8168855,
+      -0.8380684
+    ],
+    "peak_side_to_normal": 0.6367448208794565,
+    "last_body_reaction_n": [
+      -5.1993,
+      -0.343393,
+      3.1459251
+    ],
+    "peak_guide_motion_mm": [
+      1.2824143,
+      1.3691879
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.0,
+    "yaw_free": false,
+    "parallel_guides": true,
+    "constant_bend_pair_and_thumb_input_n": [
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      5.5738477
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": false,
+    "time_s": 31.400000000058917,
+    "hold_seconds": 30.000000000058915,
+    "axial_mm": 1.195416316559561,
+    "peak_tip_n": 4.651092560736113,
+    "peak_contact_n": [
+      0.0,
+      0.6504101,
+      0.7906472,
+      0.7075748,
+      0.5130042,
+      0.548172,
+      0.587975,
+      0.3416758,
+      0.5124041,
+      0.4457243,
+      0.2188376,
+      0.0,
+      0.7378732,
+      0.0,
+      0.8074953,
+      4.6510926
+    ],
+    "peak_support_nmm": [
+      56.9635939,
+      52.9765301,
+      46.2770319,
+      33.4907745,
+      447.5961719
+    ],
+    "peak_drift_deg": 14.20014976223817,
+    "max_displacement_mm": 1.4348521392431632,
+    "peg_travel_mm": 1.672274082717873,
+    "max_yaw_deg": 0.22925037538536347,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 3,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      -0.0646916,
+      1.3086964
+    ],
+    "max_roll": 0.0,
+    "max_lift": 2.127843908102781,
+    "minimum_rolling_support_n": [
+      2.3778483,
+      0.9321473,
+      1.3231712
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -0.1227015,
+      -0.0632316,
+      0.4722893
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.4,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      5.5738477
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.09000000000000007,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 3.7912436016288966,
+    "peak_contact_n": [
+      0.0,
+      0.5242475,
+      0.7209334,
+      0.6051041,
+      0.2268493,
+      0.4044275,
+      0.5012876,
+      0.1511227,
+      0.639946,
+      0.4012625,
+      0.0,
+      0.0,
+      0.8095631,
+      0.0,
+      0.8344236,
+      3.7912436
+    ],
+    "peak_support_nmm": [
+      20.6924341,
+      31.1447457,
+      8.1536703,
+      12.8011232,
+      353.6667123
+    ],
+    "peak_drift_deg": 18.17595529747786,
+    "max_displacement_mm": 2.1633309871066926,
+    "peg_travel_mm": 6.342734949305781,
+    "max_yaw_deg": 1.7835193517202967,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 3,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      0.2744281,
+      1.368097
+    ],
+    "max_roll": 0.0,
+    "max_lift": 2.094212882021456,
+    "minimum_rolling_support_n": [
+      2.3845695,
+      0.7837045,
+      1.3598928
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -0.0847345,
+      -0.0773558,
+      0.4581443
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.6,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      5.5738477
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.09000000000000007,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 3.6161787016432507,
+    "peak_contact_n": [
+      0.0,
+      0.4811109,
+      0.7248369,
+      0.6616802,
+      0.2079263,
+      0.3833683,
+      0.5185499,
+      0.1544152,
+      0.5627938,
+      0.4246108,
+      0.0,
+      0.0,
+      0.7397022,
+      0.0,
+      0.7339283,
+      3.6161787
+    ],
+    "peak_support_nmm": [
+      27.0722492,
+      30.3184997,
+      6.9265032,
+      11.54207,
+      329.8628808
+    ],
+    "peak_drift_deg": 17.347493859086924,
+    "max_displacement_mm": 1.9502549378852767,
+    "peg_travel_mm": 6.019154392359589,
+    "max_yaw_deg": 1.7098821293384665,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 3,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      0.902293,
+      1.4407826
+    ],
+    "max_roll": 0.0,
+    "max_lift": 1.8604151015376327,
+    "minimum_rolling_support_n": [
+      2.5171299,
+      0.8662889,
+      1.1542979
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      0.0075609,
+      0.0474395,
+      0.6170208
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 1.0,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      8.7323614,
+      5.5738477
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.09500000000000007,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 3.396425795074244,
+    "peak_contact_n": [
+      0.0,
+      0.4907376,
+      0.7166302,
+      0.7938078,
+      0.0416293,
+      0.2702373,
+      0.546705,
+      0.0,
+      0.473977,
+      0.4265889,
+      0.0,
+      0.0,
+      0.6678243,
+      0.0,
+      0.5926136,
+      3.3964258
+    ],
+    "peak_support_nmm": [
+      44.5924238,
+      25.7958868,
+      9.2650099,
+      21.2315405,
+      297.967187
+    ],
+    "peak_drift_deg": 17.687819709665504,
+    "max_displacement_mm": 1.9151174728949598,
+    "peg_travel_mm": 6.10872281938596,
+    "max_yaw_deg": 1.7478851364163235,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 4,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      -2.5204839,
+      0.3756353
+    ],
+    "max_roll": 0.0,
+    "max_lift": 4.8538711330080675,
+    "minimum_rolling_support_n": [
+      0.8553112,
+      0.7881811,
+      -0.6368955
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -0.3322405,
+      -0.4540782,
+      2.0836828
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.6,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      6.8744122
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.07000000000000005,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 6.664365647066727,
+    "peak_contact_n": [
+      0.0,
+      1.5284084,
+      1.0398071,
+      1.4264506,
+      0.6227766,
+      0.7739235,
+      0.9737338,
+      0.2125056,
+      1.0372026,
+      0.8635029,
+      0.0,
+      0.0,
+      0.9927834,
+      0.0,
+      1.3131035,
+      6.6643656
+    ],
+    "peak_support_nmm": [
+      72.1219106,
+      40.3877209,
+      16.4452311,
+      30.0570697,
+      595.6699962
+    ],
+    "peak_drift_deg": 20.012276697360694,
+    "max_displacement_mm": 2.1318005304152687,
+    "peg_travel_mm": 6.717960963272208,
+    "max_yaw_deg": 1.9013097511702302,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 4,
+    "guide_specs": [
+      1.25,
+      1.55
+    ],
+    "peak_guide_n": [
+      0.6907291,
+      1.55
+    ],
+    "margin_v_n": [
+      -2.916372,
+      -0.5978536
+    ],
+    "max_roll": 0.0,
+    "max_lift": 6.672949228430783,
+    "minimum_rolling_support_n": [
+      -0.1374383,
+      -0.8536381,
+      -2.664781
+    ],
+    "peak_side_to_normal": 604.1256290892265,
+    "last_body_reaction_n": [
+      -5.1993001,
+      -0.4583101,
+      4.3077878
+    ],
+    "peak_guide_motion_mm": [
+      1.3060063,
+      1.585635
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.0,
+    "yaw_free": false,
+    "parallel_guides": true,
+    "constant_bend_pair_and_thumb_input_n": [
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      6.8744122
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": false,
+    "time_s": 31.400000000058917,
+    "hold_seconds": 30.000000000058915,
+    "axial_mm": 0.45086422427554984,
+    "peak_tip_n": 6.405392155502059,
+    "peak_contact_n": [
+      0.0,
+      0.7300335,
+      1.031828,
+      1.1855948,
+      0.4184388,
+      0.4841538,
+      1.1253867,
+      0.4337055,
+      0.464464,
+      1.0008458,
+      0.1598807,
+      0.0,
+      1.2064461,
+      0.0,
+      1.4221492,
+      6.4053922
+    ],
+    "peak_support_nmm": [
+      65.9246684,
+      70.1821029,
+      48.151512,
+      35.1628435,
+      588.4526452
+    ],
+    "peak_drift_deg": 17.554016344726097,
+    "max_displacement_mm": 1.4728991408166008,
+    "peg_travel_mm": 1.6467737062428893,
+    "max_yaw_deg": 0.08285715351767688,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 4,
+    "guide_specs": [
+      1.25,
+      1.55,
+      true
+    ],
+    "peak_guide_n": [
+      0.5255467,
+      1.55
+    ],
+    "margin_v_n": [
+      -3.2741346,
+      -0.5890235
+    ],
+    "max_roll": 0.176362587419138,
+    "max_lift": 6.800036496316913,
+    "minimum_rolling_support_n": [
+      -0.2065651,
+      -0.2246344,
+      -2.4944017
+    ],
+    "peak_side_to_normal": 525.5467164812005,
+    "last_body_reaction_n": [
+      -5.1993399,
+      -0.4750502,
+      4.2750404
+    ],
+    "peak_guide_motion_mm": [
+      1.2944004,
+      1.604243
+    ],
+    "friction": 0.8,
+    "shim_mm": 0.0,
+    "yaw_free": false,
+    "parallel_guides": true,
+    "constant_bend_pair_and_thumb_input_n": [
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      6.8744122
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": false,
+    "time_s": 31.400000000058917,
+    "hold_seconds": 30.000000000058915,
+    "axial_mm": 0.4582645680389841,
+    "peak_tip_n": 6.252551077818628,
+    "peak_contact_n": [
+      0.0,
+      0.7448841,
+      1.0327855,
+      1.191986,
+      0.4469381,
+      0.4849725,
+      1.1251086,
+      0.4428998,
+      0.4662605,
+      0.9984443,
+      0.1735928,
+      0.0,
+      1.2065023,
+      0.0,
+      1.4456218,
+      6.2525511
+    ],
+    "peak_support_nmm": [
+      65.8049858,
+      70.9340412,
+      47.2445329,
+      34.2908354,
+      608.1387479
+    ],
+    "peak_drift_deg": 17.20736540845189,
+    "max_displacement_mm": 1.4907965772472156,
+    "peg_travel_mm": 1.6611958369886903,
+    "max_yaw_deg": 0.09757560186158826,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 4,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      -3.4068693,
+      0.1667084
+    ],
+    "max_roll": 0.0,
+    "max_lift": 4.995156923824063,
+    "minimum_rolling_support_n": [
+      0.794519,
+      0.7319678,
+      -0.0125326
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      0.3050431,
+      -0.777475,
+      1.8696953
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.4,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      6.8744122
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.07000000000000005,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 6.557229088140212,
+    "peak_contact_n": [
+      0.0,
+      0.6099025,
+      0.7704958,
+      1.1038854,
+      0.0581914,
+      0.5733618,
+      1.1292691,
+      0.0,
+      0.5602114,
+      0.9656985,
+      0.0,
+      0.0,
+      1.1242234,
+      0.0,
+      1.4719571,
+      6.5572291
+    ],
+    "peak_support_nmm": [
+      35.8295955,
+      30.5454693,
+      12.464588,
+      13.4130875,
+      612.6883456
+    ],
+    "peak_drift_deg": 19.946676870975907,
+    "max_displacement_mm": 2.2916830764310894,
+    "peg_travel_mm": 6.8723643640260725,
+    "max_yaw_deg": 1.9480472140887188,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 4,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      -3.0313254,
+      0.2020375
+    ],
+    "max_roll": 0.0,
+    "max_lift": 5.111869960432234,
+    "minimum_rolling_support_n": [
+      0.7169912,
+      0.4948774,
+      -0.3827458
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      0.0608251,
+      -0.7314267,
+      1.9473261
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 0.6,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      6.8744122
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.07000000000000005,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 6.581114592500365,
+    "peak_contact_n": [
+      0.0,
+      0.6065014,
+      0.8307388,
+      1.2710542,
+      0.0,
+      0.4999877,
+      1.1208116,
+      0.0,
+      0.4993721,
+      0.9633843,
+      0.0,
+      0.0,
+      1.0651793,
+      0.0,
+      1.4602507,
+      6.5811146
+    ],
+    "peak_support_nmm": [
+      49.9991264,
+      44.6808384,
+      13.8390411,
+      26.4033808,
+      608.197759
+    ],
+    "peak_drift_deg": 19.689806605053057,
+    "max_displacement_mm": 2.215399239076035,
+    "peg_travel_mm": 6.883574223449709,
+    "max_yaw_deg": 1.9568450499668677,
+    "over_compressed": [],
+    "inside_limits": false
+  },
+  {
+    "stage": 4,
+    "guide_specs": null,
+    "peak_guide_n": [
+      0.0,
+      0.0
+    ],
+    "margin_v_n": [
+      -2.0826884,
+      0.3202657
+    ],
+    "max_roll": 0.0,
+    "max_lift": 4.580896453550431,
+    "minimum_rolling_support_n": [
+      1.0043773,
+      0.8058003,
+      -0.6845102
+    ],
+    "peak_side_to_normal": null,
+    "last_body_reaction_n": [
+      -0.7346536,
+      -0.6724354,
+      2.1066025
+    ],
+    "peak_guide_motion_mm": [
+      0.0,
+      0.0
+    ],
+    "friction": 1.0,
+    "shim_mm": 0.0,
+    "yaw_free": true,
+    "parallel_guides": false,
+    "constant_bend_pair_and_thumb_input_n": [
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      11.1476954,
+      6.8744122
+    ],
+    "pull_n": 5.199300000000001,
+    "reached_6mm_stop": true,
+    "time_s": 0.07000000000000005,
+    "hold_seconds": 0.0,
+    "axial_mm": null,
+    "peak_tip_n": 6.127396466858667,
+    "peak_contact_n": [
+      0.0,
+      0.550824,
+      0.8610881,
+      1.6260783,
+      0.0,
+      0.3797288,
+      1.0938617,
+      0.0,
+      0.4414237,
+      0.9522032,
+      0.0,
+      0.0,
+      1.0326117,
+      0.0,
+      1.2418207,
+      6.1273965
+    ],
+    "peak_support_nmm": [
+      92.0789951,
+      41.0246171,
+      19.7500879,
+      33.6948267,
+      547.2809618
+    ],
+    "peak_drift_deg": 19.363900643575988,
+    "max_displacement_mm": 2.0835891444349275,
+    "peg_travel_mm": 6.516154727206594,
+    "max_yaw_deg": 1.833176933366462,
+    "over_compressed": [],
+    "inside_limits": false
+  }
+]
