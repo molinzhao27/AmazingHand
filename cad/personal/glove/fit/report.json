@@ -1,0 +1,446 @@
+{
+ "units": "mm, degrees",
+ "input_checks": {
+  "core_extent_diff_mm": 0.0009,
+  "core_volume_diff_pct": 0.0067,
+  "glove_out_matches_input": true
+ },
+ "assumed_cloth_thickness": 0.5,
+ "girth_scale": 0.95,
+ "girths": {
+  "index": {
+   "at_clamp_screw": {
+    "from_joint": 25.41,
+    "core_outline": 54.19,
+    "core_bridged": 41.64
+   },
+   "free_length": 29.7,
+   "web_from_joint": 16.36,
+   "glove_at_web": 64.47,
+   "stations": [
+    {
+     "station": "quarter",
+     "from_joint": 23.79,
+     "from_web": 7.43,
+     "from_tip": 72.13,
+     "core_outline": 41.71,
+     "core_bridged": 41.71,
+     "rest": 65.38,
+     "spread": 65.73,
+     "glove": 63.19,
+     "slack_on_core": 19.91,
+     "slack_on_rest_shape": -3.77,
+     "even_gap_core_to_rest": 3.77
+    },
+    {
+     "station": "mid",
+     "from_joint": 31.21,
+     "from_web": 14.85,
+     "from_tip": 64.7,
+     "core_outline": 41.47,
+     "core_bridged": 41.47,
+     "rest": 63.07,
+     "spread": 62.77,
+     "glove": 61.91,
+     "slack_on_core": 18.86,
+     "slack_on_rest_shape": -2.73,
+     "even_gap_core_to_rest": 3.44
+    },
+    {
+     "station": "three_quarter",
+     "from_joint": 38.64,
+     "from_web": 22.27,
+     "from_tip": 57.28,
+     "core_outline": 41.23,
+     "core_bridged": 41.23,
+     "rest": 61.71,
+     "spread": 62.06,
+     "glove": 60.63,
+     "slack_on_core": 17.82,
+     "slack_on_rest_shape": -2.65,
+     "even_gap_core_to_rest": 3.26
+    }
+   ]
+  },
+  "middle": {
+   "at_clamp_screw": {
+    "from_joint": 27.72,
+    "core_outline": 60.01,
+    "core_bridged": 46.44
+   },
+   "free_length": 36.3,
+   "web_from_joint": 13.66,
+   "glove_at_web": 62.67,
+   "stations": [
+    {
+     "station": "quarter",
+     "from_joint": 22.73,
+     "from_web": 9.07,
+     "from_tip": 80.76,
+     "core_outline": 46.91,
+     "core_bridged": 46.91,
+     "rest": 63.63,
+     "spread": 64.71,
+     "glove": 61.35,
+     "slack_on_core": 12.87,
+     "slack_on_rest_shape": -3.85,
+     "even_gap_core_to_rest": 2.66
+    },
+    {
+     "station": "mid",
+     "from_joint": 31.81,
+     "from_web": 18.15,
+     "from_tip": 71.68,
+     "core_outline": 46.08,
+     "core_bridged": 46.08,
+     "rest": 61.98,
+     "spread": 61.97,
+     "glove": 60.03,
+     "slack_on_core": 12.37,
+     "slack_on_rest_shape": -3.52,
+     "even_gap_core_to_rest": 2.53
+    },
+    {
+     "station": "three_quarter",
+     "from_joint": 40.88,
+     "from_web": 27.23,
+     "from_tip": 62.61,
+     "core_outline": 45.25,
+     "core_bridged": 45.25,
+     "rest": 60.77,
+     "spread": 60.87,
+     "glove": 58.7,
+     "slack_on_core": 11.88,
+     "slack_on_rest_shape": -3.64,
+     "even_gap_core_to_rest": 2.47
+    }
+   ]
+  },
+  "ring": {
+   "at_clamp_screw": {
+    "from_joint": 25.45,
+    "core_outline": 56.27,
+    "core_bridged": 43.35
+   },
+   "free_length": 30.8,
+   "web_from_joint": 14.98,
+   "glove_at_web": 59.39,
+   "stations": [
+    {
+     "station": "quarter",
+     "from_joint": 22.68,
+     "from_web": 7.7,
+     "from_tip": 72.45,
+     "core_outline": 43.63,
+     "core_bridged": 43.63,
+     "rest": 58.67,
+     "spread": 60.62,
+     "glove": 58.19,
+     "slack_on_core": 12.99,
+     "slack_on_rest_shape": -2.05,
+     "even_gap_core_to_rest": 2.39
+    },
+    {
+     "station": "mid",
+     "from_joint": 30.38,
+     "from_web": 15.4,
+     "from_tip": 64.75,
+     "core_outline": 42.91,
+     "core_bridged": 42.91,
+     "rest": 57.28,
+     "spread": 58.04,
+     "glove": 56.99,
+     "slack_on_core": 12.5,
+     "slack_on_rest_shape": -1.86,
+     "even_gap_core_to_rest": 2.29
+    },
+    {
+     "station": "three_quarter",
+     "from_joint": 38.08,
+     "from_web": 23.1,
+     "from_tip": 57.05,
+     "core_outline": 42.2,
+     "core_bridged": 42.2,
+     "rest": 57.18,
+     "spread": 57.5,
+     "glove": 55.78,
+     "slack_on_core": 12.01,
+     "slack_on_rest_shape": -2.96,
+     "even_gap_core_to_rest": 2.38
+    }
+   ]
+  },
+  "little": {
+   "at_clamp_screw": {
+    "from_joint": 20.24,
+    "core_outline": 49.51,
+    "core_bridged": 37.93
+   },
+   "free_length": 16.7,
+   "web_from_joint": 19.27,
+   "glove_at_web": 52.53,
+   "stations": [
+    {
+     "station": "quarter",
+     "from_joint": 23.44,
+     "from_web": 4.18,
+     "from_tip": 51.75,
+     "core_outline": 37.6,
+     "core_bridged": 37.59,
+     "rest": 50.9,
+     "spread": 50.86,
+     "glove": 51.68,
+     "slack_on_core": 12.51,
+     "slack_on_rest_shape": -0.8,
+     "even_gap_core_to_rest": 2.12
+    },
+    {
+     "station": "mid",
+     "from_joint": 27.62,
+     "from_web": 8.35,
+     "from_tip": 47.58,
+     "core_outline": 37.13,
+     "core_bridged": 37.13,
+     "rest": 49.43,
+     "spread": 49.6,
+     "glove": 50.83,
+     "slack_on_core": 12.12,
+     "slack_on_rest_shape": -0.18,
+     "even_gap_core_to_rest": 1.96
+    },
+    {
+     "station": "three_quarter",
+     "from_joint": 31.79,
+     "from_web": 12.52,
+     "from_tip": 43.4,
+     "core_outline": 56.59,
+     "core_bridged": 35.65,
+     "rest": 50.24,
+     "spread": 50.78,
+     "glove": 49.98,
+     "slack_on_core": 12.76,
+     "slack_on_rest_shape": -1.84,
+     "even_gap_core_to_rest": 2.32
+    }
+   ]
+  },
+  "thumb": {
+   "at_clamp_screw": {
+    "from_joint": 17.79,
+    "core_outline": 54.15,
+    "core_bridged": 41.6
+   },
+   "free_length": 30.81,
+   "web_from_joint": 0.0,
+   "glove_at_web": null,
+   "stations": [
+    {
+     "station": "quarter",
+     "from_joint": 7.7,
+     "from_web": 7.7,
+     "from_tip": 51.51,
+     "core_outline": 42.1,
+     "core_bridged": 42.1,
+     "rest": 64.18,
+     "spread": 65.37,
+     "glove": 70.75,
+     "slack_on_core": 27.08,
+     "slack_on_rest_shape": 5.0,
+     "even_gap_core_to_rest": 3.51
+    },
+    {
+     "station": "mid",
+     "from_joint": 15.41,
+     "from_web": 15.41,
+     "from_tip": 43.8,
+     "core_outline": 41.73,
+     "core_bridged": 41.73,
+     "rest": 61.82,
+     "spread": 62.08,
+     "glove": 69.18,
+     "slack_on_core": 25.88,
+     "slack_on_rest_shape": 5.79,
+     "even_gap_core_to_rest": 3.2
+    },
+    {
+     "station": "three_quarter",
+     "from_joint": 23.11,
+     "from_web": 23.11,
+     "from_tip": 36.1,
+     "core_outline": 41.37,
+     "core_bridged": 41.37,
+     "rest": 61.15,
+     "spread": 61.32,
+     "glove": 67.62,
+     "slack_on_core": 24.68,
+     "slack_on_rest_shape": 4.89,
+     "even_gap_core_to_rest": 3.15
+    }
+   ]
+  }
+ },
+ "ring_shortening": {
+  "proximal_now": 45.78,
+  "proximal_before": 47.22,
+  "total_now": 95.12,
+  "total_before": 98.12,
+  "core_girth_error_if_old_length_used": -0.14,
+  "glove_girth_error_if_old_length_used": -0.23
+ },
+ "index_lining": {
+  "y0": 21.0,
+  "y1": 36.0,
+  "length": 15.0,
+  "seam_gap": 5.0,
+  "required_clearance": 2.0,
+  "options": {
+   "1.5": {
+    "strip_width": 41.03,
+    "girth_mid": 50.9,
+    "slack_left_in_sewn_glove": 9.44,
+    "clearance": {
+     "index_base": {
+      "mm": 15.39,
+      "at_deg": [
+       44.0
+      ]
+     },
+     "open_palm": {
+      "mm": 14.01,
+      "at_deg": [
+       91.0
+      ]
+     },
+     "index_middle": {
+      "mm": 3.48,
+      "at_deg": [
+       101.0
+      ]
+     },
+     "index_distal": {
+      "mm": 13.54,
+      "at_deg": [
+       101.0,
+       75.0
+      ]
+     },
+     "other_digits": {
+      "mm": 8.44,
+      "at_deg": [
+       "middle",
+       "proximal",
+       1.0
+      ]
+     },
+     "index_pins": {
+      "mm": 9.08,
+      "at_deg": []
+     }
+    },
+    "below_approved_shape": {
+     "rest": 1.24,
+     "spread": 1.34,
+     "curl": 0.76
+    },
+    "screw_access": {
+     "screw_from_joint": 25.41,
+     "screw_above_axis": 3.57,
+     "lining_to_screw_axis": 1.69,
+     "corridor_diameter": 3.0,
+     "corridor_length_outside_core": 32.0,
+     "nearest_part": "index_proximal",
+     "corridor_to_nearest_part": 1.55
+    },
+    "fails": []
+   },
+   "2.0": {
+    "strip_width": 42.6,
+    "girth_mid": 54.04,
+    "slack_left_in_sewn_glove": 6.3,
+    "clearance": {
+     "index_base": {
+      "mm": 15.39,
+      "at_deg": [
+       44.0
+      ]
+     },
+     "open_palm": {
+      "mm": 13.96,
+      "at_deg": [
+       91.0
+      ]
+     },
+     "index_middle": {
+      "mm": 3.39,
+      "at_deg": [
+       101.0
+      ]
+     },
+     "index_distal": {
+      "mm": 13.04,
+      "at_deg": [
+       101.0,
+       75.0
+      ]
+     },
+     "other_digits": {
+      "mm": 7.94,
+      "at_deg": [
+       "middle",
+       "proximal",
+       1.0
+      ]
+     },
+     "index_pins": {
+      "mm": 9.08,
+      "at_deg": []
+     }
+    },
+    "below_approved_shape": {
+     "rest": 0.73,
+     "spread": 0.83,
+     "curl": 0.27
+    },
+    "screw_access": {
+     "screw_from_joint": 25.41,
+     "screw_above_axis": 3.57,
+     "lining_to_screw_axis": 1.69,
+     "corridor_diameter": 3.0,
+     "corridor_length_outside_core": 32.0,
+     "nearest_part": "index_proximal",
+     "corridor_to_nearest_part": 1.55
+    },
+    "fails": [
+     "cloth outside the approved curl shape"
+    ]
+   }
+  }
+ },
+ "thinnest_core_to_shape_gap": {
+  "index": {
+   "rest": 2.71,
+   "spread": 2.84,
+   "curl": 1.95
+  },
+  "middle": {
+   "rest": 1.63,
+   "spread": 1.93,
+   "curl": 0.71
+  },
+  "ring": {
+   "rest": 0.76,
+   "spread": 1.88,
+   "curl": 0.52
+  },
+  "little": {
+   "rest": 0.61,
+   "spread": 1.56,
+   "curl": 0.47
+  },
+  "thumb": {
+   "rest": 2.63,
+   "spread": 2.57,
+   "curl": 1.34
+  }
+ }
+}
