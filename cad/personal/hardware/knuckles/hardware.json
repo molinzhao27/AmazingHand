@@ -29,7 +29,7 @@
    "count": 4
   }
  ],
- "tools": ["0.9 mm hex key", "2.0 mm and 2.2 mm drill or reamer", "1.6 mm drill", "0.9 mm drift for removing the dowel"],
+ "tools": ["0.9 mm hex driver, 16 mm narrow reach", "2.0 mm and 2.2 mm drill or reamer", "1.6 mm drill", "short guided 0.9 mm drift and flat 1.8 mm punch"],
  "printed": ["clevises are part of the palm print", "index base", "middle base", "ring base", "little base"],
  "dowel_by_finger_mm": {
   "index": 12,

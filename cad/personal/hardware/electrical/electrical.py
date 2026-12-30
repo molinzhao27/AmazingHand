@@ -562,8 +562,8 @@ def bench_table(b):
         row("Moving, no load", "two_no_load_a", "{:.2f} A"),
         row("At rated load", "two_rated_a", "{:.1f} A"),
         row("Both stalled, +10 %", "two_stall_max_a", "{:.1f} A"),
-        row("Stall pull, +10 %, 6.5 mm flexor spool", "stall_pull_flexor_n", "{:.0f} N"),
-        row("Stall pull, +10 %, 3 mm side spool", "stall_pull_side_n", "{:.0f} N"),
+        row("Stall pull, +10 %, 6.5 mm core radius", "stall_pull_flexor_n", "{:.0f} N"),
+        row("Stall pull, +10 %, 3 mm core radius", "stall_pull_side_n", "{:.0f} N"),
         "",
         f"At the {TRIP['two_moving']} A trip a servo still sees about {b['servo_v_at_two_moving_trip']:.1f} V. After switch-off the bleed resistor "
         f"brings the bus under 0.5 V in about {b['bleed_to_half_volt_s']:.1f} s. The panel alone draws about {1000 * b['panel_idle_a']:.0f} mA.",

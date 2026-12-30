@@ -455,7 +455,7 @@ def hardware():
             {"item": "0.5 mm braided line", "use": "spread pull, one per finger, knot or crimp up to 3.2 mm", "count": 4},
             {"item": "elastic cord 1.0 to 1.2 mm", "use": "spread return, about 60 mm per finger to handle", "count": 4},
         ],
-        "tools": ["0.9 mm hex key", "2.0 mm and 2.2 mm drill or reamer", "1.6 mm drill", "0.9 mm drift for removing the dowel"],
+        "tools": ["0.9 mm hex driver, 16 mm narrow reach", "2.0 mm and 2.2 mm drill or reamer", "1.6 mm drill", "short guided 0.9 mm drift and flat 1.8 mm punch"],
         "printed": ["clevises are part of the palm print", *(f"{n} base" for n in km.NAMES)],
         "dowel_by_finger_mm": {n: km.SPECS[n].pin for n in km.NAMES},
     }

@@ -27,7 +27,7 @@ python electrical.py --check   # verify only
 <!-- force -->
 With an ideal motor driver, a servo held still on a 1 A supply trip could still reach about 76 % of stall torque. At the rack's highest channel trip it is about 83 %.
 <!-- /force -->
-Assume any powered servo can pull with its full stall force. Finger and tendon force need a mechanical limiter, such as a slip clutch or a weak link, plus a hand release. Neither is designed yet, and both are outside this folder.
+Assume any powered servo can pull with its full stall force. Finger and tendon force need a mechanical limiter, such as a slip clutch or a weak link, plus a hand release. Both functions need independent bench verification before use.
 
 ## Bench panel
 
@@ -47,8 +47,8 @@ Assume any powered servo can pull with its full stall force. Finger and tendon f
 | Moving, no load | 0.26 A | 0.30 A |
 | At rated load | 1.0 A | 0.8 A |
 | Both stalled, +10 % | 4.4 A | 2.2 A |
-| Stall pull, +10 %, 6.5 mm flexor spool | 274 N | 38 N |
-| Stall pull, +10 %, 3 mm side spool | 593 N | 83 N |
+| Stall pull, +10 %, 6.5 mm core radius | 274 N | 38 N |
+| Stall pull, +10 %, 3 mm core radius | 593 N | 83 N |
 
 At the 1.5 A trip a servo still sees about 5.4 V. After switch-off the bleed resistor brings the bus under 0.5 V in about 0.3 s. The panel alone draws about 36 mA.
 <!-- /bench -->
@@ -146,7 +146,7 @@ The bench panel does not scale up. Ten servos need a separate, engineered power 
 
 - **Not measured:** servo lead gauge (26 AWG assumed for voltage loss), contact resistance, and all waveforms and temperatures.
 - **Register addresses** come from Waveshare's table for its ST servos, not from a Feetech C001 document. Some boards have no current sensing at all. Read everything back.
-- Pull figures use the spool sizes in the [servo decision](../selection/DECISION.md): 6.5 mm for flexors and 3 mm for side motion. That note still names the SCS0009 as the first purchase. This pack follows the later choice of STS3215-C001.
+- The [rack](../desk/README.md) has 6.5 and 3 mm core radii. The centre of a 0.5 mm line sits at 6.75 and 3.25 mm. The hazard calculation uses the smaller core radii as conservative lower bounds. The SCS0009 column compares torque on the same radii. Its alternate cell has a different spool.
 - The checker proves the drawn connections and the arithmetic. This is not a certified design.
 
 ## Sources

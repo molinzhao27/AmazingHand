@@ -1,6 +1,6 @@
 # Desk rack for ten tendon drives
 
-Production candidate for ten **Feetech STS3215-C001** servos (7.4 V type, 1:345), run from an isolated 6.0 V rail. Two five-servo modules and a wiring tray, 365 x 78 x 66 mm. **CAD and slicing only. Nothing has been bought, printed or powered.** Print the one-servo cell and measure the first servo before the full rack.
+Bench concept for ten **Feetech STS3215-C001** servos (7.4 V type, 1:345), run from an isolated 6.0 V rail. Two five-servo modules and a wiring tray, 365 x 78 x 66 mm. **CAD and slicing only. Nothing has been bought, printed or powered.** Print the one-servo cell and measure the first servo before the full rack.
 
 | Covers on | Covers off, from behind |
 |---|---|
@@ -14,7 +14,7 @@ The servos hang shaft-up under a deck. Each line leaves its drum in a straight r
 | Travel | 27 mm in 229° | 5 mm in 88°, 10 mm in 176° |
 | One servo count | 0.010 mm | 0.005 mm |
 | Pull at rated / stall torque, 6 V | 58 / 240 N | 121 / 498 N |
-| Torque limit for 20 N | 8% of stall | 4% |
+
 
 - **Slack:** a keeper reaches into each groove, 0.9 mm from the drum. Two 0.5 mm lines cannot pass each other there, and the flanges overlap it by at least 1.6 mm. The small drum's upper flange has four screw notches, so there it overlaps only at the lobes between them. The slot where the line leaves is the only full opening.
 - **Knot:** the line rises through a Ø1.4 hole and a figure-eight knot sits in a pocket on top. At full pay-out about 110° of dead wrap stays on a flexor and the knot faces the open back.
@@ -36,7 +36,9 @@ The servos hang shaft-up under a deck. Each line leaves its drum in a straight r
 
 The frame clears both published servo models. Those are for the same body, not the C001 itself.
 
-## Buy
+## Full rack quantities
+
+Start with one servo and its horn after the passive tests. Confirm the horn dimensions and threads on that unit first.
 
 | Qty | Part | Use |
 |---|---|---|
@@ -52,10 +54,9 @@ The frame clears both published servo models. Those are for the same body, not t
 | 4 | M2.5 x 6 | adapter |
 | 10 | 2.5 mm zip tie | sheath collars |
 | 1 | Waveshare Bus Servo Adapter (A) | USB data |
-| 1 | Isolated 6.0 V supply, 10 A, that cannot be set above 7.4 V | hand rail only |
-| 2 + 1 | Fused branches + switch | one branch per module |
+| Bench only | Protected 6 V bench circuit from the [electrical design](../electrical/README.md) | One unloaded drive first |
 
-Ten servos draw about 5 A at rated load and 20 A stalled. Feed each module from its own fused branch and take only data and ground from the adapter. Do not run the full current through the adapter or one servo chain: the contact rating was not confirmed.
+The full rack is a mechanical layout. Its tray only holds the bus adapter. Ten drives require separate branch protection, isolation, a manual stop and a qualified distribution board. The possible simultaneous stall current exceeds the rated-load current several times over. Keep motor current out of USB, the adapter, and the signal chain.
 
 ## Print
 
@@ -77,27 +78,30 @@ The rack is plates 1-4: 17 h 47 min, 339 g. Watch the bridges at 37 mm (cable wi
 2. Print `0_first_fit` and assemble it as below. Try the small drum on the horn too; the cell's bar and keepers suit the flexor only.
 3. The spool must turn freely by hand with both keepers on. Pull the line slack, shake the cell and re-tension 50 times. No line may leave the groove.
 
+## Drum indexing
+
+The neutral position of the servo and the hand’s rest pose differ. A flexor needs more line travel to close than to open. Centre the *measured stroke* in the usable part of a turn. For the three longest flexors the initial geometric study puts rest about 42–48° towards payout from the centre. Check this on a loose spool with the [stroke budget](../transmission/README.md). The exact placement changes with the liner, the spring and any lost motion.
+
 ## Assemble
 
-1. Set IDs 1-10 one servo at a time, alone on the bus. Centre each at 2048.
+1. Follow the [unloaded bench procedure](../electrical/BRINGUP.md), one servo at a time. Check the ID, unloaded neutral, travel and direction. Disconnect power before fitting a horn or a line.
 2. **Flexor spool:** hold the horn on it and drive four set screws from the horn side until flush. Press it on the shaft and fit the M3 x 6 through the middle. **Small drum:** fit the horn and its shaft screw first, then four M3 x 6 from above.
 3. Push each servo up into its bay, shaft toward the sheath side, and fit four M2 x 6 from above. Do not overtighten; the case is plastic.
 4. Thread the line up through the spool, knot it, pull the knot into its pocket.
 5. Slide the front keeper in from the front with the line in its slot, then the rear keeper from behind. Bolt on the bar.
 6. Thread slider and sheath, seat the sheath on the ledge, zip-tie the collar with the tie head away from the jack. Drop the slider in and fit the cover.
 7. Fix the inner feet before the tray. Use 4.5 mm holes, tape, or a clamp on the flat of each outer foot.
-8. Plug the servos from below. Cables run in front of the servos, through the side window and over the tray wall.
+8. Allow room for connectors below. Mock up the unpowered cables in front of the cases, through the side window and over the tray wall.
 
 To replace a line, remove the cover and rear keeper only. To replace a servo, take off the bar and both keepers; it drops out below with its spool.
 
 ## Before it pulls a finger
 
-- **The torque limit is mandatory.** Start at 6% on flexors and 3% on small drums, about 15 N. A stall would break the line, the small drum or the hand.
-- Keep to one turn: ±1300 counts for a flexor. The multi-turn count is lost at power-off.
-- **Bare PTFE is the weak point.** Its cut end carries 10 MPa at 20 N and will creep. Fit a metal ferrule before going higher.
-- With the ferrule fitted, hang 40 N on one flexor and one small drum for an hour, the servo holding. Check the drum, slider, bar wall and knot for movement.
-- Then test at the arm's real sheath bends, with motor temperature logged, before fitting ten.
-- Give the arm and hand separate supplies and one shared stop that cuts the 6 V rail.
+- The rated and stall figures show the consequences of a jam. A PWM setting cannot guarantee safe tendon force. Do not use these ratios to set a force limit. Do not run into a stop or suspend a test load with a powered motor.
+- Bench-test the passive overload release and a way to remove tension by hand before connecting a tendon. Check with an inline force gauge on a guarded, unloaded fixture. Removing power alone can leave tension on the line.
+- Measure the usable single-layer stroke on the unpowered spool. A 27 mm flexor sweep needs about 2,608 counts in total. Leave wrap at both ends and stay inside the measured electronic and mechanical limits.
+- Look for creep at each PTFE end, movement of the slider or bar, and knot slip. Stop on any damage or interference. Repeat with the actual bench sheaths and record hysteresis before choosing the final drive.
+- Follow the [power qualification checklist](../electrical/README.md) before any powered test. Ten connected servos require a separate hardware review.
 
 ## Files
 

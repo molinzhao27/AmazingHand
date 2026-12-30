@@ -388,4 +388,5 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=str(args.out / "glove.blend"))
 
 
-main()
+if __name__ == '__main__':
+    main()

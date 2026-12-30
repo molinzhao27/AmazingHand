@@ -1,0 +1,259 @@
+{
+  "scope": "Nominal geometry only. Gaps between different digits above 10 mm and cord separations above 4 mm omitted. No cloth, friction, knots or elasticity here.",
+  "parts": {
+    "frame": 1,
+    "carrier": 6,
+    "steel": 32,
+    "link": 14,
+    "pin": 14
+  },
+  "evaluated": {
+    "poses": 193,
+    "rigid_booleans": 3033,
+    "cord_points": 1787680
+  },
+  "volume_tolerance_mm3": 0.001,
+  "interferences": {},
+  "routes": {
+    "spread": [
+      "rest",
+      "straight",
+      "spread"
+    ],
+    "curl": [
+      "rest",
+      "curl"
+    ],
+    "fist": [
+      "rest",
+      "clear",
+      "folded",
+      "fist"
+    ],
+    "point": [
+      "rest",
+      "clear",
+      "point"
+    ]
+  },
+  "closest_digits": {
+    "index/middle": {
+      "mm": 4.07407,
+      "parts": "middle_base/index_base",
+      "at": "straight-spread@0.4167"
+    },
+    "middle/ring": {
+      "mm": 2.51394,
+      "parts": "ring_base/middle_base",
+      "at": "point"
+    },
+    "ring/little": {
+      "mm": 2.82922,
+      "parts": "little_base/ring_base",
+      "at": "straight-spread@0.3333"
+    },
+    "index/thumb": {
+      "mm": 8.01201,
+      "parts": "thumb_proximal/index_middle",
+      "at": "fist"
+    },
+    "middle/thumb": {
+      "mm": 7.38654,
+      "parts": "thumb_distal/middle_middle",
+      "at": "fist"
+    }
+  },
+  "pose_digit_gaps_mm": {
+    "rest": {
+      "index/middle": 4.0783,
+      "middle/ring": 2.5139,
+      "ring/little": 2.989
+    },
+    "straight": {
+      "index/middle": 4.0783,
+      "middle/ring": 2.5139,
+      "ring/little": 2.989
+    },
+    "spread": {
+      "index/middle": 4.1488,
+      "middle/ring": 2.711,
+      "ring/little": 3.3139
+    },
+    "curl": {
+      "index/middle": 4.0783,
+      "middle/ring": 2.5139,
+      "ring/little": 2.989
+    },
+    "clear": {
+      "index/middle": 4.0783,
+      "middle/ring": 2.5139,
+      "ring/little": 2.989
+    },
+    "folded": {
+      "index/middle": 4.0783,
+      "middle/ring": 2.5139,
+      "ring/little": 2.989
+    },
+    "fist": {
+      "index/middle": 4.0783,
+      "middle/ring": 2.5139,
+      "ring/little": 2.989,
+      "index/thumb": 8.012,
+      "middle/thumb": 7.3865
+    },
+    "point": {
+      "index/middle": 4.0783,
+      "middle/ring": 2.5139,
+      "ring/little": 2.989
+    }
+  },
+  "tendon_diameter_mm": 0.5,
+  "sampling_mm": 0.12,
+  "worst_cord_to_part": {
+    "index_flex": {
+      "sample_air_mm": 0.266985,
+      "bound_mm": 0.206985,
+      "part": "palm_10",
+      "at": "point"
+    },
+    "middle_flex": {
+      "sample_air_mm": 0.28558,
+      "bound_mm": 0.22558,
+      "part": "palm_10",
+      "at": "rest"
+    },
+    "ring_flex": {
+      "sample_air_mm": 0.391215,
+      "bound_mm": 0.331215,
+      "part": "palm_10",
+      "at": "point"
+    },
+    "little_flex": {
+      "sample_air_mm": 0.42261,
+      "bound_mm": 0.36261,
+      "part": "palm_10",
+      "at": "rest"
+    },
+    "thumb_flex": {
+      "sample_air_mm": 0.484436,
+      "bound_mm": 0.424436,
+      "part": "thumb_base",
+      "at": "curl"
+    },
+    "index_side": {
+      "sample_air_mm": 0.253067,
+      "bound_mm": 0.193067,
+      "part": "palm_10",
+      "at": "point"
+    },
+    "middle_side": {
+      "sample_air_mm": 0.399786,
+      "bound_mm": 0.339786,
+      "part": "middle_base",
+      "at": "straight-spread@0.1250"
+    },
+    "ring_side": {
+      "sample_air_mm": 0.399792,
+      "bound_mm": 0.339792,
+      "part": "ring_base",
+      "at": "straight-spread@0.8750"
+    },
+    "little_side": {
+      "sample_air_mm": 0.292815,
+      "bound_mm": 0.232815,
+      "part": "palm_10",
+      "at": "point"
+    },
+    "thumb_side": {
+      "sample_air_mm": 0.241733,
+      "bound_mm": 0.181733,
+      "part": "thumb_carrier",
+      "at": "clear"
+    }
+  },
+  "closest_cord_pairs": {
+    "thumb_flex/middle_side": {
+      "centres_mm": 2.08949,
+      "at": "rest"
+    },
+    "thumb_flex/index_side": {
+      "centres_mm": 2.49873,
+      "at": "clear"
+    },
+    "index_flex/thumb_flex": {
+      "centres_mm": 2.98799,
+      "at": "point"
+    },
+    "little_flex/ring_side": {
+      "centres_mm": 3.06446,
+      "at": "rest"
+    },
+    "index_flex/index_side": {
+      "centres_mm": 3.13908,
+      "at": "rest"
+    },
+    "middle_flex/ring_flex": {
+      "centres_mm": 3.55405,
+      "at": "rest"
+    },
+    "ring_flex/little_flex": {
+      "centres_mm": 3.56574,
+      "at": "rest"
+    },
+    "index_flex/middle_side": {
+      "centres_mm": 3.57856,
+      "at": "rest"
+    },
+    "index_side/thumb_side": {
+      "centres_mm": 3.59469,
+      "at": "rest"
+    },
+    "ring_side/little_side": {
+      "centres_mm": 3.59946,
+      "at": "rest"
+    }
+  },
+  "max_length_error_mm": 0.000196,
+  "range_relative_rest_mm": {
+    "index_flex": [
+      -4.1094,
+      14.8081
+    ],
+    "middle_flex": [
+      -5.2972,
+      16.1493
+    ],
+    "ring_flex": [
+      -4.9355,
+      14.6181
+    ],
+    "little_flex": [
+      -4.7671,
+      11.3079
+    ],
+    "thumb_flex": [
+      -1.2361,
+      4.3083
+    ],
+    "index_side": [
+      0.0,
+      1.5284
+    ],
+    "middle_side": [
+      0.0,
+      0.5422
+    ],
+    "ring_side": [
+      0.0,
+      0.3758
+    ],
+    "little_side": [
+      0.0,
+      1.4088
+    ],
+    "thumb_side": [
+      0.0,
+      4.8728
+    ]
+  }
+}

@@ -32,7 +32,7 @@ GRAVITY = {
 }
 WEIGHTLESS = {"none": (0, 0, 0)}
 ASSUMED = dict(
-    print_density=1080.0,  # kg/m3, PETG at about 85 % fill. No glove, no yoke.
+    print_density=0.0,  # kg/m3 override. Zero uses measured slicer output by part family.
     hold_n=2.0,  # flexor tension at rest, the README's tuning value
     elastic_ea_n=20.0,  # cord force per unit strain; stiffness = this / free length
     knot_y_mm=-13.0,  # rear end of the MCP span, in the tab's knot seat
@@ -63,7 +63,7 @@ def inertial(parts, y0, density):
     """Printed part plus its steel pins, about the pivot at y0. XML element."""
     mass, first, second = 0.0, np.zeros(3), np.zeros((3, 3))
     for name, p in parts.items():
-        rho = (7850.0 if name.startswith("pin") else density) * 1e-9
+        rho = (p["density_kg_m3"] if p["is_metal"] or not density else density) * 1e-9
         m = rho * p["volume_mm3"]
         c = np.array(p["centre_mm"]) - [0, y0, 0]
         mass += m
@@ -95,7 +95,7 @@ def design(path=None, **assume):
             if err > side.FIT_TOL:
                 raise ValueError(f"{n}: {what} pull table cannot be matched ({err:.3f} mm)")
         out[n] = SimpleNamespace(
-            name=n, frame=d.frame, dims=dims, rest=np.array(d.rest, float),
+            name=n, hold_n=a.hold_n, frame=d.frame, dims=dims, rest=np.array(d.rest, float),
             curl=np.array(d.curl, float), dims_in=(d.lengths, d.widths), parts=links[n]["parts"],
             clamps=clamps,
             hinge=h, side_spans=spans[0][0], flex_spans=spans[1][0],
@@ -118,8 +118,7 @@ def xml(geo, a, cal=None, friction=0.0, gravity="palm_down", source=None):
         D, h = g.dims, g.hinge
         rgba = COLOR[n]
         names = ("side", *digit.names(D.n))
-        groups = [{k: p for k, p in g.parts.items() if k in keep} for keep in (
-            [("base", "pin0")] + [(k, f"pin{j + 1}") for j, k in enumerate(names[1:])])]
+        groups = [{k: p for k, p in g.parts.items() if p["group"] == j} for j in range(1+D.n)]
         # --- line guides
         pivot = h["pivot"]
         flex_path, side_path = [], []
@@ -154,7 +153,7 @@ def xml(geo, a, cal=None, friction=0.0, gravity="palm_down", source=None):
             ]
             flex_path += [f'<site site="{joint}_f0"/>', f'<site site="{joint}_f1"/>']
             free = cal[n]["elastic_free_mm"][j] if cal else 1000.0
-            k = a.elastic_ea_n / free if cal else 0.0
+            k = cal[n]["elastic_n_mm"][j] if cal else 0.0
             elastics.append(
                 f'<spatial name="{joint}_elastic" stiffness="{k / MM:.10g}" '
                 f'springlength="0 {free * MM:.10g}" rgba="0.2 0.6 0.3 1">'
@@ -260,12 +259,12 @@ def calibrate(geo, a, trim="palm_down"):
         weight = np.array([d.joint(j).qfrc_bias[0] for j in hinges(n)]) / MM
         flex_arm = np.array([digit.flexor_at(g.dims, j, q)[1] for j, q in enumerate(g.rest)])
         cord_arm = np.array([digit.elastic_at(g.dims, j, q)[1] for j, q in enumerate(g.rest)])
-        cord = (a.hold_n * flex_arm - weight) / cord_arm
+        cord = (g.hold_n * flex_arm - weight) / cord_arm
         if (cord < 0).any():
             raise ValueError(f"{n}: rest needs the elastic to push ({cord.round(2)} N)")
         coupling = float(side.arms(g.flex_spans, 0)) if g.flex_spans else 0.0
         arm = float(side.arms(g.side_spans, 0))
-        inward = a.side_return_nmm - a.hold_n * coupling + d.joint(f"{n}_side").qfrc_bias[0] / MM
+        inward = a.side_return_nmm - g.hold_n * coupling + d.joint(f"{n}_side").qfrc_bias[0] / MM
         if inward < 0:
             raise ValueError(f"{n}: side spring is {-inward:.1f} N·mm too weak to hold rest")
         on_stop = g.hinge["limits"][0] > -0.05
@@ -275,7 +274,7 @@ def calibrate(geo, a, trim="palm_down"):
         stops = [np.full(g.dims.n, -digit.EXT_STOP_GAP), np.array(g.dims.flex_max) + digit.STOP_GAP]
         turn = side.pulls(g.flex_spans, np.linspace(lo, hi, 30)) if g.flex_spans else np.zeros(1)
         travel = {
-            "flex": (a.hold_n, path_mm(g, stops[0], 0)[0] + turn.min(), path_mm(g, stops[1], 0)[0] + turn.max()),
+            "flex": (g.hold_n, path_mm(g, stops[0], 0)[0] + turn.min(), path_mm(g, stops[1], 0)[0] + turn.max()),
             "side": (t_side, path_mm(g, g.rest, lo)[1], path_mm(g, g.rest, hi)[1]),
         }
         span = np.array([d.tendon(f"{j}_elastic").length[0] for j in hinges(n)]) / MM
