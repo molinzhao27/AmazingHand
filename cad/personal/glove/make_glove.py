@@ -36,6 +36,7 @@ RANGES = {
     ("hand", "wrist_depth"): (15, 80), ("hand", "cuff_end_width"): (35, 120),
     ("hand", "cuff_end_depth"): (15, 120),
     ("fingers", "tip_diameter_ratio"): (0.6, 1.0), ("fingers", "dorsal_web_drop"): (0, 12),
+    ("fingers", "tip_pad_extra"): (0, 6),
     ("thumb", "exposed_length"): (30, 90), ("thumb", "diameter"): (10, 35),
     ("thumb", "tip_diameter_ratio"): (0.6, 1.0), ("thumb", "thenar_base_diameter"): (12, 45),
     ("thumb", "base_center_y"): (15, 90), ("thumb", "base_center_from_radial_edge"): (12, 60),
@@ -180,6 +181,7 @@ class Finger:
         self.R = q["diameter"] * self.ratio / 2        # fingertip radius (body, not cloth)
         self.s_dome = self.L - self.R                  # where the hemisphere starts
         self.S = self.s_dome + math.pi / 2 * self.R    # surface length web -> tip apex
+        self.pad_extra = P["fingers"]["tip_pad_extra"]
         self.h0 = h_root
 
     @property
@@ -225,6 +227,20 @@ class Finger:
     def stations(self, s0=0.0):
         a = [s0 + (self.s_dome - s0) * i / N_SHAFT for i in range(N_SHAFT + 1)]
         return a + [self.s_dome + (self.s_point - self.s_dome) * i / N_TIP for i in range(1, N_TIP + 1)]
+
+    def tip_shift(self, s):
+        """Length moved from the back panel to the palm panel at s, for an apex above the bone axis.
+
+        It is finished at the fourchette point, so both fingertip lobes keep one shape and their
+        seam still matches. It starts one fingertip radius before the dome, where the fourchette
+        is wide enough to turn gently towards the nail side.
+        """
+        a = self.s_dome - self.R
+        return self.pad_extra / 2 * smooth((s - a) / (self.s_point - a))
+
+    def back_shift(self, s, P):
+        """How much further up the back panel sits at s (the palm panel sits as much lower)."""
+        return self.curl_shift(s, P) - self.tip_shift(s)
 
     def curl_shift(self, s, P):
         """Extra length of the back panel at s (the palm panel loses the same amount)."""
@@ -294,7 +310,7 @@ def draft_trank(P, fingers, h_web, gap):
         fg, sg = fingers[n], (-1 if side == "palm" else 1)
         root = F[n]["root_y"]
         cx = centre[n]
-        y_of = lambda s: root + s + (1 if side == "back" else -1) * fg.curl_shift(s, P)
+        y_of = lambda s: root + s + (1 if side == "back" else -1) * fg.back_shift(s, P)
 
         def edge(which, web):
             # the web between two fingers sits at the mean of their roots, so start there
@@ -464,7 +480,7 @@ def draft_trank(P, fingers, h_web, gap):
         T.texts.append((x_end + ul / 2 + 1.2, y_hem + 28, 2.4, 90, "underlap (back half only)"))
         T.lines.append(("faint", [p for p in ulnar if p[1] <= ot]))
     if dart(0) > 0.5:
-        T.texts.append((-dart(0) - 7, -14, 2.4, 90, "sew wrist dart"))
+        T.texts.append((-dart(0) - 2, 13, 2.4, 90, "sew wrist dart"))
 
     # thumb-hole matching marks, same letters as the thumb base
     hr = thumb["hole_pts"]
@@ -696,7 +712,7 @@ def test_finger_pieces(P, scale, tag, palm_h_ratio, stub=22):
     ss = [-stub + stub * i / 10 for i in range(10)] + fg.stations()
     out, E = [], {}
     for sd, sg in (("palm", -1), ("back", 1)):
-        y_of = lambda s, sg=sg: s + sg * fg.curl_shift(s, P)
+        y_of = lambda s, sg=sg: s + sg * fg.back_shift(s, P)
         left = [(-fg.f(s) / 2, y_of(s)) for s in ss]
         right = [(-x, y) for x, y in left]
         E[sd] = right

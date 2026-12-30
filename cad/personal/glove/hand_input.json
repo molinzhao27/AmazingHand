@@ -38,7 +38,8 @@
       "pip_from_web": 16.7,
       "dip_from_web": 34.5
     },
-    "tip_diameter_ratio": 0.88,
+    "tip_diameter_ratio": 0.81,
+    "tip_pad_extra": 3.3,
     "dorsal_web_drop": 5
   },
   "thumb": {

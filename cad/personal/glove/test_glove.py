@@ -2,17 +2,20 @@
 # requires-python = ">=3.11"
 # dependencies = ["shapely>=2.0", "pymupdf>=1.24"]
 # ///
-"""Checks on the printed output: uv run test_glove.py   (about 10 s, needs no printer)
+"""Checks on the printed output: uv run test_glove.py   (a few seconds, needs no printer)
 
 Reads the finished SVG/PDF files back instead of trusting the generator's own numbers.
 """
 import copy, json, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pymupdf
 from shapely import affinity
 from shapely.geometry import LineString
 from shapely.ops import unary_union
+
+import make_glove as mg
 
 HERE = Path(__file__).resolve().parent
 BASE = json.loads((HERE / "hand_input.json").read_text())
@@ -92,6 +95,25 @@ def test_inside_pages(out):
     return "all cut lines inside the printable area"
 
 
+def test_finger_variants():
+    """Any finger can be the test finger: valid pieces whose edges and tip lobes match when sewn."""
+    worst = 0
+    for name in mg.FINGERS:
+        P = changed(fit__test_finger=name)
+        for scale in P["fit"]["test_girth_scales"]:
+            pcs, fg, E = mg.test_finger_pieces(P, scale, "x", 0.24)
+            assert all(p.stitch.is_valid and p.cut.is_valid and p.cut.geom_type == "Polygon" for p in pcs), name
+            for side in pcs[2:]:
+                worst = max(worst, *(abs(mg.plen(E[k]) - mg.plen(getattr(side, k))) for k in ("palm", "back")))
+            lobes = [mg.plen(mg.tip_arc(fg, 0, lambda s, k=k: s + k * fg.back_shift(s, P), -1)) for k in (-1, 1)]
+            worst = max(worst, abs(lobes[0] - lobes[1]))
+            # palm longer than back at the tip by the measured amount, on top of the resting curl
+            got = 2 * (fg.curl_shift(fg.S, P) - fg.back_shift(fg.S, P))
+            assert abs(got - P["fingers"]["tip_pad_extra"]) < 1e-9
+    assert worst < 0.01, f"test finger seams differ by {worst:.3f} mm"
+    return f"4 test fingers x 3 sizes, seams match within {worst:.3f} mm"
+
+
 def changed(**kw):
     p = copy.deepcopy(BASE)
     for path, v in kw.items():
@@ -121,26 +143,39 @@ def main():
         assert r.returncode == 0, r.stderr
         for fn in (test_scale, test_tiles, test_inside_pages):
             print("ok  ", fn(t))
+    print("ok  ", test_finger_variants())
     good = {"hand 10 % smaller": scaled(0.9), "hand 10 % larger": scaled(1.1),
             "girth scale 0.88": changed(fit__girth_scale=0.88), "girth scale 1.0": changed(fit__girth_scale=1.0),
             "stretch across": changed(fabric__greatest_stretch="width"), "no rest curl": changed(rest_pose__pattern_curl_share=0),
             "3 mm seams": changed(sewing__seam_allowance=3), "long cuff": changed(cuff__length_past_wrist=120),
-            "thick cloth": changed(fabric__thickness_mm=1.2)}
+            "thick cloth": changed(fabric__thickness_mm=1.2), "round fingertips": changed(fingers__tip_pad_extra=0),
+            "very long pads": changed(fingers__tip_pad_extra=6)}
     bad = {"text for a number": changed(hand__palm_width_mcp="87"), "tip does not add up": changed(hand__hand_length=BASE["hand"]["hand_length"]+20),
            "fingers too fat for palm": changed(hand__palm_width_mcp=60),
            "thumb hole off the palm": changed(thumb__base_center_y=88),
+           "pad length out of range": changed(fingers__tip_pad_extra=9),
            "joint past the tip": changed(fingers__little__dip_from_web=BASE["fingers"]["little"]["exposed_length"]+2)}
-    for name, p in good.items():
+    def accepts(name, p):
         with tempfile.TemporaryDirectory() as t:
             r = run(p, t)
             assert r.returncode == 0, f"{name}: {r.stderr}"
-            test_scale(Path(t)), test_tiles(Path(t)), test_inside_pages(Path(t))
-            print("ok   accepts:", name)
-    for name, p in bad.items():
+            for fn in (test_scale, test_tiles, test_inside_pages):
+                fn(Path(t))
+
+    def rejects(name, p):
         with tempfile.TemporaryDirectory() as t:
             r = run(p, t)
             assert r.returncode == 1 and r.stderr.startswith("input error"), f"{name}: {r.returncode} {r.stderr[-300:]}"
-            print("ok   rejects:", name, "->", r.stderr.strip()[13:110])
+            return r.stderr.strip()[13:110]
+
+    with ThreadPoolExecutor(4) as pool:              # each case is its own generator process
+        ok = {n: pool.submit(accepts, n, p) for n, p in good.items()}
+        no = {n: pool.submit(rejects, n, p) for n, p in bad.items()}
+        for name, f in ok.items():
+            f.result()
+            print("ok   accepts:", name)
+        for name, f in no.items():
+            print("ok   rejects:", name, "->", f.result())
 
 
 if __name__ == "__main__":
