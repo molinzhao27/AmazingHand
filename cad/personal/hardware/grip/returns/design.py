@@ -2,7 +2,7 @@
 
     python design.py                                   inputs.json -> law.json, targets.csv
     python design.py --inputs my.json --out my_law.json
-    python design.py --distal ../distal/travel.json --assist ../../assist/paths.json     first copy new arms into the inputs
+    python design.py --distal ../distal/travel.json --sheaths ../wrist/lines.csv --assist     first copy new CAD numbers into the inputs
     python design.py trim --finger index --rest 25 34 14 --fist 86 95 60      new marks from measured angles
 
 Run from anywhere with the project Python. About 15 s. Nothing here talks to a motor.
@@ -63,25 +63,38 @@ def choose(f):
     Two carriage pulls, at rest and at fist, set all six spring numbers of a finger, because both poses
     must balance with the hinges upright (no weight torque) while the line is drawn in. If the fingertip
     joint would then stick at its open stop, its return is made a little steeper, at some cost to the fist.
+    If no set fits the printed strip, the one that misses its section limits least is taken and marked.
     """
     d = f.inputs["design"]
     rest, fist = f.lever(f.q["rest"]), f.lever(f.q["fist"])
+    near = None
     for extra in d["dip_extra_at_fist"]:  # take the smallest that works
         best = None
         for F0 in np.arange(1.6, 4.01, 0.1):
             for F1 in np.arange(1.7 * F0, 2.5 * F0, 0.1):
                 f.fit(F0 * rest, F1 * fist * [1, 1, 1 + extra])
-                if (f.rate <= 0).any() or not all(limits(f)[3].values()):
+                if (f.rate <= 0).any():
+                    continue
+                area = (f.rate * f.free)[:2] / d["assumed_MPa"]
+                miss = float(max(np.max(d["area_mm2"][0] / area), np.max(area / d["area_mm2"][1]), 1.0))
+                if (miss > 1 and best) or not all(v for k, v in limits(f)[3].items() if k != "mcp_pip_strip_fits"):
                     continue
                 if (surplus(f, F0, "rest") < d["closing_surplus_Nmm"]).any():
                     continue
+                pick = round(float(F0), 1), round(float(F1), 1), extra
+                if miss > 1:
+                    near = min(near or (np.inf,), (miss, *pick))
+                    continue
                 s = f.stiffness(f.q["rest"], F0, held=True)
                 if best is None or s > best[0]:
-                    best = s, round(float(F0), 1), round(float(F1), 1)
+                    best = s, *pick
         if best:
-            f.fit(best[1] * rest, best[2] * fist * [1, 1, 1 + extra])
-            return best[1], best[2], extra
-    raise ValueError(f"{f.n}: no spring set meets the design limits with these inputs")
+            break
+    if not (best or near):
+        raise ValueError(f"{f.n}: no spring set meets the motion limits with these inputs")
+    F0, F1, extra = (best or near)[1:]
+    f.fit(F0 * rest, F1 * fist * [1, 1, 1 + extra])
+    return F0, F1, extra
 
 
 def leftover(f):
@@ -188,17 +201,30 @@ def trim(finger, measured, law, inputs):
                 EA_N=f.rate * f.free, EA_change_pct=100 * (f.rate * f.free / old[1] - 1), rate_N_per_mm=f.rate)
 
 
-def take(path, distal=None, assist=None):
-    """Copy arm curves from the CAD studies into an inputs file."""
+def take(path, distal=None, sheaths=None, assist=False):
+    """Copy arm curves and turns from the CAD studies into an inputs file."""
     d = json.loads(path.read_text())
     if distal:
         for n, v in json.loads(distal.read_text())["digits"].items():
             d["fingers"][n]["dip_arm_ratio"] = [[r["dip_deg"], round(r["arm_mm"][1] / r["arm_mm"][0], 4)] for r in v["dip_sweep_at_bottle"]]
-    if assist:
-        poses = json.loads(assist.read_text())["poses"].values()
+    if sheaths:
+        with sheaths.open() as fh:
+            bend = {r["tube"]: float(r["wrap_deg"]) for r in csv.DictReader(fh)}
         for n in c.FINGERS:
-            rows = {round(float(p["angles_deg"][n][1]), 3): p["lines"][f"{n}_assist"]["mcp_arm_mm"] for p in poses if abs(p["angles_deg"][n][0]) < 1e-6}
-            d["fingers"][n]["assist_arm_mm"] = [[a, rows[a]] for a in sorted(rows)]
+            d["fingers"][n].update(main_sheath_turn_deg=bend[f"{n}_flex"], assist_sheath_turn_deg=bend[f"{n}_assist"])
+    if assist:
+        from hardware.assist.geometry import Assist
+        a = Assist(c.KIN)
+        for n in c.FINGERS:
+            arm, turn = [], []
+            for q in map(float, range(10 if n == "index" else 0, 91, 5)):
+                pose = {**c.KIN.rest, n: np.array([0.0, q, 30, 15])}
+                arm.append([q, round(a.state(pose)[f"{n}_assist"]["mcp_arm_mm"], 4)])
+                # Only bends before the proximal link cost torque: heel edge and eyelet. What it rubs on in the link pushes on the link.
+                v = np.diff(a.routes(pose)[f"{n}_assist"][:5], axis=0)
+                v /= np.linalg.norm(v, axis=1)[:, None]
+                turn.append([q, round(float(np.degrees(np.arccos(np.clip((v[1:] * v[:-1]).sum(1), -1, 1))).sum()), 2)])
+            d["fingers"][n].update(assist_arm_mm=arm, assist_turn_deg=turn)
     text = json.dumps(d, indent=2)
     path.write_text(re.sub(r"\[\s+([^\[\]{}]*?)\s+\]", lambda m: "[" + " ".join(m[1].split()) + "]", text) + "\n")
     c.read(path)
@@ -220,7 +246,8 @@ def main():
     p.add_argument("--inputs", type=Path, default=c.HERE / "inputs.json")
     p.add_argument("--out", type=Path, default=c.HERE / "law.json")
     p.add_argument("--distal", type=Path, help="grip/distal/travel.json, changes the inputs file")
-    p.add_argument("--assist", type=Path, help="assist/paths.json, changes the inputs file")
+    p.add_argument("--sheaths", type=Path, help="grip/wrist/lines.csv, changes the inputs file")
+    p.add_argument("--assist", action="store_true", help="read hardware/assist, changes the inputs file")
     p.add_argument("--finger", choices=c.FINGERS)
     for pose in ("rest", "fist"):
         p.add_argument("--" + pose, type=float, nargs=3, metavar=("MCP", "PIP", "DIP"))
@@ -237,8 +264,8 @@ def main():
         for i, j in enumerate(c.JOINTS):
             print(f"{j}: relaxed length {r['free_length_mm'][i]:.2f} mm ({r['mark_change_mm'][i]:+.2f}), strip stiffness {r['EA_change_pct'][i]:+.0f} %")
         return
-    if a.distal or a.assist:
-        take(a.inputs, a.distal, a.assist)
+    if a.distal or a.sheaths or a.assist:
+        take(a.inputs, a.distal, a.sheaths, a.assist)
     law = make(c.read(a.inputs))
     c.loaded.write(a.out, law)
     table(law, a.out.with_name(a.out.stem.replace("law", "targets") + ".csv"))

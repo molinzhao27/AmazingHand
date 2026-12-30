@@ -1,6 +1,6 @@
 """How well the returns of law.json hold the wanted postures, and what throws them off. Writes report.json and motion.csv.
 
-    python study.py            about 15 s on four cores
+    python study.py            about 30 s on four cores
 
 "at the same travel" means the desk drive stands where it would for the nominal pose, and only the named thing changes.
 """
@@ -199,15 +199,9 @@ def main():
     law = json.loads((c.HERE / "law.json").read_text())
     with ProcessPoolExecutor(4) as pool:
         out = list(pool.map(study, c.FINGERS, [law] * 4))
-    # The same springs on the angle-dependent leverage of the drafts
-    draft = c.read(c.HERE / "inputs_draft_cad.json")
-    other = {}
-    for n in c.FINGERS:
-        f = d.load(n, law, draft)
-        other[n] = {p: nearest(f, p, np.arange(1.0, 9.0, 0.1)) for p in ("rest", "fist")}
     c.loaded.write(c.HERE / "report.json", dict(
         status=law["status"], inputs=law["inputs"]["label"], angles="MCP, PIP, DIP in degrees. tip_mm: fingertip distance from the wanted posture.",
-        fingers={n: r for n, r, _ in out}, these_springs_on_draft_cad_leverage=other))
+        fingers={n: r for n, r, _ in out}))
     with (c.HERE / "motion.csv").open("w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["finger", "stroke", "drum_travel_from_rest_mm", "drum_N", "mcp_deg", "pip_deg", "dip_deg"])
@@ -226,7 +220,7 @@ def main():
         print("   trim", {p: (show(t["before"][p]), show(t["after"][p])) for p in t["before"]}, t["mark_change_mm"], t["strip_stiffness_change_pct"])
         print("   strip", {k: show(v) if isinstance(v, dict) else v for k, v in r["one_printed_strip"].items()})
         print("   present", {a: {p: show(q) if isinstance(q, dict) else q for p, q in b.items()} for a, b in r["present_returns"].items()})
-        print("  ", r["motion"], "draft leverage", {p: show(q) for p, q in other[n].items()})
+        print("  ", r["motion"])
 
 
 if __name__ == "__main__":
