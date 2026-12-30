@@ -232,7 +232,7 @@ def svg():
         return left + x * k2, top + (h - y) * k2
 
     rect(left, top, w * k2, h * k2, "#eef7f0", "#166534", 2)
-    bus = {"BANK A bus": "#b91c1c", "BANK B bus": "#a21caf", "GND bus": "#111827"}
+    bus = {"BANK A bus": "#b91c1c", "BANK B bus": "#854625", "GND bus": "#111827"}
     for n, y in B["bus_y"].items():
         rect(*bt(5, y + 0.6), W["bus_mm"] * k2, 1.2 * k2, bus[n], bus[n])
     for n, q in B["parts"].items():
@@ -248,7 +248,7 @@ def svg():
     text(*bt(98, 13), "12 V in", 11, 700, fill="#c2410c")
     text(*bt(119, 31), "USB", 11, 700, "end")
     lx, y = 850, top + 6
-    notes = [("Buses, under the board", 700)] + [(f"{n.replace(' bus', '')}: {c}", 400) for n, c in (("BANK A bus", "red, 3 x 22 AWG, to F1 F2 F3"), ("BANK B bus", "purple, 3 x 22 AWG, to F4 F5 F6"), ("GND bus", "black, 2 x 20 AWG offcuts, all returns"))]
+    notes = [("Buses, under the board", 700)] + [(f"{n.replace(' bus', '')}: {c}", 400) for n, c in (("BANK A bus", "red, 3 x 22 AWG, to F1 F2 F3"), ("BANK B bus", "brown, 3 x 22 AWG, to F4 F5 F6"), ("GND bus", "black, 2 x 20 AWG offcuts, all returns"))]
     notes += [("", 400), ("Lead needed, case to header", 700)] + [(f"{r['plug']} {r['channel'].replace('_', ' ')}: {r['need_mm']} mm" + (f", add {r['tail_mm']} mm tail" if r["tail_mm"] else ""), 400) for r in leads()]
     notes += [("", 400), ("Tails shown for 175 mm small and 300 mm large leads.", 400), ("Measure yours first, then use leads.csv.", 400), ("", 400), ("Board sits on 6 mm printed spacers.", 400), ("Tallest part 33.1 mm. Rack reserves 35 mm.", 400)]
     for s, wgt in notes:

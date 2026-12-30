@@ -418,8 +418,6 @@ def calculate():
         ),
         "release window is open at 9.6 N": D["release_margin"] * 9.6
         < D["release_ceiling_N"],
-        "low estimate keeps the core hand at 200": report["cost_usd"]["core_hand"][0]
-        <= 200.0,
     }
     return report
 
@@ -535,7 +533,7 @@ def wires():
         (f"A1 GPIO{aux['RAIL_A']}", "divider A", g, 1, "blue", gap("A1", "RD"), under),
         (f"A1 GPIO{aux['RAIL_B']}", "divider B", g, 1, "blue", gap("A1", "RD"), under),
         ("BANK A bus", "BANK A bus end", g, n["bus"], "red", W["bus_mm"], under),
-        ("BANK B bus", "BANK B bus end", g, n["bus"], "purple", W["bus_mm"], under),
+        ("BANK B bus", "BANK B bus end", g, n["bus"], "brown", W["bus_mm"], under),
         ("GND bus", "GND bus end", 20, 2, "black", W["bus_mm"], offcut),
         ("GND12 bus", "GND12 bus end", 20, 2, "black", 60, offcut),
     ]
@@ -558,7 +556,7 @@ def wires():
     return w
 
 
-BANK_COLOUR = {"A": "red", "B": "purple"}
+BANK_COLOUR = {"A": "red", "B": "brown"}
 
 
 def wire_m():
@@ -583,7 +581,7 @@ def wires_csv():
 R12, RA, RB, GND, SIG, INK, CTL = (
     "#c2410c",
     "#b91c1c",
-    "#a21caf",
+    "#854625",
     "#111827",
     "#1d4ed8",
     "#111827",

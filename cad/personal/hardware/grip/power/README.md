@@ -1,5 +1,7 @@
 # Power and wiring for the ten-motor hand
 
+The [current order](../order/README.md) uses the **G2RL-1A-E DC12** relay. Use its [wiring](../power_value/installed/wiring.svg), [layout](../power_value/installed/layout.svg), [leads](../power_value/installed/leads.csv) and [report](../power_value/installed/report.json). The drawings and currents in this folder refer to the G2R alternative. The two footprints differ. Commissioning checks below still apply.
+
 **It fits the current rack and bench on paper, with one wire kit and no custom circuit board. The parts come to $106.57–138.68, including the mains cord and USB cable.** That puts the core hand at $237.73–293.22, against $250.32–304.25 in the [economy list](../economy/README.md). Before tax and shipping. Nothing here has been bought, built, measured or powered.
 
 ![Lead routes and board layout](layout.svg)
@@ -107,7 +109,6 @@ There is **no position, force or current feedback**. The controller sees only th
 - **All five motors of one bank stalled.** That needs 7.0 A from a 6 A regulator.
 - **A regulator failing short.** That puts 12 V on five motors. The controller can detect it and open the relay, but maybe not in time to save them.
 - **Break-link window.** At 9.6 N, the 1.25× minimum is exactly the 12 N ceiling, so there is no tolerance left if the ceiling applies to the drum line. At 8 N the window is 10–12 N.
-- **Budget.** The core hand stays above $200, even at the lowest prices.
 
 ## Software rules
 
@@ -123,7 +124,7 @@ The 20 ms, 0.5 s, 1 s and 90 s values are starting points to test.
 
 **Board**
 - Plain 120 × 80 mm perfboard, laid out as in the drawing. The board's own pads are not a current path, so solder every heavy link in wire.
-- Bank A bus red and bank B bus purple, three 22 AWG strands each. **Never join them.** The two return buses are the 20 AWG ends cut from the regulator outputs, doubled.
+- Bank A bus red and bank B bus brown, three 22 AWG strands each. **Never join them.** The two return buses are the 20 AWG ends cut from the regulator outputs, doubled.
 - Cut each regulator output lead to 120 mm and solder it. Its servo plug is not meant for 6 A. Tie both regulators down.
 - Lay out the real fuse holders and capacitors before soldering. I could not confirm the holder's size, so the drawing reserves 18 × 8 × 25 mm each.
 - Tallest part is 33.1 mm above the base. The rack reserves 35 mm.

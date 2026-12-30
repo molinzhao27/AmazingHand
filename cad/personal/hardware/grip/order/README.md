@@ -6,6 +6,8 @@ Start with a [5 g PETG coupon](../first_print/README.md). The rest is a planning
 
 US price examples and allowances compiled from the project sourcing sheets around 2026-12-29. Amazon links marked **search** are searches, not verified products or prices. Check the seller, pack count, actual dimensions, horn, selected variant and shipping. No cart was created. Before shipping and tax. PETG excluded. Tooling, spare stock, trial failures and local prices vary.
 
+Use [the G2RL layout](../power_value/installed/layout.svg), [matched wire list](../power_value/installed/wires.csv) and [parts by seller](../power_value/basket.csv). The original G2R drill pattern differs. No motor power until the release, return, grip and electrical checks are complete.
+
 ## What the estimates include
 
 | Build stage or alternative | USD |
@@ -13,15 +15,19 @@ US price examples and allowances compiled from the project sourcing sheets aroun
 | Pin and cord for the first coupon | $16.97 |
 | Through one index, including both assortments for it | $36.54–$38.93 |
 | Covered hand, wrist fittings and stocks of fasteners and tube | $91.27–$130.67 |
-| Horizontal build with ten motors, electronics and catalog springs | $271.48–$411.57 |
-| Same, including the listed check tools | $283.48–$472.16 |
-| Horizontal build, substituting one unqualified spring pack | $244.67–$382.56 |
-| Already stocked workshop, catalog springs | $192.24–$232.86 |
-| Already stocked workshop, unverified spring pack | $165.43–$203.85 |
+| Horizontal build with ten motors, electronics and catalog springs | $266.74–$385.92 |
+| Same, including the listed check tools | $278.74–$446.51 |
+| Horizontal build, substituting one unqualified spring pack | $239.93–$356.91 |
+| Loop trial on four spread lanes, one roll of elastic | $236.78–$353.76 |
+| Already stocked workshop, loop trial | $160.58–$185.27 |
+| Already stocked workshop, catalog springs | $190.54–$217.43 |
+| Already stocked workshop, unverified spring pack | $163.73–$188.42 |
 
 The first three totals are cumulative. Later rows are alternatives. The horizontal build includes one manual lock on each long finger, one set of four splitters, ten PWM servos, a solid white glove and the entire [two-bank electrical plan](../power/README.md). It includes test material for the link experiments. A future replacement release may cost extra. The small [upright dead-weight fixture](../upright/README.md) and [catch](../catch/README.md) are a different experiment, estimated at $25–50 of local stock in addition to the hand. They replace the motor rack for that test. They are excluded here.
 
 The low end can use offcuts and some consumables. The stocked-workshop example additionally removes exactly these rows from the hardware budget (no claim you own them) — C3, C4, D1, D4, D5, E-B1, E-CORD, E-D1 D2 Q1, E-HS, E-P1-P10, E-R, E-USB, E-W, H1, H2, H3, H4, H8, S4, W1, W2. It includes every servo, both regulators, the controller, wall supply, fuses, switches and relay. Do not count a screw allocated to the arm a second time. No shipping or tax allowance is buried in any section.
+
+For the [elastic spread trial](../spread_tune/README.md), omit D6 and eight M2 × 6 screws. Budget the same screw assortment. Use one 4.5 m roll of H6 if it lasts, or allow $2.79 for another. Add four 10 mm D2 lead pieces plus destructive samples. This is the first route to test. The index still needs a measured break and return window. Neither spring option solves this on its own. D2 and D3 are samples for comparison and have no release rating.
 
 A [trial spring pack](https://www.ebay.com/itm/204235423105) was indexed at $3.15 for ten. The exact variant and rate need confirmation. It would need four passing samples of **0.7 mm wire, 9 mm OD, 35 mm long**, checked with the [cartridge procedure](../spring_options/README.md). The catalog options are [Century](https://www.mwcomponents.com/shop/71041cs) or [Lee](https://www.leespring.com/product/compression-spring-lc026e12m-music-wire). No spring substitutes for a release. For the [Shamrock 10000 Series](https://smcgloves.com/products/10000-series-shamrock-latex-exam-powder-free-gloves) select S / 10111, powder-free and fully textured. [Another box listing](https://www.mcguff.com/gloves-exam-latex-powder-free-shamrock-100box?productId=5849) and a [white nitrile alternative](https://www.ansell.com/gb/en/products/microflex-soft-white-nitrile-tq-601) are available. The nitrile example has textured fingers only. Measure friction with the actual glove.
 
@@ -69,7 +75,7 @@ Plan to borrow tools before buying. In addition to the rows below, the project a
 | D2 | [0.7 mm HB mechanical pencil leads](https://www.staples.com/pentel-super-hi-polymer-lead-refill-0-7mm-12-leads-50-hb/product_617944) · [Amazon search](https://www.amazon.com/s?k=Pentel+0.7+HB+lead+refill) | One lot · 8 installed pieces plus destructive samples | $2.79–$2.89 | Experimental links only. No protective rating. The desk study exceeds the present anchor cap. |
 | D3 | [2 lb clear nylon monofilament](https://discounttackle.com/collections/all-freshwater-products/products/berkley-trilene-xl-monofilament-clear-pony-spool-110-yards) · [Amazon search](https://www.amazon.com/s?k=Berkley+Trilene+XL+clear+2lb+mono) | Trial loops and spare samples | $5.39–$5.99 | Six short positions. No link selected yet. The measured break range must fit each lane. Hold this purchase. |
 | D5 | Clear tape and light rubber bands · [Amazon search](https://www.amazon.com/s?k=thin+light+rubber+bands+1.5mm) | 4 strands, 1.5–2 mm wide | $0.00–$3.00 | Splitter returns and link retention. Check the return force. |
-| D6 | [Compression springs for the four spreads](https://www.mwcomponents.com/shop/71041cs) · [Amazon search](https://www.amazon.com/s?k=LC+026E+12+M+music+wire+compression+spring) | 4 · Century 71041CS or Lee LC 026E 12 M | $29.96–$32.16 | Catalog candidates. Verify preload and travel in each cartridge. A cheaper screening pack is a separate scenario. |
+| D6 | [Compression springs for the four spreads](https://www.mwcomponents.com/shop/71041cs) · [Amazon search](https://www.amazon.com/s?k=LC+026E+12+M+music+wire+compression+spring) | 4 · Century 71041CS or Lee LC 026E 12 M | $29.96–$32.16 | Hold this purchase. The preload is too high for the present release window. Try one low-force elastic spread lane first. |
 
 ## Ten motors · $35.50–$50.18
 
@@ -78,28 +84,28 @@ Plan to borrow tools before buying. In addition to the rows below, the project a
 | M1 | [MG996R positional servo](https://www.waveshare.com/mg996r-servo.htm) · [Amazon search](https://www.amazon.com/s?k=Waveshare+MG996R+servo+180+degree+15299) | 4 · fingers | $19.96–$25.04 | 180° variant. Round horns and centre screws included. Verify fit, current and travel on one unit before buying a batch. |
 | M2 | [MG90S positional servo](https://www.waveshare.com/mg90s-servo.htm) · [Amazon search](https://www.amazon.com/s?k=Waveshare+MG90S+180+degree+servo) | 6 · spreads and thumb | $15.54–$25.14 | Two-arm horns and centre screws. Check the actual sweep and under-ear height. No continuous-rotation variants. |
 
-## Electronics · $106.57–$138.68
+## Electronics · $101.83–$113.03
 
 | ID | Item | Need | US estimate | Check |
 |---|---|---|---:|---|
-| E-A1 | [Espressif ESP32-DevKitC-32E](https://www.mouser.com/en/ProductDetail/Espressif-Systems/ESP32-DevKitC-32E?qs=GedFDFLaBXFpgD0kAZWDrQ%3D%3D) · [Amazon search](https://www.amazon.com/s?k=Espressif+ESP32-DevKitC-32E) | 1 | $10.20–$10.21 | USB power only. No integrated motor position or temperature readout. |
-| E-PS1 | [Mean Well GST60A12-P1J 12 V 5 A brick](https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712) · [Amazon search](https://www.amazon.com/s?k=Mean+Well+GST60A12-P1J+12+V+5+A+brick) | 1 | $19.40–$23.05 | Keep the enclosed adapter and matched 2.1 mm jack together. |
-| E-CORD | [C13 mains cord UL](https://www.monoprice.com/product?p_id=5279) · [Amazon search](https://www.amazon.com/s?k=C13+mains+cord+UL) | 1 | $3.82–$6.00 | Ready made. The brick is sold without one |
-| E-USB | [USB A to micro-B data cable 3 ft](https://www.adafruit.com/product/592) · [Amazon search](https://www.amazon.com/s?k=USB+A+to+micro-B+data+cable+3+ft) | 1 | $2.95 | Zero if you own one that carries data |
-| E-U1 U2 | [Tempest TEM-SBEC-06A 5.5 V 6 A regulator](https://innov8tivedesigns.com/tempest-switching-bec-2-8s-6a.html) · [Amazon search](https://www.amazon.com/s?k=Tempest+TEM-SBEC-06A+5.5+V+6+A+regulator) | 2 | $15.98–$19.98 | Sale 7.99 each. Regular 9.99. 38 x 21 x 10 mm. Cut the output lead to 120 mm and solder it |
+| E-A1 | [Espressif ESP32-DevKitC-32E](https://octopart.com/part/espressif-systems/ESP32-DEVKITC-32E) · [Amazon search](https://www.amazon.com/s?k=Espressif+ESP32-DevKitC-32E) | 1 | $10.00–$10.21 | USB power only. No integrated motor position or temperature readout. |
+| E-PS1 | [Mean Well GST60A12-P1J 12 V 5 A brick](https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712) · [Amazon search](https://www.amazon.com/s?k=Mean+Well+GST60A12-P1J+12+V+5+A+brick) | 1 | $18.60–$19.40 | Keep the enclosed adapter and matched 2.1 mm jack together. |
+| E-CORD | [C13 mains cord, 18 AWG SVT, 10 A, 3 ft](https://skycraftsurplus.com/products/18-3-replacement-iec-power-cord-3-foot-length.html) · [Amazon search](https://www.amazon.com/s?k=C13+mains+cord%2C+18+AWG+SVT%2C+10+A%2C+3+ft) | 1 | $1.79 | NEMA 5-15P to IEC C13. Check for the UL mark on arrival |
+| E-USB | [USB A to micro-B cable, 1 m](https://skycraftsurplus.com/products/usb-a-to-micro-usb-cable-1-meter-3-3-foot-white.html) · [Amazon search](https://www.amazon.com/s?k=USB+A+to+micro-B+cable%2C+1+m) | 1 | $0.99 | Page says it transfers data. Prove it by connecting to the board |
+| E-U1 U2 | [Tempest TEM-SBEC-06A 5.5 V 6 A regulator](https://innov8tivedesigns.com/tempest-switching-bec-2-8s-6a.html) · [Amazon search](https://www.amazon.com/s?k=Tempest+TEM-SBEC-06A+5.5+V+6+A+regulator) | 2 | $15.98–$19.98 | Site returned error 502 on 2026-12-29. RC Dude lists it at 9.99 |
 | E-J0 | [Tensility 54-00151 panel jack 5.5 x 2.1 mm 7.5 A](https://www.digikey.com/en/products/detail/tensility/54-00151/9829987) · [Amazon search](https://www.amazon.com/s?k=Tensility+54-00151+panel+jack+5.5+x+2.1+mm+7.5+A) | 1 | $4.25–$4.81 | Panel 1.5 to 4.5 mm thick. The printed panel is 4 mm. Pulling this plug is the physical disconnect |
-| E-K1 | [Omron G2R-1A-E DC12 relay 16 A](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1A-E-DC12/368726) · [Amazon search](https://www.amazon.com/s?k=Omron+G2R-1A-E+DC12+relay+16+A) | 1 | $5.16–$7.00 | Heilind 5.16, DigiKey up to 7.00. Drill the board for its pins |
-| E-S1 | [Red latching stop button 22 mm hole SPDT 3 A](https://skycraftsurplus.com/products/spdt-latching-emergency-stop-switch-with-leds.html) · [Amazon search](https://www.amazon.com/s?k=Red+latching+stop+button+22+mm+hole+SPDT+3+A) | 1 | $8.95–$17.79 | Normally closed contact. Prove operation before attaching motors. |
-| E-S2 | [E-Switch PS1024A start button normally open](https://www.digikey.com/en/products/detail/e-switch/PS1024ARED/44577) · [Amazon search](https://www.amazon.com/s?k=E-Switch+PS1024A+start+button+normally+open) | 1 | $1.49–$1.89 | 7.2 mm hole. Pick any colour except red if stocked |
+| E-K1 | [Omron G2RL-1A-E DC12 relay 16 A](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/G2RL-1A-E-DC12/368853) · [Amazon search](https://www.amazon.com/s?k=Omron+G2RL-1A-E+DC12+relay+16+A) | 1 | $4.06 | G2RL model. Check pinout and drill for this relay. Requires the matched G2RL drawing. |
+| E-S1 | [Red latching stop button 22 mm hole SPDT 3 A](https://skycraftsurplus.com/products/spdt-latching-emergency-stop-switch-with-leds.html) · [Amazon search](https://www.amazon.com/s?k=Red+latching+stop+button+22+mm+hole+SPDT+3+A) | 1 | $8.95 | Normally closed contact. Prove operation before attaching motors. |
+| E-S2 | [E-Switch PS1024A start button normally open](https://www.digikey.com/en/products/detail/e-switch/PS1024ARED/44577) · [Amazon search](https://www.amazon.com/s?k=E-Switch+PS1024A+start+button+normally+open) | 1 | $1.89 | Costs 0.40 more but needs no extra seller. Any colour except red |
 | E-F0-F6 holders | [Keystone 3568 MINI fuse holder](https://www.digikey.com/en/products/detail/keystone-electronics/3568/2137306) · [Amazon search](https://www.amazon.com/s?k=Keystone+3568+MINI+fuse+holder) | 7 | $8.26–$9.17 | Confirm holder dimensions and pin spacing before drilling. |
 | E-F0-F6 fuses | [Littelfuse 297 MINI: four 3 A, two 2 A, one 5 A, three spares](https://www.digikey.com/en/products/detail/littelfuse-inc/0297003-U/3427703) · [Amazon search](https://www.amazon.com/s?k=Littelfuse+297+MINI%3A+four+3+A%2C+two+2+A%2C+one+5+A%2C+three+spares) | 10 | $4.10–$4.70 | The source link is for the 3 A part. Order each value separately, including one spare of each. |
-| E-C1 C2 | [Panasonic EEU-FR1C102 1000 uF 16 V](https://www.findchips.com/search/EEU-FR1C102) · [Amazon search](https://www.amazon.com/s?k=Panasonic+EEU-FR1C102+1000+uF+16+V) | 2 | $1.78–$2.00 |  |
+| E-C1 C2 | [Panasonic EEU-FR1C102 1000 uF 16 V](https://www.digikey.com/en/products/detail/panasonic-electronic-components/EEU-FR1C102/2433532) · [Amazon search](https://www.amazon.com/s?k=Panasonic+EEU-FR1C102+1000+uF+16+V) | 2 | $1.78–$2.00 | Snapshots run from 0.63 to 1.08 each and disagree about stock |
 | E-D1 D2 Q1 | Two 1N4007 and one PN2222A · [Amazon search](https://www.amazon.com/s?k=Two+1N4007+and+one+PN2222A) | 1 lot | $0.30–$0.70 | Seal-in diode and coil diode and permit transistor |
 | E-R | 470 x10, 10k x13, 33k x2, 1k x1, 1 % metal film · [Amazon search](https://www.amazon.com/s?k=470+x10%2C+10k+x13%2C+33k+x2%2C+1k+x1%2C+1+%25+metal+film) | 1 lot | $1.50–$3.00 | 10k x13 = ten signal pull-downs + two dividers + one at Q1 |
-| E-P1-P10 | 0.1 inch header strip cut to ten 3-pin plugs · [Amazon search](https://www.amazon.com/s?k=0.1+inch+header+strip+cut+to+ten+3-pin+plugs) | 1 lot | $1.00–$3.50 | At least 3 A per contact. Verify the servo plug orientation. |
-| E-B1 | [Perfboard 120 x 80 mm double sided plated](https://skycraftsurplus.com/products/4-11-16in-x-3-1-8in-12x-8cm-protoboard-double-sided.html) · [Amazon search](https://www.amazon.com/s?k=Perfboard+120+x+80+mm+double+sided+plated) | 1 | $2.95–$5.45 | Use the 120 × 80 mm site plan and check actual parts before drilling. |
-| E-W | [BNTECHGO 22 AWG silicone wire, 7 colours, 3.05 m each](https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/) · [Amazon search](https://www.amazon.com/s?k=BNTECHGO+22+AWG+silicone+wire%2C+7+colours%2C+3.05+m+each) | 1 | $12.48 | Use the specified parallel strands for the high-current paths. |
-| E-HS | Heat shrink and 2.5 mm cable ties · [Amazon search](https://www.amazon.com/s?k=Heat+shrink+and+2.5+mm+cable+ties) | 1 lot | $2.00–$4.00 |  |
+| E-P1-P10 | [0.1 inch header, 1 x 40, pack of ten strips](https://skycraftsurplus.com/products/pack-of-10-40-pin-1-x-40-header-connector.html) · [Amazon search](https://www.amazon.com/s?k=0.1+inch+header%2C+1+x+40%2C+pack+of+ten+strips) | 1 lot | $1.95 | At least 3 A per contact. Verify the servo plug orientation. |
+| E-B1 | [Perfboard 120 x 80 mm double sided plated](https://skycraftsurplus.com/products/4-11-16in-x-3-1-8in-12x-8cm-protoboard-double-sided.html) · [Amazon search](https://www.amazon.com/s?k=Perfboard+120+x+80+mm+double+sided+plated) | 1 | $2.95 | Use the 120 × 80 mm site plan and check actual parts before drilling. |
+| E-W | [BNTECHGO 22 AWG silicone wire, 7 colours, 3.05 m each](https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/) · [Amazon search](https://www.amazon.com/s?k=BNTECHGO+22+AWG+silicone+wire%2C+7+colours%2C+3.05+m+each) | 1 | $12.48 | Brown on bank B, red on A. Use the specified parallel strands for the high-current paths. |
+| E-HS | Heat shrink and 2.5 mm cable ties · [Amazon search](https://www.amazon.com/s?k=Heat+shrink+and+2.5+mm+cable+ties) | 1 lot | $2.00–$4.00 | Heat shrink pages read at 1.39 and 1.49. Ties not checked |
 
 ## Bench stock · $0.00–$48.00
 

@@ -31,7 +31,8 @@ a{color:#086559;font-size:13px;font-weight:520;text-underline-offset:3px;display
 </div>
 <div class="controls"><input id="search" type="search" placeholder="Find a part" aria-label="Find a part">
 <label><input id="needed" type="checkbox">Hide supplies on hand</label>
-<label id="springRow"><input id="experimental" type="checkbox">Try the $3.15 spring pack instead</label></div>
+<label id="springRow"><input id="experimental" type="checkbox">Try the $3.15 spring pack</label><label id="loopRow"><input id="loop" type="checkbox">Try elastic in all four lanes</label></div>
+<p class="note" id="spreadNote"></p>
 <div class="note" id="saved"></div>
 <p class="note">Filters change which items you see. The estimate always covers the selected build stage. Whole-hand stock includes the wrist screws, a full assortment of pins and enough tube for the horizontal desk.</p>
 <main id="items"></main>
@@ -48,7 +49,12 @@ const link=(url,title)=>{const a=make('a','',title);a.href=url;a.target='_blank'
 function show(focusId){
   const n=Number(el('scope').value), search=el('search').value.trim().toLowerCase()
   const active=data.groups.slice(0,n), rows=data.rows.filter(r=>active.includes(r.group)).map(r=> {
-    if(r.id==='D6' && el('experimental').checked)return {...r,low:data.spring,high:data.spring,
+    if(el('loop').checked){
+      if(r.id==='D6')return {...r,id:'D6-loop',low:0,high:0,item:'Elastic loops · spring-free trial',need:'H6 cord and D2 lead · first test one lane',note:'One 4.5 m roll should suffice. Allow $2.79 if you need another. The index release and glove fit still need tests.',source:'',amazon:'https://www.amazon.com/s?k=1mm+round+elastic+white'}
+      if(r.id==='D2')return {...r,need:'Add four 10 mm pins and trial stock for the spread lanes.'}
+      if(r.id==='H4')return {...r,need:r.need.replace('6 mm × 20','6 mm × 12'),note:r.note+' The loop version uses eight fewer M2 × 6 screws.'}
+    }
+    if(r.id==='D6' && el('experimental').checked)return {...r,id:'D6-trial',low:data.spring,high:data.spring,
       item:'Trial pack · unverified spring rate',need:'0.7 × 9 × 35 mm spring steel, 10 pieces',
       note:'Price may apply to a different size. Test four in their own cartridges. Return to catalog springs if they fail.',
       source:'https://www.ebay.com/itm/204235423105',amazon:'https://www.amazon.com/s?k=compression+spring+0.7+9+35mm+steel'}
@@ -61,7 +67,8 @@ function show(focusId){
   el('meter').value=owned.length/rows.length*100
   el('delta').textContent=range(...['low','high'].map(key=>owned.reduce((a,r)=>a+r[key],0)))+' in stock'
   el('count').textContent=rows.filter(p=>!have.has(p.id)).length+' of '+rows.length+' items'
-  el('springRow').style.display=n>4?'':'none'
+  for(const id of ['springRow','loopRow','spreadNote'])el(id).style.display=n>4?'':'none'
+  el('spreadNote').textContent=el('loop').checked?'Test one elastic lane first. The index has the narrowest range. Leave motors unplugged.':'Wait to order springs. Their preload leaves too little room for a release link. The elastic option uses cord already on this list.'
   const root=el('items')
   root.replaceChildren()
   for(const g of active){
@@ -88,9 +95,10 @@ function show(focusId){
   try{localStorage.setItem(storeKey,JSON.stringify([...have]));el('saved').textContent='Checks saved in this browser.'}catch{el('saved').textContent='Checks will last for this session only.'}
   if(focusId)el(focusId)?.focus({preventScroll:true})
 }
-for(const id of ['scope','experimental','needed','search'])el(id).addEventListener('input',()=>show())
+for(const id of ['experimental','loop'])el(id).oninput=()=>{if(el(id).checked)el(id==='loop'?'experimental':'loop').checked=false;show()}
+for(const id of ['scope','needed','search'])el(id).addEventListener('input',()=>show())
 el('reuse').onclick=()=>{have=new Set(data.reuse);show()}
-el('reset').onclick=()=>{have.clear();el('experimental').checked=el('needed').checked=false;el('search').value='';show()}
+el('reset').onclick=()=>{have.clear();el('loop').checked=el('experimental').checked=el('needed').checked=false;el('search').value='';show()}
 el('print').onclick=()=>window.print()
 show()
 </script>

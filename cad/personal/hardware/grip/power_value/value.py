@@ -59,7 +59,7 @@ def total(rows, own=(), prices=None, postage=0):
     return [e + round(100 * postage) * len(sellers) for e in ends], sellers
 
 
-def with_design(relay=None, wire=None):
+def with_design(relay=None, wire=None, *, files=False):
     """Run the power model and board fit on a temporary change, then put every value back."""
     parts = P.L.B["parts"]
     saved = copy.deepcopy((P.D["relay"], P.W["awg"], P.STRANDS, parts["K1"]))
@@ -71,6 +71,22 @@ def with_design(relay=None, wire=None):
         if wire:
             P.W["awg"] = wire["awg"]
             P.STRANDS.update(wire["strands"])
+        if files:
+            if relay != "G2RL-1A-E" or wire:
+                raise ValueError("only the ordered configuration has drawings")
+            P.D["relay"]["part"]="Omron G2RL-1A-E DC12"
+            parts["K1"]["label"]="K1 G2RL"
+            report, docs = P.outputs()
+            if not all(report["checks"].values()) or not all(P.L.checks().values()):
+                raise ValueError("do not emit a failed configuration")
+            # Reprice the same circuit with the selected sources. The older
+            # economy worksheet in power.cost is separate from this basket.
+            costs, _ = total(basket())
+            report["cost_usd"]={"this_list":[v/100 for v in costs]}
+            report["relay"]["part"]=P.D["relay"]["part"]
+            docs["report.json"]=json.dumps(report,indent=1)+"\n"
+            docs["wiring.svg"]=docs["wiring.svg"].replace("Ten-motor hand: power and signals","Power and signals · K1 G2RL-1A-E DC12")
+            return docs
         return P.calculate(), P.L.checks()
     finally:
         P.D["relay"].update(saved[0])
@@ -134,7 +150,7 @@ def report():
         "row_change": {k: [cents(r["low_usd"]) - cents(old[k]["low_usd"]), cents(r["high_usd"]) - cents(old[k]["high_usd"])] for k, r in rows.items() if r["change"] != "none"},
         "named_sellers_before": sorted({r["now_seller"] for r in rows.values()} - {"unnamed"}), "sellers_after": sellers,
         "stocked_workshop": {"before": stocked, "after": stocked_new},
-        "horizontal_build": {"before": order["bench_and_drives"], "after": [order["bench_and_drives"][i] - before[i] + after[i] for i in (0, 1)]},
+        "horizontal_build": {"before": [order["bench_and_drives"][i] + before[i] - after[i] for i in (0, 1)], "after": order["bench_and_drives"]},
         "electrical": {
             "brick_a_one_start": {"now": round(now["brick"][one]["input_a"], 3), "with_G2RL": round(new["brick"][one]["input_a"], 3), "limit": P.PS["rated_a"]},
             "lowest_servo_start_v": round(min(c["start_v"] for c in new["channels"].values()), 3),
@@ -161,6 +177,15 @@ def main():
         print(f"${low / 100:.2f} to ${high / 100:.2f} from {len(sellers)} sellers: {', '.join(sellers)}")
         return
     body = json.dumps(report(), indent=1) + "\n"
+    docs = with_design(relay="G2RL-1A-E", files=True)
+    for key, txt in docs.items():
+        target = HERE / "installed" / key
+        if q.check:
+            if target.read_text(encoding="utf-8")!=txt:
+                raise SystemExit(f"{key} is stale")
+        else:
+            target.parent.mkdir(exist_ok=True)
+            target.write_text(txt,encoding="utf-8")
     if q.check:
         if path.read_text(encoding="utf-8") != body:
             raise SystemExit("totals.json is out of date")

@@ -314,8 +314,8 @@
  "wire_m": {
   "black": 2.52,
   "blue": 1.25,
+  "brown": 1.41,
   "green": 0.46,
-  "purple": 1.41,
   "red": 2.57,
   "white": 1.22,
   "yellow": 0.66
@@ -386,7 +386,6 @@
   "a bank covers all five of its motors stalled": false,
   "a branch fuse opens on one stalled large motor": false,
   "resettable fuses would keep 4.8 V at a start": false,
-  "release window is open at 9.6 N": false,
-  "low estimate keeps the core hand at 200": false
+  "release window is open at 9.6 N": false
  }
 }

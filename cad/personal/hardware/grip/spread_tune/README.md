@@ -106,7 +106,7 @@ Four lanes, before tax and postage.
 | Century 71041CS | 29.96 | Maker's price page. Still 7.6 N |
 | Lee LC 026E 12 M | 32.16 | Maker's price page. Still 7.6 N |
 
-The horizontal build goes from $271–412 to **$242–382**. It also drops eight M2×6 screws. Filament is about the same: 31 g for a first lane against 36 g, plus 14.5 g once for the break tests.
+With the [current electronics](../power_value/README.md) and one roll of H6, the [order](../order/README.md) goes from $266.74–385.92 to **$236.78–353.76**. This prices a trial of all four lanes, including the unresolved index. It also drops eight M2×6 screws. Filament is about the same: 31 g for a first lane against 36 g, plus 14.5 g once for the break tests.
 
 **Fallback:** the 0.6 mm spring in the present cartridge needs no new cartridge and does not sag like rubber. On paper it gives a little more room (index 1.25) if its rate is near 0.27 N/mm. It meets its hard stop at about 5.5 N, before the pin would break. After that the pull climbs quickly.
 

@@ -81,7 +81,7 @@
 <text x="30.0" y="802.0" font-size="17" font-weight="700" text-anchor="start" fill="#111827">Power board, parts side</text>
 <text x="262.0" y="802.0" font-size="12" font-weight="400" text-anchor="start" fill="#111827">Plain perfboard. Front edge, toward the motors, is at the top. Fuse holder sizes are reserved, not confirmed.</text>
 <rect x="40.0" y="830.0" width="768.0" height="512.0" fill="#eef7f0" stroke="#166534" stroke-width="2" />
-<rect x="72.0" y="1018.2" width="704.0" height="7.7" fill="#a21caf" stroke="#a21caf" stroke-width="1.2" />
+<rect x="72.0" y="1018.2" width="704.0" height="7.7" fill="#854625" stroke="#854625" stroke-width="1.2" />
 <rect x="72.0" y="992.6" width="704.0" height="7.7" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.2" />
 <rect x="72.0" y="867.8" width="704.0" height="7.7" fill="#111827" stroke="#111827" stroke-width="1.2" />
 <rect x="91.2" y="1188.4" width="243.2" height="134.4" fill="#fff" stroke="#334155" stroke-width="1.2" />
@@ -144,7 +144,7 @@
 <text x="801.6" y="1143.6" font-size="11" font-weight="700" text-anchor="end" fill="#111827">USB</text>
 <text x="850.0" y="846.0" font-size="13" font-weight="700" text-anchor="start" fill="#111827">Buses, under the board</text>
 <text x="850.0" y="867.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">BANK A: red, 3 x 22 AWG, to F1 F2 F3</text>
-<text x="850.0" y="888.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">BANK B: purple, 3 x 22 AWG, to F4 F5 F6</text>
+<text x="850.0" y="888.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">BANK B: brown, 3 x 22 AWG, to F4 F5 F6</text>
 <text x="850.0" y="909.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827">GND: black, 2 x 20 AWG offcuts, all returns</text>
 <text x="850.0" y="930.0" font-size="13" font-weight="400" text-anchor="start" fill="#111827"></text>
 <text x="850.0" y="951.0" font-size="13" font-weight="700" text-anchor="start" fill="#111827">Lead needed, case to header</text>

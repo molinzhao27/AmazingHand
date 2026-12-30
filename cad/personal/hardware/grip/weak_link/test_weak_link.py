@@ -69,10 +69,11 @@ def test_fit_in_the_real_parts(rep):
     assert e["opening_after_break_mm"]["main"][0] > 1 and t["opening_after_break_at_rest_mm"] > 50
 
 
-def test_sheets_alone_would_pass_a_link_over_the_assist_cap():
-    """../release_check judges the long links by 12 N only. This is why links.py check exists."""
+def test_both_checks_reject_a_link_over_the_assist_cap():
+    """An over-strength loop must fail the assembly and standalone checks."""
     d, o, c = card_with([6.0] * 10, COPPER[1])
-    assert S.judge(d, o, c)["index_flex"][0] == "READY"
+    result=S.judge(d,o,c)["index_flex"]
+    assert result[0]=="HOLD" and "after tube drag" in str(result[2])
     stop, bad = W.judge("index", c["index"], o)
     assert stop is None and "fewer legs" in str(bad)
 

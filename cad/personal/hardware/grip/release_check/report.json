@@ -236,9 +236,9 @@
    "linked": 4.0
   },
   "thumb_flex": {
-   "stop": 3.7,
-   "first": 3.7,
-   "linked": 3.7
+   "stop": 3.6,
+   "first": 3.6,
+   "linked": 3.6
   },
   "index_side": {
    "stop": 0.0,
@@ -266,7 +266,7 @@
   "first": 2.1,
   "linked": 2.2
  },
- "thumb_pad_per_line": 1.35,
+ "thumb_pad_per_line": 1.38,
  "link_reach": {
   "window_needed_N": {
    "index_assist": [
@@ -290,7 +290,7 @@
     6.21
    ],
    "thumb_flex": [
-    4.62,
+    4.5,
     7.5
    ]
   },
@@ -390,17 +390,17 @@
      "150": 5.38,
      "120": 1.92
     },
-    "nominal 3.70 N": {
-     "150": 6.12,
-     "120": 2.66
+    "nominal 3.60 N": {
+     "150": 6.15,
+     "120": 2.69
     },
     "adverse 5.75 N": {
      "150": 3.69,
      "120": 0.24
     },
-    "adverse 3.70 N": {
-     "150": 5.03,
-     "120": 1.57
+    "adverse 3.60 N": {
+     "150": 5.09,
+     "120": 1.64
     }
    }
   },

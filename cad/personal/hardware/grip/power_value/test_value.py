@@ -16,9 +16,11 @@ def test_basket_covers_every_priced_row_and_only_changes_what_it_says():
         assert all(same) if r["change"] == "none" else not all(same), k
 
 
-def test_before_matches_the_order_list():
+def test_order_includes_the_revised_electronics():
     order = V.json.loads((V.HERE.parent / "order/totals.json").read_text())
-    assert R["before"] == order["by_section"]["Electronics"] == [10657, 13868]
+    assert R["before"] == [10657, 13868]
+    assert R["after"] == order["by_section"]["Electronics"] == [10183, 11303]
+    assert R["horizontal_build"]["after"] == order["bench_and_drives"]
 
 
 def test_sum_of_changes_is_the_saving():
@@ -38,9 +40,9 @@ def test_direct_adapter_has_no_usable_window_and_costs_more():
     assert d["two_5v_adapters_and_cords"] > d["brick_cord_and_regulators"]
 
 
-def test_brown_can_stand_in_for_purple():
+def test_the_kit_covers_bank_b():
     need = V.P.calculate()["wire_m"]
-    assert "brown" not in need and need["purple"] * 1.1 <= 3.05
+    assert "purple" not in need and need["brown"] * 1.1 <= 3.05
 
 
 def test_wire20_rolls_are_long_enough_and_thick_enough():
@@ -49,7 +51,7 @@ def test_wire20_rolls_are_long_enough_and_thick_enough():
         assert new[use] * mm2["20"] >= n * mm2["22"], use
     # Worst case: as many strands as drawn, both banks on the red roll, all signals and coil wires on the blue one
     need = V.P.calculate()["wire_m"]
-    assert max(need["red"] + need["purple"], need["black"], sum(need[c] for c in ("blue", "white", "yellow", "green"))) * 1.5 < 12.19
+    assert max(need["red"] + need["brown"], need["black"], sum(need[c] for c in ("blue", "white", "yellow", "green"))) * 1.5 < 12.19
 
 
 def test_trial_changes_are_undone():
@@ -68,3 +70,11 @@ def test_owned_parts_prices_and_postage():
 
 def test_totals_file_is_current():
     assert (V.HERE / "totals.json").read_text() == V.json.dumps(R, indent=1) + "\n"
+def test_drawings_match_the_order():
+    docs=V.with_design(relay="G2RL-1A-E", files=True)
+    assert all((V.HERE/"installed"/p).read_text()==body for p,body in docs.items())
+    for p in ("pins.csv","drill.csv","leads.csv"):
+        assert docs[p]==(V.HERE.parent/"power"/p).read_text()
+    assert "brown" in docs["wires.csv"] and "purple" not in docs["wires.csv"]
+    assert "G2RL" in docs["layout.svg"] and "G2RL" in docs["wiring.svg"]
+    assert all(V.json.loads(docs["report.json"])["checks"].values())

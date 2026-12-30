@@ -2,7 +2,7 @@
 
 **The electrical parts can drop from $106.57–138.68 to $101.83–113.03, from four sellers instead of ten.** The low end barely moves, by $4.74. The high end falls $25.65, mostly by settling on parts already in the plan instead of dearer alternatives. I found no large safe saving in the parts themselves.
 
-December 2026 prices, before tax and postage. Nothing was bought, built, powered or added to a cart. This is a proposal: the nominated parts, wiring and firmware are unchanged.
+December 2026 prices, before tax and postage. Nothing was bought, built, powered or added to a cart. The [shopping checklist](../order/shopping.html) uses this basket and the [G2RL layout](installed/layout.svg). The original G2R remains an alternative in the [power study](../power/README.md). Keep the K1 drawings matched to the relay you receive.
 
 [Whole basket with links](basket.csv) · [Options](options.csv) · [All results](totals.json)
 
@@ -19,7 +19,7 @@ December 2026 prices, before tax and postage. Nothing was bought, built, powered
 | Plug strips, [real price](https://skycraftsurplus.com/products/pack-of-10-40-pin-1-x-40-header-connector.html) for an allowance | $1.00–3.50 | $1.95 | +$0.95 |
 | Same STOP button and board, Skycraft only | $11.90–23.24 | $11.90 | $0 |
 
-The cord, cable and relay swaps come from the earlier [savings study](../savings/README.md). They never reached the current plan. The first two were rechecked today and are in stock. **They save nothing if you already own both cables:** the order list's stocked-workshop case falls by only $1.70 at the low end.
+The cord, cable and relay swaps come from the earlier [savings study](../savings/README.md). They are now on the order sheet. The first two were rechecked today and are in stock. **They save nothing if you already own both cables:** the order list's stocked-workshop case falls by only $1.70 at the low end.
 
 The full horizontal build goes from $271.48–411.57 to $266.74–385.92.
 
@@ -27,7 +27,7 @@ The full horizontal build goes from $271.48–411.57 to $266.74–385.92.
 
 ## Fix this when wiring
 
-**The [wire kit](https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/) has no purple, but the wire list uses purple for bank B.** Use the kit's brown instead. It costs nothing and is long enough: 1.41 m needed, 3.05 m supplied. Never join red and brown.
+The [wire kit](https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/) supplies brown for bank B. The [wire list](installed/wires.csv) calls for 1.41 m of the available 3.05 m. Never join red and brown.
 
 ## What stays the same
 
@@ -41,7 +41,7 @@ Ten separate channels, both 5.5 V banks, all seven fuses, 3.3 V control, the sea
 | Coil voltage, worst case | 10.4 V | 10.4 V | at least 8.4 V |
 | Space on the board | 29 × 13 mm | 29 × 12.7 mm | 29 × 13.5 mm |
 
-The coil connects the same way. **The pin holes differ, so drill from the G2RL drawing.** Two large motors starting during a full hold still overload the brick, at 5.4 A (5.2 A now). Keep the one-move-at-a-time rule.
+Use the [board layout](installed/layout.svg), [wire schedule](installed/wires.csv), [connections](installed/wiring.svg), [pins](installed/pins.csv) and [calculation](installed/report.json). The panel drilling and connector positions are unchanged. The coil connects the same way. **The pin holes differ, so drill from the G2RL drawing.** Two large motors starting during a full hold still overload the brick, at 5.4 A (5.2 A now). Keep the one-move-at-a-time rule.
 
 ## Test on arrival
 

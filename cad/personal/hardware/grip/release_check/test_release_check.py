@@ -74,15 +74,16 @@ def good():
             r["planned_stop_g"] = "340"
         if n in S.LONG:
             r["pulleys_free"] = "yes"
+            r["planned_stop_g"] = "200"
     for n, r in o.items():
         if n not in L.SPREADS:
             r |= {"hang_g": "500", "lift_g": "510", "lower_g": "490"}
     for n in L.THUMB:
         o[n] |= {"weakest_part_N": "26", "link_type": "loop"} | {b: str(4.9 + 0.05 * (i % 3)) for i, b in enumerate(S.BREAKS)}
     unit = {"date": "x", "link_type": "lead", "lot": "x", "tongue_assist_mm": "1.0", "tongue_main_mm": "1.0", "groove_ground_mm": 22.3, "groove_input_mm": 10.9, "groove_main_mm": 22.3,
-                "groove_assist_mm": 14.7, "travel_ratio": 1.5, "lift_g": 835, "lower_g": 790, "tilt_main_g": 35, "tilt_assist_g": 50, "weakest_part_N": 26, "assist_work_N": 3.7,
-                "main_work_N": 2.6, "proof_assist_g": 475, "proof_main_g": 335}
-    unit |= {f"break_{k}_{i}_N": 6.4 + 0.1 * (i % 4) for k in ("assist", "main") for i in range(1, 11)}
+                "groove_assist_mm": 14.7, "travel_ratio": 1.5, "lift_g": 835, "lower_g": 790, "tilt_main_g": 35, "tilt_assist_g": 50, "weakest_part_N": 26, "assist_work_N": 2.6,
+                "main_work_N": 1.85, "proof_assist_g": 332, "proof_main_g": 236}
+    unit |= {f"break_{k}_{i}_N": (3.55 if k=="assist" else 4.45) + 0.03 * (i % 4) for k in ("assist", "main") for i in range(1, 11)}
     return d, o, {f: {"serial": S.card.UNITS[f]} | {k: str(v) for k, v in unit.items()} for f in L.FINGERS}
 
 
@@ -104,7 +105,7 @@ def test_good_set_is_ready_then_done():
     assert {v[0] for v in res.values()} == {"READY"}, res
     for n in d:
         if n not in L.SPREADS:
-            d[n] |= {"peak_g": "340", "fingertip_g": "150"}
+            d[n] |= {"peak_g": d[n]["planned_stop_g"], "fingertip_g": "150"}
     res = S.judge(d, o, c)
     assert all(res[n][0] == ("READY" if n in L.SPREADS else "DONE") for n in d), res
     assert all(v[1] / 1000 * 9.81 <= L.provisional()[n]["stop"] for n, v in res.items())
@@ -142,6 +143,11 @@ FAULTS = [
     ("o", "thumb_flex", {"break_4_N": "2.1"}, "thumb_flex", "too early"),
     ("o", "thumb_flex", {"break_4_N": "11.5"}, "thumb_flex", "too long"),
     ("o", "thumb_flex", {"link_type": "string"}, "thumb_flex", "loop or magnet"),
+    ("c", "index", {f"break_assist_{i}_N":"6.0" for i in range(1,11)}, "index_flex", "after tube drag"),
+    ("c", "index", {f"break_main_{i}_N":"8.2" for i in range(1,11)}, "index_flex", "after tube drag"),
+    ("c", "index", {"break_assist_2_N":"inf"}, "index_flex", "nonfinite"),
+    ("c", "index", {"main_work_N":"1.4", "proof_main_g":"180"}, "index_flex", "too low for this drum stop"),
+    ("d", "thumb_flex", {"peak_g":"350","fingertip_g":"150"}, "thumb_flex", "planned stop"),
     ("c", "index", {"break_assist_3_N": "14"}, "index_flex", "highest break"),
     ("c", "index", {"break_main_3_N": "2"}, "index_flex", "above the floor"),
     ("c", "index", {"tilt_main_g": ""}, "index_flex", "balance test incomplete"),

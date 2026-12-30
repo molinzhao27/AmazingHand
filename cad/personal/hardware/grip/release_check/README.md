@@ -19,9 +19,11 @@ One place to check the pull limits and break links for all ten drives and fourte
 | Middle | 4.2 | 428 | 2.5 | 3.6 | 8.75 |
 | Ring | 3.9 | 397 | 2.3 | 3.3 | 8.75 |
 | Little | 3.6 | 366 | 2.1 | 3.1 | 8.75 |
-| Thumb bend, with a tested link | 3.7 | 377 | 3.7 | 3.3 to bend | 5.75 |
+| Thumb bend, with a tested link | 3.6 | 366 | 3.6 | 3.3 to bend | 5.75 |
 | Thumb side, with a tested link | 4.0 | 407 | 4.0 | 6.9 to hold it out | not in the study |
 | Four spreads, locks in | **0** | 0 | 0 | | 0 |
+
+For a linked test, the table's manual stop alone is insufficient. The installed sheet also limits each branch to its measured proof and the weakest break divided by 1.25. It rejects an upper break estimate or sample above the lower of half the weakest part, 12 N and the tube-adjusted 5 N assist or 8 N main cap. A 6 N assist link fails even if the equalizer card alone passes. Use the lower of the measured and modeled drum limits, and stop at the entered plan or sooner. See the [link trials](../weak_link/README.md) and [thumb return trial](../thumb_return/README.md) before cutting cord.
 
 The little finger gets less because its tube bends most. If something pushes the finger open, tube friction makes the pull at the hand up to 18 % higher than at the desk.
 
@@ -87,8 +89,8 @@ Stop at once for whitening, cracks, a slipping knot, a sticking pulley or 5 N at
 - **Spreads:** each has one spring, held at 6.9 N. Below that force the cartridge acts as a solid piece, so it does **not** cushion a locked finger. Never pull one with its lock in.
 - Even unlocked, a normal spread pull is 7.6 N, and 8.1 N with the stiffest accepted spring. That is at or over the 8 N cap, and its link would need 9.5 N. Loaded spreading needs a softer design or proven parts first.
 - **Thumb side** cannot hold the thumb out at its limit. Set the thumb by hand. The seat stops it going too far, but does not hold it closed.
-- **Thumb pad:** the bend line can put up to 1.35 N on the pad per newton, so the 5 N fingertip limit sets the 3.7 N stop.
-- **Servo sweep:** at 5.75 N the thumb bend keeps 1.9 mm with a 120° servo, but only 0.2 mm with high friction. At 3.7 N that is 1.6 mm.
+- **Thumb pad:** the bend line can put up to 1.38 N on the pad per newton, so the 5 N fingertip limit sets the 3.6 N stop.
+- **Servo sweep:** at 5.75 N the thumb bend keeps 1.9 mm with a 120° servo, but only 0.2 mm with high friction. At 3.6 N that is 1.6 mm.
 
 ## Cost
 

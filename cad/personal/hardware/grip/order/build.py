@@ -301,7 +301,7 @@ def catalog():
         "4 · Century 71041CS or Lee LC 026E 12 M",
         29.96,
         32.16,
-        "Catalog candidates. Verify preload and travel in each cartridge. A cheaper screening pack is a separate scenario.",
+        "Hold this purchase. The preload is too high for the present release window. Try one low-force elastic spread lane first.",
         CENTURY,
         "LC 026E 12 M music wire compression spring",
         "manufacturer part listings",
@@ -322,17 +322,20 @@ def catalog():
         "Two-arm horns and centre screws. Check the actual sweep and under-ear height. No continuous-rotation variants.",
         "Waveshare MG90S 180 degree servo",
     )
-    for r in read("power/bom.csv"):
+    quantities = {p["ref"]: p for p in read("power/bom.csv") if p["ref"] != "PANEL"}
+    value = read("power_value/basket.csv")
+    assert set(quantities) == {r["ref"] for r in value}
+    for r in value:
         ref = r["ref"]
-        if ref == "PANEL":
-            continue
+        original = quantities[ref]
         notes = {
+            "K1": "G2RL model. Check pinout and drill for this relay. Requires the matched G2RL drawing.",
             "A1": "USB power only. No integrated motor position or temperature readout.",
             "S1": "Normally closed contact. Prove operation before attaching motors.",
             "F0-F6 holders": "Confirm holder dimensions and pin spacing before drilling.",
             "F0-F6 fuses": "The source link is for the 3 A part. Order each value separately, including one spare of each.",
             "P1-P10": "At least 3 A per contact. Verify the servo plug orientation.",
-            "W": "Use the specified parallel strands for the high-current paths.",
+            "W": "Brown on bank B, red on A. Use the specified parallel strands for the high-current paths.",
             "PS1": "Keep the enclosed adapter and matched 2.1 mm jack together.",
             "B1": "Use the 120 × 80 mm site plan and check actual parts before drilling.",
         }
@@ -340,13 +343,14 @@ def catalog():
         add(
             "E-" + ref,
             "P",
-            r["item"],
-            r["qty"] + (" lot" if ref in {"R", "D1 D2 Q1", "HS", "P1-P10"} else ""),
+            r["item"] if ref in {"CORD", "K1", "USB", "P1-P10"} else original["item"],
+            original["qty"]
+            + (" lot" if ref in {"R", "D1 D2 Q1", "HS", "P1-P10"} else ""),
             r["low_usd"],
             r["high_usd"],
-            notes.get(ref, r["note"]),
-            r["link"],
-            basis=r["basis"],
+            notes.get(ref, r["note"] or original["note"]),
+            r["link"] or original["link"],
+            basis=r["seller"] + " · " + r["basis"],
         )
     add(
         "W1",
@@ -460,6 +464,8 @@ def estimate(items):
         "bench_and_drives": total("AIHGDMPW"),
         "incl_listed_tools": total("AIHGDMPWT"),
         "trial_springs": total("AIHGDMPW", trial=True),
+        "elastic_spreads": total("AIHGDMPW", {"D6"}),
+        "reuse_elastic_spreads": total("AIHGDMPW", REUSE | {"D6"}),
         "reuse": total("AIHGDMPW", REUSE),
         "reuse_trial_springs": total("AIHGDMPW", REUSE, True),
         "spare_ids": sorted(REUSE),
@@ -488,6 +494,8 @@ def render_md(items, summary):
         + ". Amazon links marked **search** are searches, not verified products or prices. Check the seller, pack count, actual dimensions, horn, selected variant and shipping. No cart was created. "
         + EXCLUDES,
         "",
+        "Use [the G2RL layout](../power_value/installed/layout.svg), [matched wire list](../power_value/installed/wires.csv) and [parts by seller](../power_value/basket.csv). The original G2R drill pattern differs. No motor power until the release, return, grip and electrical checks are complete.",
+        "",
         "## What the estimates include",
         "",
         "| Build stage or alternative | USD |",
@@ -503,6 +511,8 @@ def render_md(items, summary):
         ),
         ("Same, including the listed check tools", "incl_listed_tools"),
         ("Horizontal build, substituting one unqualified spring pack", "trial_springs"),
+        ("Loop trial on four spread lanes, one roll of elastic", "elastic_spreads"),
+        ("Already stocked workshop, loop trial", "reuse_elastic_spreads"),
         ("Already stocked workshop, catalog springs", "reuse"),
         ("Already stocked workshop, unverified spring pack", "reuse_trial_springs"),
     ]:
@@ -514,6 +524,8 @@ def render_md(items, summary):
         "The low end can use offcuts and some consumables. The stocked-workshop example additionally removes exactly these rows from the hardware budget (no claim you own them) — "
         + ", ".join(sorted(REUSE))
         + ". It includes every servo, both regulators, the controller, wall supply, fuses, switches and relay. Do not count a screw allocated to the arm a second time. No shipping or tax allowance is buried in any section.",
+        "",
+        "For the [elastic spread trial](../spread_tune/README.md), omit D6 and eight M2 × 6 screws. Budget the same screw assortment. Use one 4.5 m roll of H6 if it lasts, or allow $2.79 for another. Add four 10 mm D2 lead pieces plus destructive samples. This is the first route to test. The index still needs a measured break and return window. Neither spring option solves this on its own. D2 and D3 are samples for comparison and have no release rating.",
         "",
         "A [trial spring pack]("
         + CHEAP

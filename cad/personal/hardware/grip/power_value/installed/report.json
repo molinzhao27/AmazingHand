@@ -1,0 +1,380 @@
+{
+ "status": "Design and calculation only. Nothing bought, built, measured or powered.",
+ "channels": {
+  "index_flex": {
+   "line_N": 9.6,
+   "torque_kgcm": 1.3852,
+   "torque_share_of_stall": 0.14,
+   "hold_a": 0.6326,
+   "stall_a": 2.2229,
+   "lead_need_mm": 228.9695,
+   "tail_mm": 0,
+   "hold_v": 5.1765,
+   "start_v": 4.8799,
+   "start_v_with_ptc": 4.2186,
+   "release_min_N": 12.0
+  },
+  "middle_flex": {
+   "line_N": 9.6,
+   "torque_kgcm": 1.3852,
+   "torque_share_of_stall": 0.14,
+   "hold_a": 0.6326,
+   "stall_a": 2.2229,
+   "lead_need_mm": 266.6695,
+   "tail_mm": 0,
+   "hold_v": 5.1765,
+   "start_v": 4.8799,
+   "start_v_with_ptc": 4.2186,
+   "release_min_N": 12.0
+  },
+  "ring_flex": {
+   "line_N": 9.6,
+   "torque_kgcm": 1.3852,
+   "torque_share_of_stall": 0.14,
+   "hold_a": 0.6326,
+   "stall_a": 2.2229,
+   "lead_need_mm": 309.6379,
+   "tail_mm": 190,
+   "hold_v": 5.1716,
+   "start_v": 4.8653,
+   "start_v_with_ptc": 4.2077,
+   "release_min_N": 12.0
+  },
+  "little_flex": {
+   "line_N": 9.6,
+   "torque_kgcm": 1.3852,
+   "torque_share_of_stall": 0.14,
+   "hold_a": 0.6326,
+   "stall_a": 2.2229,
+   "lead_need_mm": 262.6379,
+   "tail_mm": 0,
+   "hold_v": 5.1759,
+   "start_v": 4.8779,
+   "start_v_with_ptc": 4.2172,
+   "release_min_N": 12.0
+  },
+  "thumb_flex": {
+   "line_N": 8.0,
+   "torque_kgcm": 0.5629,
+   "torque_share_of_stall": 0.2845,
+   "hold_a": 0.4907,
+   "stall_a": 0.8447,
+   "lead_need_mm": 221.8695,
+   "tail_mm": 160,
+   "hold_v": 5.1749,
+   "start_v": 5.0889,
+   "start_v_with_ptc": 4.3742,
+   "release_min_N": 10.0
+  },
+  "index_side": {
+   "line_N": 7.65,
+   "torque_kgcm": 0.5383,
+   "torque_share_of_stall": 0.2721,
+   "hold_a": 0.4696,
+   "stall_a": 0.8447,
+   "lead_need_mm": 315.8695,
+   "tail_mm": 180,
+   "hold_v": 5.1738,
+   "start_v": 5.0778,
+   "start_v_with_ptc": 4.3659,
+   "release_min_N": 9.5625
+  },
+  "middle_side": {
+   "line_N": 7.65,
+   "torque_kgcm": 0.5383,
+   "torque_share_of_stall": 0.2721,
+   "hold_a": 0.4696,
+   "stall_a": 0.8447,
+   "lead_need_mm": 268.8695,
+   "tail_mm": 170,
+   "hold_v": 5.1738,
+   "start_v": 5.0778,
+   "start_v_with_ptc": 4.3659,
+   "release_min_N": 9.5625
+  },
+  "ring_side": {
+   "line_N": 7.65,
+   "torque_kgcm": 0.5383,
+   "torque_share_of_stall": 0.2721,
+   "hold_a": 0.4696,
+   "stall_a": 0.8447,
+   "lead_need_mm": 235.7379,
+   "tail_mm": 170,
+   "hold_v": 5.1736,
+   "start_v": 5.0776,
+   "start_v_with_ptc": 4.3658,
+   "release_min_N": 9.5625
+  },
+  "little_side": {
+   "line_N": 7.65,
+   "torque_kgcm": 0.5383,
+   "torque_share_of_stall": 0.2721,
+   "hold_a": 0.4696,
+   "stall_a": 0.8447,
+   "lead_need_mm": 260.7379,
+   "tail_mm": 160,
+   "hold_v": 5.1698,
+   "start_v": 5.0713,
+   "start_v_with_ptc": 4.3611,
+   "release_min_N": 9.5625
+  },
+  "thumb_side": {
+   "line_N": 8.0,
+   "torque_kgcm": 0.5629,
+   "torque_share_of_stall": 0.2845,
+   "hold_a": 0.4907,
+   "stall_a": 0.8447,
+   "lead_need_mm": 362.8695,
+   "tail_mm": 190,
+   "hold_v": 5.168,
+   "start_v": 5.078,
+   "start_v_with_ptc": 4.3661,
+   "release_min_N": 10.0
+  }
+ },
+ "banks": {
+  "A": {
+   "hold_a": 2.6951,
+   "one_large_start_a": 4.2855,
+   "two_large_start_a": 5.8758,
+   "all_stalled_a": 6.98
+  },
+  "B": {
+   "hold_a": 2.6951,
+   "one_large_start_a": 4.2855,
+   "two_large_start_a": 5.8758,
+   "all_stalled_a": 6.98
+  }
+ },
+ "brick": {
+  "nominal hold, allowance removed": {
+   "rail_a": 2.7451,
+   "input_w": 19.1662,
+   "input_a": 1.6466
+  },
+  "all ten holding": {
+   "rail_a": 5.3903,
+   "input_w": 38.2778,
+   "input_a": 3.2885
+  },
+  "holding, one large start": {
+   "rail_a": 6.9806,
+   "input_w": 50.3255,
+   "input_a": 4.3235
+  },
+  "holding, two large start": {
+   "rail_a": 8.5709,
+   "input_w": 62.8522,
+   "input_a": 5.3997
+  },
+  "holding, two large start, brick at 12.0 V": {
+   "rail_a": 8.5709,
+   "input_w": 62.4882,
+   "input_a": 5.2073
+  },
+  "holding, two large and two small start": {
+   "rail_a": 9.3211,
+   "input_w": 68.9441,
+   "input_a": 5.923
+  },
+  "holding, all four large start": {
+   "rail_a": 11.7516,
+   "input_w": 89.6058,
+   "input_a": 7.6981
+  },
+  "all ten stalled": {
+   "rail_a": 13.9599,
+   "input_w": 109.8208,
+   "input_a": 9.4348
+  }
+ },
+ "fuses": {
+  "F1": {
+   "feeds": [
+    "index_flex"
+   ],
+   "rating_a": 3.0,
+   "hold_a": 0.6326,
+   "stall_a": 2.2229
+  },
+  "F2": {
+   "feeds": [
+    "ring_flex"
+   ],
+   "rating_a": 3.0,
+   "hold_a": 0.6326,
+   "stall_a": 2.2229
+  },
+  "F3": {
+   "feeds": [
+    "thumb_flex",
+    "index_side",
+    "ring_side"
+   ],
+   "rating_a": 2.0,
+   "hold_a": 1.43,
+   "stall_a": 2.5341
+  },
+  "F4": {
+   "feeds": [
+    "middle_flex"
+   ],
+   "rating_a": 3.0,
+   "hold_a": 0.6326,
+   "stall_a": 2.2229
+  },
+  "F5": {
+   "feeds": [
+    "little_flex"
+   ],
+   "rating_a": 3.0,
+   "hold_a": 0.6326,
+   "stall_a": 2.2229
+  },
+  "F6": {
+   "feeds": [
+    "middle_side",
+    "little_side",
+    "thumb_side"
+   ],
+   "rating_a": 2.0,
+   "hold_a": 1.43,
+   "stall_a": 2.5341
+  }
+ },
+ "one_regulator_instead": {
+  "hold_a": 5.3903,
+  "one_large_start_a": 6.9806,
+  "rated_a": 6.0
+ },
+ "lead_protection_a2s": {
+  "MG996R": {
+   "fuse_a": 3.0,
+   "let_through": 180.0,
+   "lead_awg": 26,
+   "lead_limit": 220.0772
+  },
+  "MG90S": {
+   "fuse_a": 2.0,
+   "let_through": 80.0,
+   "lead_awg": 28,
+   "lead_limit": 86.7692
+  }
+ },
+ "sense_mv": {
+  "at_5v5": 1279.0698,
+  "at_12v36": 2874.4186,
+  "trip_low": 1069.7674,
+  "trip_high": 1395.3488
+ },
+ "relay": {
+  "coil_v_sealed": 10.44,
+  "must_operate_v": 8.4,
+  "coil_ma": 33.3333,
+  "part": "Omron G2RL-1A-E DC12"
+ },
+ "signal": {
+  "high_v": 3.1519,
+  "into_dead_servo_ma": 5.7447
+ },
+ "pwm": {
+  "step_us": 1.2207,
+  "divider": 97.6562
+ },
+ "heat_guess": {
+  "MG996R": {
+   "copper_w": 0.9604,
+   "whole_servo_rise_30s_c": 1.0477
+  },
+  "MG90S": {
+   "copper_w": 1.5206,
+   "whole_servo_rise_30s_c": 6.8088
+  }
+ },
+ "sensitivity": {
+  "thumb line at 20 N": {
+   "torque_share_of_stall": 0.7113,
+   "hold_a": 0.8547
+  },
+  "allowance 3 instead of 2, all holding": {
+   "rail_a": 8.0354,
+   "input_w": 58.5766,
+   "input_a": 5.0324
+  }
+ },
+ "accept_on_real_parts": {
+  "MG996R start current, most A": 2.3245,
+  "bank bus during a large start, least V": 5.2155,
+  "regulator output during a large start, least V": 5.2637,
+  "one mated plug contact, most ohm": 0.0378,
+  "MG90S hold average within one fuse group, most A": 0.5,
+  "MG996R hold with the small motors as estimated, most A": 1.535,
+  "servo signal high at its header, V available": 3.1519,
+  "bank reading error of the controller, V": 0.26
+ },
+ "wire_m": {
+  "black": 2.52,
+  "blue": 1.25,
+  "brown": 1.41,
+  "green": 0.48,
+  "red": 2.57,
+  "white": 1.22,
+  "yellow": 0.66
+ },
+ "cost_usd": {
+  "this_list": [
+   101.83,
+   113.03
+  ]
+ },
+ "checks": {
+  "pins: ten channels, no pin used twice": true,
+  "pins: outputs float at reset, so the pull-downs hold them low": true,
+  "pins: no strapping, flash or USB serial pin": true,
+  "pins: voltage inputs are on ADC1": true,
+  "pins: enough PWM channels": true,
+  "relay: plugging in does nothing": true,
+  "relay: START does nothing without the controller permit": true,
+  "relay: START closes it": true,
+  "relay: it stays closed when START is let go": true,
+  "relay: STOP wins over a held START": true,
+  "relay: twisting STOP back out does not restart": true,
+  "relay: power loss needs a new START": true,
+  "relay: controller reset or USB loss opens it": true,
+  "bank holding stays below 75 % of 6 A": true,
+  "bank covers one large motor starting while the rest hold": true,
+  "brick covers a hold with one motor starting": true,
+  "regulator offcuts cover both return buses": true,
+  "one wire kit covers every colour with 10 % spare": true,
+  "layout: board parts and screw heads do not overlap": true,
+  "layout: board parts stay on the board": true,
+  "layout: board and its parts fit the rack's reserved space": true,
+  "layout: sled ties are the rack's own holes": true,
+  "layout: loop ties sit between the sled and the board": true,
+  "layout: new base holes miss every old hole and each other": true,
+  "layout: ties and panel screws can be reached between the blocks": true,
+  "layout: control panel misses board and sled and stays on the base": true,
+  "layout: switch and jack bodies fit under the panel": true,
+  "layout: wood is not pierced past the base edge": true,
+  "every servo keeps 4.8 V while starting": true,
+  "no servo above 6.0 V": true,
+  "branch fuses carry the hold": true,
+  "branch fuse opens before a shorted servo lead is damaged": true,
+  "small-motor groups stay below a header contact's 3 A": true,
+  "input fuse carries the hold": true,
+  "rail sense is in the ADC range at 5.5 V and safe at 12.4 V": true,
+  "relay coil stays sealed": true,
+  "PWM step is finer than the servo dead band": true
+ },
+ "unmet": {
+  "brick stays within 5 A with two large motors starting during a hold": false,
+  "planned stock leads reach the board without tails": false,
+  "one regulator would cover a start during a full hold": false,
+  "brick covers two large and two small motors starting during a hold": false,
+  "brick covers all four large motors starting during a hold": false,
+  "a bank covers all five of its motors stalled": false,
+  "a branch fuse opens on one stalled large motor": false,
+  "resettable fuses would keep 4.8 V at a start": false,
+  "release window is open at 9.6 N": false
+ }
+}

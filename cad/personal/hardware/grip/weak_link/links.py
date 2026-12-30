@@ -1,7 +1,7 @@
 """Break links wound from single 0.08 mm copper strands, for the low windows in ../release_check. N, mm.
 
     python links.py                              stl/, report.json, winding.png
-    python links.py check my_card.csv my_outputs.csv     cap check that ../release_check/sheets.py does not make for the long fingers
+    python links.py check my_card.csv my_outputs.csv     separate cap check for planning the low-load link test
 
 One strand runs back and forth between two pegs. Each crossing is a leg and every leg carries its share, so the leg count sets the force.
 Calculated only. No rating, no protection credit, no permission to power anything.

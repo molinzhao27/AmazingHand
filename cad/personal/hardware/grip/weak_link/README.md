@@ -67,7 +67,7 @@ $PY links.py check my_card.csv my_outputs.csv
 $PY ../release_check/sheets.py check my_drives.csv my_outputs.csv --card my_card.csv
 ```
 
-**Why two checks:** the existing sheets judge long-finger links against 12 N only. They mark a 6 N assist link READY although its cap is 5 N. `links.py check` closes that hole. Thumb lanes were already judged correctly.
+The first check estimates feasible stops from the link sample. The installed sheet also enforces the 5 N assist and 8 N main caps after tube drag, proof and the measured pulley split. A 6 N assist link fails both. Neither result permits powered motion.
 
 Fit a fresh pre-loaded link for every session and after any overload.
 

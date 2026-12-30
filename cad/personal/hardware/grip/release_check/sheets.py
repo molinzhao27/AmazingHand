@@ -108,7 +108,7 @@ def tube(o, row, bad):
     return min(worst, max(lower - STEP, 1) / hang)
 
 
-def unit_limit(c, assist_share, main_share):
+def unit_limit(c, assist_share, main_share, *, branches=None):
     """Drum pull that keeps this very unit's tendons under their caps, from the balance test on its card."""
     lower, up_a, up_m = (num(c.get(k)) for k in ("lower_g", "tilt_assist_g", "tilt_main_g"))
     if None in (lower, up_a, up_m) or lower <= STEP:
@@ -117,7 +117,10 @@ def unit_limit(c, assist_share, main_share):
     per_drum = (a + m) / (lower - STEP)
     out = []
     for cap, share, own, extra in ((L.CAP["assist"], assist_share, a, up_a + STEP), (L.CAP["main"], main_share, m, up_m + STEP)):
-        out.append((cap * share / ((own + extra) / (a + m + extra)) - L.EXTRA) / per_drum)
+        fraction = (own + extra) / (a + m + extra)
+        out.append((cap * share / fraction - L.EXTRA) / per_drum)
+        if branches is not None:
+            branches["assist" if own == a else "main"] = (fraction, per_drum)
     return L.down(min(out))
 
 
@@ -132,15 +135,43 @@ def long_drive(d, outs, c, stop, bad):
     if not c:
         bad.append("no equalizer card")
         return limit
+    # A bench equalizer card is independent of the tube and of its digit.
+    # Reject nonfinite numbers here before the card's statistics are computed.
+    readings = [k for k, *_ in card.ROWS] + card.BREAKS
+    if any(c.get(k) and num(c[k]) is None for k in readings):
+        bad.append("card: non-numeric, negative or nonfinite readings")
+        return 0.0
     bad += [f"card: {name} ({detail})" for name, ok, detail in card.judge(c) if not ok]
-    own = unit_limit(c, share[f + "_assist"], share[d])
+    branches = {}
+    own = unit_limit(c, share[f + "_assist"], share[d], branches=branches)
     if own is None:
         bad.append("card: balance test incomplete")
         return limit
-    work = num(c.get("assist_work_N"))
-    if stop and work is not None and work < L.branch(stop, "assist", False):
-        bad.append("card: the assist working pull is too low for this drum stop. Measure it at the stop")
-    return min(limit, own)
+    limit = min(limit, own)
+    weakest = num(c.get("weakest_part_N")) or 0
+    for kind, lane in (("assist", f + "_assist"), ("main", d)):
+        pulls = [num(c.get(f"break_{kind}_{i}_N")) for i in range(1, 11)]
+        if not all(pulls) or not weakest:
+            bad.append(f"{lane}: incomplete link tests or missing weakest part")
+            return 0.0
+        top = min(L.CEILING, weakest / 2, L.CAP[kind] * share[lane])
+        high = max(max(pulls), mean(pulls) + card.K_UPPER * stdev(pulls))
+        if high > top:
+            bad.append(f"{lane}: highest break {high:.2f} N over the limit of {top:.2f} N after tube drag")
+        work = num(c.get(f"{kind}_work_N")) or 0
+        fraction, per_drum = branches[kind]
+        if stop and work < max(L.branch(stop, kind), fraction * (stop * per_drum + L.EXTRA)):
+            bad.append(f"{lane}: working pull is too low for this drum stop. Use the worst split")
+        proof = (num(c.get(f"proof_{kind}_g")) or 0) * G
+        if proof > top:
+            bad.append(f"{lane}: proof exceeds the {top:.2f} N ceiling")
+        # Both the test breaks and this link's proof must span the requested
+        # pull, including an unfavorable split and a 25% reserve. Never print
+        # a manual limit higher than the branch actually tested.
+        tested = min(work, min(pulls) / L.OVER, proof / L.OVER, top / L.OVER)
+        own_limit = (tested / fraction - L.EXTRA) / per_drum
+        limit = min(limit, max(0.0, L.down(min(own_limit, L.drum_for(tested, kind)))))
+    return limit
 
 
 def thumb_drive(d, lane, r, stop, magnet, bad):
@@ -172,7 +203,7 @@ def thumb_drive(d, lane, r, stop, magnet, bad):
         if any(not p for p in pulls):
             bad.append("ten break tests are needed for the loop")
             return limit
-        high = mean(pulls) + card.K_UPPER * stdev(pulls)
+        high = max(max(pulls), mean(pulls) + card.K_UPPER * stdev(pulls))
         if min(pulls) < L.OVER * stop:
             bad.append(f"link lets go too early: {min(pulls):.2f} N, needs {L.OVER * stop:.2f} N")
         if high > top:
@@ -232,6 +263,8 @@ def judge(drives, outs, cards, magnet=None):
                     bad.append("peak reading is not in grams")
                 elif p * G > limit + 1e-9:
                     bad.append(f"peak {p:.0f} g went over the limit. Inspect the line and replace its link")
+                elif p * G > stop + 1e-9:
+                    bad.append("peak went over the planned stop")
                 if d != "thumb_side" and tip is None:
                     bad.append("fingertip force not measured at the stop")
                 if tip is not None and tip * G > L.TIP:
