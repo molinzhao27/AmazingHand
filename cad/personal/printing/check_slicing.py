@@ -136,20 +136,53 @@ def overhangs(mesh, support):
     return found
 
 
-def line_holes_with_support(mesh, support):
-    """Wrist line holes of the palm with support in them. The palm prints turned 90 deg about x, so hand z is -y here."""
+def palm_shift(mesh):
+    """How far layout() moved the palm. It prints turned 90 deg about x: hand z is -y here and hand y is up."""
+    return mesh.bounds[0, :2] - trimesh.load(ASM / "open_palm.stl").bounds[0, :2]
+
+
+def add_blocker(src, dst, mesh):
+    """Put support blockers in a palm project, over the spare wrist holes at hand z 3.6 and 7.2.
+
+    Beams close three of these holes at 12.4 mm. The slicer props up those 2.6 mm ceilings from inside the holes.
+    The blockers reach past the ceilings and stay clear of the holes in use. The STL and its mesh are not touched.
+    """
+    boxes = []
+    for x in (-24, 24):
+        b = trimesh.creation.box([4, 7.2, 15])
+        b.apply_translation([*(palm_shift(mesh) + (x, -5.4)), 7.5])
+        boxes.append(b)
+    box = trimesh.util.concatenate(boxes)
+    points = "".join('<vertex x="%.4f" y="%.4f" z="%.4f"/>' % tuple(v) for v in box.vertices)
+    faces = "".join('<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(f) for f in box.faces)
+    with zipfile.ZipFile(src) as a:
+        data = {n: a.read(n).decode() for n in a.namelist() if ".gcode" not in n and not n.endswith("model_settings.config.rels")}
+    model, = (n for n in data if n.startswith("3D/Objects/"))
+    for name, before, new in (
+        (model, " </resources>", f'<object id="3" type="model"><mesh><vertices>{points}</vertices><triangles>{faces}</triangles></mesh></object>'),
+        ("3D/3dmodel.model", "   </components>", f'<component p:path="/{model}" objectid="3" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>'),
+        ("Metadata/model_settings.config", "  </object>", '<part id="3" subtype="support_blocker"><metadata key="name" value="spare line holes"/>'
+                                                          '<metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/></part>')):
+        if data[name].count(before) != 1:
+            raise RuntimeError(f"unexpected project layout in {name}")
+        data[name] = data[name].replace(before, new + "\n" + before)
+    with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as b:
+        for n, text in data.items():
+            b.writestr(n, text)
+
+
+def line_holes(mesh, support):
+    """All ten wrist line holes of the palm: which are in use, and how high support stands in each (None: clear)."""
     src = (PERSONAL / "palm.py").read_text()
     used = {(x, z) for x, z in ast.literal_eval(re.search(r"^LANES = (\{.*?^\})", src, re.S | re.M)[1]).values()}
     thick = float(re.search(r"^PLATE = ([\d.]+)", src, re.M)[1])   # above the heel, support stands in the open
     pts = np.vstack([np.c_[p, np.full(len(p), z)] for z, p in support.items() if z <= thick])
-    # layout() moved the mesh; the holes are symmetric about the heel, whose centre is the STL origin
-    shift = mesh.bounds[0, :2] - trimesh.load(ASM / "open_palm.stl").bounds[0, :2]
-    out = {"used": [], "spare": []}
+    shift, out = palm_shift(mesh), []
     for x in (-24, 24):
         for z in (-7.2, -3.6, 0, 3.6, 7.2):
             inside = pts[np.hypot(*(pts[:, :2] - shift - (x, -z)).T) < 1.3]
-            if len(inside):
-                out["used" if (x, z) in used else "spare"].append({"hand_x_z_mm": [x, z], "up_to_mm": float(inside[:, 2].max())})
+            out.append({"hand_x_z_mm": [x, z], "in_use": (x, z) in used,
+                        "support_up_to_mm": float(inside[:, 2].max()) if len(inside) else None})
     return out
 
 
@@ -185,6 +218,12 @@ def job(name, files, supports, root, save):
     txt = run_slicer(folder, ["--load-settings", f"{MACHINE};{folder / 'process.json'}", "--load-filaments", str(FILAMENT),
                               "--load-filament-ids", ",".join("1" * len(files)), "--arrange", "0",
                               "--export-3mf", f"{name}.3mf", *(str(folder / "in" / f"{n}.stl") for n in meshes)])
+    plain = None
+    if "open_palm" in meshes:   # slice again with the blocker, and keep the plain slice to compare
+        plain = overhangs(meshes["open_palm"], read_gcode(txt)[1])
+        add_blocker(folder / f"{name}.3mf", folder / "blocked.3mf", meshes["open_palm"])
+        (folder / "plate_1.gcode").unlink()
+        txt = run_slicer(folder, ["--export-3mf", f"{name}.3mf", str(folder / "blocked.3mf")])
     length, support, xy, objects = read_gcode(txt)
     used = {k: value(txt, k) for k in (*SETTINGS, "enable_support", "filament_type", "printer_settings_id",
                                        "nozzle_temperature", "textured_plate_temp", "curr_bed_type",
@@ -216,9 +255,14 @@ def job(name, files, supports, root, save):
            "printed_xy_mm": [xy.min(0).round(1).tolist(), xy.max(0).round(1).tolist()],
            "smallest_part_gap_mm": gap and round(gap, 1), "slicer_warnings": warnings, "settings_in_gcode": used,
            "overhangs_reaching_2mm_or_starting_in_air": air, "checks": checks}
-    if "open_palm" in meshes:
-        out["support_in_line_holes"] = line_holes_with_support(meshes["open_palm"], support)
-        checks["used_line_holes_clear"] = not out["support_in_line_holes"]["used"]
+    if plain is not None:
+        holes = out["line_holes"] = line_holes(meshes["open_palm"], support)
+        loss = [(a["supported_share"] - b["supported_share"], a["starts_in_air"]) for a, b in zip(plain, air["open_palm"], strict=True)]
+        out["support_share_lost_to_blocker"] = {"starting_in_air": round(max(v for v, start in loss if start), 2),
+                                                "any_overhang": round(max(v for v, _ in loss), 2)}
+        checks["five_used_line_holes_clear"] = [h["support_up_to_mm"] for h in holes if h["in_use"]] == [None] * 5
+        checks["all_ten_line_holes_clear"] = [h["support_up_to_mm"] for h in holes] == [None] * 10
+        checks["blocker_keeps_other_supports"] = all(v <= (0.02 if start else 0.15) for v, start in loss)
     clean = folder / "clean.3mf"
     out["project_3mf"] = clean_3mf(folder / f"{name}.3mf", clean)
     again = folder / "again"
@@ -227,6 +271,8 @@ def job(name, files, supports, root, save):
     out["project_3mf"]["resliced"] = {"time": value(txt, "estimated printing time (normal mode)"),
                                       "grams_total": float(value(txt, "filament used [g]"))}
     p = out["project_3mf"]
+    if plain is not None:   # the saved project must carry the blocker too
+        checks["project_3mf_keeps_line_holes_clear"] = line_holes(meshes["open_palm"], read_gcode(txt)[1]) == holes
     checks["project_3mf_clean"] = not (p["gcode_inside"] or p["personal_text_hits"] or p["printer_connection_fields_set"])
     checks["project_3mf_reslices_the_same"] = abs(p["resliced"]["grams_total"] - grams) < 0.02 * grams
     if save:
