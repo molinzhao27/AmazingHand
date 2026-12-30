@@ -1,0 +1,420 @@
+{
+ "no_overlap_slide_0": {
+  "pass": true,
+  "overlap_mm3": {},
+  "solids": 85,
+  "tubes_held_by_caps": 6
+ },
+ "no_overlap_slide_42.75": {
+  "pass": true,
+  "overlap_mm3": {},
+  "solids": 74,
+  "tubes_held_by_caps": 6
+ },
+ "hand_stays_in_front": {
+  "pass": true,
+  "rearmost_hand_point_y": {
+   "rest": 114.4,
+   "straight": 114.4,
+   "spread": 114.4,
+   "curl": 114.4,
+   "clear": 114.4,
+   "folded": 114.4,
+   "fist": 114.4,
+   "point": 114.4,
+   "bottle": 114.4
+  },
+  "seat_blocks_end_at_y": -116.7
+ },
+ "stands_without_clamps": {
+  "pass": true,
+  "fixture_g": 4742,
+  "weights_g": 5905,
+  "centre_in_front_of_desk_edge_mm": {
+   "bottle on its shelf or in the hand": 111.2,
+   "no bottle": 92.3
+  },
+  "note": "Clamp it all the same"
+ },
+ "tube_ends_meet_wood": {
+  "pass": true,
+  "stop_area_mm2": {
+   "thumb_side": 2.01,
+   "index_flex": 2.01,
+   "thumb_flex": 2.01,
+   "index_assist": 2.01,
+   "little_assist": 2.01,
+   "ring_assist": 2.01,
+   "middle_assist": 2.01,
+   "little_flex": 2.01,
+   "ring_flex": 2.01,
+   "middle_flex": 2.01
+  },
+  "highest_pressure_MPa": 3.6,
+  "pressure_at_8_N_MPa": 4.0,
+  "note": "Plywood is only good for this if end grain faces the tube. Try one block first"
+ },
+ "block_screws_stay_below_the_hole": {
+  "pass": true,
+  "wood_between_4x25_tip_and_hole_mm": {
+   "thumb_side": 27.9,
+   "index_flex": 27.9,
+   "thumb_flex": 27.9,
+   "index_assist": 15.9,
+   "little_assist": 15.9,
+   "ring_assist": 15.9,
+   "middle_assist": 15.9,
+   "little_flex": 3.9,
+   "ring_flex": 3.9,
+   "middle_flex": 3.9
+  }
+ },
+ "everything_rests_on_wood": {
+  "pass": true,
+  "contact_mm2": {
+   "seat_board/post_left": 3340,
+   "post_left/bed": 3350,
+   "seat_board/post_right": 3324,
+   "post_right/bed": 3350,
+   "block_thumb_side/seat_board": 533,
+   "block_index_flex/seat_board": 533,
+   "block_thumb_flex/seat_board": 533,
+   "block_index_assist/seat_board": 533,
+   "block_little_assist/seat_board": 533,
+   "block_ring_assist/seat_board": 533,
+   "block_middle_assist/seat_board": 533,
+   "block_little_flex/seat_board": 533,
+   "block_ring_flex/seat_board": 533,
+   "block_middle_flex/seat_board": 533,
+   "wedge_left/bed": 9465,
+   "wedge_right/bed": 9465,
+   "leg_left/bed": 3350,
+   "leg_right/bed": 3350
+  }
+ },
+ "screws_bite_wood": {
+  "pass": true,
+  "share_of_thread_in_wood": {
+   "post_-72_-165": 1.0,
+   "post_-72_-124": 1.0,
+   "post_72_-165": 1.0,
+   "post_72_-124": 1.0,
+   "wedge_-81_120": 1.0,
+   "wedge_-81_220": 1.0,
+   "wedge_81_120": 1.0,
+   "wedge_81_220": 1.0,
+   "shelf_leg_-126_190": 1.0,
+   "shelf_leg_-126_236": 1.0,
+   "shelf_leg_126_190": 1.0,
+   "shelf_leg_126_236": 1.0,
+   "guide_-212_-235.8": 1.0,
+   "guide_-212_-177.8": 1.0,
+   "guide_212_-235.8": 1.0,
+   "guide_212_-177.8": 1.0,
+   "seat_board_-72_-340": 0.991,
+   "seat_board_-72_-258": 1.0,
+   "seat_board_72_-340": 0.991,
+   "seat_board_72_-258": 1.0
+  },
+  "driver_blocked_by": {}
+ },
+ "posts_hold_the_push": {
+  "pass": true,
+  "tube_push_at_all_caps_N": 68.0,
+  "pull_on_the_front_screw_of_a_post_N": 56.1,
+  "note": "a 4 mm screw in end grain is taken as good for 80 N. Glue the joint as well"
+ },
+ "ten_routes": {
+  "pass": true,
+  "most_tube_turn_deg": 28.7,
+  "least_radius_mm": 226,
+  "most_edge_turn_deg": 4.3,
+  "total_tube_mm": 3076,
+  "closest_mm": [
+   [
+    1.32,
+    "little_assist",
+    "ring_assist",
+    49.0
+   ],
+   [
+    1.37,
+    "index_assist",
+    "middle_assist",
+    67.1
+   ],
+   [
+    1.6,
+    "little_flex",
+    "ring_flex",
+    110.6
+   ],
+   [
+    1.6,
+    "ring_flex",
+    "middle_flex",
+    110.6
+   ]
+  ]
+ },
+ "same_order_at_blocks_and_wheels": {
+  "pass": true,
+  "pairs_that_pass_over_each_other_near_the_wrist": {
+   "index_flex/index_assist": 17.9,
+   "index_flex/little_assist": 30.1,
+   "index_flex/ring_assist": 26.7,
+   "index_flex/middle_assist": 21.3,
+   "thumb_flex/index_assist": 17.9,
+   "thumb_flex/little_assist": 30.1,
+   "thumb_flex/ring_assist": 26.7,
+   "thumb_flex/middle_assist": 21.3,
+   "thumb_flex/little_flex": 48.0,
+   "thumb_flex/ring_flex": 48.0
+  },
+  "note": "value is the height between them at the wrist"
+ },
+ "line_caps": {
+  "pass": true,
+  "provisional": true,
+  "highest_N": {
+   "main": 5.73,
+   "thumb": 7.18,
+   "assist": 4.69
+  },
+  "caps_N": {
+   "main": 8.0,
+   "thumb": 8.0,
+   "assist": 5.0
+  },
+  "most_grams": {
+   "thumb_side": 665,
+   "index_flex": 680,
+   "thumb_flex": 685,
+   "index_assist": 455,
+   "little_assist": 465,
+   "ring_assist": 465,
+   "middle_assist": 455,
+   "little_flex": 690,
+   "ring_flex": 675,
+   "middle_flex": 670
+  }
+ },
+ "slide_lets_go": {
+  "pass": true,
+  "friction_limit": [0.99, 1.1, 1.15, 1.17],
+  "load_centre_x_mm": [1.8, 1.8, -4.4, 2.2],
+  "guide_length_mm": 46.0,
+  "jams_beyond_mm": 38.3,
+  "push_to_load_N": [25.2, 42.8, 58.3, 70.8],
+  "pin_pull_N": [10.8, 18.8, 26.0, 31.6]
+ },
+ "slide_does_not_tip": {
+  "pass": true,
+  "front_lift_Nmm": [-603, -940, -1237, -1472],
+  "note": "negative presses the front down. Last value is at the most grams"
+ },
+ "everything_goes_slack": {
+  "pass": true,
+  "line_given_up_mm": {
+   "thumb_side": 34.3,
+   "index_flex": 36.2,
+   "thumb_flex": 36.7,
+   "index_assist": 39.7,
+   "little_assist": 40.0,
+   "ring_assist": 40.1,
+   "middle_assist": 39.3,
+   "little_flex": 39.5,
+   "ring_flex": 38.2,
+   "middle_flex": 36.8
+  },
+  "finger_opening_from_the_grip_mm": {
+   "thumb_side": 5.3,
+   "index_flex": 7.0,
+   "thumb_flex": 2.4,
+   "index_assist": 2.2,
+   "little_assist": 2.5,
+   "ring_assist": 3.7,
+   "middle_assist": 3.6,
+   "little_flex": 5.6,
+   "ring_flex": 8.8,
+   "middle_flex": 9.7
+  },
+  "slack_left_mm": {
+   "thumb_side": 14.0,
+   "index_flex": 14.2,
+   "thumb_flex": 19.3,
+   "index_assist": 22.5,
+   "little_assist": 22.5,
+   "ring_assist": 21.4,
+   "middle_assist": 20.7,
+   "little_flex": 18.9,
+   "ring_flex": 14.4,
+   "middle_flex": 12.1
+  }
+ },
+ "lines_clear_the_bed_until_landed": {
+  "pass": true,
+  "slide_travel_when_all_have_landed_mm": 18.25,
+  "line_to_bed_edge_mm": 1.03,
+  "bottle_to_desk_edge_mm": 11.8
+ },
+ "pin_and_slide_in_reach": {
+  "pass": true,
+  "blocked": {},
+  "line_to_pin_axis_mm": 13.6,
+  "free_beside_the_seat_board_mm": [60, 90, 60]
+ },
+ "weights_hang_free": {
+  "pass": true,
+  "between_bottles_mm": 12.7,
+  "lower_line_to_upper_bottle_mm": 6.4,
+  "floor_to_lower_catch_mm_on_a_730_desk": 160.0
+ },
+ "wood_fits_one_sheet": {
+  "pass": true,
+  "sheet_mm": [610, 1220],
+  "used_length_mm": 1000.0,
+  "stud_38x89_mm": 1173,
+  "layout_x_y_sizex_sizey": [
+   [
+    "bed",
+    0,
+    0,
+    450.0,
+    582.8
+   ],
+   [
+    "catch",
+    453,
+    0,
+    100.0,
+    504.0
+   ],
+   [
+    "catch",
+    0,
+    589,
+    504.0,
+    100.0
+   ],
+   [
+    "slide",
+    0,
+    692,
+    376.0,
+    105.0
+   ],
+   [
+    "seat_board",
+    379,
+    692,
+    230.0,
+    102.0
+   ],
+   [
+    "sole",
+    0,
+    800,
+    267.0,
+    200.0
+   ],
+   [
+    "shelf",
+    270,
+    800,
+    290.0,
+    89.0
+   ],
+   [
+    "guide",
+    270,
+    892,
+    110.0,
+    36.0
+   ],
+   [
+    "guide",
+    383,
+    892,
+    110.0,
+    36.0
+   ],
+   [
+    "tile strip",
+    270,
+    931,
+    120.0,
+    24.0
+   ],
+   [
+    "tile strip",
+    556,
+    0,
+    24.0,
+    120.0
+   ],
+   [
+    "tile strip",
+    556,
+    123,
+    24.0,
+    120.0
+   ],
+   [
+    "tile strip",
+    556,
+    246,
+    24.0,
+    120.0
+   ],
+   [
+    "tile strip",
+    556,
+    369,
+    24.0,
+    120.0
+   ],
+   [
+    "tile strip",
+    583,
+    0,
+    24.0,
+    120.0
+   ],
+   [
+    "tile strip",
+    583,
+    123,
+    24.0,
+    120.0
+   ],
+   [
+    "tile strip",
+    583,
+    246,
+    24.0,
+    120.0
+   ],
+   [
+    "tile strip",
+    583,
+    369,
+    24.0,
+    120.0
+   ]
+  ]
+ },
+ "bottle_goes_in_from_above": {
+  "pass": true,
+  "thumb_swung_under_the_palm_first_mm": [
+   2.09,
+   "little_distal/bottle"
+  ],
+  "thumb_left_at_rest_mm": [
+   0.0,
+   "thumb_link_clamp1/bottle"
+  ],
+  "note": "hard parts only, 65 mm bottle"
+ },
+ "all_pass": true
+}

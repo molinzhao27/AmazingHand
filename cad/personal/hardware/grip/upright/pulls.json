@@ -1,0 +1,347 @@
+{
+ "status": "PROVISIONAL placeholder weights, copied from ../fixture. The parent grip calculation must replace them. Not a load rating.",
+ "stages": [
+  {
+   "name": "feel",
+   "total_g": 2000.0,
+   "slide": {
+    "forward_N": 17.9,
+    "on_the_bed_N": 18.0,
+    "slides_if_friction_below": 0.99,
+    "left_to_slide_N": {
+     "waxed": 14.3,
+     "plain": 10.7,
+     "bad": 7.1
+    },
+    "push_to_load_N": {
+     "waxed": 21.6,
+     "plain": 25.2,
+     "bad": 28.8
+    },
+    "pin_pull_N": 10.8,
+    "front_lift_Nmm": -603,
+    "load_centre_x_mm": 1.8
+   },
+   "lines": {
+    "thumb_side": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.61,
+     "wrist_guess_N": 1.76,
+     "most_N": 2.39,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "index_flex": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.64,
+     "wrist_guess_N": 1.78,
+     "most_N": 2.34,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "thumb_flex": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.66,
+     "wrist_guess_N": 1.79,
+     "most_N": 2.32,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "index_assist": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.76,
+     "wrist_guess_N": 1.86,
+     "most_N": 2.18,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "little_assist": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.8,
+     "wrist_guess_N": 1.88,
+     "most_N": 2.14,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "ring_assist": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.81,
+     "wrist_guess_N": 1.89,
+     "most_N": 2.13,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "middle_assist": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.76,
+     "wrist_guess_N": 1.86,
+     "most_N": 2.18,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "little_flex": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.67,
+     "wrist_guess_N": 1.8,
+     "most_N": 2.31,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "ring_flex": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.63,
+     "wrist_guess_N": 1.78,
+     "most_N": 2.36,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "middle_flex": {
+     "grams": 200.0,
+     "hanging_N": 1.96,
+     "wrist_least_N": 1.61,
+     "wrist_guess_N": 1.77,
+     "most_N": 2.39,
+     "cap_N": 8.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "name": "half",
+   "total_g": 3500.0,
+   "slide": {
+    "forward_N": 31.4,
+    "on_the_bed_N": 28.4,
+    "slides_if_friction_below": 1.1,
+    "left_to_slide_N": {
+     "waxed": 25.7,
+     "plain": 20.0,
+     "bad": 14.3
+    },
+    "push_to_load_N": {
+     "waxed": 37.1,
+     "plain": 42.8,
+     "bad": 48.5
+    },
+    "pin_pull_N": 18.8,
+    "front_lift_Nmm": -940,
+    "load_centre_x_mm": 1.8
+   },
+   "lines": {
+    "thumb_side": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 2.82,
+     "wrist_guess_N": 3.09,
+     "most_N": 4.19,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "index_flex": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 2.87,
+     "wrist_guess_N": 3.12,
+     "most_N": 4.1,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "thumb_flex": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 2.9,
+     "wrist_guess_N": 3.14,
+     "most_N": 4.06,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "index_assist": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 3.09,
+     "wrist_guess_N": 3.26,
+     "most_N": 3.82,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "little_assist": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 3.15,
+     "wrist_guess_N": 3.3,
+     "most_N": 3.74,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "ring_assist": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 3.16,
+     "wrist_guess_N": 3.3,
+     "most_N": 3.73,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "middle_assist": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 3.09,
+     "wrist_guess_N": 3.26,
+     "most_N": 3.82,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "little_flex": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 2.92,
+     "wrist_guess_N": 3.15,
+     "most_N": 4.04,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "ring_flex": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 2.85,
+     "wrist_guess_N": 3.11,
+     "most_N": 4.13,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "middle_flex": {
+     "grams": 350.0,
+     "hanging_N": 3.43,
+     "wrist_least_N": 2.82,
+     "wrist_guess_N": 3.09,
+     "most_N": 4.18,
+     "cap_N": 8.0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "name": "planned split",
+   "total_g": 4840.0,
+   "slide": {
+    "forward_N": 43.3,
+    "on_the_bed_N": 37.6,
+    "slides_if_friction_below": 1.15,
+    "left_to_slide_N": {
+     "waxed": 35.8,
+     "plain": 28.2,
+     "bad": 20.7
+    },
+    "push_to_load_N": {
+     "waxed": 50.8,
+     "plain": 58.3,
+     "bad": 65.8
+    },
+    "pin_pull_N": 26.0,
+    "front_lift_Nmm": -1237,
+    "load_centre_x_mm": -4.4
+   },
+   "lines": {
+    "thumb_side": {
+     "grams": 600.0,
+     "hanging_N": 5.89,
+     "wrist_least_N": 4.83,
+     "wrist_guess_N": 5.29,
+     "most_N": 7.18,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "index_flex": {
+     "grams": 480.0,
+     "hanging_N": 4.71,
+     "wrist_least_N": 3.94,
+     "wrist_guess_N": 4.28,
+     "most_N": 5.63,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "thumb_flex": {
+     "grams": 600.0,
+     "hanging_N": 5.89,
+     "wrist_least_N": 4.98,
+     "wrist_guess_N": 5.38,
+     "most_N": 6.96,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "index_assist": {
+     "grams": 430.0,
+     "hanging_N": 4.22,
+     "wrist_least_N": 3.79,
+     "wrist_guess_N": 4.0,
+     "most_N": 4.69,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "little_assist": {
+     "grams": 430.0,
+     "hanging_N": 4.22,
+     "wrist_least_N": 3.87,
+     "wrist_guess_N": 4.05,
+     "most_N": 4.59,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "ring_assist": {
+     "grams": 430.0,
+     "hanging_N": 4.22,
+     "wrist_least_N": 3.88,
+     "wrist_guess_N": 4.05,
+     "most_N": 4.58,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "middle_assist": {
+     "grams": 430.0,
+     "hanging_N": 4.22,
+     "wrist_least_N": 3.79,
+     "wrist_guess_N": 4.0,
+     "most_N": 4.69,
+     "cap_N": 5.0,
+     "ok": true
+    },
+    "little_flex": {
+     "grams": 480.0,
+     "hanging_N": 4.71,
+     "wrist_least_N": 4.0,
+     "wrist_guess_N": 4.32,
+     "most_N": 5.54,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "ring_flex": {
+     "grams": 480.0,
+     "hanging_N": 4.71,
+     "wrist_least_N": 3.91,
+     "wrist_guess_N": 4.26,
+     "most_N": 5.67,
+     "cap_N": 8.0,
+     "ok": true
+    },
+    "middle_flex": {
+     "grams": 480.0,
+     "hanging_N": 4.71,
+     "wrist_least_N": 3.87,
+     "wrist_guess_N": 4.24,
+     "most_N": 5.73,
+     "cap_N": 8.0,
+     "ok": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "status": "PROVISIONAL placeholder weights, copied from ../fixture. The parent grip calculation must replace them. Not a load rating.",
+ "provisional": true,
+ "stages_g": [
+  {"name": "feel", "main": 200, "assist": 200, "thumb": 200},
+  {"name": "half", "main": 350, "assist": 350, "thumb": 350},
+  {"name": "planned split", "main": 480, "assist": 430, "thumb": 600}
+ ]
+}

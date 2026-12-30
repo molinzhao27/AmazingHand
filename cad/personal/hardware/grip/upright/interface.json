@@ -1,0 +1,93 @@
+{
+ "status": "CAD and calculation only. Nothing cut, printed, loaded or measured. Unpowered.",
+ "world_frame": "as ../bench_fit/static.py, but z = 0 is the top of the bed board. The desk is at z = -12. X: hand Z, Y: to the fingertips, Z up.",
+ "world_from_hand": [
+  [0.0, 0.0, 1.0, -0.0],
+  [0.304776, 0.952424, -0.0, 123.091297],
+  [-0.952424, 0.304776, 0.0, 189.532405],
+  [0.0, 0.0, 0.0, 1.0]
+ ],
+ "lines_left_to_right": [
+  "thumb_side",
+  "index_flex",
+  "thumb_flex",
+  "index_assist",
+  "little_assist",
+  "ring_assist",
+  "middle_assist",
+  "little_flex",
+  "ring_flex",
+  "middle_flex"
+ ],
+ "slack_lines": [
+  "index_side",
+  "middle_side",
+  "ring_side",
+  "little_side"
+ ],
+ "bed_x0_x1_y0_y1": [-225.0, 225.0, -320.8, 262.0],
+ "desk_edge_y": -277.8,
+ "clamp_pads_xy": [
+  [-207.0, -261.8],
+  [207.0, -261.8]
+ ],
+ "clamp_opening_mm": "24 plus the desk top",
+ "seat_board_tilt_deg": 17.74,
+ "axle_y_z_run": [-329.8, 32.0],
+ "slide_travel_mm": 42.8,
+ "weights_above_catch_mm": 15.0,
+ "catch_tops_z": {
+  "upper": -315.0,
+  "lower": -570.0
+ },
+ "weight_line_y": [-341.8, -340.6],
+ "shelf": {
+  "unchanged_from": "../bench_fit/static.py",
+  "gap_mm": 3.0,
+  "legs_stand_on": "the bed, four 4x30 from below",
+  "restraint": "NOT checked here"
+ },
+ "friction_guess": {
+  "nominal": {
+   "tube": 0.12,
+   "edge": 0.25,
+   "axle": 0.2,
+   "aim": 0.0
+  },
+  "adverse": {
+   "tube": 0.21,
+   "edge": 0.4,
+   "axle": 0.3,
+   "aim": 3.0
+  }
+ },
+ "caps_N": {
+  "main": 8.0,
+  "thumb": 8.0,
+  "assist": 5.0
+ },
+ "most_grams": {
+  "thumb_side": 665,
+  "index_flex": 680,
+  "thumb_flex": 685,
+  "index_assist": 455,
+  "little_assist": 465,
+  "ring_assist": 465,
+  "middle_assist": 455,
+  "little_flex": 690,
+  "ring_flex": 675,
+  "middle_flex": 670
+ },
+ "share_reaching_the_wrist": {
+  "thumb_side": [0.82, 0.899],
+  "index_flex": [0.837, 0.909],
+  "thumb_flex": [0.846, 0.915],
+  "index_assist": [0.899, 0.949],
+  "little_assist": [0.918, 0.96],
+  "ring_assist": [0.92, 0.961],
+  "middle_assist": [0.899, 0.948],
+  "little_flex": [0.849, 0.917],
+  "ring_flex": [0.831, 0.905],
+  "middle_flex": [0.822, 0.9]
+ }
+}

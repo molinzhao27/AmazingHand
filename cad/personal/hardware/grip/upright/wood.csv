@@ -1,0 +1,13 @@
+piece,quantity,length_mm,width_mm,thickness_mm,note
+bed,1,582.8,450.0,12.0,cut 36 x 43 out of both rear corners
+slide,1,376.0,105.0,12.0,sand and wax the underside
+seat_board,1,230.0,102.0,12.0,
+guide,2,110.0,36.0,12.0,
+tile strip,9,120.0,24.0,12.0,"glue stacks of 4, 3 and 2 layers, cut 3, 4 and 3 blocks off them"
+catch,2,504.0,100.0,12.0,slots in the upper one
+"sole, from static.py",1,267.0,200.0,12.0,"a second sole, the flat bench keeps its own"
+"shelf, from static.py",1,290.0,89.0,12.0,restraint is checked elsewhere
+"post, stud",2,74.0,89.0,38.0,"top cut at 17.7 deg, short side 45.6"
+"catch side, stud",2,243.0,89.0,38.0,
+"wedge, stud, from static.py",2,250.0,80.0,38.0,
+"shelf leg, stud, from static.py",2,127.9,89.0,38.0,
