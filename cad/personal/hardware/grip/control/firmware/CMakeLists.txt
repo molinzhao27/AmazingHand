@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+option(HAND_BENCH "Drive the relay permit and the servos. Needs a checked calibration.h" OFF)
+set(COMPONENTS main)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(hand)
