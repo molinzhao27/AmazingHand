@@ -58,7 +58,7 @@ def main():
         ax.text(px(v / 2), y + 0.6, t, fontsize=7, ha="center")
     ax.text(10, 184, "Weights include the string and bag.  "
             + "   ".join(f"{k}: {', '.join(map(str, v))} g" for k, v in rail.LOADS_G.items()), fontsize=8, weight="bold")
-    ax.text(10, 172, "For each strip: mark both tips empty, then 1 minute after each weight, then empty again. On face 2, leave the largest weight on\n"
+    ax.text(10, 167, "For each strip: mark both tips empty, then 1 minute after each weight, then empty again. On face 2, leave the largest weight on\n"
             "and mark again at 10 minutes before unloading. Label every dot with its weight. Read millimetres down the strip.\n"
             "Face 2 is the coupon turned over. Strips are drawn as seen from the table. Before each run, slide the sheet until both tips point\n"
             "near the top of the right strip, then tape it and do not move it until the run is finished.", fontsize=7, linespacing=1.4)
