@@ -1,0 +1,306 @@
+{
+  "scope": "Nominal CAD only. No print, load, friction or grip was tested.",
+  "all_checks_pass": true,
+  "target_dip_ratio": 0.7,
+  "dip_ratio_at_bottle": {
+    "index": 0.7447,
+    "middle": 0.6972,
+    "ring": 0.7314,
+    "little": 0.7905
+  },
+  "stl_sha256_16": {
+    "index_distal": "644eb0662b86c5b6",
+    "little_distal": "fefc4e9af1818a87",
+    "middle_distal": "834dd4aab54a38a7",
+    "ring_distal": "41bbbca6bdba70ec"
+  },
+  "tunnel": {
+    "diameter_mm": 1.2,
+    "axis_below_pin_mm": 1.98,
+    "lip_radius_mm": 0.8,
+    "groove_floor_radius_mm": 1.763,
+    "drawn_wall_to_pin_bore_mm": 0.663
+  },
+  "line": {
+    "index": {
+      "poses": 436,
+      "least_centre_distance_mm": {
+        "mm": 0.211,
+        "part": "palm_10",
+        "at": "grid [12.5 90.  75.  56.2]"
+      },
+      "least_on_new_link_mm": {
+        "mm": 0.246,
+        "at": "grid [12.5  9.5  0.  75. ]"
+      },
+      "threading_wire": {
+        "diameter_mm": 0.7,
+        "dip_deg": 35,
+        "least_centre_distance_mm": 0.329
+      },
+      "stopper_3.2_mm_drop_in_overlap_mm3": 0.0,
+      "straight_rod_overlap_mm3": {
+        "0.7": 0.0,
+        "0.8": 0.0,
+        "1": 0.1126
+      }
+    },
+    "middle": {
+      "poses": 433,
+      "least_centre_distance_mm": {
+        "mm": 0.233,
+        "part": "palm_10",
+        "at": "grid [ 2.   0.   0.  37.5]"
+      },
+      "least_on_new_link_mm": {
+        "mm": 0.246,
+        "at": "grid [ 4.   0.   0.  18.8]"
+      },
+      "threading_wire": {
+        "diameter_mm": 0.7,
+        "dip_deg": 35,
+        "least_centre_distance_mm": 0.329
+      },
+      "stopper_3.2_mm_drop_in_overlap_mm3": 0.0,
+      "straight_rod_overlap_mm3": {
+        "0.7": 0.0,
+        "0.8": 0.0,
+        "1": 0.1126
+      }
+    },
+    "ring": {
+      "poses": 433,
+      "least_centre_distance_mm": {
+        "mm": 0.233,
+        "part": "ring_proximal",
+        "at": "rest-straight@1.000"
+      },
+      "least_on_new_link_mm": {
+        "mm": 0.246,
+        "at": "grid [ 3.   0.   0.  56.2]"
+      },
+      "threading_wire": {
+        "diameter_mm": 0.7,
+        "dip_deg": 35,
+        "least_centre_distance_mm": 0.329
+      },
+      "stopper_3.2_mm_drop_in_overlap_mm3": 0.0,
+      "straight_rod_overlap_mm3": {
+        "0.7": 0.0,
+        "0.8": 0.0,
+        "1": 0.1126
+      }
+    },
+    "little": {
+      "poses": 433,
+      "least_centre_distance_mm": {
+        "mm": 0.223,
+        "part": "little_proximal",
+        "at": "straight-spread@0.167"
+      },
+      "least_on_new_link_mm": {
+        "mm": 0.246,
+        "at": "grid [12.  0.  0. 75.]"
+      },
+      "threading_wire": {
+        "diameter_mm": 0.7,
+        "dip_deg": 35,
+        "least_centre_distance_mm": 0.331
+      },
+      "stopper_3.2_mm_drop_in_overlap_mm3": 0.0,
+      "straight_rod_overlap_mm3": {
+        "0.7": 0.0,
+        "0.8": 0.0,
+        "1": 0.1126
+      }
+    }
+  },
+  "rigid": {
+    "index": {
+      "interferences_mm3": {},
+      "evaluated": {
+        "poses": 677,
+        "booleans": 1751
+      },
+      "overlap_one_degree_past_the_stops_mm3": {
+        "-2": 1.019,
+        "77": 0.454
+      }
+    },
+    "middle": {
+      "interferences_mm3": {},
+      "evaluated": {
+        "poses": 677,
+        "booleans": 1700
+      },
+      "overlap_one_degree_past_the_stops_mm3": {
+        "-2": 1.197,
+        "77": 0.573
+      }
+    },
+    "ring": {
+      "interferences_mm3": {},
+      "evaluated": {
+        "poses": 677,
+        "booleans": 1691
+      },
+      "overlap_one_degree_past_the_stops_mm3": {
+        "-2": 1.058,
+        "77": 0.47
+      }
+    },
+    "little": {
+      "interferences_mm3": {},
+      "evaluated": {
+        "poses": 677,
+        "booleans": 2323
+      },
+      "overlap_one_degree_past_the_stops_mm3": {
+        "-2": 0.763,
+        "77": 0.31
+      }
+    }
+  },
+  "geometry": {
+    "index": {
+      "volume_mm3": [
+        1808.38,
+        1787.1
+      ],
+      "same_body_volume_error_mm3": 2.1e-05,
+      "new_cuts_reach": {
+        "sideways_mm": 1.7,
+        "above_pin_axis_mm": -0.28
+      },
+      "meshes_apart_outside_the_cuts_mm": 0.0283,
+      "size_change_mm": 0.0,
+      "least_wall_at_pin_bore_mm": 0.663,
+      "at_polar_deg": -110
+    },
+    "middle": {
+      "volume_mm3": [
+        2195.09,
+        2166.28
+      ],
+      "same_body_volume_error_mm3": 2.5e-05,
+      "new_cuts_reach": {
+        "sideways_mm": 1.7,
+        "above_pin_axis_mm": -0.28
+      },
+      "meshes_apart_outside_the_cuts_mm": 0.0529,
+      "size_change_mm": 0.0,
+      "least_wall_at_pin_bore_mm": 0.663,
+      "at_polar_deg": -110
+    },
+    "ring": {
+      "volume_mm3": [
+        1788.62,
+        1765.19
+      ],
+      "same_body_volume_error_mm3": 2.1e-05,
+      "new_cuts_reach": {
+        "sideways_mm": 1.7,
+        "above_pin_axis_mm": -0.28
+      },
+      "meshes_apart_outside_the_cuts_mm": 0.0243,
+      "size_change_mm": 0.0,
+      "least_wall_at_pin_bore_mm": 0.663,
+      "at_polar_deg": -110
+    },
+    "little": {
+      "volume_mm3": [
+        1221.07,
+        1206.65
+      ],
+      "same_body_volume_error_mm3": 1.6e-05,
+      "new_cuts_reach": {
+        "sideways_mm": 1.7,
+        "above_pin_axis_mm": -0.28
+      },
+      "meshes_apart_outside_the_cuts_mm": 0.0199,
+      "size_change_mm": 0.0008,
+      "least_wall_at_pin_bore_mm": 0.663,
+      "at_polar_deg": -110
+    }
+  },
+  "jaw_deg": {
+    "index": {
+      "before": 70.1,
+      "after": 66.5,
+      "rule": "Facing planes assumed at the mouth. The middle link's plane really starts at the radius below, outside the new mouth.",
+      "faces_start_at_radius_mm": 5.64,
+      "fist_target": 66.0
+    },
+    "middle": {
+      "before": 70.6,
+      "after": 66.5,
+      "rule": "Facing planes assumed at the mouth. The middle link's plane really starts at the radius below, outside the new mouth.",
+      "faces_start_at_radius_mm": 5.94,
+      "fist_target": 66.0
+    },
+    "ring": {
+      "before": 70.3,
+      "after": 66.5,
+      "rule": "Facing planes assumed at the mouth. The middle link's plane really starts at the radius below, outside the new mouth.",
+      "faces_start_at_radius_mm": 5.72,
+      "fist_target": 66.0
+    },
+    "little": {
+      "before": 69.7,
+      "after": 66.5,
+      "rule": "Facing planes assumed at the mouth. The middle link's plane really starts at the radius below, outside the new mouth.",
+      "faces_start_at_radius_mm": 5.35,
+      "fist_target": 63.0
+    }
+  },
+  "checks": {
+    "index": {
+      "arms_match_length_gradient": true,
+      "pip_mcp_side_same_at_rest_bottle_curl_fist": true,
+      "no_interference": true,
+      "both_stops_present": true,
+      "line_clear": true,
+      "threading_wire_clear": true,
+      "stopper_drops_in": true,
+      "wall_at_pin": true,
+      "outside_and_dorsal_unchanged": true,
+      "fist_before_jaw_pinch": true
+    },
+    "middle": {
+      "arms_match_length_gradient": true,
+      "pip_mcp_side_same_at_rest_bottle_curl_fist": true,
+      "no_interference": true,
+      "both_stops_present": true,
+      "line_clear": true,
+      "threading_wire_clear": true,
+      "stopper_drops_in": true,
+      "wall_at_pin": true,
+      "outside_and_dorsal_unchanged": true,
+      "fist_before_jaw_pinch": true
+    },
+    "ring": {
+      "arms_match_length_gradient": true,
+      "pip_mcp_side_same_at_rest_bottle_curl_fist": true,
+      "no_interference": true,
+      "both_stops_present": true,
+      "line_clear": true,
+      "threading_wire_clear": true,
+      "stopper_drops_in": true,
+      "wall_at_pin": true,
+      "outside_and_dorsal_unchanged": true,
+      "fist_before_jaw_pinch": true
+    },
+    "little": {
+      "arms_match_length_gradient": true,
+      "pip_mcp_side_same_at_rest_bottle_curl_fist": true,
+      "no_interference": true,
+      "both_stops_present": true,
+      "line_clear": true,
+      "threading_wire_clear": true,
+      "stopper_drops_in": true,
+      "wall_at_pin": true,
+      "outside_and_dorsal_unchanged": true,
+      "fist_before_jaw_pinch": true
+    }
+  }
+}

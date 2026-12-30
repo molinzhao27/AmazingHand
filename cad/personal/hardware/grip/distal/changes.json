@@ -1,0 +1,22 @@
+{
+  "index_distal": {
+    "bone": 3,
+    "op": "replace",
+    "stl": "stl/index_distal.stl"
+  },
+  "middle_distal": {
+    "bone": 6,
+    "op": "replace",
+    "stl": "stl/middle_distal.stl"
+  },
+  "ring_distal": {
+    "bone": 9,
+    "op": "replace",
+    "stl": "stl/ring_distal.stl"
+  },
+  "little_distal": {
+    "bone": 12,
+    "op": "replace",
+    "stl": "stl/little_distal.stl"
+  }
+}

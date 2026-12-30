@@ -1,0 +1,503 @@
+{
+  "status": "Sliced only. Nothing printed or threaded.",
+  "all_checks_pass": true,
+  "print_stl_sha256_16": {
+    "index_distal": "1f6e83cf8f642300",
+    "middle_distal": "ec0bdbee178d3ee0",
+    "ring_distal": "a4331ada484f4daa",
+    "little_distal": "71657ba4cc2daaac"
+  },
+  "bad_print_mm": {
+    "walls_thicker_each_side": 0.1,
+    "ceilings_lower": 0.32
+  },
+  "plate": {
+    "parts": [
+      "index_distal",
+      "little_distal",
+      "middle_distal",
+      "ring_distal"
+    ],
+    "time": "33m 34s",
+    "grams_total": 7.19,
+    "grams_support": 0.0,
+    "grams_brim": 0.17,
+    "printed_xy_mm": [
+      [
+        94.2,
+        114.9
+      ],
+      [
+        166.3,
+        145.1
+      ]
+    ],
+    "smallest_part_gap_mm": 8.0,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {},
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "33m 33s",
+        "grams_total": 7.19
+      }
+    }
+  },
+  "passages": [
+    {
+      "passage": "index bend line, straight",
+      "plate": "distals",
+      "holds_mm": 0.5,
+      "drawn_bore_mm": 1.2,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.0,
+      "fits_sliced_mm": 1.0,
+      "fits_bad_print_mm": 0.67,
+      "tightest_at_mm": 3.7,
+      "length_mm": 5.6,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 2.6,
+        "bead": "Overhang wall",
+        "z_mm": 3.72,
+        "share_on_plastic": 0.39
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 3.56,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.21,
+        "area_mm2": 0.06,
+        "z_mm": 3.88
+      },
+      "verdict": "open"
+    },
+    {
+      "passage": "index bend line, over the lip",
+      "plate": "distals",
+      "holds_mm": 0.5,
+      "drawn_bore_mm": 1.2,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.0,
+      "fits_sliced_mm": 1.0,
+      "fits_bad_print_mm": 0.68,
+      "tightest_at_mm": 3.7,
+      "length_mm": 5.6,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 1.6,
+        "bead": "Outer wall",
+        "z_mm": 3.56,
+        "share_on_plastic": 0.36
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 3.56,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.18,
+        "area_mm2": 0.05,
+        "z_mm": 3.72
+      },
+      "wall_under_bore_mm": {
+        "drawn": 1.44,
+        "sliced": 1.44
+      },
+      "lip_turn_per_layer_corner_deg": {
+        "tongue": [
+          34.2,
+          17.8,
+          8.0
+        ]
+      },
+      "verdict": "open"
+    },
+    {
+      "passage": "index elastic",
+      "plate": "distals",
+      "holds_mm": 1.2,
+      "drawn_bore_mm": 1.7,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.51,
+      "fits_sliced_mm": 1.5,
+      "fits_bad_print_mm": 1.15,
+      "tightest_at_mm": 4.7,
+      "length_mm": 9.6,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 2.4,
+        "bead": "Outer wall",
+        "z_mm": 8.84,
+        "share_on_plastic": 0.33
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 9.0,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.23,
+        "area_mm2": 0.2,
+        "z_mm": 7.24
+      },
+      "verdict": "open, no reserve"
+    },
+    {
+      "passage": "middle bend line, straight",
+      "plate": "distals",
+      "holds_mm": 0.5,
+      "drawn_bore_mm": 1.2,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.0,
+      "fits_sliced_mm": 1.0,
+      "fits_bad_print_mm": 0.64,
+      "tightest_at_mm": 4.4,
+      "length_mm": 5.9,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 1.5,
+        "bead": "Outer wall",
+        "z_mm": 3.88,
+        "share_on_plastic": 0.31
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 3.88,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.26,
+        "area_mm2": 0.11,
+        "z_mm": 4.2
+      },
+      "verdict": "open"
+    },
+    {
+      "passage": "middle bend line, over the lip",
+      "plate": "distals",
+      "holds_mm": 0.5,
+      "drawn_bore_mm": 1.2,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.0,
+      "fits_sliced_mm": 1.0,
+      "fits_bad_print_mm": 0.64,
+      "tightest_at_mm": 4.4,
+      "length_mm": 5.8,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 1.3,
+        "bead": "Outer wall",
+        "z_mm": 3.88,
+        "share_on_plastic": 0.33
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 3.88,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.23,
+        "area_mm2": 0.1,
+        "z_mm": 4.04
+      },
+      "wall_under_bore_mm": {
+        "drawn": 1.44,
+        "sliced": 1.44
+      },
+      "lip_turn_per_layer_corner_deg": {
+        "tongue": [
+          37.2,
+          12.8,
+          10.0
+        ]
+      },
+      "verdict": "open"
+    },
+    {
+      "passage": "middle elastic",
+      "plate": "distals",
+      "holds_mm": 1.2,
+      "drawn_bore_mm": 1.7,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.5,
+      "fits_sliced_mm": 1.5,
+      "fits_bad_print_mm": 1.15,
+      "tightest_at_mm": 7.8,
+      "length_mm": 9.9,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 2.5,
+        "bead": "Outer wall",
+        "z_mm": 9.48,
+        "share_on_plastic": 0.34
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 9.48,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.2,
+        "area_mm2": 0.18,
+        "z_mm": 7.88
+      },
+      "verdict": "open, no reserve"
+    },
+    {
+      "passage": "ring bend line, straight",
+      "plate": "distals",
+      "holds_mm": 0.5,
+      "drawn_bore_mm": 1.2,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.0,
+      "fits_sliced_mm": 1.0,
+      "fits_bad_print_mm": 0.64,
+      "tightest_at_mm": 2.7,
+      "length_mm": 5.7,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 4.5,
+        "bead": "Overhang wall",
+        "z_mm": 3.72,
+        "share_on_plastic": 0.2
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 3.72,
+        "share_on_plastic": 0.06
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.3,
+        "area_mm2": 0.29,
+        "z_mm": 3.72
+      },
+      "verdict": "open"
+    },
+    {
+      "passage": "ring bend line, over the lip",
+      "plate": "distals",
+      "holds_mm": 0.5,
+      "drawn_bore_mm": 1.2,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.0,
+      "fits_sliced_mm": 1.0,
+      "fits_bad_print_mm": 0.64,
+      "tightest_at_mm": 2.6,
+      "length_mm": 5.7,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 1.4,
+        "bead": "Outer wall",
+        "z_mm": 3.56,
+        "share_on_plastic": 0.35
+      },
+      "bead_90pct_over_air": {
+        "mm": 0.8,
+        "bead": "Overhang wall",
+        "z_mm": 3.56,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.3,
+        "area_mm2": 0.29,
+        "z_mm": 3.72
+      },
+      "wall_under_bore_mm": {
+        "drawn": 1.44,
+        "sliced": 1.44
+      },
+      "lip_turn_per_layer_corner_deg": {
+        "tongue": [
+          43.5,
+          15.0,
+          1.5
+        ]
+      },
+      "verdict": "open"
+    },
+    {
+      "passage": "ring elastic",
+      "plate": "distals",
+      "holds_mm": 1.2,
+      "drawn_bore_mm": 1.7,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.5,
+      "fits_sliced_mm": 1.5,
+      "fits_bad_print_mm": 1.15,
+      "tightest_at_mm": 4.6,
+      "length_mm": 9.7,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 2.4,
+        "bead": "Outer wall",
+        "z_mm": 9.0,
+        "share_on_plastic": 0.32
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 9.0,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.23,
+        "area_mm2": 0.2,
+        "z_mm": 7.4
+      },
+      "verdict": "open, no reserve"
+    },
+    {
+      "passage": "little bend line, straight",
+      "plate": "distals",
+      "holds_mm": 0.5,
+      "drawn_bore_mm": 1.2,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.0,
+      "fits_sliced_mm": 1.0,
+      "fits_bad_print_mm": 0.68,
+      "tightest_at_mm": 2.3,
+      "length_mm": 5.4,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 4.2,
+        "bead": "Overhang wall",
+        "z_mm": 3.4,
+        "share_on_plastic": 0.27
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 3.24,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.5,
+        "area_mm2": 0.52,
+        "z_mm": 3.24
+      },
+      "verdict": "open"
+    },
+    {
+      "passage": "little bend line, over the lip",
+      "plate": "distals",
+      "holds_mm": 0.5,
+      "drawn_bore_mm": 1.2,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.0,
+      "fits_sliced_mm": 1.0,
+      "fits_bad_print_mm": 0.68,
+      "tightest_at_mm": 2.2,
+      "length_mm": 5.4,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 1.3,
+        "bead": "Outer wall",
+        "z_mm": 3.24,
+        "share_on_plastic": 0.35
+      },
+      "bead_90pct_over_air": {
+        "mm": 1.0,
+        "bead": "Overhang wall",
+        "z_mm": 3.24,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.5,
+        "area_mm2": 0.52,
+        "z_mm": 3.24
+      },
+      "wall_under_bore_mm": {
+        "drawn": 1.44,
+        "sliced": 1.44
+      },
+      "lip_turn_per_layer_corner_deg": {
+        "tongue": [
+          36.8,
+          17.0,
+          6.2
+        ]
+      },
+      "verdict": "open"
+    },
+    {
+      "passage": "little elastic",
+      "plate": "distals",
+      "holds_mm": 1.2,
+      "drawn_bore_mm": 1.7,
+      "lies": "flat",
+      "fits_drawing_in_layers_mm": 1.5,
+      "fits_sliced_mm": 1.5,
+      "fits_bad_print_mm": 1.15,
+      "tightest_at_mm": 7.6,
+      "length_mm": 9.4,
+      "support_inside": [],
+      "bead_middle_over_air": {
+        "mm": 2.4,
+        "bead": "Outer wall",
+        "z_mm": 8.2,
+        "share_on_plastic": 0.36
+      },
+      "bead_90pct_over_air": {
+        "mm": 0.9,
+        "bead": "Overhang wall",
+        "z_mm": 8.2,
+        "share_on_plastic": 0.0
+      },
+      "largest_lost_patch": {
+        "thick_mm": 0.5,
+        "area_mm2": 0.51,
+        "z_mm": 6.44
+      },
+      "verdict": "open, no reserve"
+    }
+  ]
+}

@@ -1,0 +1,2076 @@
+{
+  "scope": "Frictionless taut line, nominal geometry. Positive pull shortens the line. Arms are torque per newton, [side, MCP, PIP, DIP]. Lists of two are [before, after].",
+  "target_dip_ratio": 0.7,
+  "dip_ratio_at_bottle": {
+    "index": 0.7447,
+    "middle": 0.6972,
+    "ring": 0.7314,
+    "little": 0.7905
+  },
+  "digits": {
+    "index": {
+      "poses": {
+        "rest": {
+          "angles_deg": [
+            0.0,
+            28.0,
+            29.0,
+            12.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.008,
+              5.6444,
+              5.734,
+              4.1929
+            ],
+            "after": [
+              0.008,
+              5.6444,
+              5.734,
+              3.1104
+            ]
+          },
+          "dip_ratio": 0.7418,
+          "pull_from_rest_mm": {
+            "before": 0.0,
+            "after": 0.0
+          },
+          "turn_in_finger_deg": {
+            "before": 56.14,
+            "after": 57.65
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 7.53
+          }
+        },
+        "straight": {
+          "angles_deg": [
+            0.0,
+            10.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.0119,
+              4.8011,
+              3.7121,
+              3.3713
+            ],
+            "after": [
+              0.0121,
+              4.8011,
+              3.2395,
+              2.386
+            ]
+          },
+          "dip_ratio": 0.7077,
+          "pull_from_rest_mm": {
+            "before": -4.9509,
+            "after": -4.6966
+          },
+          "turn_in_finger_deg": {
+            "before": 5.22,
+            "after": 6.94
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "spread": {
+          "angles_deg": [
+            12.5,
+            10.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.9353,
+              4.68,
+              3.6989,
+              3.3687
+            ],
+            "after": [
+              0.936,
+              4.675,
+              3.2274,
+              2.3861
+            ]
+          },
+          "dip_ratio": 0.7083,
+          "pull_from_rest_mm": {
+            "before": -4.8146,
+            "after": -4.5598
+          },
+          "turn_in_finger_deg": {
+            "before": 6.3,
+            "after": 8.09
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "curl": {
+          "angles_deg": [
+            0.0,
+            50.0,
+            56.0,
+            30.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.0073,
+              6.4365,
+              6.8714,
+              4.9156
+            ],
+            "after": [
+              0.0073,
+              6.4365,
+              6.8714,
+              3.6378
+            ]
+          },
+          "dip_ratio": 0.74,
+          "pull_from_rest_mm": {
+            "before": 6.7499,
+            "after": 6.3836
+          },
+          "turn_in_finger_deg": {
+            "before": 115.21,
+            "after": 124.65
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 23.87
+          }
+        },
+        "clear": {
+          "angles_deg": [
+            0.0,
+            28.0,
+            29.0,
+            12.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.008,
+              5.6444,
+              5.734,
+              4.1929
+            ],
+            "after": [
+              0.008,
+              5.6444,
+              5.734,
+              3.1104
+            ]
+          },
+          "dip_ratio": 0.7418,
+          "pull_from_rest_mm": {
+            "before": 0.0,
+            "after": 0.0
+          },
+          "turn_in_finger_deg": {
+            "before": 56.14,
+            "after": 57.65
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 7.53
+          }
+        },
+        "folded": {
+          "angles_deg": [
+            0.0,
+            85.0,
+            94.0,
+            66.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.007,
+              7.0836,
+              7.6773,
+              5.6872
+            ],
+            "after": [
+              0.007,
+              7.0836,
+              7.6773,
+              3.4339
+            ]
+          },
+          "dip_ratio": 0.6038,
+          "pull_from_rest_mm": {
+            "before": 19.1823,
+            "after": 17.7614
+          },
+          "turn_in_finger_deg": {
+            "before": 220.44,
+            "after": 233.65
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 13.83,
+            "after": 60.52
+          }
+        },
+        "fist": {
+          "angles_deg": [
+            0.0,
+            85.0,
+            94.0,
+            66.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.007,
+              7.0836,
+              7.6773,
+              5.6872
+            ],
+            "after": [
+              0.007,
+              7.0836,
+              7.6773,
+              3.4339
+            ]
+          },
+          "dip_ratio": 0.6038,
+          "pull_from_rest_mm": {
+            "before": 19.1823,
+            "after": 17.7614
+          },
+          "turn_in_finger_deg": {
+            "before": 220.44,
+            "after": 233.65
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 13.83,
+            "after": 60.52
+          }
+        },
+        "point": {
+          "angles_deg": [
+            0.0,
+            10.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.0119,
+              4.8011,
+              3.7121,
+              3.3713
+            ],
+            "after": [
+              0.0121,
+              4.8011,
+              3.2395,
+              2.386
+            ]
+          },
+          "dip_ratio": 0.7077,
+          "pull_from_rest_mm": {
+            "before": -4.9509,
+            "after": -4.6966
+          },
+          "turn_in_finger_deg": {
+            "before": 5.22,
+            "after": 6.94
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "bottle": {
+          "angles_deg": [
+            0.0,
+            31.6,
+            40.297,
+            25.651
+          ],
+          "arms_mm": {
+            "before": [
+              0.0078,
+              5.7932,
+              6.2616,
+              4.7547
+            ],
+            "after": [
+              0.0078,
+              5.7932,
+              6.2616,
+              3.5408
+            ]
+          },
+          "dip_ratio": 0.7447,
+          "pull_from_rest_mm": {
+            "before": 2.6107,
+            "after": 2.3389
+          },
+          "turn_in_finger_deg": {
+            "before": 78.61,
+            "after": 86.19
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 19.83
+          }
+        }
+      },
+      "dip_sweep_at_bottle": [
+        {
+          "dip_deg": 0,
+          "arm_mm": [
+            3.4738,
+            2.4877
+          ],
+          "pull_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dip_deg": 5,
+          "arm_mm": [
+            3.8624,
+            2.8202
+          ],
+          "pull_mm": [
+            0.3202,
+            0.2333
+          ]
+        },
+        {
+          "dip_deg": 10,
+          "arm_mm": [
+            4.1036,
+            3.0309
+          ],
+          "pull_mm": [
+            0.6682,
+            0.4887
+          ]
+        },
+        {
+          "dip_deg": 15,
+          "arm_mm": [
+            4.3228,
+            3.2183
+          ],
+          "pull_mm": [
+            1.036,
+            0.7616
+          ]
+        },
+        {
+          "dip_deg": 20,
+          "arm_mm": [
+            4.5324,
+            3.3841
+          ],
+          "pull_mm": [
+            1.4225,
+            1.0498
+          ]
+        },
+        {
+          "dip_deg": 25,
+          "arm_mm": [
+            4.7299,
+            3.5249
+          ],
+          "pull_mm": [
+            1.8267,
+            1.3515
+          ]
+        },
+        {
+          "dip_deg": 30,
+          "arm_mm": [
+            4.9156,
+            3.6378
+          ],
+          "pull_mm": [
+            2.2477,
+            1.6642
+          ]
+        },
+        {
+          "dip_deg": 35,
+          "arm_mm": [
+            5.0886,
+            3.7227
+          ],
+          "pull_mm": [
+            2.6843,
+            1.9857
+          ]
+        },
+        {
+          "dip_deg": 40,
+          "arm_mm": [
+            5.243,
+            3.7738
+          ],
+          "pull_mm": [
+            3.1354,
+            2.313
+          ]
+        },
+        {
+          "dip_deg": 45,
+          "arm_mm": [
+            5.3574,
+            3.7927
+          ],
+          "pull_mm": [
+            3.598,
+            2.6435
+          ]
+        },
+        {
+          "dip_deg": 50,
+          "arm_mm": [
+            5.4558,
+            3.7727
+          ],
+          "pull_mm": [
+            4.0699,
+            2.9738
+          ]
+        },
+        {
+          "dip_deg": 55,
+          "arm_mm": [
+            5.5423,
+            3.7147
+          ],
+          "pull_mm": [
+            4.5499,
+            3.3009
+          ]
+        },
+        {
+          "dip_deg": 60,
+          "arm_mm": [
+            5.6154,
+            3.6142
+          ],
+          "pull_mm": [
+            5.0369,
+            3.621
+          ]
+        },
+        {
+          "dip_deg": 65,
+          "arm_mm": [
+            5.6765,
+            3.4688
+          ],
+          "pull_mm": [
+            5.5296,
+            3.9305
+          ]
+        },
+        {
+          "dip_deg": 70,
+          "arm_mm": [
+            5.7225,
+            3.2798
+          ],
+          "pull_mm": [
+            6.0271,
+            4.2252
+          ]
+        },
+        {
+          "dip_deg": 75,
+          "arm_mm": [
+            5.7534,
+            3.0378
+          ],
+          "pull_mm": [
+            6.5279,
+            4.5012
+          ]
+        }
+      ],
+      "arm_vs_length_gradient_max_mm": 4e-06,
+      "other_joints": {
+        "checked_poses": 616,
+        "largest_arm_change_mm": {
+          "side": 0.0013,
+          "mcp": 0.0087,
+          "pip": 0.7368
+        },
+        "changes_over_0.01_mm_only_up_to_pip_deg": {
+          "side": null,
+          "mcp": null,
+          "pip": 6.0
+        }
+      },
+      "dip_return": {
+        "tension_at_rest_relative_to_now": 0.7418,
+        "line_tension_at_fist_after_that_retune": 1.229,
+        "meaning": "Rest needs this share of the present DIP elastic tension. If the whole elastic curve is scaled so, the DIP needs this many times the present line tension at the fist."
+      }
+    },
+    "middle": {
+      "poses": {
+        "rest": {
+          "angles_deg": [
+            0.0,
+            22.0,
+            31.0,
+            14.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2882,
+              6.3588,
+              6.4228,
+              4.6205
+            ],
+            "after": [
+              -0.2882,
+              6.3588,
+              6.4228,
+              3.2176
+            ]
+          },
+          "dip_ratio": 0.6964,
+          "pull_from_rest_mm": {
+            "before": 0.0,
+            "after": 0.0
+          },
+          "turn_in_finger_deg": {
+            "before": 54.66,
+            "after": 57.68
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 10.74
+          }
+        },
+        "straight": {
+          "angles_deg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.5065,
+              4.1575,
+              3.8186,
+              3.633
+            ],
+            "after": [
+              -0.4838,
+              4.0436,
+              3.3637,
+              2.5614
+            ]
+          },
+          "dip_ratio": 0.705,
+          "pull_from_rest_mm": {
+            "before": -6.1955,
+            "after": -5.8243
+          },
+          "turn_in_finger_deg": {
+            "before": 0.0,
+            "after": 4.72
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "spread": {
+          "angles_deg": [
+            4.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.1365,
+              4.1159,
+              3.8018,
+              3.6299
+            ],
+            "after": [
+              0.1408,
+              3.9597,
+              3.334,
+              2.5612
+            ]
+          },
+          "dip_ratio": 0.7056,
+          "pull_from_rest_mm": {
+            "before": -6.2086,
+            "after": -5.8369
+          },
+          "turn_in_finger_deg": {
+            "before": 0.0,
+            "after": 4.61
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "curl": {
+          "angles_deg": [
+            0.0,
+            49.0,
+            68.0,
+            31.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2581,
+              7.5274,
+              7.9211,
+              5.3175
+            ],
+            "after": [
+              -0.2581,
+              7.5274,
+              7.9211,
+              3.6785
+            ]
+          },
+          "dip_ratio": 0.6918,
+          "pull_from_rest_mm": {
+            "before": 9.4486,
+            "after": 9.0014
+          },
+          "turn_in_finger_deg": {
+            "before": 128.09,
+            "after": 138.6
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 26.41
+          }
+        },
+        "clear": {
+          "angles_deg": [
+            0.0,
+            22.0,
+            31.0,
+            14.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2882,
+              6.3588,
+              6.4228,
+              4.6205
+            ],
+            "after": [
+              -0.2882,
+              6.3588,
+              6.4228,
+              3.2176
+            ]
+          },
+          "dip_ratio": 0.6964,
+          "pull_from_rest_mm": {
+            "before": 0.0,
+            "after": 0.0
+          },
+          "turn_in_finger_deg": {
+            "before": 54.66,
+            "after": 57.68
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 10.74
+          }
+        },
+        "folded": {
+          "angles_deg": [
+            0.0,
+            76.0,
+            94.0,
+            66.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2504,
+              8.193,
+              8.3827,
+              6.0756
+            ],
+            "after": [
+              -0.2504,
+              8.193,
+              8.3827,
+              3.3965
+            ]
+          },
+          "dip_ratio": 0.559,
+          "pull_from_rest_mm": {
+            "before": 20.4203,
+            "after": 18.7041
+          },
+          "turn_in_finger_deg": {
+            "before": 212.81,
+            "after": 226.57
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 14.1,
+            "after": 62.23
+          }
+        },
+        "fist": {
+          "angles_deg": [
+            0.0,
+            76.0,
+            94.0,
+            66.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2504,
+              8.193,
+              8.3827,
+              6.0756
+            ],
+            "after": [
+              -0.2504,
+              8.193,
+              8.3827,
+              3.3965
+            ]
+          },
+          "dip_ratio": 0.559,
+          "pull_from_rest_mm": {
+            "before": 20.4203,
+            "after": 18.7041
+          },
+          "turn_in_finger_deg": {
+            "before": 212.81,
+            "after": 226.57
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 14.1,
+            "after": 62.23
+          }
+        },
+        "point": {
+          "angles_deg": [
+            0.0,
+            76.0,
+            94.0,
+            66.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2504,
+              8.193,
+              8.3827,
+              6.0756
+            ],
+            "after": [
+              -0.2504,
+              8.193,
+              8.3827,
+              3.3965
+            ]
+          },
+          "dip_ratio": 0.559,
+          "pull_from_rest_mm": {
+            "before": 20.4203,
+            "after": 18.7041
+          },
+          "turn_in_finger_deg": {
+            "before": 212.81,
+            "after": 226.57
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 14.1,
+            "after": 62.23
+          }
+        },
+        "bottle": {
+          "angles_deg": [
+            0.0,
+            30.952,
+            54.139,
+            14.981
+          ],
+          "arms_mm": {
+            "before": [
+              -0.272,
+              6.8001,
+              7.4662,
+              4.6643
+            ],
+            "after": [
+              -0.272,
+              6.8001,
+              7.4662,
+              3.2519
+            ]
+          },
+          "dip_ratio": 0.6972,
+          "pull_from_rest_mm": {
+            "before": 3.9244,
+            "after": 3.9003
+          },
+          "turn_in_finger_deg": {
+            "before": 87.24,
+            "after": 90.71
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 11.62
+          }
+        }
+      },
+      "dip_sweep_at_bottle": [
+        {
+          "dip_deg": 0,
+          "arm_mm": [
+            3.7949,
+            2.5686
+          ],
+          "pull_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dip_deg": 5,
+          "arm_mm": [
+            4.1972,
+            2.8587
+          ],
+          "pull_mm": [
+            0.349,
+            0.2387
+          ]
+        },
+        {
+          "dip_deg": 10,
+          "arm_mm": [
+            4.4376,
+            3.069
+          ],
+          "pull_mm": [
+            0.7259,
+            0.4975
+          ]
+        },
+        {
+          "dip_deg": 15,
+          "arm_mm": [
+            4.6651,
+            3.2526
+          ],
+          "pull_mm": [
+            1.1231,
+            0.7735
+          ]
+        },
+        {
+          "dip_deg": 20,
+          "arm_mm": [
+            4.8829,
+            3.416
+          ],
+          "pull_mm": [
+            1.5398,
+            1.0646
+          ]
+        },
+        {
+          "dip_deg": 25,
+          "arm_mm": [
+            5.0876,
+            3.5508
+          ],
+          "pull_mm": [
+            1.975,
+            1.3689
+          ]
+        },
+        {
+          "dip_deg": 30,
+          "arm_mm": [
+            5.2802,
+            3.6595
+          ],
+          "pull_mm": [
+            2.4274,
+            1.6837
+          ]
+        },
+        {
+          "dip_deg": 35,
+          "arm_mm": [
+            5.4591,
+            3.7363
+          ],
+          "pull_mm": [
+            2.8962,
+            2.0067
+          ]
+        },
+        {
+          "dip_deg": 40,
+          "arm_mm": [
+            5.6171,
+            3.7817
+          ],
+          "pull_mm": [
+            3.3798,
+            2.3349
+          ]
+        },
+        {
+          "dip_deg": 45,
+          "arm_mm": [
+            5.7358,
+            3.7908
+          ],
+          "pull_mm": [
+            3.8752,
+            2.6657
+          ]
+        },
+        {
+          "dip_deg": 50,
+          "arm_mm": [
+            5.8378,
+            3.764
+          ],
+          "pull_mm": [
+            4.3804,
+            2.9956
+          ]
+        },
+        {
+          "dip_deg": 55,
+          "arm_mm": [
+            5.9272,
+            3.6954
+          ],
+          "pull_mm": [
+            4.8938,
+            3.3214
+          ]
+        },
+        {
+          "dip_deg": 60,
+          "arm_mm": [
+            6.0025,
+            3.5882
+          ],
+          "pull_mm": [
+            5.4144,
+            3.6395
+          ]
+        },
+        {
+          "dip_deg": 65,
+          "arm_mm": [
+            6.0652,
+            3.4326
+          ],
+          "pull_mm": [
+            5.9411,
+            3.9462
+          ]
+        },
+        {
+          "dip_deg": 70,
+          "arm_mm": [
+            6.1114,
+            3.2378
+          ],
+          "pull_mm": [
+            6.4725,
+            4.2375
+          ]
+        },
+        {
+          "dip_deg": 75,
+          "arm_mm": [
+            6.142,
+            2.9885
+          ],
+          "pull_mm": [
+            7.0072,
+            4.5095
+          ]
+        }
+      ],
+      "arm_vs_length_gradient_max_mm": 1.1e-05,
+      "other_joints": {
+        "checked_poses": 616,
+        "largest_arm_change_mm": {
+          "side": 0.0254,
+          "mcp": 0.3046,
+          "pip": 0.9117
+        },
+        "changes_over_0.01_mm_only_up_to_pip_deg": {
+          "side": 3.0,
+          "mcp": 3.0,
+          "pip": 6.0
+        }
+      },
+      "dip_return": {
+        "tension_at_rest_relative_to_now": 0.6964,
+        "line_tension_at_fist_after_that_retune": 1.246,
+        "meaning": "Rest needs this share of the present DIP elastic tension. If the whole elastic curve is scaled so, the DIP needs this many times the present line tension at the fist."
+      }
+    },
+    "ring": {
+      "poses": {
+        "rest": {
+          "angles_deg": [
+            0.0,
+            23.0,
+            32.0,
+            13.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.2491,
+              5.9046,
+              5.9932,
+              4.3271
+            ],
+            "after": [
+              0.2491,
+              5.9046,
+              5.9932,
+              3.154
+            ]
+          },
+          "dip_ratio": 0.7289,
+          "pull_from_rest_mm": {
+            "before": 0.0,
+            "after": 0.0
+          },
+          "turn_in_finger_deg": {
+            "before": 55.84,
+            "after": 57.92
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 8.76
+          }
+        },
+        "straight": {
+          "angles_deg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.4186,
+              3.6478,
+              3.4865,
+              3.3967
+            ],
+            "after": [
+              0.3841,
+              3.5494,
+              3.0423,
+              2.4303
+            ]
+          },
+          "dip_ratio": 0.7155,
+          "pull_from_rest_mm": {
+            "before": -5.8552,
+            "after": -5.5557
+          },
+          "turn_in_finger_deg": {
+            "before": 0.0,
+            "after": 3.9
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "spread": {
+          "angles_deg": [
+            3.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.6422,
+              3.8197,
+              3.5568,
+              3.4104
+            ],
+            "after": [
+              0.6208,
+              3.6969,
+              3.0835,
+              2.4306
+            ]
+          },
+          "dip_ratio": 0.7127,
+          "pull_from_rest_mm": {
+            "before": -5.8263,
+            "after": -5.5285
+          },
+          "turn_in_finger_deg": {
+            "before": 0.0,
+            "after": 3.56
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "curl": {
+          "angles_deg": [
+            0.0,
+            52.0,
+            72.0,
+            34.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.2216,
+              7.05,
+              7.4509,
+              5.1552
+            ],
+            "after": [
+              0.2217,
+              7.05,
+              7.4509,
+              3.7123
+            ]
+          },
+          "dip_ratio": 0.7201,
+          "pull_from_rest_mm": {
+            "before": 9.7966,
+            "after": 9.3249
+          },
+          "turn_in_finger_deg": {
+            "before": 136.63,
+            "after": 147.85
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 28.02
+          }
+        },
+        "clear": {
+          "angles_deg": [
+            0.0,
+            23.0,
+            32.0,
+            13.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.2491,
+              5.9046,
+              5.9932,
+              4.3271
+            ],
+            "after": [
+              0.2491,
+              5.9046,
+              5.9932,
+              3.154
+            ]
+          },
+          "dip_ratio": 0.7289,
+          "pull_from_rest_mm": {
+            "before": 0.0,
+            "after": 0.0
+          },
+          "turn_in_finger_deg": {
+            "before": 55.84,
+            "after": 57.92
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 8.76
+          }
+        },
+        "folded": {
+          "angles_deg": [
+            0.0,
+            75.0,
+            94.0,
+            66.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.2159,
+              7.5723,
+              7.7888,
+              5.7949
+            ],
+            "after": [
+              0.2159,
+              7.5723,
+              7.7888,
+              3.4266
+            ]
+          },
+          "dip_ratio": 0.5913,
+          "pull_from_rest_mm": {
+            "before": 18.7731,
+            "after": 17.2788
+          },
+          "turn_in_finger_deg": {
+            "before": 211.46,
+            "after": 224.83
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 13.72,
+            "after": 60.91
+          }
+        },
+        "fist": {
+          "angles_deg": [
+            0.0,
+            75.0,
+            94.0,
+            66.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.2159,
+              7.5723,
+              7.7888,
+              5.7949
+            ],
+            "after": [
+              0.2159,
+              7.5723,
+              7.7888,
+              3.4266
+            ]
+          },
+          "dip_ratio": 0.5913,
+          "pull_from_rest_mm": {
+            "before": 18.7731,
+            "after": 17.2788
+          },
+          "turn_in_finger_deg": {
+            "before": 211.46,
+            "after": 224.83
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 13.72,
+            "after": 60.91
+          }
+        },
+        "point": {
+          "angles_deg": [
+            0.0,
+            75.0,
+            94.0,
+            66.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.2159,
+              7.5723,
+              7.7888,
+              5.7949
+            ],
+            "after": [
+              0.2159,
+              7.5723,
+              7.7888,
+              3.4266
+            ]
+          },
+          "dip_ratio": 0.5913,
+          "pull_from_rest_mm": {
+            "before": 18.7731,
+            "after": 17.2788
+          },
+          "turn_in_finger_deg": {
+            "before": 211.46,
+            "after": 224.83
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 13.72,
+            "after": 60.91
+          }
+        },
+        "bottle": {
+          "angles_deg": [
+            0.0,
+            33.723,
+            44.823,
+            25.054
+          ],
+          "arms_mm": {
+            "before": [
+              0.2329,
+              6.3886,
+              6.5699,
+              4.8281
+            ],
+            "after": [
+              0.2329,
+              6.3886,
+              6.5699,
+              3.5313
+            ]
+          },
+          "dip_ratio": 0.7314,
+          "pull_from_rest_mm": {
+            "before": 3.5233,
+            "after": 3.2648
+          },
+          "turn_in_finger_deg": {
+            "before": 86.04,
+            "after": 93.49
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 19.64
+          }
+        }
+      },
+      "dip_sweep_at_bottle": [
+        {
+          "dip_deg": 0,
+          "arm_mm": [
+            3.5562,
+            2.5057
+          ],
+          "pull_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dip_deg": 5,
+          "arm_mm": [
+            3.9489,
+            2.8281
+          ],
+          "pull_mm": [
+            0.3276,
+            0.2346
+          ]
+        },
+        {
+          "dip_deg": 10,
+          "arm_mm": [
+            4.1927,
+            3.0386
+          ],
+          "pull_mm": [
+            0.6833,
+            0.4907
+          ]
+        },
+        {
+          "dip_deg": 15,
+          "arm_mm": [
+            4.4143,
+            3.2251
+          ],
+          "pull_mm": [
+            1.0589,
+            0.7642
+          ]
+        },
+        {
+          "dip_deg": 20,
+          "arm_mm": [
+            4.6263,
+            3.3904
+          ],
+          "pull_mm": [
+            1.4535,
+            1.053
+          ]
+        },
+        {
+          "dip_deg": 25,
+          "arm_mm": [
+            4.8261,
+            3.53
+          ],
+          "pull_mm": [
+            1.866,
+            1.3552
+          ]
+        },
+        {
+          "dip_deg": 30,
+          "arm_mm": [
+            5.0138,
+            3.642
+          ],
+          "pull_mm": [
+            2.2954,
+            1.6683
+          ]
+        },
+        {
+          "dip_deg": 35,
+          "arm_mm": [
+            5.1886,
+            3.7254
+          ],
+          "pull_mm": [
+            2.7407,
+            1.9901
+          ]
+        },
+        {
+          "dip_deg": 40,
+          "arm_mm": [
+            5.3453,
+            3.7754
+          ],
+          "pull_mm": [
+            3.2006,
+            2.3176
+          ]
+        },
+        {
+          "dip_deg": 45,
+          "arm_mm": [
+            5.4611,
+            3.7925
+          ],
+          "pull_mm": [
+            3.6722,
+            2.6482
+          ]
+        },
+        {
+          "dip_deg": 50,
+          "arm_mm": [
+            5.5609,
+            3.7711
+          ],
+          "pull_mm": [
+            4.1533,
+            2.9784
+          ]
+        },
+        {
+          "dip_deg": 55,
+          "arm_mm": [
+            5.6483,
+            3.7112
+          ],
+          "pull_mm": [
+            4.6424,
+            3.3053
+          ]
+        },
+        {
+          "dip_deg": 60,
+          "arm_mm": [
+            5.7222,
+            3.6094
+          ],
+          "pull_mm": [
+            5.1387,
+            3.625
+          ]
+        },
+        {
+          "dip_deg": 65,
+          "arm_mm": [
+            5.784,
+            3.4618
+          ],
+          "pull_mm": [
+            5.6408,
+            3.9339
+          ]
+        },
+        {
+          "dip_deg": 70,
+          "arm_mm": [
+            5.8305,
+            3.2717
+          ],
+          "pull_mm": [
+            6.1477,
+            4.228
+          ]
+        },
+        {
+          "dip_deg": 75,
+          "arm_mm": [
+            5.8618,
+            3.0278
+          ],
+          "pull_mm": [
+            6.658,
+            4.5032
+          ]
+        }
+      ],
+      "arm_vs_length_gradient_max_mm": 3e-06,
+      "other_joints": {
+        "checked_poses": 616,
+        "largest_arm_change_mm": {
+          "side": 0.0402,
+          "mcp": 0.2404,
+          "pip": 0.8223
+        },
+        "changes_over_0.01_mm_only_up_to_pip_deg": {
+          "side": 3.0,
+          "mcp": 3.0,
+          "pip": 6.0
+        }
+      },
+      "dip_return": {
+        "tension_at_rest_relative_to_now": 0.7289,
+        "line_tension_at_fist_after_that_retune": 1.233,
+        "meaning": "Rest needs this share of the present DIP elastic tension. If the whole elastic curve is scaled so, the DIP needs this many times the present line tension at the fist."
+      }
+    },
+    "little": {
+      "poses": {
+        "rest": {
+          "angles_deg": [
+            0.0,
+            24.0,
+            35.0,
+            18.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2063,
+              5.0931,
+              5.4286,
+              4.1099
+            ],
+            "after": [
+              -0.2063,
+              5.0931,
+              5.4286,
+              3.2948
+            ]
+          },
+          "dip_ratio": 0.8017,
+          "pull_from_rest_mm": {
+            "before": 0.0,
+            "after": 0.0
+          },
+          "turn_in_finger_deg": {
+            "before": 62.26,
+            "after": 65.72
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 11.55
+          }
+        },
+        "straight": {
+          "angles_deg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.3134,
+              2.9251,
+              2.9702,
+              2.9926
+            ],
+            "after": [
+              -0.2836,
+              2.7864,
+              2.5047,
+              2.2102
+            ]
+          },
+          "dip_ratio": 0.7386,
+          "pull_from_rest_mm": {
+            "before": -5.8173,
+            "after": -5.528
+          },
+          "turn_in_finger_deg": {
+            "before": 0.0,
+            "after": 2.08
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "spread": {
+          "angles_deg": [
+            12.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "arms_mm": {
+            "before": [
+              0.9219,
+              3.1991,
+              3.0789,
+              3.0195
+            ],
+            "after": [
+              0.9111,
+              3.0775,
+              2.5821,
+              2.2118
+            ]
+          },
+          "dip_ratio": 0.7325,
+          "pull_from_rest_mm": {
+            "before": -5.7079,
+            "after": -5.4223
+          },
+          "turn_in_finger_deg": {
+            "before": 0.01,
+            "after": 1.49
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 0.0
+          }
+        },
+        "curl": {
+          "angles_deg": [
+            0.0,
+            56.0,
+            74.0,
+            38.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.1823,
+              6.18,
+              6.6693,
+              4.8205
+            ],
+            "after": [
+              -0.1823,
+              6.18,
+              6.6693,
+              3.729
+            ]
+          },
+          "dip_ratio": 0.7736,
+          "pull_from_rest_mm": {
+            "before": 8.9063,
+            "after": 8.5802
+          },
+          "turn_in_finger_deg": {
+            "before": 144.82,
+            "after": 156.67
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 28.44
+          }
+        },
+        "clear": {
+          "angles_deg": [
+            0.0,
+            24.0,
+            35.0,
+            18.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2063,
+              5.0931,
+              5.4286,
+              4.1099
+            ],
+            "after": [
+              -0.2063,
+              5.0931,
+              5.4286,
+              3.2948
+            ]
+          },
+          "dip_ratio": 0.8017,
+          "pull_from_rest_mm": {
+            "before": 0.0,
+            "after": 0.0
+          },
+          "turn_in_finger_deg": {
+            "before": 62.26,
+            "after": 65.72
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 11.55
+          }
+        },
+        "folded": {
+          "angles_deg": [
+            0.0,
+            73.0,
+            91.0,
+            63.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.1788,
+              6.5185,
+              6.9176,
+              5.2773
+            ],
+            "after": [
+              -0.1788,
+              6.5185,
+              6.9176,
+              3.5723
+            ]
+          },
+          "dip_ratio": 0.6769,
+          "pull_from_rest_mm": {
+            "before": 15.0323,
+            "after": 14.122
+          },
+          "turn_in_finger_deg": {
+            "before": 203.1,
+            "after": 215.66
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 11.9,
+            "after": 55.14
+          }
+        },
+        "fist": {
+          "angles_deg": [
+            0.0,
+            73.0,
+            91.0,
+            63.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.1788,
+              6.5185,
+              6.9176,
+              5.2773
+            ],
+            "after": [
+              -0.1788,
+              6.5185,
+              6.9176,
+              3.5723
+            ]
+          },
+          "dip_ratio": 0.6769,
+          "pull_from_rest_mm": {
+            "before": 15.0323,
+            "after": 14.122
+          },
+          "turn_in_finger_deg": {
+            "before": 203.1,
+            "after": 215.66
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 11.9,
+            "after": 55.14
+          }
+        },
+        "point": {
+          "angles_deg": [
+            0.0,
+            73.0,
+            91.0,
+            63.0
+          ],
+          "arms_mm": {
+            "before": [
+              -0.1788,
+              6.5185,
+              6.9176,
+              5.2773
+            ],
+            "after": [
+              -0.1788,
+              6.5185,
+              6.9176,
+              3.5723
+            ]
+          },
+          "dip_ratio": 0.6769,
+          "pull_from_rest_mm": {
+            "before": 15.0323,
+            "after": 14.122
+          },
+          "turn_in_finger_deg": {
+            "before": 203.1,
+            "after": 215.66
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 11.9,
+            "after": 55.14
+          }
+        },
+        "bottle": {
+          "angles_deg": [
+            0.0,
+            26.23,
+            25.355,
+            30.375
+          ],
+          "arms_mm": {
+            "before": [
+              -0.2025,
+              5.187,
+              4.992,
+              4.5726
+            ],
+            "after": [
+              -0.2025,
+              5.187,
+              4.992,
+              3.6147
+            ]
+          },
+          "dip_ratio": 0.7905,
+          "pull_from_rest_mm": {
+            "before": 0.2613,
+            "after": 0.0714
+          },
+          "turn_in_finger_deg": {
+            "before": 61.88,
+            "after": 70.67
+          },
+          "turn_on_dip_lip_deg": {
+            "before": 0.0,
+            "after": 22.2
+          }
+        }
+      },
+      "dip_sweep_at_bottle": [
+        {
+          "dip_deg": 0,
+          "arm_mm": [
+            3.2039,
+            2.5242
+          ],
+          "pull_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "dip_deg": 5,
+          "arm_mm": [
+            3.5342,
+            2.8256
+          ],
+          "pull_mm": [
+            0.2941,
+            0.2344
+          ]
+        },
+        {
+          "dip_deg": 10,
+          "arm_mm": [
+            3.7765,
+            3.021
+          ],
+          "pull_mm": [
+            0.6138,
+            0.4896
+          ]
+        },
+        {
+          "dip_deg": 15,
+          "arm_mm": [
+            3.9878,
+            3.198
+          ],
+          "pull_mm": [
+            0.9527,
+            0.7612
+          ]
+        },
+        {
+          "dip_deg": 20,
+          "arm_mm": [
+            4.1896,
+            3.3563
+          ],
+          "pull_mm": [
+            1.3096,
+            1.0473
+          ]
+        },
+        {
+          "dip_deg": 25,
+          "arm_mm": [
+            4.3805,
+            3.496
+          ],
+          "pull_mm": [
+            1.6836,
+            1.3465
+          ]
+        },
+        {
+          "dip_deg": 30,
+          "arm_mm": [
+            4.5596,
+            3.608
+          ],
+          "pull_mm": [
+            2.0738,
+            1.6566
+          ]
+        },
+        {
+          "dip_deg": 35,
+          "arm_mm": [
+            4.7272,
+            3.6917
+          ],
+          "pull_mm": [
+            2.4791,
+            1.9753
+          ]
+        },
+        {
+          "dip_deg": 40,
+          "arm_mm": [
+            4.8795,
+            3.7495
+          ],
+          "pull_mm": [
+            2.8984,
+            2.3001
+          ]
+        },
+        {
+          "dip_deg": 45,
+          "arm_mm": [
+            4.9899,
+            3.7867
+          ],
+          "pull_mm": [
+            3.3291,
+            2.6291
+          ]
+        },
+        {
+          "dip_deg": 50,
+          "arm_mm": [
+            5.0853,
+            3.7884
+          ],
+          "pull_mm": [
+            3.7689,
+            2.96
+          ]
+        },
+        {
+          "dip_deg": 55,
+          "arm_mm": [
+            5.169,
+            3.7535
+          ],
+          "pull_mm": [
+            4.2164,
+            3.2893
+          ]
+        },
+        {
+          "dip_deg": 60,
+          "arm_mm": [
+            5.2402,
+            3.6551
+          ],
+          "pull_mm": [
+            4.6707,
+            3.613
+          ]
+        },
+        {
+          "dip_deg": 65,
+          "arm_mm": [
+            5.3,
+            3.5078
+          ],
+          "pull_mm": [
+            5.1307,
+            3.9259
+          ]
+        },
+        {
+          "dip_deg": 70,
+          "arm_mm": [
+            5.3462,
+            3.3123
+          ],
+          "pull_mm": [
+            5.5953,
+            4.2238
+          ]
+        },
+        {
+          "dip_deg": 75,
+          "arm_mm": [
+            5.3774,
+            3.0538
+          ],
+          "pull_mm": [
+            6.0633,
+            4.5021
+          ]
+        }
+      ],
+      "arm_vs_length_gradient_max_mm": 4e-05,
+      "other_joints": {
+        "checked_poses": 616,
+        "largest_arm_change_mm": {
+          "side": 0.0298,
+          "mcp": 0.2688,
+          "pip": 0.7214
+        },
+        "changes_over_0.01_mm_only_up_to_pip_deg": {
+          "side": 3.0,
+          "mcp": 3.0,
+          "pip": 9.0
+        }
+      },
+      "dip_return": {
+        "tension_at_rest_relative_to_now": 0.8017,
+        "line_tension_at_fist_after_that_retune": 1.184,
+        "meaning": "Rest needs this share of the present DIP elastic tension. If the whole elastic curve is scaled so, the DIP needs this many times the present line tension at the fist."
+      }
+    }
+  }
+}
