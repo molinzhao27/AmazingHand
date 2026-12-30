@@ -1,0 +1,66 @@
+{
+ "checks": {
+  "head_position_matches_the_hand": true,
+  "laid_section_formula_matches_slicer": true,
+  "settings_taken_and_projects_clean": true,
+  "constant_sections_within_5pct": true,
+  "no_weak_spot_at_transitions": true,
+  "fits_1p7_bore": true,
+  "strands_watertight_one_body": true,
+  "caliper_design_within_10pct": true,
+  "caliper_verify_within_8pct": true
+ },
+ "pockets": {
+  "index": {
+   "wall_y": -6.95,
+   "used": -6.97,
+   "bore_open": true,
+   "head_fits": true
+  },
+  "middle": {
+   "wall_y": -7.35,
+   "used": -7.38,
+   "bore_open": true,
+   "head_fits": true
+  },
+  "ring": {
+   "wall_y": -7.15,
+   "used": -7.18,
+   "bore_open": true,
+   "head_fits": true
+  },
+  "little": {
+   "wall_y": -6.8,
+   "used": -6.82,
+   "bore_open": true,
+   "head_fits": true
+  }
+ },
+ "worst_constant_section_error_pct": 3.8,
+ "weakest_transition_vs_thinner_side": 1,
+ "widest_corner_to_corner_mm": 1.49,
+ "caliper_0p1mm": {
+  "true_error_pct": {
+   "median": 3.9,
+   "worst": 6.6
+  },
+  "verify_misreads_by_pct": {
+   "median": 2.2,
+   "worst": 3.1
+  },
+  "half_band_pct": 32.0,
+  "runs": 24
+ },
+ "ruler_0p25mm": {
+  "true_error_pct": {
+   "median": 4.7,
+   "worst": 8.5
+  },
+  "verify_misreads_by_pct": {
+   "median": 4.2,
+   "worst": 11.8
+  },
+  "half_band_pct": 32.2,
+  "runs": 24
+ }
+}

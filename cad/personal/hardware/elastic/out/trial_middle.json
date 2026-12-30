@@ -1,0 +1,83 @@
+{
+ "status": "TRIAL SHAPE: assumes 52 MPa, straight line. Not measured.",
+ "digit": "middle",
+ "spans": [
+  {
+   "span": "mcp",
+   "layers": 3,
+   "width_mm": 0.98,
+   "laid_mm2": 0.562,
+   "mark_gap_mm": 32.6,
+   "stretch_when_straight_mm": 2.5,
+   "strain_at_stop": 0.28,
+   "rest_n": [
+    3.82,
+    3.83
+   ],
+   "fist_n": [
+    7.47,
+    7.49
+   ],
+   "joint_off_at_rest_deg": -0.2,
+   "deg_per_n": 19.6,
+   "error_pct": [
+    0.3,
+    0.2
+   ],
+   "band_90_pct": null
+  },
+  {
+   "span": "pip",
+   "layers": 5,
+   "width_mm": 0.96,
+   "laid_mm2": 0.917,
+   "mark_gap_mm": 37.9,
+   "stretch_when_straight_mm": 0.5,
+   "strain_at_stop": 0.18,
+   "rest_n": [
+    3.06,
+    3.11
+   ],
+   "fist_n": [
+    8.02,
+    8.07
+   ],
+   "joint_off_at_rest_deg": -0.8,
+   "deg_per_n": 16.4,
+   "error_pct": [
+    1.5,
+    0.6
+   ],
+   "band_90_pct": null
+  },
+  {
+   "span": "dip",
+   "layers": 3,
+   "width_mm": 0.81,
+   "laid_mm2": 0.46,
+   "mark_gap_mm": 19.0,
+   "stretch_when_straight_mm": 1.1,
+   "strain_at_stop": 0.28,
+   "rest_n": [
+    2.49,
+    2.58
+   ],
+   "fist_n": [
+    6.45,
+    6.57
+   ],
+   "joint_off_at_rest_deg": -1.4,
+   "deg_per_n": 16.7,
+   "error_pct": [
+    3.3,
+    1.7
+   ],
+   "band_90_pct": null
+  }
+ ],
+ "marks_from_zero_mm": [
+  32.6,
+  70.5,
+  89.5
+ ]
+}
