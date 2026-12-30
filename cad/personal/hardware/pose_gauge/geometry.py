@@ -13,6 +13,9 @@ import cadquery as cq
 import numpy as np
 from shapely import polygons, union_all
 
+from hardware.cords import length
+from hardware.parts import load_interfaces
+from hardware.wear import paths
 from hardware.frames import ASM, JOINT_LIMITS, LINKS, Kinematics
 from hardware.trials import trials as T
 from rig import apply
@@ -26,7 +29,7 @@ CAMERA = 1000.0  # card to lens
 GAP = 2.0  # outline to finger, all round
 PIN_END = 6.0  # half of the 12 mm joint pins
 DOT = (-5.4, 16.0)  # ink dot on the flat thumb-side face of the last link: x, and distance past the DIP pin
-SOURCES = {"postures": ASM / "postures.json", "hand": ASM / "hand_10.step", "trial_foot": T.DEST / "trials.step",
+SOURCES = {"travel": HW / "wear/travel.json", "postures": ASM / "postures.json", "hand": ASM / "hand_10.step", "trial_foot": T.DEST / "trials.step",
            "interfaces": HW / "interfaces.json", "links": HW / "dynamics/links.json",
            "loads": HW / "transmission/budget.json"}
 
@@ -44,12 +47,13 @@ def angles_from(points):
 
 class Scene:
     def __init__(self):
-        self.kin = Kinematics()
+        self.kin = Kinematics(load_interfaces())
         self.spec = self.kin.specs["index"]
         self.seat = float(self.spec.seat_deg)
         raw = json.loads(SOURCES["postures"].read_text())
         self.poses = {k: np.array(raw[k]["angles_deg"]["index"], float) for k in POSES}
-        pulls = {k: raw[k]["pull_from_rest_mm"]["index_flex"] for k in POSES}
+        line = json.loads(SOURCES["travel"].read_text())["lines"]["index_flex"]
+        pulls = {k: line["poses"][k]["pull_mm"] for k in POSES}
         self.travel = {k: pulls[k] - pulls["straight"] for k in POSES}
         self.eye = np.r_[CARD_X - CAMERA, self.pin_ends(self.poses["rest"])[0, 1:]]
 
@@ -57,7 +61,7 @@ class Scene:
         return {**self.kin.rest, "index": np.asarray(q, float)}
 
     def pull(self, q):
-        return self.kin.pulls(self.full(q))["index_flex"]
+        return -length(paths.solve(self.kin, "index_flex", self.full(q))[1])
 
     def marks(self, q):
         """Thumb-side pin ends and the ink dot, 3D."""

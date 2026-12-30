@@ -1,11 +1,11 @@
-id,channel,wrist_x,wrist_z,sheath_mm,hand_braid_rough_mm,drive_braid_rough_mm,spring_braid_rough_mm,mu_012_drive_N,estimated_mm,upper_mm,remaining_mm,nominal_issues,adverse_issues
-1,index_flex,-24,0,398.6,750,420,0,7.5414,23.002,23.1823,6.4312,,drum travel & coupler travel & release window
-2,middle_flex,24,7.2,409.6,780,420,0,8.1835,25.8299,26.0538,3.5597,,drum travel & coupler travel & release window
-3,ring_flex,24,3.6,396.3,750,420,0,7.3247,23.5469,23.7174,5.8961,,drum travel & coupler travel & release window
-4,little_flex,24,0,385.6,710,420,0,6.179,19.5889,19.714,9.8995,,release window
-5,thumb_flex,-24,7.2,375.3,670,420,0,3.6004,8.1052,8.1649,21.4486,,
-6,index_side,-24,-3.6,379.2,650,270,260,7.6517,7.6197,7.7505,5.2116,,drum travel
-7,middle_side,-24,3.6,391.4,660,270,260,7.6517,6.6714,6.8578,6.1043,,
-8,ring_side,24,-3.6,382.4,650,270,260,7.6517,6.4637,6.6182,6.3439,,
-9,little_side,24,-7.2,391.4,650,270,260,7.6517,7.5049,7.6921,5.2701,,drum travel
-10,thumb_side,-24,-7.2,425.9,640,420,0,7.2864,8.8461,9.0758,3.8863,,drum travel & release window
+id,channel,wrist_x,wrist_z,sheath_mm,hand_braid_rough_mm,drive_braid_rough_mm,spring_braid_rough_mm,mu_012_drive_N,estimated_mm,upper_mm,remaining_mm,nominal_issues,full_wrap_issues,adverse_issues
+1,index_flex,-24,0,398.6,750,420,0,7.4708,28.1916,28.3703,6.2885,,,drum travel & coupler travel & release window
+2,middle_flex,24,7.2,409.6,780,420,0,8.2505,31.0385,31.2643,3.3945,,release window,drum travel & coupler travel & release window
+3,ring_flex,24,3.6,396.3,750,420,0,7.2145,28.5811,28.749,5.9098,,,drum travel & coupler travel & release window
+4,little_flex,24,0,385.6,710,420,0,6.0274,24.3134,24.4355,10.2233,,,release window
+5,thumb_flex,-24,7.2,375.3,670,420,0,3.5462,9.1609,9.2198,25.439,,,
+6,index_side,-24,-3.6,379.2,650,270,260,7.6517,7.6197,7.7505,5.2116,,,drum travel
+7,middle_side,-24,3.6,391.4,660,270,260,7.6517,6.6714,6.8578,6.1043,,,
+8,ring_side,24,-3.6,382.4,650,270,260,7.6517,6.4637,6.6182,6.3439,,,
+9,little_side,24,-7.2,391.4,650,270,260,7.6517,7.5049,7.6921,5.2701,,,drum travel
+10,thumb_side,-24,-7.2,425.9,640,420,0,7.1606,9.2079,9.4336,3.5286,,,drum travel & release window

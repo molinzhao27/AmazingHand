@@ -11,10 +11,9 @@ import numpy as np
 import trimesh as tm
 
 from hardware.frames import ASM, BUILD
-from mechanism import dimensions
 from rig import apply
 
-REPAIRED = set()
+REFINED = set()
 
 
 @lru_cache(maxsize=None)
@@ -31,30 +30,28 @@ def step_parts():
 
 
 def mesh(name, shape):
-    """Same tessellation and vertex merge as the hand's own exports.
-
-    ring_base does not mesh after its STEP round trip: the sphere at the bend line's
-    entry loses a trim. A meridian through the finger's centre plane restores it.
-    """
+    """Some STEP trims need a finer angular mesh. Keep the solid unchanged."""
     from build_hand import Part
+    from OCP.BRepTools import BRepTools
 
+    piece = Part(name, "", shape)
     try:
-        return Part(name, "", shape).mesh()
+        m = piece.mesh()
     except ValueError:
-        frame = dimensions()[name.split("_")[0]].frame
-        plane = cq.Face.makePlane(300, 300, tuple(frame[:3, 3]), tuple(frame[:3, 0]))
-        halves = shape.split(plane).Solids()
-        whole = halves[0].fuse(*halves[1:]).Solids()
-        if len(whole) != 1:
-            raise
-        REPAIRED.add(name)
-        return Part(name, "", whole[0]).mesh()
+        BRepTools.Clean_s(shape.wrapped)
+        m = piece.mesh(angle=0.079)
+        REFINED.add(name)
+    if m.body_count != 1 or abs(m.volume - shape.Volume()) > max(
+        0.02, 0.01 * shape.Volume()
+    ):
+        raise ValueError(f"Disconnected or inaccurate STEP tessellation of {name}")
+    return m
 
 
 def _build(name):
     bone, shape = step_parts()[name]
     m = mesh(name, shape)
-    return name, bone, m.vertices, m.faces, name in REPAIRED
+    return name, bone, m.vertices, m.faces, name in REFINED
 
 
 def cached_meshes(names, jobs=6):
@@ -66,13 +63,15 @@ def cached_meshes(names, jobs=6):
     if missing:
         with ProcessPoolExecutor(min(jobs, len(missing))) as pool:
             for n, bone, v, f, fixed in pool.map(_build, missing):
-                np.savez_compressed(folder / f"{n}.npz", v=v, f=f, bone=bone, fixed=fixed)
+                np.savez_compressed(
+                    folder / f"{n}.npz", v=v, f=f, bone=bone, fixed=fixed
+                )
     out = {}
     for n in names:
         with np.load(folder / f"{n}.npz") as z:
             out[n] = int(z["bone"]), tm.Trimesh(z["v"], z["f"], process=False)
             if z["fixed"]:
-                REPAIRED.add(n)
+                REFINED.add(n)
     return out
 
 

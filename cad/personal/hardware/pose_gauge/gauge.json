@@ -2,11 +2,12 @@
   "units": "mm, deg, N",
   "status": "CAD only, nothing printed or pulled",
   "sources_sha256_16": {
-    "postures": "4544eafb28543b06",
-    "hand": "3bd16c670ea39264",
-    "trial_foot": "62d08bab0a7d8148",
+    "travel": "1aef8eddcdc84b32",
+    "postures": "bc2c93b2e43b9e2b",
+    "hand": "cb7929d7a4519da4",
+    "trial_foot": "88da2ed6e53820fd",
     "interfaces": "dbf04c5f5674f0ba",
-    "links": "fd18975af83411be",
+    "links": "da915cdc7da45160",
     "loads": "24ee2b951b08ef6d"
   },
   "card": {
@@ -82,7 +83,7 @@
         29.0,
         12.0
       ],
-      "line_from_straight": 4.1094,
+      "line_from_straight": 4.9509,
       "points_from_1m_zy": [
         [
           0.736,
@@ -105,37 +106,37 @@
     "fist": {
       "model_deg": [
         0.0,
-        86.0,
+        85.0,
         94.0,
         66.0
       ],
       "from_straight_up_deg": [
-        76.0,
+        75.0,
         94.0,
         66.0
       ],
-      "line_from_straight": 18.9175,
+      "line_from_straight": 24.1332,
       "points_from_1m_zy": [
         [
           0.736,
           92.277
         ],
         [
-          -44.956,
-          103.624
+          -44.752,
+          104.419
         ],
         [
-          -49.383,
-          78.246
+          -49.622,
+          79.122
         ],
         [
-          -35.802,
-          69.185
+          -36.201,
+          69.825
         ]
       ]
     }
   },
-  "joint_stops_line_mm": 20.372,
+  "joint_stops_line_mm": 26.457,
   "limits": {
     "STOP_N": 8.0,
     "TRAVEL_MM": 1.5,
@@ -158,36 +159,36 @@
   "weight_as_line_n": {
     "finger_up": {
       "straight": -0.0,
-      "rest": 0.41,
-      "fist": 0.71
+      "rest": 0.33,
+      "fist": 0.48
     },
     "palm_down": {
-      "straight": 1.13,
-      "rest": 0.88,
-      "fist": -0.02
+      "straight": 0.95,
+      "rest": 0.72,
+      "fist": -0.01
     },
     "palm_up": {
-      "straight": -1.13,
-      "rest": -0.88,
-      "fist": 0.02
+      "straight": -0.95,
+      "rest": -0.72,
+      "fist": 0.01
     }
   },
   "photo_error_deg": 0.4,
   "line_mm_per_deg": {
     "straight": [
-      0.0703,
-      0.061,
-      0.0575
+      0.0838,
+      0.0661,
+      0.0593
     ],
     "rest": [
-      0.08,
-      0.0784,
-      0.0631
+      0.0985,
+      0.1001,
+      0.0732
     ],
     "fist": [
-      0.0839,
-      0.0948,
-      0.0697
+      0.1236,
+      0.134,
+      0.0993
     ]
   }
 }

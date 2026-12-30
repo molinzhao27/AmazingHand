@@ -253,3 +253,26 @@ def test_band_covers_the_makers_diagram():
     (gap, n), = force.VENDOR_DIAGRAM.items()
     ratio = n / force.field(gap, (5.0, 5.0), force.BR_N42, force.PLATE)[0]
     assert force.LOW <= ratio + 0.01 and FORCE["settings"][0]["low_n"] == pytest.approx(force.LOW * force.field(r.LIP)[0], abs=0.06)
+
+
+def test_calibration_measurements():
+    import io
+
+    assert calibrate.STROKE == r.STROKE
+    for p in (-0.01, r.STROKE + 0.01, float("nan")):
+        assert calibrate.judge([(p, 10.0)] + rows(*[10.0]*11), 8.0)[1]
+    for bad in (float("inf"), float("nan"), -1.0, 0.0):
+        assert calibrate.judge(rows(*[10.0]*11), bad)[1]
+        assert calibrate.judge(rows(*[10.0]*11), 8, bad)[1]
+        assert calibrate.judge(rows(*[10.0]*11, bad), 8)[1]
+    assert calibrate.judge(rows(*[12.1]*11), 8, 29)[1]
+    assert calibrate.judge(rows(*[10.0]*11), 8.001, 29)[1]
+    assert calibrate.judge(rows(*[10.0]*11), 8, 19.999)[1]
+    assert calibrate.judge([("0",10.0),("0.00",10.1)]*6, 8)[1]
+    head = (r.HERE / "pulls_template.csv").read_text().splitlines()[0] + "\n"
+    one = head + "a,6,1,0,10,\n"
+    other = "b,6,1,18,10,\n"
+    assert len(calibrate.read(io.StringIO(one+other), "a")) == 1
+    for row in (other,"a,7,,18,10,\n","a,,,,10,\n","a,,nan,18,10,\n","a,,3.3,18,10,\n"):
+        with pytest.raises(ValueError):
+            calibrate.read(io.StringIO(one+row))

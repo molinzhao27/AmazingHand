@@ -103,12 +103,14 @@ def solve(gap):
 
 
 # ---------------------------------------------------------------- hand calculations
-STALL_6V5 = 274.0                                # N at 6.5 mm radius, +10 %, from ../electrical/README.md
-RACK_RADIUS = {"curl": 6.75, "splay": 3.25}      # mm, line centre on the present desk rack
+# 6 V stall plus 10 percent. Upper screening load, never a setpoint.
+STALL_NMM = 16.5 * 98.0665 * 1.10
+PORTS = json.loads((r.HERE.parent / "desk/rack.json").read_text())["ports"]
+RACK_RADIUS = {"curl": PORTS["index_flex"]["radius"], "splay": PORTS["index_side"]["radius"]}
 
 
 def loads(trip):
-    stall = {k: STALL_6V5 * 6.5 / v for k, v in RACK_RADIUS.items()}
+    stall = {k: STALL_NMM / v for k, v in RACK_RADIUS.items()}
     slot = r.LINE_SLOT / 2                       # the open slot behind the sheath end takes away part of its ring
     hole = Point(0, 0).buffer(slot, 64).union(rect(-slot, 0, slot, 5))
     ledge = Point(0, 0).buffer(r.SHEATH_OD / 2, 64).difference(Point(0, 0).buffer(r.SHEATH_ID / 2, 64)).difference(hole).area

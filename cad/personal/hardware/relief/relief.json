@@ -22,19 +22,19 @@
   ]
  ],
  "tab_rear_face_y": [
-  261.35,
+  256.35,
   301.6
  ],
  "blade_face_y": {
-  "parked": 261.1,
+  "parked": 256.1,
   "latched_hard_stop": 301.2
  },
- "stroke": 40.1,
+ "stroke": 45.1,
  "latch_play": 0.483,
  "lid_stop": {
   "bridge_y_in_coupler_frame": [
-   55.0,
-   57.1
+   60.0,
+   62.1
   ],
   "payout_past_zero_mark": 1.35,
   "without_it": 5.0
@@ -130,10 +130,10 @@
    "qty": 10,
    "size_mm": [
     24.0,
-    116.0,
+    126.0,
     10.88
    ],
-   "solid_cm3": 6.79,
+   "solid_cm3": 7.34,
    "orientation": "text face on the bed, replaces release/stl/lid.stl"
   },
   "comb_left": {
@@ -163,7 +163,7 @@
     148.0,
     12.0
    ],
-   "solid_cm3": 22.24,
+   "solid_cm3": 22.03,
    "orientation": "outer side on the bed"
   },
   "rail_right": {
@@ -173,7 +173,7 @@
     148.0,
     12.0
    ],
-   "solid_cm3": 22.24,
+   "solid_cm3": 22.03,
    "orientation": "outer side on the bed"
   },
   "shoe_left": {

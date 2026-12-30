@@ -1,105 +1,108 @@
 {
  "units": "mm",
  "inputs_sha256": {
-  "hand_10.json": "526e9598d12a04064f1ebf1c740b41360e123786564f04713570203c1cd7305d",
-  "palm_10.stl": "710e95e7cc46d97033f7dff2e379b36d469bc08d472c926a4d15a067c3d55ac1",
+  "hand_10.json": "246fb286cd5684e968381cc19c228ed77973209751c45763906a4d55afec26ed",
+  "palm_10.stl": "a01fade44cfd672d2ae2adee98f0c25be3418c9a10d0e6d89032f0d1284a8d9b",
   "skin_rest.npz": "38a00136dfb4e9f74f0cd2464cec69939580537ff85eb33c231e2437d3602a3d",
-  "skin_straight.npz": "727046c4d186fca54c6316b81c72bce7bc21d489c3dda848a85b207764708a47",
-  "skin_spread.npz": "c7998afa429be686127a08f3dc434e53fb6e8fd0603f0fc782f24556df54615b",
-  "skin_curl.npz": "8f2a4b993136e2cd5d6b2d183d45870e7f1f2913613efafe5c26bc843e163426",
-  "skin_clear.npz": "8c1225c9fd5ed624733e43f14d5ef14f587dceaf140a39336a03aa4bfc6d74f6",
-  "skin_folded.npz": "a751d16c87a4395f931ef3a87d9b9caf0358615892ffec95d2478aebaaa19ea8",
-  "skin_fist.npz": "d608292bb22b1992d4ad65094f306330bf0f8a9e3e8c100164dc99c9f91f8d06",
-  "skin_point.npz": "11d4a60138d3387912710159866ff37ede90b888da1a19941e311ba00b1c54e7"
+  "skin_straight.npz": "ec2ca93539ff91c495ae9b27434deb84ae690fc3d0baac562fe777c2d9c8ba03",
+  "skin_spread.npz": "3caab8af545e78b90cd514d5219c4196c234d0f90f76fa3a2c5f8ebae7c545cf",
+  "skin_curl.npz": "ad1f2d60a9db32b5e1a51c8ab3d4f2dc0f5743463e440be182b5b001732c79fa",
+  "skin_clear.npz": "885be7a95cd69b1c35c05b81b85a2649ea59d478dc06e9bfed75c6425ca67d22",
+  "skin_folded.npz": "efbe307d27b8568c62d0499b0f4ff6a2cf01e486271cf736f0f703a1557150ea",
+  "skin_fist.npz": "eba65a7e93ee987ce3750802756fffe7fc6341b09ce7e92a667ceda756ccad7a",
+  "skin_point.npz": "9181dc9576a78c2f7b67cae1cbf73bb039279048704a60146dff5bbf2dbf1185"
  },
  "palm_gap_bare": {
   "rest": {
    "area_mm2": 5012.32,
-   "median_mm": 11.98,
-   "deepest_mm": 23.18,
+   "median_mm": 11.99,
+   "deepest_mm": 23.2,
    "area_deeper_than_mm2": {
     "3": 4922.44,
-    "6": 4257.95,
+    "6": 4256.15,
     "10": 3110.71
    }
   },
   "spread": {
-   "area_mm2": 5010.27,
-   "median_mm": 12.03,
-   "deepest_mm": 23.2,
+   "area_mm2": 5017.05,
+   "median_mm": 12.01,
+   "deepest_mm": 23.21,
    "area_deeper_than_mm2": {
-    "3": 4943.79,
-    "6": 4297.2,
-    "10": 3179.37
+    "3": 4950.56,
+    "6": 4298.62,
+    "10": 3178.83
    }
   },
   "fist": {
-   "area_mm2": 6063.12,
-   "median_mm": 9.29,
-   "deepest_mm": 23.1,
+   "area_mm2": 6034.32,
+   "median_mm": 9.34,
+   "deepest_mm": 23.12,
    "area_deeper_than_mm2": {
-    "3": 5410.03,
-    "6": 4044.01,
-    "10": 2819.19
+    "3": 5374.39,
+    "6": 4048.94,
+    "10": 2820.26
    }
   }
  },
  "palm_gap_with_pad": {
   "rest": {
    "area_mm2": 5012.32,
-   "median_mm": 3.11,
+   "median_mm": 3.14,
    "deepest_mm": 8.34,
    "area_deeper_than_mm2": {
-    "3": 2647.61,
+    "3": 2687.79,
     "6": 240.62,
     "10": 0.0
    }
   },
   "spread": {
-   "area_mm2": 5010.27,
-   "median_mm": 3.21,
+   "area_mm2": 5017.05,
+   "median_mm": 3.24,
    "deepest_mm": 8.33,
    "area_deeper_than_mm2": {
-    "3": 2747.39,
-    "6": 240.68,
+    "3": 2787.54,
+    "6": 246.48,
     "10": 0.0
    }
   },
   "fist": {
-   "area_mm2": 6063.12,
-   "median_mm": 2.71,
+   "area_mm2": 6034.32,
+   "median_mm": 2.72,
    "deepest_mm": 8.34,
    "area_deeper_than_mm2": {
-    "3": 2582.28,
-    "6": 188.89,
+    "3": 2590.27,
+    "6": 189.91,
     "10": 0.0
    }
   }
  },
  "cloth_sag_to_joint_nip": {
   "index": {
-   "side": null,
+   "side": {
+    "sag_mm": 12.11,
+    "pose": "fist"
+   },
    "MCP": {
     "sag_mm": 4.02,
     "pose": "spread"
    },
    "PIP": {
-    "sag_mm": 1.02,
+    "sag_mm": 0.94,
     "pose": "folded"
    },
    "DIP": {
-    "sag_mm": 2.1,
+    "sag_mm": 2.11,
     "pose": "straight"
    }
   },
   "middle": {
    "side": null,
    "MCP": {
-    "sag_mm": 3.71,
+    "sag_mm": 3.78,
     "pose": "straight"
    },
    "PIP": {
-    "sag_mm": 2.22,
+    "sag_mm": 2.21,
     "pose": "folded"
    },
    "DIP": {
@@ -114,7 +117,7 @@
     "pose": "spread"
    },
    "PIP": {
-    "sag_mm": 0.91,
+    "sag_mm": 0.81,
     "pose": "folded"
    },
    "DIP": {
@@ -129,7 +132,7 @@
     "pose": "spread"
    },
    "PIP": {
-    "sag_mm": 2.37,
+    "sag_mm": 2.33,
     "pose": "straight"
    },
    "DIP": {
@@ -153,13 +156,13 @@
   }
  },
  "palm_pad": {
-  "cm3": 39.17,
+  "cm3": 39.1,
   "layer_cm2": {
-   "M": 8.08,
-   "L1": 31.54,
+   "M": 8.01,
+   "L1": 31.39,
    "L2": 33.53,
    "F1": 21.12,
-   "F2": 14.54,
+   "F2": 14.53,
    "F3": 11.88,
    "F4": 9.88
   }
@@ -171,7 +174,7 @@
   "rail_to_skin_median": 3.51
  },
  "grams_at_0.1_g_per_cm3": {
-  "palm_pad": 3.92,
+  "palm_pad": 3.91,
   "back_sheet": 0.52
  },
  "index_strip_1p5_below_skin": {
@@ -182,11 +185,11 @@
   "clear": 1.24,
   "folded": 0.17,
   "fist": 0.17,
-  "point": 0.79
+  "point": 0.78
  },
  "checks": {
   "poses": 57,
-  "points": 17264,
+  "points": 17222,
   "moving_part_mm": 2.51,
   "moving_part_at": "rest>straight 0.00",
   "line_centre_mm": 3.0,
@@ -215,7 +218,7 @@
   "thread_holes": {
    "A": {
     "to_line": 8.67,
-    "to_rail": 3.85,
+    "to_rail": 3.86,
     "to_foam_edge": 5.08
    },
    "B": {

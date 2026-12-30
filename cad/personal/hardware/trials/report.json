@@ -28,12 +28,12 @@
     "palm_material_missing_mm3": 0.0,
     "line_surface_to_petg_mm": {
       "flex": {
-        "in_palm": 0.266,
-        "in_trial": 0.266
+        "in_palm": 0.449,
+        "in_trial": 0.449
       },
       "side": {
-        "in_palm": 0.25,
-        "in_trial": 0.25
+        "in_palm": 0.399,
+        "in_trial": 0.399
       },
       "return_tail": {
         "in_trial": 0.6
@@ -89,7 +89,7 @@
         "index_knuckle_foot",
         "index_splay_base"
       ],
-      "time": "59m 45s",
+      "time": "59m 44s",
       "grams_total": 13.81,
       "grams_support": 0.0,
       "grams_brim": 0.17,
@@ -132,7 +132,7 @@
           "PETG"
         ],
         "resliced": {
-          "time": "59m 45s",
+          "time": "59m 43s",
           "grams_total": 13.81
         }
       }
@@ -143,8 +143,8 @@
         "index_middle",
         "index_proximal"
       ],
-      "time": "39m 39s",
-      "grams_total": 9.94,
+      "time": "39m 37s",
+      "grams_total": 9.95,
       "grams_support": 0.0,
       "grams_brim": 0.21,
       "printed_xy_mm": [
@@ -204,8 +204,8 @@
           "PETG"
         ],
         "resliced": {
-          "time": "39m 41s",
-          "grams_total": 9.94
+          "time": "39m 38s",
+          "grams_total": 9.95
         }
       }
     },
@@ -213,8 +213,8 @@
       "parts": [
         "thumb_heel"
       ],
-      "time": "45m 57s",
-      "grams_total": 7.13,
+      "time": "45m 54s",
+      "grams_total": 7.12,
       "grams_support": 0.29,
       "grams_brim": 0.04,
       "printed_xy_mm": [
@@ -266,8 +266,8 @@
           "PETG"
         ],
         "resliced": {
-          "time": "45m 58s",
-          "grams_total": 7.13
+          "time": "45m 53s",
+          "grams_total": 7.12
         }
       },
       "support_to_port_axis_mm": {

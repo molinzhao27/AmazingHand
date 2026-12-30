@@ -3,8 +3,8 @@
 The routes in hardware.cords join guide CENTRES. A line under tension leaves the
 centre and lies on the inside rim of every bend. Each round opening is a disc the
 line must pass; the shortest path through an ordered list of discs is a convex
-problem, so there is one answer. Every bend then sits on a named rim.
-trace.py checks the result against the solids of the exported STEP.
+problem with a global minimum. Every bend sits on a named rim.
+sweep.py checks the result against the solids of the exported STEP.
 """
 
 from dataclasses import dataclass, replace
@@ -70,7 +70,9 @@ def _palmar_lip(d, j, fork):
 
 
 def _lip(rim, d, j, fork):
-    return replace(_palmar_lip(d, j, fork), guide=rim.guide, part=rim.part, bone=rim.bone)
+    return replace(
+        _palmar_lip(d, j, fork), guide=rim.guide, part=rim.part, bone=rim.bone
+    )
 
 
 def _finger_tail(h, n):
@@ -93,27 +95,62 @@ def _finger_tail(h, n):
         if j:
             back = [0, -s.lengths[j - 1], r - d.line_r[j - 1]]
         z = -r + p * back[2] / back[1]
-        o, i = _mouth(f"{joints[j]} fork", parts[j], bones[j], [0, p, z], back, digit.CHANNEL_D / 2, FLARE)
+        o, i = _mouth(
+            f"{joints[j]} fork",
+            parts[j],
+            bones[j],
+            [0, p, z],
+            back,
+            digit.CHANNEL_D / 2,
+            FLARE,
+        )
         out += [_put(parent, i), _put(parent, _lip(o, d, j, True))]
         # Where the slot meets the slanted stop, if the sphere has not removed that corner.
         rho, b = d.R[j] + digit.RADIAL_GAP, np.radians(d.beta[j])
         ray = np.array([0, -np.sin(b), -np.cos(b)])
         if np.linalg.norm(rho * ray - [0, p, -r]) > FLARE:
-            corner = Rim(f"{joints[j]} fork", parts[j], bones[j], tuple((rho - 2) * ray), (0, -ray[2], ray[1]), 2.0)
+            corner = Rim(
+                f"{joints[j]} fork",
+                parts[j],
+                bones[j],
+                tuple((rho - 2) * ray),
+                (0, -ray[2], ray[1]),
+                2.0,
+            )
             out.append(_put(parent, corner))
         ahead = [0, 1, 0]
         if j + 1 < d.n:
             ahead = [0, s.lengths[j], r - d.line_r[j + 1]]
         # The mouth is centred on the tunnel, not at the nominal radius.
         z = -r + q * ahead[2] / ahead[1]
-        o, i = _mouth(f"{joints[j]} tongue", parts[j + 1], bones[j + 1], [0, q, z], ahead, digit.CHANNEL_D / 2, FLARE)
+        o, i = _mouth(
+            f"{joints[j]} tongue",
+            parts[j + 1],
+            bones[j + 1],
+            [0, q, z],
+            ahead,
+            digit.CHANNEL_D / 2,
+            FLARE,
+        )
         out += [_put(frames[j + 1], _lip(o, d, j, False)), _put(frames[j + 1], i)]
-    end = _put(frames[-1], Rim("stopper", parts[-1], bones[-1], (0, q + digit.STOPPER_Y, -r), (0, 1, 0), LINE))
+    end = _put(
+        frames[-1],
+        Rim(
+            "stopper",
+            parts[-1],
+            bones[-1],
+            (0, q + digit.STOPPER_Y, -r),
+            (0, 1, 0),
+            LINE,
+        ),
+    )
     return out + [end]
 
 
 def _put(m, rim):
-    return replace(rim, center=tuple(apply(m, rim.center)), axis=tuple(m[:3, :3] @ rim.axis))
+    return replace(
+        rim, center=tuple(apply(m, rim.center)), axis=tuple(m[:3, :3] @ rim.axis)
+    )
 
 
 def _on_ray(rim, polar):
@@ -122,7 +159,12 @@ def _on_ray(rim, polar):
     normal = np.array([0, -np.sin(a), np.cos(a)])
     c = np.array(rim.center)
     off = normal @ c
-    return replace(rim, center=tuple(c - off * normal), axis=tuple(normal), radius=sqrt(rim.radius**2 - off**2))
+    return replace(
+        rim,
+        center=tuple(c - off * normal),
+        axis=tuple(normal),
+        radius=sqrt(rim.radius**2 - off**2),
+    )
 
 
 def _funnel_lip(rim, raw, g, u, v, z):
@@ -134,7 +176,12 @@ def _funnel_lip(rim, raw, g, u, v, z):
     c = np.array(rim.center)
     off = normal @ (c - at.toTuple())
     axis = normal * np.sign(normal[1])
-    return replace(rim, center=tuple(c - off * normal), axis=tuple(axis), radius=sqrt(rim.radius**2 - off**2))
+    return replace(
+        rim,
+        center=tuple(c - off * normal),
+        axis=tuple(axis),
+        radius=sqrt(rim.radius**2 - off**2),
+    )
 
 
 def _knuckle(h, n, kind):
@@ -153,7 +200,14 @@ def _knuckle(h, n, kind):
     base = (f"{n}_base", CARRIER[n])
     o, i = mouth("knuckle entry", "palm_10", 0, v + 0.3, 1, 1.4 if flex else 1.15)
     out = [_funnel_lip(o, kn._fixed_solid(g), g, u, v, z), i]
-    o, i = mouth("knuckle exit", "palm_10", 0, -1.6 if flex else kn.WALL_V, -1, FLARE if flex else 1.0)
+    o, i = mouth(
+        "knuckle exit",
+        "palm_10",
+        0,
+        -1.6 if flex else kn.WALL_V,
+        -1,
+        FLARE if flex else 1.0,
+    )
     out += [i, o]
     at = kn.DISC_R + kn.DISC_GAP if flex else -0.6
     o, i = mouth("base entry", *base, at, 1, FLARE if flex else bore + 0.35)
@@ -182,7 +236,11 @@ def _thumb(h, kind):
         c = s + aim * (s[1] - 2.6) / -aim[1]
         o, i = _mouth("carrier entry", "thumb_carrier", bone, c, -aim, bore, FLARE)
         o = _on_ray(o, th.PALMAR + th.Q_MAX + th.OUT_GAP)
-        out += [o, i, Rim("stopper", "thumb_carrier", bone, tuple(s), tuple(-aim), LINE)]
+        out += [
+            o,
+            i,
+            Rim("stopper", "thumb_carrier", bone, tuple(s), tuple(-aim), LINE),
+        ]
     else:
         exit_ = digit.base_interface(d.lengths, d.widths)["flexor_exit"]
         p, e = np.array(th.FLEX_MOVING), apply(seat, [0, th.SOCKET_REAR, exit_[2]])
@@ -202,7 +260,13 @@ def _arc(old, c, inward, toward, bore, rho, angle, depth, frame=None):
     c, inward = np.asarray(c, float), np.asarray(inward, float) / np.linalg.norm(inward)
     at = c + inward * (depth - (rho + LINE) * np.sin(a))
     rr = [
-        replace(old, center=tuple(p), axis=tuple(inward), radius=float(bore + (rho + LINE) * (1 - np.cos(x[0]))), edge=rho)
+        replace(
+            old,
+            center=tuple(p),
+            axis=tuple(inward),
+            radius=float(bore + (rho + LINE) * (1 - np.cos(x[0]))),
+            edge=rho,
+        )
         for p, x in zip(at, a)
     ]
     return rr if frame is None else [_put(frame, r) for r in rr]
@@ -210,7 +274,7 @@ def _arc(old, c, inward, toward, bore, rho, angle, depth, frame=None):
 
 @lru_cache(maxsize=None)
 def rounded(h, key):
-    """The same list of rims with the trial lips of lips.py. Long fingers, and all heel exits."""
+    """Use the same cutters as the hardware CAD for each finger and heel exit."""
     from hardware.wear import lips
 
     n, kind = key.split("_")
@@ -218,25 +282,34 @@ def rounded(h, key):
     d = digit.Dims(s.lengths, s.widths)
     new = {}
     if key in lips.HEEL_KEYS:
-        new["heel exit"] = lips.heel_lip(h, key), None, True
+        new["heel exit"] = lips.heel_lip(h.interfaces, key), None, True
     if n != "thumb":
         new["knuckle entry"] = lips._entry_lip(h, n, kind), s.frame, False
-        if kind == "flex":
-            for j, name in enumerate(("MCP", "PIP", "DIP")):
-                p, q = digit._guide_y(d, j)
-                w = h.neutral[LINKS[n][j]]
-                parent = w.copy()
-                parent[:3, :3] = w[:3, :3] @ rx(h.rest[n][1 + j])
-                for fork, y, f in ((True, p, parent), (False, q, w)):
-                    lean = 0.0
-                    i = j - 1 if fork else j
-                    if 0 <= i < d.n - 1:
-                        lean = (d.line_r[i] - d.line_r[i + 1]) / s.lengths[i]
-                    z = -d.line_r[j] + y * lean
-                    inward = np.array([0, 1, lean]) * (-1 if fork else 1)
-                    rho, angle = lips.FORK[j] if fork else lips.TONGUE
-                    lip = ([0, y, z], inward, None, lips.BORE, rho, angle, lips.lip_depth(d, j, fork))
-                    new[f"{name} {'fork' if fork else 'tongue'}"] = lip, f, fork
+    if kind == "flex":
+        names = ("MCP", "PIP", "DIP") if n != "thumb" else ("MCP", "IP")
+        for j, name in enumerate(names):
+            p, q = digit._guide_y(d, j)
+            w = h.neutral[LINKS[n][j]]
+            parent = w.copy()
+            parent[:3, :3] = w[:3, :3] @ rx(h.rest[n][1 + j])
+            for fork, y, f in ((True, p, parent), (False, q, w)):
+                lean = 0.0
+                i = j - 1 if fork else j
+                if 0 <= i < d.n - 1:
+                    lean = (d.line_r[i] - d.line_r[i + 1]) / s.lengths[i]
+                z = -d.line_r[j] + y * lean
+                inward = np.array([0, 1, lean]) * (-1 if fork else 1)
+                rho, angle = lips.FORK[j] if fork else lips.TONGUE
+                lip = (
+                    [0, y, z],
+                    inward,
+                    None,
+                    lips.BORE,
+                    rho,
+                    angle,
+                    lips.lip_depth(d, j, fork),
+                )
+                new[f"{name} {'fork' if fork else 'tongue'}"] = lip, f, fork
     out, done = [], set()
     for r in rims(h, key):
         if r.guide not in new:
@@ -272,7 +345,7 @@ def _basis(axis):
     return u, np.cross(a, u)
 
 
-def taut(centers, axes, radii):
+def reference_slsqp(centers, axes, radii):
     """Shortest polyline with node i inside disc i. Zero-radius discs are fixed."""
     u, v = _basis(axes)
     rad = np.maximum(radii, 0.0)
@@ -290,7 +363,9 @@ def taut(centers, axes, radii):
         g = np.zeros((n, 3))
         g[:-1] -= t
         g[1:] += t
-        return l.sum(), (np.column_stack([(g * u).sum(1), (g * v).sum(1)]) * scale[:, None]).ravel()
+        return l.sum(), (
+            np.column_stack([(g * u).sum(1), (g * v).sum(1)]) * scale[:, None]
+        ).ravel()
 
     row = np.arange(n)
 
@@ -302,8 +377,15 @@ def taut(centers, axes, radii):
         return j
 
     r = minimize(
-        cost, np.zeros(2 * n), jac=True, method="SLSQP",
-        constraints={"type": "ineq", "fun": lambda x: 1 - (x.reshape(n, 2) ** 2).sum(1), "jac": jac},
+        cost,
+        np.zeros(2 * n),
+        jac=True,
+        method="SLSQP",
+        constraints={
+            "type": "ineq",
+            "fun": lambda x: 1 - (x.reshape(n, 2) ** 2).sum(1),
+            "jac": jac,
+        },
         options={"maxiter": 400, "ftol": 1e-10},
     )
     if not r.success:
@@ -311,7 +393,7 @@ def taut(centers, axes, radii):
     return nodes(r.x), r.x
 
 
-def place(h, key, pose, trial=False):
+def place(h, key, pose, trial=True):
     T = h.transforms(pose)
     rr = rounded(h, key) if trial else rims(h, key)
     c = np.array([apply(T[r.bone], r.center) for r in rr])
@@ -319,7 +401,7 @@ def place(h, key, pose, trial=False):
     return rr, c, a
 
 
-def solve(h, key, pose, trial=False):
+def solve(h, key, pose, trial=True):
     rr, c, a = place(h, key, pose, trial)
     return (rr, *taut(c, a, np.array([r.radius - LINE for r in rr])))
 
@@ -328,5 +410,15 @@ def turns(path):
     t = np.diff(path, axis=0)
     t /= np.linalg.norm(t, axis=1)[:, None]
     a = np.zeros(len(path))
-    a[1:-1] = np.degrees(np.arctan2(np.linalg.norm(np.cross(t[:-1], t[1:]), axis=1), (t[1:] * t[:-1]).sum(1)))
+    a[1:-1] = np.degrees(
+        np.arctan2(
+            np.linalg.norm(np.cross(t[:-1], t[1:]), axis=1), (t[1:] * t[:-1]).sum(1)
+        )
+    )
     return a
+
+
+def taut(centers, axes, radii):
+    from .shortest import route
+
+    return route(centers, *_basis(axes), radii)

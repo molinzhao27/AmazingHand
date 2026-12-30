@@ -29,7 +29,7 @@ LIP = 0.8                                        # plastic in front of the magne
 E_MAX = 3.2                                      # bolt head recess, 0 to this
 HALF_POCKET, HEX_Z = 6.1, 5.15                   # half width of the big pockets, hex flats run between +-HEX_Z
 WALL, PIN_SLOT, SHOULDER = 2.0, 3.2, 6.4
-MAG_SLOT, WEB, NUT_SLOT, TAIL = MAG_L + 0.15, 2.2, 5.2, 2.8
+MAG_SLOT, WEB, NUT_SLOT, TAIL = MAG_L + 0.15, 2.2, 5.2, 7.8
 HEAD_SLOT = BOLT_K + E_MAX + 0.2
 TUNNEL = 2.2                                     # half width of the knot tunnel
 POST_X, SCREW_X = 2.4, 5.6
@@ -39,8 +39,10 @@ DRIVE_PIN0 = HEAD_SLOT + WEB + NUT_SLOT + TAIL + WALL
 HAND_L = HAND_PIN0 + PIN_SLOT + SHOULDER
 DRIVE_L = DRIVE_PIN0 + PIN_SLOT + SHOULDER
 
+# The extra 5 mm behind the drive nut separates the two tabs at maximum
+# stroke, leaving room for the optional lid stop and re-arm tool.
 # ---- enclosure
-WIDTH, END, LEN = 24.0, 12.0, 116.0
+WIDTH, END, LEN = 24.0, 12.0, 126.0
 FLOOR, SIDE_GAP, LID_GAP, LID_T = 3.0, 0.3, 0.3, 3.0
 AXIS_Z = FLOOR + BELOW
 BASE_TOP = AXIS_Z + TOP + CAP_T + LID_GAP
@@ -55,7 +57,7 @@ TAB_UP = 6.5                                     # release tab above the lid
 # ---- travel, given as the y of the butt face
 Y_OUT, Y_IN = LEN - END - HAND_L, END + DRIVE_L  # against the hand end, against the servo end
 TRAVEL = Y_OUT - Y_IN
-MARGIN_OUT, STROKE = 5.0, 31.0
+MARGIN_OUT, STROKE = 5.0, 36.0
 Y_REST = Y_OUT - MARGIN_OUT                      # line fully paid out, finger straight
 MARGIN_IN = TRAVEL - MARGIN_OUT - STROKE
 
@@ -186,12 +188,12 @@ def tab_y(s):
 def lettering():
     """Tools for the 0.5 deep text and the travel scale of the release tab, in mm of line pulled in."""
     out = []
-    for k in (0, 5, 10, 15, 20, 25, int(STROKE)):
+    for k in (*range(0, int(STROKE)-2, 5), int(STROKE)):
         long = k in (0, STROKE)
         out.append(box(SLOT_X - 0.1, SLOT_X + (4.5 if long else 2.5), tab_y(k) - 0.4, tab_y(k) + 0.4, TOTAL_H - 0.5, TOTAL_H + 1.5))
-    out += [words("0", 9.4, tab_y(0), 4.5), words("31", 9.4, tab_y(STROKE), 4.5),
+    out += [words("0", 9.4, tab_y(0), 4.5), words(str(int(STROKE)), 9.4, tab_y(STROKE), 4.5),
             words("PUSH TO RELEASE", -7.4, 64.0, 5.0), words("SERVO", 7.4, 30.0, 5.0)]
-    tip = [(-7.4, 101.0), (-10.0, 93.0), (-7.4, 94.5), (-4.8, 93.0)]
+    tip = [(-7.4, 106.0), (-10.0, 98.0), (-7.4, 99.5), (-4.8, 98.0)]
     return out + [cq.Workplane("XY", origin=(0, 0, TOTAL_H - 0.5)).polyline(tip).close().extrude(2).val()]
 
 
@@ -317,7 +319,7 @@ def interface():
                   "holes_xy": [list(p) for p in SCREW_XY["mount"]], "clear_hole": M3,
                   "lid_nuts_xy_kept_in_by_the_plate": [list(p) for p in SCREW_XY["lid"]]},
         "travel": {"total": r(TRAVEL), "useful": STROKE, "spare_hand_end": MARGIN_OUT, "spare_servo_end": r(MARGIN_IN),
-                   "tab_centre_y_at_0": r(tab_y(0)), "tab_centre_y_at_31": r(tab_y(STROKE))},
+                   "tab_centre_y_at_0": r(tab_y(0)), f"tab_centre_y_at_{int(STROKE)}": r(tab_y(STROKE))},
         "shuttle_length": {"hand": r(HAND_L), "drive": r(DRIVE_L)},
         "magnet_nearest_servo_face": r(Y_IN + LIP),
         "bom_one_module": [{"item": i, "qty": q, "use": u} for i, q, u in BOM],

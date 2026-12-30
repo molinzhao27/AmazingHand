@@ -198,7 +198,8 @@ class Fist:
         self.links = {}
         for n in ("index", "middle", "thumb"):
             d = self.d[n]
-            parts = digit.build_digit(*d.parameters(), screw_side=-1)
+            from hardware.wear.lips import loaded
+            parts = digit.build_digit(*d.parameters(), screw_side=-1, mouth=loaded)
             for j, k in enumerate(digit.names(len(d.lengths))):
                 m = mesh(parts[k])
                 m.vertices[:, 1] -= sum(d.lengths[:j])

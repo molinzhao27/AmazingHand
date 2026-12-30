@@ -17,8 +17,8 @@
         "thumb_distal",
         "thumb_proximal"
       ],
-      "time": "3h 1m 1s",
-      "grams_total": 45.29,
+      "time": "3h 0m 59s",
+      "grams_total": 45.32,
       "grams_support": 0.0,
       "grams_brim": 0.94,
       "printed_xy_mm": [
@@ -159,10 +159,10 @@
         ],
         "resliced": {
           "time": "3h 1m 2s",
-          "grams_total": 45.3
+          "grams_total": 45.32
         }
       },
-      "part_grams": 44.35
+      "part_grams": 44.38
     },
     "carriers": {
       "parts": [
@@ -173,7 +173,7 @@
         "thumb_base",
         "thumb_carrier"
       ],
-      "time": "1h 40m 35s",
+      "time": "1h 40m 38s",
       "grams_total": 18.07,
       "grams_support": 0.0,
       "grams_brim": 0.3,
@@ -259,8 +259,8 @@
           "PETG"
         ],
         "resliced": {
-          "time": "1h 40m 37s",
-          "grams_total": 18.07
+          "time": "1h 40m 38s",
+          "grams_total": 18.08
         }
       },
       "part_grams": 17.77
@@ -269,17 +269,17 @@
       "parts": [
         "palm_10"
       ],
-      "time": "3h 28m 21s",
-      "grams_total": 46.09,
-      "grams_support": 5.86,
-      "grams_brim": 0.08,
+      "time": "3h 27m 23s",
+      "grams_total": 45.84,
+      "grams_support": 5.61,
+      "grams_brim": 0.07,
       "printed_xy_mm": [
         [
           83.5,
           104.8
         ],
         [
-          178.5,
+          175.1,
           146.5
         ]
       ],
@@ -367,23 +367,23 @@
           "PETG"
         ],
         "resliced": {
-          "time": "3h 26m 54s",
-          "grams_total": 45.64
+          "time": "3h 26m 1s",
+          "grams_total": 45.42
         }
       },
       "support_to_heel_axis_mm": {
         "index_flex": 4.951,
-        "middle_flex": 6.225,
-        "ring_flex": 4.953,
-        "little_flex": 4.961,
+        "middle_flex": 5.008,
+        "ring_flex": 4.95,
+        "little_flex": 4.949,
         "thumb_flex": 6.484,
         "index_side": 4.955,
         "middle_side": 5.271,
-        "ring_side": 4.958,
-        "little_side": 4.616,
+        "ring_side": 4.965,
+        "little_side": 4.562,
         "thumb_side": 4.562
       },
-      "part_grams": 40.15
+      "part_grams": 40.16
     },
     "passive_jig": {
       "parts": [
@@ -750,7 +750,7 @@
         "index_proximal",
         "pin_fit_coupon"
       ],
-      "time": "56m 58s",
+      "time": "56m 57s",
       "grams_total": 14.07,
       "grams_support": 0.0,
       "grams_brim": 0.32,
@@ -844,8 +844,8 @@
       "part_grams": 13.75
     }
   },
-  "petg_g": 102.27,
+  "petg_g": 102.31,
   "steel_envelopes_g": 8.43,
-  "dry_hand_g": 110.7,
+  "dry_hand_g": 110.74,
   "wrist_fitting_petg_g": 25.38
 }

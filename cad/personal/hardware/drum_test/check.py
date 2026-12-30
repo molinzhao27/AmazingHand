@@ -23,10 +23,10 @@ sys.path.insert(0, str(HW / "desk"))
 import rack as R  # noqa: E402
 
 BUDGET = json.loads((Path(sys.argv[1]) if len(sys.argv) > 1 and __name__ == "__main__" else HW / "layout/budget.json").read_text())["channels"]
-TAUT = json.loads((HW / "wear/trial.json").read_text())["lines"]  # stroke of a taut line over the rounded trial rims
+TAUT = json.loads((HW / "wear/travel.json").read_text())["lines"]
 LAYOUT = json.loads((HW / "layout/layout.json").read_text())["lines"]
 PORTS = json.loads((HW / "desk/rack.json").read_text())["ports"]
-MOTION = json.loads((HW / "assembly/interference.json").read_text())["range_relative_rest_mm"]
+MOTION = {k:v["range_mm"] for k,v in TAUT.items()}
 COUPLER = json.loads((HW / "release/release.json").read_text())["travel"]["useful"]
 
 TURN = 4096  # output-shaft steps per turn, used only to translate the rack's +-1300 into degrees
@@ -37,7 +37,6 @@ W_MIN = 60.0  # dead wrap the rack already insists on, desk/check_rack.py
 TOOTH = 3.6 / 2  # 25-tooth spline and four horn holes together index in 3.6 deg steps
 READ = {"flex": 2.0, "side": 3.0}  # I: reading the paper dial by eye, deg
 CORE_TOL, LINE_RANGE = 0.1, (0.4, 0.6)  # I: printed core radius; line diameter accepted in drive/README.md
-MIDDLE_NEED = 31.4  # 26.6 mm taut middle stroke with rounded rims, plus line losses
 FULL_STROKE = 35.4  # D: most line the window may move, on the largest drum and the thickest line
 BED_IN = 0.5  # I: knot settling, same allowance as splay/README.md
 
@@ -186,9 +185,10 @@ def room(kind, half, need):
 
 
 def need_mm(c):
-    """Desk budget, with the finger's drawn stroke swapped for the longer taut one where that is known."""
+    """Taut geometric stroke plus the desk losses, all from one budget."""
     b = BUDGET["nominal"][c]
-    return max(b["upper_mm"], b["upper_mm"] - b["geometric_mm"] + TAUT[c]["preset_stroke_mm"]["rounded"], MIDDLE_NEED if c == "middle_flex" else 0)
+    assert b["geometric_mm"] + 0.0001 >= TAUT[c]["stroke_mm"]
+    return b["upper_mm"]
 
 
 def main():
@@ -252,8 +252,9 @@ def main():
     pick = out["middle_flex"]["options"][f"+-{HALF['flex']}"]
     ok["middle bend keeps more than 1.0 mm after losses"] = pick["left_after_losses_mm"] > 1.0
     ok[f"bend range moves at most {FULL_STROKE} mm on the largest drum"] = pick["line_mm_low_high"][1] <= FULL_STROKE
-    # Reported, not a drum check: the release must be longer than the drum's full stroke.
+    # The release must also accommodate the largest diameter.
     out["middle_flex"]["release_outlasts_full_drum_stroke"] = pick["coupler_left_at_large_radius_mm"] > 0
+    ok["release travel exceeds full bend window"] = out["middle_flex"]["release_outlasts_full_drum_stroke"]
     ok = {k: bool(v) for k, v in ok.items()}
     out = {"all_checks_pass": all(ok.values()), **out, "checks": ok}
     (HERE / "report.json").write_text(json.dumps(out, indent=1) + "\n")

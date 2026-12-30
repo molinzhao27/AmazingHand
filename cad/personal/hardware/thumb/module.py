@@ -256,7 +256,8 @@ def build(name="thumb"):
     joint, axis, d = frames()
     seat = np.linalg.inv(joint) @ d.frame
     place = location(joint)
-    base = digit._solid("base", digit._base(digit.Dims(d.lengths, d.widths)))
+    from hardware.wear.lips import loaded
+    base = digit._solid("base", digit._base(digit.Dims(d.lengths, d.widths), loaded))
     metal = {k: v.moved(location(d.frame)) for k, v in socket_bolts(d).items()}
     # M2x4 set screw at its root diameter, so the cut threads do not count as interference
     metal["clamp_screw"] = rod((0, CLAMP_Y, CORD_Z - 0.1), (0, CLAMP_Y, CORD_Z + 3.9), 0.78).moved(place)

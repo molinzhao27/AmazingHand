@@ -18,8 +18,8 @@
     "hand_body",
     "hand_cap"
    ],
-   "time": "50m 39s",
-   "grams_total": 11.11,
+   "time": "52m 58s",
+   "grams_total": 12.18,
    "slicer_warnings": [
     "bed_temperature_too_high_than_filament",
     "not_support_traditional_timelapse"
@@ -68,8 +68,8 @@
     "hand_cap",
     "lid"
    ],
-   "time": "2h 30m 15s",
-   "grams_total": 44.98,
+   "time": "2h 37m 45s",
+   "grams_total": 48.41,
    "slicer_warnings": [
     "bed_temperature_too_high_than_filament"
    ],

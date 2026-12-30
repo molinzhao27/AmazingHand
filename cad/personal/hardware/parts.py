@@ -13,7 +13,7 @@ import numpy as np
 from digits import digit
 from mechanism import dimensions
 from palm import loc
-from rig import HERE, NAMES
+from rig import NAMES
 
 from .frames import BUILD, CARRIER, LINKS, write
 
@@ -38,7 +38,6 @@ class Part:
     shape: cq.Shape
     kind: str
     bone: int = 0
-    reuse: str = ""
 
     def mesh(self):
         from build_hand import Part as Export
@@ -142,8 +141,7 @@ def module_parts(interfaces):
                 if kind != "fixed"
                 else "frame"
             )
-            reuse = "assembly/stl" if name == "thumb_base" else ""
-            yield Part(name, shape, label, bone, reuse)
+            yield Part(name, shape, label, bone)
 
 
 def link_clamps(n, d):
@@ -171,19 +169,18 @@ def link_clamps(n, d):
         current = current @ transform(t=(0, d.lengths[j], 0))
 
 
-def reused_parts():
+def finger_parts():
+    from .wear.lips import link
+
     for n, d in dimensions().items():
         yield from link_clamps(n, d)
         links = digit.names(len(d.lengths))
-        keys = (*links, *(f"pin{i}" for i in range(len(links))))
-        parts = {}
-        for k in keys:
-            path = HERE / "out/solids" / f"{n}_{k}.brep"
-            if not path.exists():
-                raise RuntimeError(
-                    "Build the original digit solids with python build_hand.py first"
-                )
-            parts[k] = cq.Shape.importBrep(str(path)).Solids()[0]
+        dims = digit.Dims(d.lengths, d.widths)
+        parts = {k: link(n, k) for k in links}
+        for j, width in enumerate(dims.pin_len):
+            parts[f"pin{j}"] = digit._cyl_x(
+                dims.piv[j], digit.PIN_D / 2, -width / 2, width / 2
+            )
         posed = digit.pose_digit(parts, d.lengths, d.rest)
         for k, shape in posed.items():
             label = f"{n}_{k}"
@@ -198,7 +195,6 @@ def reused_parts():
                 shape.moved(loc(d.frame)),
                 "pin" if pin else "link",
                 bone,
-                "" if pin else "assembly/stl",
             )
 
 

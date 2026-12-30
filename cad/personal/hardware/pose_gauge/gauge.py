@@ -379,7 +379,7 @@ def main():
     scene = Scene()
     drift = [abs(scene.pull(q) - scene.pull(scene.poses["straight"]) - scene.travel[k]) for k, q in scene.poses.items()]
     if max(drift) > 0.01:
-        raise SystemExit("postures.json: angles and pull_from_rest_mm disagree. Rebuild the hand first.")
+        raise SystemExit("Postures and taut line strokes disagree. Rerun hardware.wear.travel.")
     if json.loads((T.DEST / "manifest.json").read_text())["palm_source"]["sha256_16"] != digest(SOURCES["hand"]):
         print("WARNING: the trial foot was cut from another hand_10.step. Run hardware.trials.trials first.")
     facts = facts_of(scene)

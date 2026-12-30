@@ -19,8 +19,8 @@
     },
     "travel_mm": {
       "straight": 0.0,
-      "rest": 4.1094,
-      "fist": 18.9175
+      "rest": 4.950939,
+      "fist": 24.133204
     },
     "step_pin_error_mm": 5.346834086594754e-12
   },
@@ -71,7 +71,7 @@
         "far": 1.5
       },
       "rest": {
-        "0.7m": 1.19,
+        "0.7m": 1.2,
         "1m": 1.98,
         "2m": 1.51,
         "far": 1.06
@@ -80,7 +80,7 @@
         "0.7m": 1.49,
         "1m": 1.98,
         "2m": 1.72,
-        "far": 1.32
+        "far": 1.31
       }
     },
     "text_overlaps": [],
@@ -92,10 +92,10 @@
       "mirrored_photo_refused": true,
       "picking_error_below_rest_limit": true
     },
-    "worst_error_perfect_picks_deg": 0.3515093270810894,
+    "worst_error_perfect_picks_deg": 0.3546768625462846,
     "error_95pct_with_0.3mm_picks_deg": [
-      1.1939227,
-      2.6195844,
+      1.201429,
+      2.5955893,
       4.1678646
     ],
     "aim_offset_seen_mm": 0.8317567046374748
@@ -107,7 +107,7 @@
       "blank_templates_read": true
     },
     "synthetic_bad_run": [
-      "full curl took 20.9 mm, expected 18.9",
+      "full curl took 26.1 mm, expected 24.1",
       "finger does not return to zero",
       "friction takes more than half of the pull at rest",
       "pull passed 8 N",

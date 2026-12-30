@@ -15,8 +15,8 @@
    "parts": [
     "lid_stop"
    ],
-   "time": "28m 10s",
-   "grams_total": 7.27,
+   "time": "29m 49s",
+   "grams_total": 7.84,
    "slicer_warnings": [
     "bed_temperature_too_high_than_filament",
     "not_support_traditional_timelapse"
@@ -46,8 +46,8 @@
     "shoe_left",
     "shoe_right"
    ],
-   "time": "4h 20m 0s",
-   "grams_total": 94.88,
+   "time": "4h 20m 3s",
+   "grams_total": 94.79,
    "slicer_warnings": [
     "bed_temperature_too_high_than_filament"
    ],

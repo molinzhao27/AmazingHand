@@ -36,22 +36,53 @@ def finger():
     wall = digit.LINE_INSET - digit.PALMAR_FLAT  # bore centre to palmar face
     lean = np.tan(np.radians(d.beta[j] + digit.STOP_GAP))
     body = box(-12, 12, 0, 22, -wall, 6)
-    wedge = cq.Wire.makePolygon([cq.Vector(-20, y, z) for y, z in ((0, 0), (-5, 0), (-5, -9), (9 * lean, -9))], close=True)
+    wedge = cq.Wire.makePolygon(
+        [cq.Vector(-20, y, z) for y, z in ((0, 0), (-5, 0), (-5, -9), (9 * lean, -9))],
+        close=True,
+    )
     cuts = [cq.Solid.extrudeLinear(wedge, [], cq.Vector(40, 0, 0))]
     for x in (-LANE, LANE):
-        cuts.append(cq.Solid.makeCylinder(lips.BORE, 30, cq.Vector(x, -3, 0), cq.Vector(0, 1, 0)))
-    cuts.append(cq.Solid.makeSphere(1.25, cq.Vector(-LANE, 0, 0), cq.Vector(1, 0, 0), -90, 90, 360))
+        cuts.append(
+            cq.Solid.makeCylinder(
+                lips.BORE, 30, cq.Vector(x, -3, 0), cq.Vector(0, 1, 0)
+            )
+        )
+    cuts.append(
+        cq.Solid.makeSphere(
+            1.25, cq.Vector(-LANE, 0, 0), cq.Vector(1, 0, 0), -90, 90, 360
+        )
+    )
     rho, angle = lips.TONGUE
-    cuts += lips.bent([LANE, 0, 0], [0, 1, 0], [0, 0, -1], rho, angle, lips.lip_depth(d, j, False), lead=2.0)
+    cuts += lips.bent(
+        [LANE, 0, 0],
+        [0, 1, 0],
+        [0, 0, -1],
+        rho,
+        angle,
+        lips.lip_depth(d, j, False),
+        lead=2.0,
+    )
     cuts.append(cq.Solid.makeCylinder(1.7, 20, cq.Vector(0, 15, -5)))
     return digit._solid("finger_lips", body.cut(*cuts, *notches(15, -5, 7)))
 
 
 def port():
     body = box(-12, 12, -14, 0, -5, 5)
-    cuts = [cq.Solid.makeCylinder(1.3, 20, cq.Vector(x, -16, 0), cq.Vector(0, 1, 0)) for x in (-LANE, LANE)]
+    cuts = [
+        cq.Solid.makeCylinder(1.3, 20, cq.Vector(x, -16, 0), cq.Vector(0, 1, 0))
+        for x in (-LANE, LANE)
+    ]
     a = np.radians(PORT_ANGLE)
-    cuts += lips.bent([LANE, 0, 0], [0, -1, 0], [0, 0, -1], lips.HEEL, PORT_ANGLE, lips.HEEL * np.sin(a), 1.3, lead=1.0)
+    cuts += lips.bent(
+        [LANE, 0, 0],
+        [0, -1, 0],
+        [0, 0, -1],
+        lips.HEEL,
+        PORT_ANGLE,
+        lips.HEEL * np.sin(a),
+        1.3,
+        lead=1.0,
+    )
     cuts.append(cq.Solid.makeCylinder(1.7, 20, cq.Vector(0, -7, -10)))
     return digit._solid("port_lips", body.cut(*cuts, *notches(-6, -6, 6)))
 

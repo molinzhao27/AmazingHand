@@ -140,9 +140,9 @@
   ]
  },
  "middle_flex": {
-  "need_mm": 31.4,
-  "budget_file_mm": 26.053818581348963,
-  "coupler_travel_mm": 31.0,
+  "need_mm": 31.2643,
+  "budget_file_mm": 31.2643,
+  "coupler_travel_mm": 36.0,
   "options": {
    "+-1300": {
     "half_steps": 1300,
@@ -152,9 +152,9 @@
      30.91,
      32.11
     ],
-    "left_nominal_mm": 0.11,
-    "left_after_losses_mm": -2.02,
-    "coupler_left_at_large_radius_mm": -1.11
+    "left_nominal_mm": 0.24,
+    "left_after_losses_mm": -1.88,
+    "coupler_left_at_large_radius_mm": 3.89
    },
    "+-1430": {
     "half_steps": 1430,
@@ -164,9 +164,9 @@
      34.0,
      35.32
     ],
-    "left_nominal_mm": 3.26,
-    "left_after_losses_mm": 1.07,
-    "coupler_left_at_large_radius_mm": -4.32
+    "left_nominal_mm": 3.39,
+    "left_after_losses_mm": 1.21,
+    "coupler_left_at_large_radius_mm": 0.68
    },
    "+-1460": {
     "half_steps": 1460,
@@ -176,32 +176,32 @@
      34.71,
      36.06
     ],
-    "left_nominal_mm": 3.99,
-    "left_after_losses_mm": 1.79,
-    "coupler_left_at_large_radius_mm": -5.06
+    "left_nominal_mm": 4.12,
+    "left_after_losses_mm": 1.92,
+    "coupler_left_at_large_radius_mm": -0.06
    }
   },
   "at_highest_working_pull": {
    "pull_N": 9.6,
-   "need_mm": 31.97,
+   "need_mm": 31.81,
    "left_after_losses_mm": {
-    "+-1300": -2.59,
-    "+-1430": 0.5,
-    "+-1460": 1.21
+    "+-1300": -2.43,
+    "+-1430": 0.66,
+    "+-1460": 1.38
    }
   },
-  "adverse_need_mm": 38.66926736581528,
-  "release_outlasts_full_drum_stroke": false
+  "adverse_need_mm": 43.3371,
+  "release_outlasts_full_drum_stroke": true
  },
  "channels": {
   "index_flex": {
-   "need_mm": 28.5248,
-   "need_deg": 206.9,
+   "need_mm": 28.3703,
+   "need_deg": 205.8,
    "wrap_deg": [
-    91.6,
-    298.4
+    92.1,
+    297.9
    ],
-   "expected_wrap_at_rest_deg": 130.8,
+   "expected_wrap_at_rest_deg": 137.5,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
@@ -210,8 +210,8 @@
      30.91,
      32.11
     ],
-    "left_nominal_mm": 2.98,
-    "left_after_losses_mm": 0.86
+    "left_nominal_mm": 3.14,
+    "left_after_losses_mm": 1.01
    },
    "at_recommended": {
     "half_steps": 1430,
@@ -221,18 +221,18 @@
      34.0,
      35.32
     ],
-    "left_nominal_mm": 6.13,
-    "left_after_losses_mm": 3.95
+    "left_nominal_mm": 6.29,
+    "left_after_losses_mm": 4.1
    }
   },
   "middle_flex": {
-   "need_mm": 31.4,
-   "need_deg": 227.7,
+   "need_mm": 31.2643,
+   "need_deg": 226.7,
    "wrap_deg": [
-    81.1,
-    308.9
+    81.6,
+    308.4
    ],
-   "expected_wrap_at_rest_deg": 129.0,
+   "expected_wrap_at_rest_deg": 136.1,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
@@ -241,8 +241,8 @@
      30.91,
      32.11
     ],
-    "left_nominal_mm": 0.11,
-    "left_after_losses_mm": -2.02
+    "left_nominal_mm": 0.24,
+    "left_after_losses_mm": -1.88
    },
    "at_recommended": {
     "half_steps": 1430,
@@ -252,18 +252,18 @@
      34.0,
      35.32
     ],
-    "left_nominal_mm": 3.26,
-    "left_after_losses_mm": 1.07
+    "left_nominal_mm": 3.39,
+    "left_after_losses_mm": 1.21
    }
   },
   "ring_flex": {
-   "need_mm": 28.7938,
-   "need_deg": 208.8,
+   "need_mm": 28.749,
+   "need_deg": 208.5,
    "wrap_deg": [
-    90.6,
-    299.4
+    90.7,
+    299.3
    ],
-   "expected_wrap_at_rest_deg": 135.8,
+   "expected_wrap_at_rest_deg": 142.6,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
@@ -272,8 +272,8 @@
      30.91,
      32.11
     ],
-    "left_nominal_mm": 2.71,
-    "left_after_losses_mm": 0.59
+    "left_nominal_mm": 2.76,
+    "left_after_losses_mm": 0.63
    },
    "at_recommended": {
     "half_steps": 1430,
@@ -283,18 +283,18 @@
      34.0,
      35.32
     ],
-    "left_nominal_mm": 5.87,
-    "left_after_losses_mm": 3.68
+    "left_nominal_mm": 5.91,
+    "left_after_losses_mm": 3.72
    }
   },
   "little_flex": {
-   "need_mm": 24.489,
-   "need_deg": 177.6,
+   "need_mm": 24.4355,
+   "need_deg": 177.2,
    "wrap_deg": [
-    106.2,
-    283.8
+    106.4,
+    283.6
    ],
-   "expected_wrap_at_rest_deg": 150.2,
+   "expected_wrap_at_rest_deg": 158.0,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
@@ -303,8 +303,8 @@
      30.91,
      32.11
     ],
-    "left_nominal_mm": 7.02,
-    "left_after_losses_mm": 4.89
+    "left_nominal_mm": 7.07,
+    "left_after_losses_mm": 4.95
    },
    "at_recommended": {
     "half_steps": 1430,
@@ -314,18 +314,18 @@
      34.0,
      35.32
     ],
-    "left_nominal_mm": 10.17,
-    "left_after_losses_mm": 7.98
+    "left_nominal_mm": 10.22,
+    "left_after_losses_mm": 8.04
    }
   },
   "thumb_flex": {
-   "need_mm": 9.1005,
-   "need_deg": 66.0,
+   "need_mm": 9.2198,
+   "need_deg": 66.9,
    "wrap_deg": [
-    162.0,
-    228.0
+    161.6,
+    228.4
    ],
-   "expected_wrap_at_rest_deg": 180.4,
+   "expected_wrap_at_rest_deg": 181.1,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
@@ -334,8 +334,8 @@
      30.91,
      32.11
     ],
-    "left_nominal_mm": 22.41,
-    "left_after_losses_mm": 20.28
+    "left_nominal_mm": 22.29,
+    "left_after_losses_mm": 20.16
    },
    "at_recommended": {
     "half_steps": 1430,
@@ -345,8 +345,8 @@
      34.0,
      35.32
     ],
-    "left_nominal_mm": 25.56,
-    "left_after_losses_mm": 23.37
+    "left_nominal_mm": 25.44,
+    "left_after_losses_mm": 23.25
    }
   },
   "index_side": {
@@ -384,8 +384,8 @@
    "need_mm": 6.8578,
    "need_deg": 120.9,
    "wrap_deg": [
-    127.5,
-    248.5
+    127.6,
+    248.4
    ],
    "expected_wrap_at_rest_deg": 159.3,
    "at_1300": {
@@ -474,13 +474,13 @@
    }
   },
   "thumb_side": {
-   "need_mm": 9.483,
-   "need_deg": 167.2,
+   "need_mm": 9.4336,
+   "need_deg": 166.3,
    "wrap_deg": [
-    104.4,
-    271.6
+    104.8,
+    271.2
    ],
-   "expected_wrap_at_rest_deg": 127.3,
+   "expected_wrap_at_rest_deg": 127.8,
    "at_1300": {
     "half_steps": 1300,
     "range_deg": 228.5,
@@ -489,8 +489,8 @@
      12.36,
      13.56
     ],
-    "left_nominal_mm": 3.48,
-    "left_after_losses_mm": 1.86
+    "left_nominal_mm": 3.53,
+    "left_after_losses_mm": 1.91
    },
    "at_recommended": {
     "half_steps": 1300,
@@ -500,8 +500,8 @@
      12.36,
      13.56
     ],
-    "left_nominal_mm": 3.48,
-    "left_after_losses_mm": 1.86
+    "left_nominal_mm": 3.53,
+    "left_after_losses_mm": 1.91
    }
   }
  },
@@ -543,6 +543,7 @@
   "thumb_side window matches routed budget": true,
   "thumb_side fits with losses": true,
   "middle bend keeps more than 1.0 mm after losses": true,
-  "bend range moves at most 35.4 mm on the largest drum": true
+  "bend range moves at most 35.4 mm on the largest drum": true,
+  "release travel exceeds full bend window": true
  }
 }

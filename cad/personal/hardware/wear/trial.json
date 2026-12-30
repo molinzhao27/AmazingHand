@@ -1,5 +1,5 @@
 {
-  "scope": "Rounded trial lips, not in the hand. Pressure is assumed load / (line width x lip radius); the sharp rim is ASSUMED 0.1 mm.",
+  "scope": "Rounded guides checked on hand_10.step. Sharp bores are a comparison model. Pressure is assumed load / (line width x lip radius); the sharp rim is ASSUMED 0.1 mm.",
   "neighbour_overlap_mm3": {
     "index": 0.0,
     "middle": 0.0,
@@ -9,20 +9,20 @@
   "lines": {
     "index_flex": {
       "least_centre_distance_mm": [
-        0.21067364708305472,
-        "index_clevis",
-        "limit (12.5, 90, 100, 0)"
+        0.21067364374692754,
+        "palm_10",
+        "limit (12.5, np.int64(90), np.int64(100), np.int64(75))"
       ],
       "preset_stroke_mm": {
-        "sharp": 22.42,
-        "rounded": 24.26
+        "sharp": 22.31,
+        "rounded": 24.13
       },
       "lips": {
         "knuckle entry": {
           "lip_radius_mm": 4.0,
           "wrap_deg_sharp_rounded": [
-            15.5,
-            15.4
+            12.7,
+            12.5
           ],
           "mean_pressure_mpa_sharp": 96.0,
           "mean_pressure_mpa_rounded": 2.4
@@ -85,8 +85,8 @@
     },
     "index_side": {
       "least_centre_distance_mm": [
-        0.21201848313977717,
-        "index_clevis",
+        0.21201839668620118,
+        "palm_10",
         "spread"
       ],
       "preset_stroke_mm": {
@@ -107,9 +107,9 @@
     },
     "middle_flex": {
       "least_centre_distance_mm": [
-        0.23302504155674533,
-        "middle_clevis",
-        "limit (0.0, 0, 0, 75)"
+        0.23302504360094442,
+        "palm_10",
+        "limit (0.0, 0, 0, np.int64(75))"
       ],
       "preset_stroke_mm": {
         "sharp": 24.81,
@@ -192,8 +192,8 @@
     },
     "middle_side": {
       "least_centre_distance_mm": [
-        0.23559789887316523,
-        "middle_clevis",
+        0.2355978478221462,
+        "palm_10",
         "rest"
       ],
       "preset_stroke_mm": {
@@ -214,9 +214,9 @@
     },
     "ring_flex": {
       "least_centre_distance_mm": [
-        0.23471053610962644,
-        "ring_clevis",
-        "limit (3.0, 90, 100, 75)"
+        0.23475457447428952,
+        "palm_10",
+        "limit (0.0, 0, 0, np.int64(75))"
       ],
       "preset_stroke_mm": {
         "sharp": 22.92,
@@ -290,9 +290,9 @@
     },
     "ring_side": {
       "least_centre_distance_mm": [
-        0.2379170391353764,
-        "ring_clevis",
-        "rest"
+        0.23790894229782017,
+        "palm_10",
+        "spread"
       ],
       "preset_stroke_mm": {
         "sharp": 0.38,
@@ -312,9 +312,9 @@
     },
     "little_flex": {
       "least_centre_distance_mm": [
-        0.23327808160430857,
-        "little_clevis",
-        "limit (12.0, 0, 100, 75)"
+        0.23324631825931352,
+        "palm_10",
+        "spread"
       ],
       "preset_stroke_mm": {
         "sharp": 19.33,
@@ -352,7 +352,7 @@
           "lip_radius_mm": 1.6,
           "wrap_deg_sharp_rounded": [
             29.0,
-            42.7
+            42.8
           ],
           "mean_pressure_mpa_sharp": 80.0,
           "mean_pressure_mpa_rounded": 5.0
@@ -388,8 +388,8 @@
     },
     "little_side": {
       "least_centre_distance_mm": [
-        0.23455451189076099,
-        "little_clevis",
+        0.2345539894353334,
+        "palm_10",
         "rest"
       ],
       "preset_stroke_mm": {
@@ -419,13 +419,13 @@
     },
     "thumb_flex": {
       "least_centre_distance_mm": [
-        0.24570341780661864,
-        "palm_heel",
-        "curl"
+        0.23427657507237623,
+        "palm_10",
+        "limit (36.0, 0, 0)"
       ],
       "preset_stroke_mm": {
         "sharp": 6.48,
-        "rounded": 6.48
+        "rounded": 6.62
       },
       "lips": {
         "heel exit": {
@@ -436,13 +436,49 @@
           ],
           "mean_pressure_mpa_sharp": 53.0,
           "mean_pressure_mpa_rounded": 3.5
+        },
+        "MCP fork": {
+          "lip_radius_mm": 1.6,
+          "wrap_deg_sharp_rounded": [
+            14.4,
+            36.0
+          ],
+          "mean_pressure_mpa_sharp": 53.0,
+          "mean_pressure_mpa_rounded": 3.3
+        },
+        "MCP tongue": {
+          "lip_radius_mm": 0.8,
+          "wrap_deg_sharp_rounded": [
+            60.3,
+            38.6
+          ],
+          "mean_pressure_mpa_sharp": 53.0,
+          "mean_pressure_mpa_rounded": 6.6
+        },
+        "IP fork": {
+          "lip_radius_mm": 1.6,
+          "wrap_deg_sharp_rounded": [
+            18.3,
+            35.6
+          ],
+          "mean_pressure_mpa_sharp": 53.0,
+          "mean_pressure_mpa_rounded": 3.3
+        },
+        "IP tongue": {
+          "lip_radius_mm": 0.8,
+          "wrap_deg_sharp_rounded": [
+            64.5,
+            26.1
+          ],
+          "mean_pressure_mpa_sharp": 53.0,
+          "mean_pressure_mpa_rounded": 6.6
         }
       }
     },
     "thumb_side": {
       "least_centre_distance_mm": [
-        0.23152739676696055,
-        "palm_heel",
+        0.23152582608124367,
+        "palm_10",
         "rest"
       ],
       "preset_stroke_mm": {
@@ -454,7 +490,7 @@
           "lip_radius_mm": 4.0,
           "wrap_deg_sharp_rounded": [
             36.2,
-            13.9
+            14.0
           ],
           "mean_pressure_mpa_sharp": 90.0,
           "mean_pressure_mpa_rounded": 2.2

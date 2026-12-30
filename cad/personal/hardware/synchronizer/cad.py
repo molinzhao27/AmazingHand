@@ -15,6 +15,7 @@ from cadquery import Solid, Vector
 
 from strap import BRAID, CHILD_DEG, CORD_X, DIP_FLOOR, DIP_Z, HERE, SPRING, Path3, digit, poses
 from hardware.knuckles import module as K
+from hardware.wear.lips import loaded
 from mechanism import dimensions
 
 NAME = "index"
@@ -189,7 +190,7 @@ def section(shape, y):
 
 
 def build():
-    old = digit.build_digit(SPEC.lengths, SPEC.widths, SPEC.rest, screw_side=-1)
+    old = digit.build_digit(SPEC.lengths, SPEC.widths, SPEC.rest, screw_side=-1, mouth=loaded)
     old["base"] = K._local(NAME)[2]
     new = dict(old)
     for k, cuts in tools().items():

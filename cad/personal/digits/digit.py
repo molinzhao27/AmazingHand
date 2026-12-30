@@ -191,7 +191,7 @@ def _flare(y, z):
 
 
 # ---------------------------------------------------------------- parts
-def _base(d):
+def _base(d, mouth=None):
     W, R = d.W[0], d.R[0]
     env = Solid.makeLoft([_section(y, W, 2 * R) for y in (TAB_Y[1] - 0.5, R)], True)
     part = _parent_side(d, 0, env)
@@ -205,12 +205,12 @@ def _base(d):
     return part.cut(
         _rod((0, TAB_Y[0] - 1, -r), (0, 0, -r), CHANNEL_D),
         _rod((0, TAB_Y[0] - 1, r), (0, 0, r), CHANNEL_D),
-        _flare(gy, -r), _flare(gy, r), _flare(TAB_Y[0], -r),
+        mouth(d, 0, True, gy, -r) if mouth else _flare(gy, -r), _flare(gy, r), _flare(TAB_Y[0], -r),
         _box(-1.7, 1.7, TAB_Y[0] - 1, TAB_Y[0] + 3, r - 1.7, R + 1),  # seat for the elastic's knot
         *[_rod((s * bx, BOLT_Y, -R - 1), (s * bx, BOLT_Y, R + 1), BOLT_D) for s in (-1, 1)])
 
 
-def _segment(d, j, screw_side):
+def _segment(d, j, screw_side, mouth=None):
     """Proximal or middle phalanx: tongue at joint j, fork at joint j + 1."""
     y0, y1 = d.piv[j], d.piv[j + 1]
     env = _envelope(y0, d.W[j], 2 * d.R[j], y1, d.W[j + 1], 2 * d.R[j + 1],
@@ -221,7 +221,9 @@ def _segment(d, j, screw_side):
     r_at = lambda y: r0 + (r1 - r0) * (y - y0) / (y1 - y0)
     return part.cut(
         *_channels(d, j, y1, r1),
-        *[_flare(y, s * r_at(y)) for y in (y0 + q, y1 + p) for s in (-1, 1)],
+        *[_flare(y, r_at(y)) for y in (y0 + q, y1 + p)],
+        *[mouth(d, j + fork, fork, y, -r_at(y)) if mouth else _flare(y, -r_at(y))
+          for fork, y in ((False, y0 + q), (True, y1 + p))],
         _screw(*_clamp(d, j), screw_side))
 
 
@@ -240,7 +242,7 @@ def _screw(y, z, side):
     return _rod((0, y, z), (side * 20, y, z), SET_SCREW_PILOT)
 
 
-def _distal(d, screw_side):
+def _distal(d, screw_side, mouth=None):
     j = d.n - 1
     y0, W, R = d.piv[j], d.W[j], d.R[j]
     k = 0.88  # width and height where the fingertip dome starts, relative to the joint
@@ -259,7 +261,7 @@ def _distal(d, screw_side):
     pocket = q + STOPPER_Y  # flexor stopper sits in this palmar pocket and bears on its proximal wall
     ye, _ = _clamp(d, j)  # elastic: blind tunnel, pinched here
     return part.cut(
-        _rod((0, y0, -r), (0, pocket + 1, -r), CHANNEL_D), _flare(q, -r),
+        _rod((0, y0, -r), (0, pocket + 1, -r), CHANNEL_D), mouth(d, j, False, q, -r) if mouth else _flare(q, -r),
         _box(-POCKET_W / 2, POCKET_W / 2, pocket, pocket + POCKET_L, -R - 1, -r + 1.7),
         _rod((0, y0, r), (0, ye + 2, r), CHANNEL_D), _flare(y0 + r * tan(radians(DORSAL_SPLIT + 1)), r),
         _screw(ye, r, screw_side))
@@ -289,7 +291,7 @@ def step_link(shape):
     return solids[0].moved(shape.location())
 
 
-def build_digit(lengths, widths, rest, *, flex_max=None, screw_side=1):
+def build_digit(lengths, widths, rest, *, flex_max=None, screw_side=1, mouth=None):
     """Parts in the common straight frame. Keys: base, proximal, (middle,) distal, pin0, pin1(, pin2).
 
     rest: local flexion (deg) per joint. It does not change the solids: the rest curve comes from
@@ -299,9 +301,9 @@ def build_digit(lengths, widths, rest, *, flex_max=None, screw_side=1):
     d = Dims(lengths, widths, flex_max)
     if len(rest) != d.n or any(not 0 <= a <= m for a, m in zip(rest, d.flex_max)):
         raise ValueError(f"rest must be {d.n} angles within 0..{d.flex_max}")
-    parts = {"base": _base(d)}
+    parts = {"base": _base(d, mouth)}
     for j, name in enumerate(names(d.n)):
-        parts[name] = _segment(d, j, screw_side) if j < d.n - 1 else _distal(d, screw_side)
+        parts[name] = _segment(d, j, screw_side, mouth) if j < d.n - 1 else _distal(d, screw_side, mouth)
     parts = {k: _solid(k, v) for k, v in parts.items()}
     for j in range(d.n):
         h = d.pin_len[j] / 2

@@ -39,8 +39,8 @@ class Part:
     shape: cq.Shape
     bone: int = 0
 
-    def mesh(self):
-        vs, fs = self.shape.tessellate(0.02, 0.1)
+    def mesh(self, angle=0.1):
+        vs, fs = self.shape.tessellate(0.02, angle)
         xyz = np.array([v.toTuple() for v in vs])
         for digits in (7, 6, 5, 4):
             m = tm.Trimesh(xyz, fs, process=False)

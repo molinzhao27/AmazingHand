@@ -338,12 +338,12 @@
    "project_clean": true,
    "strands": {
     "trial_index": {
-     "length_mm": 127.4,
+     "length_mm": 127.7,
      "constant_sections": {
       "stations": 211,
       "worst_error_pct": 0.1
      },
-     "transitions_worst_mm2": 0.192,
+     "transitions_worst_mm2": 0.222,
      "weakest_vs_thinner_side": 1.0,
      "thinnest_laid_mm2": 0.394
     }
@@ -406,7 +406,7 @@
       "stations": 213,
       "worst_error_pct": 0.1
      },
-     "transitions_worst_mm2": 0.16,
+     "transitions_worst_mm2": 0.157,
      "weakest_vs_thinner_side": 1.0,
      "thinnest_laid_mm2": 0.394
     }
@@ -425,9 +425,9 @@
      "length_mm": 96.9,
      "constant_sections": {
       "stations": 162,
-      "worst_error_pct": 3.8
+      "worst_error_pct": 2.8
      },
-     "transitions_worst_mm2": 0.048,
+     "transitions_worst_mm2": 0.047,
      "weakest_vs_thinner_side": 1.0,
      "thinnest_laid_mm2": 0.395
     }

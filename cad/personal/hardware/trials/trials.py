@@ -133,7 +133,7 @@ def digest(path):
 
 REUSED = {
     "index_splay_base": ("hardware/assembly/stl/index_splay_base.stl", "knuckle"),
-    **{f"index_{k}": (f"assembly/stl/index_{k}.stl", "finger") for k in ("proximal", "middle", "distal")},
+    **{f"index_{k}": (f"hardware/assembly/stl/index_{k}.stl", "finger") for k in ("proximal", "middle", "distal")},
     "thumb_carrier": ("hardware/assembly/stl/thumb_carrier.stl", "thumb_carrier"),
 }
 

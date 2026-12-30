@@ -423,7 +423,7 @@
     "angles_deg": {
       "index": [
         0.0,
-        86.0,
+        85.0,
         94.0,
         66.0
       ],
@@ -452,7 +452,7 @@
       ]
     },
     "pull_from_rest_mm": {
-      "index_flex": 14.8081,
+      "index_flex": 14.7233,
       "middle_flex": 16.1493,
       "ring_flex": 14.6181,
       "little_flex": 11.3079,
@@ -464,7 +464,7 @@
       "thumb_side": 4.8728
     },
     "free_path_mm": {
-      "index_flex": 151.892,
+      "index_flex": 151.9768,
       "middle_flex": 164.3199,
       "ring_flex": 149.3506,
       "little_flex": 124.61,
@@ -477,9 +477,9 @@
     },
     "tips_mm": {
       "index": [
-        -26.913,
-        65.08,
-        -28.041
+        -26.945,
+        65.584,
+        -28.516
       ],
       "middle": [
         -4.475,
@@ -507,7 +507,7 @@
     "angles_deg": {
       "index": [
         0.0,
-        86.0,
+        85.0,
         94.0,
         66.0
       ],
@@ -530,40 +530,40 @@
         63.0
       ],
       "thumb": [
-        32.0918,
-        26.6051,
-        39.2197
+        31.5586,
+        26.0611,
+        38.6369
       ]
     },
     "pull_from_rest_mm": {
-      "index_flex": 14.8081,
+      "index_flex": 14.7233,
       "middle_flex": 16.1493,
       "ring_flex": 14.6181,
       "little_flex": 11.3079,
-      "thumb_flex": 3.3961,
+      "thumb_flex": 3.3024,
       "index_side": 0.0,
       "middle_side": 0.0,
       "ring_side": 0.0,
       "little_side": 0.0,
-      "thumb_side": 4.3568
+      "thumb_side": 4.2854
     },
     "free_path_mm": {
-      "index_flex": 151.892,
+      "index_flex": 151.9768,
       "middle_flex": 164.3199,
       "ring_flex": 149.3506,
       "little_flex": 124.61,
-      "thumb_flex": 110.1307,
+      "thumb_flex": 110.2244,
       "index_side": 83.7557,
       "middle_side": 84.9866,
       "ring_side": 79.1613,
       "little_side": 71.6391,
-      "thumb_side": 26.9833
+      "thumb_side": 27.0547
     },
     "tips_mm": {
       "index": [
-        -26.913,
-        65.08,
-        -28.041
+        -26.945,
+        65.584,
+        -28.516
       ],
       "middle": [
         -4.475,
@@ -581,9 +581,9 @@
         -27.177
       ],
       "thumb": [
-        5.604,
-        73.098,
-        -74.456
+        4.767,
+        74.056,
+        -74.757
       ]
     }
   },

@@ -94,7 +94,8 @@ class Knuckle:
         self.base = man(self.k["moving"]["base"])
         self.steel = {n: man(s) for n, s in self.k["static_metal"].items()}
         self.lo, self.hi = self.k["limits"]
-        built = dg.build_digit(*spec.parameters(), screw_side=SCREW_SIDE[name])
+        from hardware.wear.lips import loaded
+        built = dg.build_digit(*spec.parameters(), screw_side=SCREW_SIDE[name], mouth=loaded)
         self.links = {n: man(s) for n, s in built.items() if n != "base"}
         self.F = np.asarray(spec.frame, float)
 

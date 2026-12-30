@@ -151,7 +151,7 @@
  ],
  "keeper_seating": {
   "thumb side, working pull, -1.36": {
-   "push_N": 33.7,
+   "push_N": 33.5,
    "off_centre_mm": -1.36,
    "on_cap_N": 0.0,
    "tilt_deg": 0.07,
@@ -160,25 +160,25 @@
    "strip_bending_MPa": 0.0
   },
   "thumb side, working pull, +0.00": {
-   "push_N": 33.7,
+   "push_N": 33.5,
    "off_centre_mm": 0.0,
-   "on_cap_N": 2.44,
+   "on_cap_N": 2.41,
    "tilt_deg": 1.77,
    "worst_axis_movement_mm": 0.036,
    "peak_PETG_MPa": 14.3,
-   "strip_bending_MPa": 16.8
+   "strip_bending_MPa": 16.6
   },
   "thumb side, working pull, +1.36": {
-   "push_N": 33.7,
+   "push_N": 33.5,
    "off_centre_mm": 1.36,
-   "on_cap_N": 10.07,
+   "on_cap_N": 9.99,
    "tilt_deg": 1.86,
    "worst_axis_movement_mm": 0.033,
-   "peak_PETG_MPa": 13.0,
-   "strip_bending_MPa": 68.9
+   "peak_PETG_MPa": 12.9,
+   "strip_bending_MPa": 68.3
   },
   "little side, working pull, -1.36": {
-   "push_N": 37.0,
+   "push_N": 36.8,
    "off_centre_mm": -1.36,
    "on_cap_N": 0.0,
    "tilt_deg": 0.08,
@@ -187,22 +187,22 @@
    "strip_bending_MPa": 0.0
   },
   "little side, working pull, +0.00": {
-   "push_N": 37.0,
+   "push_N": 36.8,
    "off_centre_mm": 0.0,
-   "on_cap_N": 2.79,
-   "tilt_deg": 1.76,
+   "on_cap_N": 2.77,
+   "tilt_deg": 1.77,
    "worst_axis_movement_mm": 0.036,
-   "peak_PETG_MPa": 14.0,
-   "strip_bending_MPa": 19.2
+   "peak_PETG_MPa": 13.9,
+   "strip_bending_MPa": 19.1
   },
   "little side, working pull, +1.36": {
-   "push_N": 37.0,
+   "push_N": 36.8,
    "off_centre_mm": 1.36,
-   "on_cap_N": 11.12,
+   "on_cap_N": 11.06,
    "tilt_deg": 1.85,
    "worst_axis_movement_mm": 0.032,
    "peak_PETG_MPa": 12.7,
-   "strip_bending_MPa": 76.0
+   "strip_bending_MPa": 75.6
   },
   "all five at 12 N, +0.00": {
    "push_N": 60.0,
@@ -243,39 +243,39 @@
  },
  "travel": {
   "index_flex": {
-   "desk_N": 7.54,
-   "lost_ptfe_mm": 1.97,
-   "lost_coil_mm": 0.52,
-   "drum_left_ptfe_mm": 6.43,
-   "drum_left_coil_mm": 7.89
+   "desk_N": 7.47,
+   "lost_ptfe_mm": 1.95,
+   "lost_coil_mm": 0.51,
+   "drum_left_ptfe_mm": 6.29,
+   "drum_left_coil_mm": 7.73
   },
   "middle_flex": {
-   "desk_N": 8.18,
-   "lost_ptfe_mm": 2.18,
+   "desk_N": 8.25,
+   "lost_ptfe_mm": 2.2,
    "lost_coil_mm": 0.57,
-   "drum_left_ptfe_mm": 3.56,
-   "drum_left_coil_mm": 5.17
+   "drum_left_ptfe_mm": 3.39,
+   "drum_left_coil_mm": 5.02
   },
   "ring_flex": {
-   "desk_N": 7.32,
-   "lost_ptfe_mm": 1.91,
-   "lost_coil_mm": 0.51,
-   "drum_left_ptfe_mm": 5.9,
-   "drum_left_coil_mm": 7.3
+   "desk_N": 7.21,
+   "lost_ptfe_mm": 1.88,
+   "lost_coil_mm": 0.5,
+   "drum_left_ptfe_mm": 5.91,
+   "drum_left_coil_mm": 7.29
   },
   "little_flex": {
-   "desk_N": 6.18,
-   "lost_ptfe_mm": 1.58,
-   "lost_coil_mm": 0.45,
-   "drum_left_ptfe_mm": 9.9,
-   "drum_left_coil_mm": 11.03
+   "desk_N": 6.03,
+   "lost_ptfe_mm": 1.54,
+   "lost_coil_mm": 0.44,
+   "drum_left_ptfe_mm": 10.22,
+   "drum_left_coil_mm": 11.32
   },
   "thumb_flex": {
-   "desk_N": 3.6,
-   "lost_ptfe_mm": 0.91,
-   "lost_coil_mm": 0.34,
-   "drum_left_ptfe_mm": 21.45,
-   "drum_left_coil_mm": 22.02
+   "desk_N": 3.55,
+   "lost_ptfe_mm": 0.89,
+   "lost_coil_mm": 0.33,
+   "drum_left_ptfe_mm": 25.44,
+   "drum_left_coil_mm": 26.0
   },
   "index_side": {
    "desk_N": 7.65,
@@ -306,11 +306,11 @@
    "drum_left_coil_mm": 6.69
   },
   "thumb_side": {
-   "desk_N": 7.29,
-   "lost_ptfe_mm": 2.0,
-   "lost_coil_mm": 0.56,
-   "drum_left_ptfe_mm": 3.89,
-   "drum_left_coil_mm": 5.33
+   "desk_N": 7.16,
+   "lost_ptfe_mm": 1.97,
+   "lost_coil_mm": 0.55,
+   "drum_left_ptfe_mm": 3.53,
+   "drum_left_coil_mm": 4.94
   }
  },
  "cut_list": {

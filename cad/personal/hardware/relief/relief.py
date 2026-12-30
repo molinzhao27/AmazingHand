@@ -31,7 +31,7 @@ TAB_MIN, TAB_MAX = Y0 + r.Y_IN + TAB_REAR, Y0 + r.Y_OUT + TAB_REAR
 TAB_TOP = r.TOTAL_H + r.TAB_UP
 
 # ---- lid with a stop for the drive half
-STOP = (55.0, 57.1)                              # bridge across the lid slot, y in the coupler's frame
+STOP = (r.LEN - 66.0, r.LEN - 63.9)                              # bridge across the lid slot, y in the coupler's frame
 STOP_JOINT = STOP[0] + r.DRIVE_PIN0 + r.PIN_SLOT # furthest butt face of the drive half
 STOP_GRIP = r.TOTAL_H - 1.0 - 0.8 - r.BASE_TOP  # drive tab on the bridge: top 1 below the lid face, 0.8 chamfer
 PAYOUT_SPARE = STOP_JOINT - r.Y_REST             # was 5.0 without the stop

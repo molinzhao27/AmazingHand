@@ -4,7 +4,7 @@
  "frame": "line along +Y from servo (y = 0) to hand, x = 0 on the line, z = 0 mounting face",
  "envelope": {
   "width": 24.0,
-  "length": 116.0,
+  "length": 126.0,
   "height_lid": 22.2,
   "height_tab": 28.7,
   "rack_pitch": 28.0
@@ -13,7 +13,7 @@
   "x": 0.0,
   "z": 10.7,
   "servo_face_y": 0.0,
-  "hand_face_y": 116.0
+  "hand_face_y": 126.0
  },
  "sheath_seat": {
   "slot": 2.2,
@@ -22,7 +22,7 @@
   "line_slot": 0.9,
   "stop_y": {
    "servo": 8.0,
-   "hand": 108.0
+   "hand": 118.0
   }
  },
  "mount": {
@@ -34,7 +34,7 @@
    ],
    [
     -7.8,
-    110.0
+    120.0
    ]
   ],
   "clear_hole": 3.4,
@@ -45,23 +45,23 @@
    ],
    [
     7.8,
-    110.0
+    120.0
    ]
   ]
  },
  "travel": {
-  "total": 40.25,
-  "useful": 31.0,
+  "total": 45.25,
+  "useful": 36.0,
   "spare_hand_end": 5.0,
   "spare_servo_end": 4.25,
-  "tab_centre_y_at_0": 95.8,
-  "tab_centre_y_at_31": 64.8
+  "tab_centre_y_at_0": 105.8,
+  "tab_centre_y_at_36": 69.8
  },
  "shuttle_length": {
   "hand": 22.55,
-  "drive": 29.2
+  "drive": 34.2
  },
- "magnet_nearest_servo_face": 42.0,
+ "magnet_nearest_servo_face": 47.0,
  "bom_one_module": [
   {
    "item": "Disc magnet 12 x 10 mm, N45, nickel plated (supermagnete S-12-10-N or equal)",
@@ -109,20 +109,20 @@
    "qty": 1,
    "size_mm": [
     24.0,
-    116.0,
+    126.0,
     19.2
    ],
-   "solid_cm3": 25.19,
+   "solid_cm3": 26.91,
    "orientation": "floor on the bed"
   },
   "lid": {
    "qty": 1,
    "size_mm": [
     24.0,
-    116.0,
+    126.0,
     10.85
    ],
-   "solid_cm3": 6.75,
+   "solid_cm3": 7.31,
    "orientation": "face with the text on the bed"
   },
   "hand_body": {
@@ -149,20 +149,20 @@
    "qty": 1,
    "size_mm": [
     17.2,
-    29.2,
+    34.2,
     18.2
    ],
-   "solid_cm3": 4.34,
+   "solid_cm3": 5.24,
    "orientation": "flat side on the bed"
   },
   "drive_cap": {
    "qty": 1,
    "size_mm": [
     17.2,
-    29.0,
+    34.0,
     6.55
    ],
-   "solid_cm3": 1.13,
+   "solid_cm3": 1.31,
    "orientation": "countersinks on the bed, feet up"
   }
  }

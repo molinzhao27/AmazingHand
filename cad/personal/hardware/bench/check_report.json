@@ -33,15 +33,15 @@
  "ten_runs_clear_to_the_knuckles": {
   "pass": true,
   "radial_gap_mm": {
-   "index_flex": 0.2664,
-   "middle_flex": 0.2849,
-   "ring_flex": 0.39,
-   "little_flex": 0.4226,
+   "index_flex": 0.4486,
+   "middle_flex": 0.5318,
+   "ring_flex": 0.5967,
+   "little_flex": 0.5721,
    "thumb_flex": 0.9882,
-   "index_side": 0.2497,
-   "middle_side": 0.4761,
-   "ring_side": 0.4481,
-   "little_side": 0.292,
+   "index_side": 0.3987,
+   "middle_side": 0.3692,
+   "ring_side": 0.3949,
+   "little_side": 0.3911,
    "thumb_side": 0.9855
   }
  },

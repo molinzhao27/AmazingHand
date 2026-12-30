@@ -1,25 +1,25 @@
 {
  "parts": {
   "base": {
-   "volume_mm3": 1897.744,
+   "volume_mm3": 1898.19,
    "removed_mm3": 6.116,
    "added_mm3": 0.0,
    "solids": 1
   },
   "proximal": {
-   "volume_mm3": 4948.876,
+   "volume_mm3": 4949.261,
    "removed_mm3": 491.374,
    "added_mm3": 0.0,
    "solids": 1
   },
   "middle": {
-   "volume_mm3": 2557.762,
-   "removed_mm3": 79.649,
+   "volume_mm3": 2559.806,
+   "removed_mm3": 79.648,
    "added_mm3": 0.0,
    "solids": 1
   },
   "distal": {
-   "volume_mm3": 1711.57,
+   "volume_mm3": 1712.725,
    "removed_mm3": 96.323,
    "added_mm3": 0.0,
    "solids": 1
@@ -31,7 +31,7 @@
   "rest": 0.0,
   "straight": -0.665,
   "curl": 0.124,
-  "fist": 0.029,
+  "fist": 0.114,
   "mcp_held": 4.746,
   "mcp_open_rest_bent": 7.129,
   "limit": 0.327
@@ -74,7 +74,7 @@
   "distal": true
  },
  "step_solids": 12,
- "step_volume_error_mm3": 0.044,
+ "step_volume_error_mm3": 0.041,
  "checks": {
   "only_removes_material": true,
   "one_solid_each": true,

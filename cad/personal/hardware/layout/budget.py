@@ -16,6 +16,7 @@ from ..splay import module as spring_cad
 LAYOUT = P.read("layout/layout.json")
 MOTION = P.read("assembly/interference.json")
 DYN = P.read("dynamics/trajectory.json")
+TAUT = P.read("wear/travel.json")["lines"]
 POSTURES = P.read("assembly/postures.json")
 RETURNS = P.read("splay/geometry.json")
 # Spread force also depends on gravity and return bias, measured values absent.
@@ -29,6 +30,10 @@ ASSUME = {
         digit_turn_fraction=0.5,
         added_N=0.0,
         edge=False,
+    ),
+    "full_wrap": dict(
+        mu=0.12, EA_N=8000.0, PTFE_MPa=600.0, digit_turn_fraction=1.0,
+        added_N=0.0, edge=False,
     ),
     "adverse": dict(
         mu=0.21,
@@ -72,20 +77,20 @@ def analyze(c, mu, EA_N, PTFE_MPa, digit_turn_fraction, added_N, edge):
     tube = LAYOUT["lines"][c]
     r = port["radius"]
     start, end = MOTION["range_relative_rest_mm"][c]
-    q = max(
-        sum(o["angles_deg"][n][1:]) if k == "flex" else o["angles_deg"][n][0]
-        for o in POSTURES.values()
-    )
+    line = TAUT[c]
+    # The pull through the first joint already sees all previous turns.
+    # The distal tension sees the full set. Use half the extra wrap for
+    # distributed joint work and separately screen full wrap at the same mu.
+    first = line["max_upstream_deg"][0]
+    hand_turn = first + digit_turn_fraction * (line["max_turn_deg"] - first)
     sleeve = tube["sheath_mm"]
     inside = max(o["free_path_mm"][c] for o in POSTURES.values())
     delta = mu * radians(tube["turn_deg"])
-    turn = delta + mu * radians(
-        P.hand["approach"]["guides"][c]["turn_deg"][0] + digit_turn_fraction * q
-    )
-    geometric = end - start
+    turn = delta + mu * radians(hand_turn)
+    geometric = line["stroke_mm"]
     spring = 0.0
     if c in P.splay:
-        geometric = RETURNS[n]["stroke_mm"]
+        geometric = max(geometric, RETURNS[n]["stroke_mm"])
         force = finger_force(n, edge)
     else:
         force = max(DYN["peak_line_N"][c], transmission.LOADS.get(c, [0, 0])[1])
@@ -125,6 +130,10 @@ def analyze(c, mu, EA_N, PTFE_MPa, digit_turn_fraction, added_N, edge):
         rejected.append("release window")
     return dict(
         geometric_mm=geometric,
+        center_guide_mm=end-start,
+        taut_mm=line["stroke_mm"],
+        hand_turn_deg=hand_turn,
+        sleeve_turn_deg=tube["turn_deg"],
         hand_N=force + added_N,
         required_N=required,
         desk_N=desk,
@@ -221,6 +230,7 @@ def main():
                 "upper_mm",
                 "remaining_mm",
                 "nominal_issues",
+                "full_wrap_issues",
                 "adverse_issues",
             ]
         )
@@ -238,6 +248,7 @@ def main():
                     r["upper_mm"],
                     r["drum_left_mm"],
                     " & ".join(r["issues"]),
+                    " & ".join(out["channels"]["full_wrap"][c]["issues"]),
                     " & ".join(out["channels"]["adverse"][c]["issues"]),
                 ]
             )

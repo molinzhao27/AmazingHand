@@ -10,6 +10,7 @@ from .paths import HW, HERE
 OUT = HERE / "plates"
 JOBS = {
     "dummy_drum_mount": [HW / "drum_test/dummy_servo.stl"],
+    "wear_pair": sorted((HW / "wear/stl").glob("*.stl")),
     "sheath_test": sorted((HW / "sheaths/stl").glob("*.stl")),
     "rear_comb": [HERE / "stl/rear_comb.stl"],
     "front_comb": [HERE / "stl/front_comb.stl"],
@@ -48,7 +49,7 @@ def run(n):
 
 
 if __name__ == "__main__":
-    assert all(len(JOBS[k]) == v for k, v in zip(JOBS, [1, 3, 1, 1, 5, 6, 4], strict=True))
+    assert all(len(JOBS[k]) == v for k, v in zip(JOBS, [1, 2, 3, 1, 1, 5, 6, 4], strict=True))
     OUT.mkdir(exist_ok=True)
     with ProcessPoolExecutor(3) as pool:
         projects = dict(zip(JOBS, pool.map(run, JOBS)))

@@ -24,7 +24,7 @@ from .parts import (
     load_interfaces,
     module_parts,
     prepare,
-    reused_parts,
+    finger_parts,
 )
 from .poses import presets
 
@@ -39,13 +39,34 @@ def assemble(data, keep_frame=False):
         base.shape.exportBrep(str(palm_file))
     else:
         base = Part("palm_10", cq.Shape.importBrep(str(palm_file)).Solids()[0], "frame")
-    return [base, *(p for p in elements if p.kind != "frame"), *reused_parts()]
+    return [base, *(p for p in elements if p.kind != "frame"), *finger_parts()]
 
 
 def print_orientation(part, mesh):
     """Find a flat footprint for a carrier. The heel is already a mounting face."""
     if part.kind == "frame":
         t = tm.transformations.rotation_matrix(np.pi / 2, [1.0, 0.0, 0.0])
+    elif part.kind == "link" or part.name == "thumb_base":
+        from mechanism import dimensions
+        from rig import rx, transform
+
+        n, k = part.name.split("_")
+        d = dimensions()[n]
+        world = d.frame
+        if k != "base":
+            j = digit.names(len(d.lengths)).index(k)
+            for i in range(j + 1):
+                world = world @ transform(rx(-d.rest[i]))
+                if i < j:
+                    world = world @ transform(t=(0, d.lengths[i], 0))
+        t = np.linalg.inv(world)
+        if k != "base":
+            local = mesh.copy().apply_transform(t)
+            flat = np.where(local.face_normals[:, 2] < -0.99, local.area_faces, 0.0)
+            normal = local.face_normals[np.argmax(flat)]
+            tilt = -np.arctan2(normal[1], -normal[2])
+            t = tm.transformations.rotation_matrix(tilt, [1.0, 0.0, 0.0]) @ t
+        t[:3, 3] = 0
     elif part.name == "thumb_carrier":
         from mechanism import dimensions
 
@@ -102,6 +123,8 @@ def export_step(parts):
         s = digit.step_link(p.shape) if p.kind == "link" else p.shape
         if p.kind == "frame":
             s = step_palm(s)
+        if p.name == "ring_base":
+            s = digit.step_link(s)
         if len(s.Solids()) != 1 or not s.isValid():
             raise ValueError(f"Need a single valid part for {p.name}")
         asm.add(s, name=p.name, color=cq.Color("#" + COLORS[p.kind]))
@@ -110,12 +133,15 @@ def export_step(parts):
     reloaded = cq.importers.importStep(str(path)).solids().vals()
     if len(reloaded) != len(parts):
         raise ValueError(("Missing part", len(reloaded), len(parts)))
+    from .wear.solids import mesh as step_mesh
+
     errors = []
     for a, b in zip(parts, reloaded, strict=True):
         dv = abs(a.shape.Volume(1.0e-7) - b.Volume(1.0e-7))
         dc = (a.shape.Center() - b.Center()).Length
         if not b.isValid() or dv > 0.01 or dc > 0.001:
             raise ValueError((a.name, b.isValid(), dv, dc))
+        step_mesh(a.name, b)
         errors.append((dv, dc))
     path.replace(ASM / "hand_10.step")
     return {
@@ -144,14 +170,14 @@ def export_parts(parts):
         np.savez_compressed(MODELS / (p.name + ".npz"), v=m.vertices, f=m.faces)
         if p.kind in ("steel", "pin"):
             continue
-        if p.reuse:
-            path = HERE / p.reuse / (p.name + ".stl")
-        else:
-            # Do not confuse the four spreading bases with the original fixed ones.
-            path = ASM / "stl" / (p.name.replace("_base", "_splay_base") + ".stl")
-            oriented, T = print_orientation(p, m)
-            meta["print_to_hand"] = T
-            oriented.export(path)
+        # Do not confuse the four spreading bases with the original fixed ones.
+        name = (
+            p.name if p.name == "thumb_base" else p.name.replace("_base", "_splay_base")
+        )
+        path = ASM / "stl" / (name + ".stl")
+        oriented, T = print_orientation(p, m)
+        meta["print_to_hand"] = T
+        oriented.export(path)
         check = tm.load_mesh(path)
         if (
             not check.is_volume

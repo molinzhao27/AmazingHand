@@ -87,7 +87,7 @@ def presets(kin):
     # Full closure stays inside the positive physical tab limits. The loose
     # curl used in the five-tendon comparison has the thumb on the inside.
     closed = {
-        "index": np.r_[0.0, 86.0, 94.0, 66.0],
+        "index": np.r_[0.0, 85.0, 94.0, 66.0],
         "middle": np.r_[0.0, 76.0, 94.0, 66.0],
         "ring": np.r_[0.0, 75.0, 94.0, 66.0],
         "little": np.r_[0.0, 73.0, 91.0, 63.0],

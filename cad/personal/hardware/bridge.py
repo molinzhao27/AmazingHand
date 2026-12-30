@@ -135,6 +135,12 @@ def palm(data, modules):
             raise ValueError(f"{p.name} has no attachment land")
     # Cut the guide windows in the arms before attaching precision joint faces.
     body = body.cut(*tools).clean()
+    from .wear import lips
+    fairleads = []
+    for key in lips.HEEL_KEYS:
+        c, axis, toward, bore, r, angle, depth = lips.heel_lip(data, key)
+        fairleads += lips.bent(c, axis, toward, r, angle, depth, bore, lead=lips.LEAD.get(key, 0.3), first=8.0 if key == "thumb_flex" else 5.0)
+    body = body.cut(*fairleads).clean()
     result = body.fuse(*(p.shape for p in fixed)).clean()
     if len(result.Solids()) != 1 or not result.isValid():
         raise ValueError(("Detached or invalid palm", len(result.Solids())))

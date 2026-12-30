@@ -62,7 +62,7 @@ RACK = dict(
     sheath="tube",
     line="flex",
 )
-SPLIT = P.read("assembly/interference.json")["range_relative_rest_mm"]
+SPLIT = {n: v["range_mm"] for n,v in P.read("wear/travel.json")["lines"].items()}
 ORIGIN = np.array([0.0, P.y_wrist, P.axis])
 
 

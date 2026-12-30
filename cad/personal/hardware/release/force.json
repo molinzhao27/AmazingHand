@@ -398,17 +398,17 @@
  ],
  "loads": {
   "servo_stall_n": {
-   "curl": 264,
+   "curl": 225,
    "splay": 548
   },
   "stall_on_drive_shuttle": {
    "curl": {
-    "dowel_bending_mpa": 157,
-    "plastic_under_dowel_mpa": 11.6,
-    "shuttle_on_end_wall_mpa": 1.5
+    "dowel_bending_mpa": 134,
+    "plastic_under_dowel_mpa": 9.9,
+    "shuttle_on_end_wall_mpa": 1.3
    },
    "splay": {
-    "dowel_bending_mpa": 326,
+    "dowel_bending_mpa": 325,
     "plastic_under_dowel_mpa": 24.0,
     "shuttle_on_end_wall_mpa": 3.1
    }

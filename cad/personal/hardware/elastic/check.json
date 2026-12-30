@@ -36,7 +36,7 @@
    "head_fits": true
   }
  },
- "worst_constant_section_error_pct": 3.8,
+ "worst_constant_section_error_pct": 2.8,
  "weakest_transition_vs_thinner_side": 1,
  "widest_corner_to_corner_mm": 1.49,
  "caliper_0p1mm": {

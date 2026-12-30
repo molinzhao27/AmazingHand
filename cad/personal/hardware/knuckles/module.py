@@ -171,6 +171,7 @@ def _tongue(g):
 
 
 def _base(g):
+    from hardware.wear.lips import loaded
     d, h = g.d, g.half
     pal = dg.PALMAR_FLAT - g.R
     # Ears as in digits/digit.py, but 45 deg dorsal corners: this part prints dorsal side down.
@@ -198,7 +199,7 @@ def _base(g):
     tools = [
         g.cyl(dg.PIN_RUN_D / 2, -30, 30),
         g.bore(dg.CHANNEL_D, 0, zr, 1.0, g.P),  # flexor
-        g.flare(0, mouth, zr), g.flare(0, slot + g.P, zr),
+        g.flare(0, mouth, zr), loaded(d, 0, True, slot, zr),
         g.bore(dg.CHANNEL_D, 0, g.r, knot1 - 0.5, g.P),  # elastic that straightens the finger
         g.flare(0, slot + g.P, g.r),
         g.box(-pw, pw, knot1 - pl, knot1, g.r - 1.7, g.R + 1),
@@ -250,18 +251,25 @@ def _entry(raw, g, u, z):
     return probe.BoundingBox().ymin
 
 
-def _fixed(g):
+def _fixed(g, start=5.0):
+    from hardware.wear.lips import entry, bent
     raw = _fixed_solid(g)
     zr, a = -g.r, g.k.arm
     ye = {k: _entry(raw, g, u, zr) for k, u in (("flex", 0), ("side", a), ("return", -a))}
     v = {k: y + g.P for k, y in ye.items()}
+    def guide(kind, u):
+        at = np.array([g.s * u, ye[kind], zr])
+        c, axis, toward, bore, r, angle, depth = entry(g, raw, kind, dimensions()[g.name].frame, at)
+        arc, lead = bent(c, axis, toward, r, angle, depth, bore, lead=1.0, first=start)
+        return arc.fuse(lead)
+
     exit_v = -1.6
     tools = [
         g.cyl(dg.PIN_PRESS_D / 2, g.pin0, 30),
         g.cyl(DRIFT_D / 2, -30, g.pin0 + 0.5),
         g.box(-1.9, 1.9, 2.4, 9, g.z2 - 1, 30),  # window over the elastic's knot
-        g.bore(dg.CHANNEL_D, 0, zr, -40, 0), g.flare(0, exit_v, zr), g.flare(0, v["flex"] + 0.3, zr, 1.4),
-        g.bore(PULL_D, a, zr, -40, 0), g.flare(a, WALL_V, zr, 1.0), g.flare(a, v["side"] + 0.3, zr, 1.15),
+        g.bore(dg.CHANNEL_D, 0, zr, -40, 0), g.flare(0, exit_v, zr), guide("flex", 0),
+        g.bore(PULL_D, a, zr, -40, 0), g.flare(a, WALL_V, zr, 1.0), guide("side", a),
         g.bore(CORD_D, -a, zr, -40, 0),
         g.cyl(PILOT / 2, zr, 30, -a, CLAMP_V), g.cyl(KEY_D / 2, zr + 5.2, 30, -a, CLAMP_V),
         g.cyl(PILOT / 2, g.z2 - 1, 30, 0, PLAY_V),
@@ -281,7 +289,7 @@ def _grub(g, u, v, z0, length):
 @lru_cache(maxsize=None)
 def _local(name):
     g = Geometry(name, dimensions()[name])
-    fixed, entry = _fixed(g)
+    fixed, entry = _fixed(g, 8.0 if name == "index" else 5.0)
     base = dg._solid(name + " base", _base(g))
     fixed = dg._solid(name + " fixed", fixed)
     cord = 1.2

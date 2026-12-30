@@ -68,6 +68,77 @@
     },
     "part_grams": 5.06
   },
+  "wear_pair": {
+    "parts": [
+      "finger_lips",
+      "port_lips"
+    ],
+    "time": "27m 49s",
+    "grams_total": 6.74,
+    "grams_support": 0.0,
+    "grams_brim": 0.11,
+    "printed_xy_mm": [
+      [
+        99.4,
+        116.4
+      ],
+      [
+        160.6,
+        143.6
+      ]
+    ],
+    "smallest_part_gap_mm": 8.0,
+    "slicer_warnings": [
+      "bed_temperature_too_high_than_filament",
+      "not_support_traditional_timelapse"
+    ],
+    "settings_in_gcode": {
+      "layer_height": "0.16",
+      "wall_loops": "4",
+      "sparse_infill_density": "40%",
+      "brim_type": "outer_only",
+      "brim_width": "3",
+      "enable_prime_tower": "0",
+      "support_on_build_plate_only": "1",
+      "enable_support": "0",
+      "filament_type": "PETG",
+      "printer_settings_id": "Anycubic Kobra X 0.4 nozzle",
+      "nozzle_temperature": "230",
+      "textured_plate_temp": "75",
+      "curr_bed_type": "Textured PEI Plate",
+      "support_type": "tree(auto)",
+      "support_threshold_angle": "25"
+    },
+    "overhangs_reaching_2mm_or_starting_in_air": {},
+    "checks": {
+      "part_count": true,
+      "petg_only": true,
+      "settings_applied": true,
+      "kobra_x_0.4": true,
+      "brim_printed": true,
+      "supports_as_planned": true,
+      "on_bed": true,
+      "placed_as_laid_out": true,
+      "brims_separate": true,
+      "no_unsupported_start_in_air": true,
+      "project_3mf_clean": true,
+      "project_3mf_reslices_the_same": true
+    },
+    "project_3mf": {
+      "gcode_inside": false,
+      "personal_text_hits": 0,
+      "printer_connection_fields_set": [],
+      "printer_preset": "Anycubic Kobra X 0.4 nozzle",
+      "filament_type": [
+        "PETG"
+      ],
+      "resliced": {
+        "time": "27m 49s",
+        "grams_total": 6.74
+      }
+    },
+    "part_grams": 6.63
+  },
   "sheath_test": {
     "parts": [
       "end_drive",
@@ -362,18 +433,18 @@
       "hand_cap",
       "lid"
     ],
-    "time": "2h 30m 13s",
-    "grams_total": 44.98,
+    "time": "2h 37m 45s",
+    "grams_total": 48.41,
     "grams_support": 0.0,
-    "grams_brim": 0.63,
+    "grams_brim": 0.67,
     "printed_xy_mm": [
       [
         49.0,
-        69.4
+        64.4
       ],
       [
         211.0,
-        190.6
+        195.6
       ]
     ],
     "smallest_part_gap_mm": 8.0,
@@ -440,11 +511,11 @@
         "PETG"
       ],
       "resliced": {
-        "time": "2h 30m 11s",
-        "grams_total": 44.98
+        "time": "2h 37m 40s",
+        "grams_total": 48.41
       }
     },
-    "part_grams": 44.35
+    "part_grams": 47.74
   },
   "first_shuttles": {
     "parts": [
@@ -453,18 +524,18 @@
       "hand_body",
       "hand_cap"
     ],
-    "time": "50m 37s",
-    "grams_total": 11.11,
+    "time": "52m 58s",
+    "grams_total": 12.18,
     "grams_support": 0.0,
-    "grams_brim": 0.26,
+    "grams_brim": 0.27,
     "printed_xy_mm": [
       [
         81.0,
-        112.8
+        110.3
       ],
       [
         179.0,
-        147.2
+        149.7
       ]
     ],
     "smallest_part_gap_mm": 8.0,
@@ -532,10 +603,10 @@
         "PETG"
       ],
       "resliced": {
-        "time": "50m 40s",
-        "grams_total": 11.11
+        "time": "52m 59s",
+        "grams_total": 12.18
       }
     },
-    "part_grams": 10.85
+    "part_grams": 11.91
   }
 }
