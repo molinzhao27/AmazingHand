@@ -1,0 +1,436 @@
+{
+  "scope": "Middle and ring check cord cartridges. Calculated from CAD. Nothing printed, threaded or loaded.",
+  "checks": {
+    "starts_from_the_approved_parts": true,
+    "only_removes_material": true,
+    "walls_as_index_or_thicker": true,
+    "spring_and_screw_inside_the_old_outline": true,
+    "spring_free_over_the_whole_joint_range": true,
+    "spring_within_rating": true,
+    "cord_follows_the_simulated_law": true,
+    "nothing_overlaps_in_any_pose": true,
+    "probes_do_collide": true,
+    "base_slides_on_with_the_knot_in": true,
+    "clamp_screw_open_on_the_bench": true,
+    "print_files_closed": true
+  },
+  "poses_checked": 33,
+  "overlaps_mm3": {},
+  "least_gap_mm_up_to_3": {
+    "other digit": [
+      3.0,
+      "all, MCP held"
+    ],
+    "ten lines": [
+      1.2999999511360874,
+      "clear, spread 100%"
+    ],
+    "fixed knuckle": [
+      0.34691753033473643,
+      "all, MCP held"
+    ],
+    "other cartridge": [
+      3.0,
+      "all, MCP held"
+    ]
+  },
+  "little_finger": {
+    "published": false,
+    "reason": "spare spring travel at each end, mm; the index trial was given 0.6",
+    "whole_joint_range": 0.11576751942804088,
+    "eight_hand_poses": 0.5983224078270166
+  },
+  "fingers": {
+    "middle": {
+      "bench": {
+        "parts": {
+          "base": {
+            "approved_mm3": 2631.0607,
+            "start_error_mm3": 4.081398310518125e-05,
+            "removed_mm3": 6.305750426296527,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "proximal": {
+            "approved_mm3": 7481.8878,
+            "start_error_mm3": -2.4870814741007052e-05,
+            "removed_mm3": 639.2304064410882,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "middle": {
+            "approved_mm3": 3325.79,
+            "start_error_mm3": 2.895204488595482e-06,
+            "removed_mm3": 102.01057174859534,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "distal": {
+            "approved_mm3": 2196.0066,
+            "start_error_mm3": -3.487630192466895e-05,
+            "removed_mm3": 129.2285373928239,
+            "added_mm3": 0.0,
+            "solids": 1
+          }
+        },
+        "walls_mm": {
+          "base: tunnel to curl line": 0.8999999999999998,
+          "base: plastic the knot bears on": 2.2924408638153992,
+          "base: knot seat to spread line pocket": 2.9,
+          "proximal: trough to centre tunnels": 1.5446834637112916,
+          "proximal: trough to MCP socket": 4.230433784257586,
+          "proximal: trough to PIP slot": 5.013607511798839,
+          "proximal: trough to PIP dowel": 10.272748889108742,
+          "proximal: trough to dorsal clamp": 3.1747180419969903,
+          "proximal: funnels to centre tunnels": 0.9058716487985233,
+          "middle: tunnel to centre tunnels": 0.8999999999999998,
+          "middle: tunnel to dowels": 3.6801798291836225,
+          "middle: tunnel to dorsal clamp": 1.7505615251781175,
+          "distal: groove floor to dowel": 0.6499999999999999,
+          "distal: tunnel to dorsal elastic": 1.1932258903537551,
+          "distal: tunnel to flexor pocket": 1.7366472999780294,
+          "distal: screw to flexor pocket": 2.6853274261997435,
+          "distal: screw to dorsal elastic and clamp": 3.074311210133673,
+          "distal: side hole to screw": 2.2500000000000115,
+          "rib between the two grooves": 0.7
+        },
+        "bought_parts_outside_outline_mm3": {
+          "spring": 0.0,
+          "clamp_screw": 0.0
+        },
+        "section_kept": {
+          "area": 0.8728036459331919,
+          "finger_bending": 0.8935523486387644,
+          "sideways_bending": 0.7781871672369054
+        },
+        "trough_mm": 27.403488020791542,
+        "least_spare_travel_mm": 0.5999999999999996,
+        "spring_open_mm": {
+          "rest": 3.552713678800501e-15,
+          "straight": -0.4955891779689203,
+          "spread": -0.4955891779689203,
+          "curl": 0.0038875143059620143,
+          "clear": 3.552713678800501e-15,
+          "folded": -0.2534777022694179,
+          "fist": -0.2534777022694179,
+          "point": -0.2534777022694179,
+          "MCP open, rest bent": 8.253488020791544
+        },
+        "drawn_cord_minus_law_mm": {
+          "rest": 3.552713678800501e-15,
+          "straight": 0.020848255929077908,
+          "spread": 0.020848255929077908,
+          "curl": -0.006851708039587123,
+          "clear": 3.552713678800501e-15,
+          "folded": 0.012720709691723897,
+          "fist": 0.012720709691723897,
+          "point": 0.012720709691723897
+        },
+        "mujoco_length_law_error_mm": 6.394884621840902e-14,
+        "cord_length_mm": 79.08780238231128
+      },
+      "access": {
+        "finger alone": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "straight": {
+          "4 mm": ">60",
+          "10 mm": [
+            16.74,
+            "ring_distal"
+          ]
+        },
+        "rest, index folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest, ring folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest, little folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest, all others folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        }
+      },
+      "files": {
+        "base": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            19.0551262,
+            24.7131939,
+            12.7720003
+          ],
+          "size_change_mm": 0.0,
+          "volume_mm3": 2624.926553127538
+        },
+        "proximal": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            15.0356541,
+            62.3214645,
+            12.7211065
+          ],
+          "size_change_mm": 1.9073486328125e-06,
+          "volume_mm3": 6838.716236656724
+        },
+        "middle": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            13.6425972,
+            38.7647018,
+            11.5167017
+          ],
+          "size_change_mm": 9.5367431640625e-07,
+          "volume_mm3": 3221.7943469284887
+        },
+        "distal": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            12.5252047,
+            30.5940323,
+            10.8257275
+          ],
+          "size_change_mm": 1.9073486328125e-06,
+          "volume_mm3": 2066.0660669498243
+        }
+      },
+      "effect": {
+        "no_cord": {
+          "rest": 25.14819693894126,
+          "straight": 0.6829639473324276,
+          "fist": 8.574944744906466
+        },
+        "with_cord": {
+          "rest": 3.4423649474989335,
+          "straight": 0.6829639473324276,
+          "fist": 6.901377073491597
+        }
+      },
+      "controls": {
+        "must_collide": {
+          "spring 0.4 mm inwards": true,
+          "cord 0.6 mm inwards": true,
+          "knot 0.6 mm forwards": true
+        },
+        "knot_overlap_while_sliding_on_mm3": 0.0
+      }
+    },
+    "ring": {
+      "bench": {
+        "parts": {
+          "base": {
+            "approved_mm3": 2172.2842,
+            "start_error_mm3": 3.573589492589235e-05,
+            "removed_mm3": 6.240246475256754,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "proximal": {
+            "approved_mm3": 5918.8768,
+            "start_error_mm3": -1.0459540135343559e-05,
+            "removed_mm3": 548.3919323942418,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "middle": {
+            "approved_mm3": 2748.764,
+            "start_error_mm3": 8.023455393413315e-06,
+            "removed_mm3": 82.58822835611045,
+            "added_mm3": 0.0,
+            "solids": 1
+          },
+          "distal": {
+            "approved_mm3": 1789.2279,
+            "start_error_mm3": 2.8179855235066498e-05,
+            "removed_mm3": 114.08325622129678,
+            "added_mm3": 0.0,
+            "solids": 1
+          }
+        },
+        "walls_mm": {
+          "base: tunnel to curl line": 0.8999999999999998,
+          "base: plastic the knot bears on": 2.0913007337370693,
+          "base: knot seat to spread line pocket": 2.3000000000000003,
+          "proximal: trough to centre tunnels": 1.4638585407291327,
+          "proximal: trough to MCP socket": 2.704421442745615,
+          "proximal: trough to PIP slot": 3.718810126071077,
+          "proximal: trough to PIP dowel": 8.571391670932853,
+          "proximal: trough to dorsal clamp": 2.95089034365249,
+          "proximal: funnels to centre tunnels": 0.9086713459403529,
+          "middle: tunnel to centre tunnels": 0.8999999999999998,
+          "middle: tunnel to dowels": 3.174596914631485,
+          "middle: tunnel to dorsal clamp": 1.7499999999999998,
+          "distal: groove floor to dowel": 0.6499999999999999,
+          "distal: tunnel to dorsal elastic": 1.100730567744515,
+          "distal: tunnel to flexor pocket": 1.529821034881407,
+          "distal: screw to flexor pocket": 2.3267802957536947,
+          "distal: screw to dorsal elastic and clamp": 2.7684491502165676,
+          "distal: side hole to screw": 1.8500000000000056,
+          "rib between the two grooves": 0.7
+        },
+        "bought_parts_outside_outline_mm3": {
+          "spring": 0.0,
+          "clamp_screw": 0.0
+        },
+        "section_kept": {
+          "area": 0.8680916036359019,
+          "finger_bending": 0.8949265988420172,
+          "sideways_bending": 0.7644576436437107
+        },
+        "trough_mm": 26.86795100311121,
+        "least_spare_travel_mm": 0.5999999999999979,
+        "spring_open_mm": {
+          "rest": -3.552713678800501e-15,
+          "straight": -0.38836010009391586,
+          "spread": -0.38836010009391586,
+          "curl": 0.08131371929571074,
+          "clear": -3.552713678800501e-15,
+          "folded": 0.016850283639396224,
+          "fist": 0.016850283639396224,
+          "point": 0.016850283639396224,
+          "MCP open, rest bent": 7.717951003111214
+        },
+        "drawn_cord_minus_law_mm": {
+          "rest": -3.552713678800501e-15,
+          "straight": 0.032788439822876825,
+          "spread": 0.032788439822876825,
+          "curl": -0.007207840347625449,
+          "clear": -3.552713678800501e-15,
+          "folded": 0.02143730514519504,
+          "fist": 0.02143730514519504,
+          "point": 0.02143730514519504
+        },
+        "mujoco_length_law_error_mm": 6.394884621840902e-14,
+        "cord_length_mm": 72.4868845496764
+      },
+      "access": {
+        "finger alone": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        },
+        "rest": {
+          "4 mm": ">60",
+          "10 mm": [
+            12.33,
+            "middle_distal"
+          ]
+        },
+        "straight": {
+          "4 mm": [
+            14.36,
+            "middle_middle"
+          ],
+          "10 mm": [
+            14.11,
+            "middle_middle"
+          ]
+        },
+        "rest, index folded": {
+          "4 mm": ">60",
+          "10 mm": [
+            12.33,
+            "middle_distal"
+          ]
+        },
+        "rest, middle folded": {
+          "4 mm": ">60",
+          "10 mm": [
+            39.27,
+            "index_distal"
+          ]
+        },
+        "rest, little folded": {
+          "4 mm": ">60",
+          "10 mm": [
+            12.33,
+            "middle_distal"
+          ]
+        },
+        "rest, all others folded": {
+          "4 mm": ">60",
+          "10 mm": ">60"
+        }
+      },
+      "files": {
+        "base": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            18.0611439,
+            24.0846653,
+            11.9120007
+          ],
+          "size_change_mm": 9.5367431640625e-07,
+          "volume_mm3": 2166.196389537912
+        },
+        "proximal": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            14.0432968,
+            57.3269501,
+            11.8613434
+          ],
+          "size_change_mm": 3.814697265625e-06,
+          "volume_mm3": 5367.329558442639
+        },
+        "middle": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            12.8206387,
+            36.3082542,
+            10.7428293
+          ],
+          "size_change_mm": 9.5367431640625e-07,
+          "volume_mm3": 2664.574210232325
+        },
+        "distal": {
+          "closed": true,
+          "on_bed": true,
+          "size_mm": [
+            11.9986563,
+            28.0524139,
+            10.3949375
+          ],
+          "size_change_mm": 0.0,
+          "volume_mm3": 1674.559276651701
+        }
+      },
+      "effect": {
+        "no_cord": {
+          "rest": 24.136124811609804,
+          "straight": 0.6639603992519633,
+          "fist": 5.669547576189068
+        },
+        "with_cord": {
+          "rest": 2.5391204784730377,
+          "straight": 0.6639603992519633,
+          "fist": 4.795809524315601
+        }
+      },
+      "controls": {
+        "must_collide": {
+          "spring 0.4 mm inwards": true,
+          "cord 0.6 mm inwards": true,
+          "knot 0.6 mm forwards": true
+        },
+        "knot_overlap_while_sliding_on_mm3": 0.0
+      }
+    }
+  }
+}

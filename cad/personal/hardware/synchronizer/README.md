@@ -83,10 +83,50 @@ Knots settle, so reset after a day under load.
 - Braid and knots are taken as 40 N/mm, a guess. Cord friction, wear at the grooves, creep, glove, covers and strength are not modelled.
 - The spring needs the glove or a strip of tape to keep it in its trough while the cord is slack.
 
-## Other fingers
+## Middle and ring fingers
 
-Same radii, statics only, no CAD. Worst rest error: middle 25.1 to 3.4 mm, ring 24.1 to 2.5, little 16.8 to 0.9.
-Middle at fist stays at 6.9 mm (8.6 without).
+Optional alternate parts, fitted to the current rounded right hand. **Checked in CAD and sliced only. Nothing has been printed, threaded or loaded.** The active hand is unchanged.
+
+![Middle above, ring below. Whole, and cut at the cord](fingers.png)
+
+| | middle | ring | little |
+|---|---|---|---|
+| worst fingertip error at rest, without and with cord | 25.1 / 3.4 mm | 24.1 / 2.5 mm | 16.8 / 0.9 mm |
+| at fist | 8.6 / 6.9 mm | 5.7 / 4.8 mm | 3.1 / 2.2 mm |
+| dorsal clamp screws are on the | thumb side | little-finger side | little-finger side |
+| so the cord and its screw face the | ring finger | middle finger | - |
+| spare spring travel at each end | 0.6 mm | 0.6 mm | **0.1 mm: does not fit** |
+| parts here | 4 STL, 1 STEP | 4 STL, 1 STEP | **none** |
+
+The errors use the same simple statics as the index above. `../dynamics/loaded.json` has the harsher case with a soft line and friction.
+
+**Little finger: withheld.** Its proximal bone is 10 mm shorter than the index's. Even with rounded trough ends and only 0.65 mm of plastic at both joints, this spring has 0.1 mm to spare over the whole joint range. A slightly long spring or knot would jam against that thin wall. It has room in the eight hand poses alone (0.6 mm), but an object can push the joints further. It needs a shorter spring with the same pull, which is a new choice to calculate.
+
+### Fit
+
+- 33 sampled poses: the eight hand poses at three spreads, plus the ends of the joint range. No overlap with the palm, dowels, screws, neighbours, ten lines, four return cords or the other cords.
+- Tightest places: knot to fixed knuckle 0.35 mm, knot to curl line 1.3 mm. Other digits stay more than 3 mm from the cord parts.
+- Thinnest walls: 0.65 mm between the DIP groove and the dowel bore, 0.7 mm between the two tongue grooves, as in the index. Next is 0.9 mm.
+- The proximal bone keeps at least 89 % of its finger-bending stiffness, and 78 % (middle) or 76 % (ring) sideways.
+- Beside the tongues the tunnel mouths leave under 0.1 mm of skin, or none, for a few millimetres. They may print open. The fork ear covers them.
+
+### Parts to buy, per finger
+
+| part | quantity |
+|---|---|
+| Lee LEM050AB 03 M spring | 1 |
+| M2x4 cheese-head screw, ISO 1207, head 3.8 x 1.3 mm | 1 |
+| 0.5 mm braid | 72 to 79 mm in the finger; cut two 150 mm pieces to leave tails |
+
+Dowels, dorsal elastics and their clamps are the same as in the approved finger.
+
+### Print and build
+
+- PETG, 0.16 mm layers, no supports, laid as exported. Kobra X estimate: middle 64 min and 15.2 g, ring 55 min and 12.6 g, brim included. The slicer warns that the bed is warmer than the filament preset likes.
+- The cuts add no overhang that the approved parts do not already have.
+- Print all four parts of a finger. The base holds the knot, so a normal base does not work.
+- Untested order: as for the index. Knot the cord **before** the base goes onto its knuckle. The base slides on with the knot in place.
+- Set the clamp screw on the bench. On the hand at rest a 4 mm driver reaches both, but on the ring a 10 mm handle meets the middle fingertip after 12 mm. Fold the middle finger first.
 
 ## Next step
 
@@ -100,6 +140,12 @@ PY=/Users/molin/AmazingHand/.venv/bin/python
 $PY study.py    # statics, MuJoCo cross-check, results.json, about 15 s
 $PY cad.py      # parts, collision checks, cad.json, about 20 s
 $PY render.py   # both pictures, after the other two
+
+cd ../.. && export PYTHONPATH=.                            # middle and ring, from cad/personal
+$PY hardware/synchronizer/fingers.py                       # stl/ and step/, about 15 s
+$PY hardware/synchronizer/check_fingers.py                 # fit, fingers.json, about 1 min
+$PY hardware/synchronizer/check_fingers.py --slice         # fingers_slicing.json, about 20 s, can run alongside
+$PY hardware/synchronizer/render_fingers.py                # fingers.png
 ```
 
 `strap.py` is the model. Without the cord it reproduces `../dynamics/acceptance.json` within 0.1 deg; with it, statics and MuJoCo agree within 0.1 mm.
