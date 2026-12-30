@@ -1,0 +1,286 @@
+{
+  "hinge": {
+    "overlap_mm3": {},
+    "past_stop_overlap_mm3": {
+      "-22.5": 1.3,
+      "42.0": 5.06
+    },
+    "lines": {
+      "flex": {
+        "travel_mm": 0.58,
+        "arm_mm": [
+          -1.65,
+          0.97
+        ]
+      },
+      "side": {
+        "travel_mm": 8.03,
+        "arm_mm": [
+          6.65,
+          7.87
+        ]
+      }
+    },
+    "line_overlap_mm3": {},
+    "side_with_stretch_and_slack_mm": 9.36,
+    "elastic": {
+      "overlap_mm3": {},
+      "stretch_from_open_mm": {
+        "-21.5": 0.0,
+        "-10.8": 1.21,
+        "0.0": 2.37,
+        "20.0": 4.32,
+        "40.0": 6.27
+      },
+      "free_span_mm": 18.5,
+      "strain": 0.34
+    },
+    "line_tension_to_hold_N": {
+      "0 deg, 0.2 N/mm": 2.2,
+      "0 deg, 0.5 N/mm": 3.3,
+      "40 deg, 0.2 N/mm": 3.6,
+      "40 deg, 0.5 N/mm": 6.5
+    },
+    "carrier_overhang_and_bed_mm2": {
+      "span": [
+        205,
+        76
+      ],
+      "approved": [
+        201,
+        76
+      ]
+    },
+    "depth_below_rest_skin_mm": {
+      "fixed": 3.47,
+      "base": 2.82,
+      "carrier": 1.19,
+      "bolt0": 0.97,
+      "nut0": 0.45,
+      "bolt1": 1.17,
+      "nut1": 1.3,
+      "clamp_screw": 7.4,
+      "hinge_pin": 6.26
+    },
+    "volume_mm3": {
+      "fixed": 1653,
+      "carrier": 6379
+    }
+  },
+  "palm": {
+    "solids": 1,
+    "valid": true,
+    "volume_mm3": 37120,
+    "moving_overlap_mm3": {},
+    "line_to_palm_gap_mm": {
+      "index_flex": 0.27,
+      "middle_flex": 0.28,
+      "ring_flex": 0.39,
+      "little_flex": 0.42,
+      "thumb_flex": 0.99,
+      "index_side": 0.25,
+      "middle_side": 0.48,
+      "ring_side": 0.45,
+      "little_side": 0.29,
+      "thumb_side": 0.53
+    },
+    "closest_lines_mm": {
+      "thumb_flex/middle_side": 1.9527,
+      "index_flex/thumb_flex": 2.8682,
+      "little_flex/ring_side": 3.0645
+    },
+    "closest_lines_approved_mm": {
+      "thumb_flex/middle_side": 2.0895,
+      "little_flex/ring_side": 3.0645,
+      "index_flex/index_side": 3.1391
+    }
+  },
+  "span": {
+    "open": {
+      "thumb_deg": [
+        -21.5,
+        0.0,
+        0.0
+      ],
+      "tip_mm": [
+        -73.6,
+        120.6,
+        -15.1
+      ],
+      "target_tip_mm": [
+        -85.9,
+        110.9,
+        -22.0
+      ],
+      "error_mm_mcp_ip_tip": [
+        10.1,
+        13.9,
+        17.1
+      ]
+    },
+    "fist": {
+      "thumb_deg": [
+        36.5621,
+        13.4068,
+        25.0787
+      ],
+      "tip_mm": [
+        5.7,
+        78.2,
+        -82.7
+      ],
+      "outline_gap_mm": {
+        "index": 0.32,
+        "middle": 2.79
+      },
+      "core_gap_mm": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "pad_facing": 0.46
+    },
+    "side_mm_from_rest": {
+      "open": -2.66,
+      "rest": 0.0,
+      "clear": 5.37,
+      "fist": 4.93
+    },
+    "sequence_least_core_gap_mm": {
+      "rest>open": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "open>clear": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "clear>folded": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "folded>fist": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "rest>curl": [
+        3.0,
+        "thumb 0/index0"
+      ]
+    },
+    "fist_without_swing_gap_mm": [
+      0.0,
+      "thumb 1/index0"
+    ]
+  },
+  "approved": {
+    "open": {
+      "thumb_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tip_mm": [
+        -57.1,
+        116.4,
+        -50.7
+      ],
+      "target_tip_mm": [
+        -85.9,
+        110.9,
+        -22.0
+      ],
+      "error_mm_mcp_ip_tip": [
+        23.3,
+        33.2,
+        41.1
+      ]
+    },
+    "fist": {
+      "thumb_deg": [
+        32.0918,
+        26.6051,
+        39.2197
+      ],
+      "tip_mm": [
+        5.6,
+        73.1,
+        -74.5
+      ],
+      "outline_gap_mm": {
+        "index": 0.37,
+        "middle": 1.66
+      },
+      "core_gap_mm": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "pad_facing": 0.47
+    },
+    "side_mm_from_rest": {
+      "open": 0.0,
+      "rest": 0.0,
+      "clear": 4.87,
+      "fist": 4.36
+    },
+    "sequence_least_core_gap_mm": {
+      "rest>open": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "open>clear": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "clear>folded": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "folded>fist": [
+        3.0,
+        "thumb 0/index0"
+      ],
+      "rest>curl": [
+        3.0,
+        "thumb 0/index0"
+      ]
+    },
+    "fist_without_swing_gap_mm": [
+      0.0,
+      "thumb 0/index1"
+    ]
+  },
+  "design": {
+    "phi_psi_deg": [
+      20.0,
+      -3.0
+    ],
+    "axis": [
+      -0.7716,
+      -0.5658,
+      -0.2907
+    ],
+    "pivot_mm": [
+      -34.906,
+      19.17,
+      -7.056
+    ],
+    "limits_deg": [
+      -21.5,
+      40.0
+    ]
+  },
+  "checks": {
+    "hinge clear over full travel": true,
+    "both hard stops engage": true,
+    "lines clear": true,
+    "elastic clear": true,
+    "side line within budget": true,
+    "inside the rest skin": true,
+    "one valid palm": true,
+    "moving parts clear the palm": true,
+    "fist outline no tighter than 0.3": true,
+    "sequences clear": true,
+    "collision control detects contact": true,
+    "opens further than the approved hinge": true
+  }
+}
