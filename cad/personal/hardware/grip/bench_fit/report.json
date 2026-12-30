@@ -1,0 +1,279 @@
+{
+ "wood_and_printed_parts": {
+  "pass": true,
+  "overlap_mm3": {}
+ },
+ "everything_rests_on_wood": {
+  "pass": true,
+  "contact_mm2": {
+   "base/A_rear_left": 3350,
+   "base/A_middle_left": 3350,
+   "B_front_left/sole": 3350,
+   "base/B_front_left": 3350,
+   "C_deck_left/base": 3350,
+   "deck/C_deck_left": 3350,
+   "base/A_rear_right": 3350,
+   "base/A_middle_right": 3350,
+   "B_front_right/sole": 3350,
+   "base/B_front_right": 3350,
+   "C_deck_right/base": 3350,
+   "deck/C_deck_right": 3350,
+   "comb_rear/deck": 1884,
+   "comb_middle/deck": 1442,
+   "comb_front/deck": 1178,
+   "stand_base/sole": 13608
+  }
+ },
+ "tubes_miss_wood_and_stand": {
+  "pass": true,
+  "overlap_mm3": {},
+  "tubes_held_by_caps": 10,
+  "to_boards_mm": 0.81
+ },
+ "wood_screws": {
+  "pass": true,
+  "overlap_mm3": {},
+  "bite_mm": {
+   "4x30 in a block": 18.0,
+   "4x16 in the deck": 11.5,
+   "4x16 in the sole": 10.0
+  },
+  "screw_to_block_side_mm": 11.4,
+  "count_4x30": 24,
+  "count_4x16": 10
+ },
+ "deck_combs_and_stand_come_off_from_above": {
+  "pass": true,
+  "screws": 14,
+  "blocked": {}
+ },
+ "rack_screws_open_from_below": {
+  "pass": true,
+  "to_nearest_block_mm": {
+   "rack screws": 12.5,
+   "pin": 78.8
+  },
+  "height_below_base_mm": 71.0,
+  "least_wood_between_holes_mm": 15.7
+ },
+ "hand_comes_off": {
+  "pass": true,
+  "room_behind_mm": {
+   "palm_z-8": 45,
+   "palm_z+8": 47,
+   "stand_z-10": 45,
+   "stand_z+10": 47
+  },
+  "needed_mm": 42.6,
+  "base_nut_room_mm": 45.2
+ },
+ "lift_path_open": {
+  "pass": true,
+  "wood_or_combs_beside_the_hand": []
+ },
+ "rack_on_the_bench_sled_0": {
+  "pass": true,
+  "overlap_mm3": {},
+  "solids": 160,
+  "lid_finger_press_mm3": 0.1632,
+  "rack_top_above_desk": 153.1
+ },
+ "hand_and_bottle_above_the_stand": {
+  "pass": true,
+  "room_above_stand_base_mm": {
+   "rest": 63.2,
+   "straight": 72.0,
+   "spread": 72.0,
+   "curl": 48.9,
+   "clear": 30.0,
+   "folded": 30.0,
+   "fist": 46.9,
+   "point": 30.0,
+   "bottle": 32.4
+  },
+  "bottle_gauge_above_stand_base_mm": 41.4
+ },
+ "desk_envelope_mm": {
+  "across": 400.0,
+  "along_wood_and_stand": 885.5,
+  "along_with_straight_fingers": 990.5,
+  "floor_contact": "four A blocks and the sole"
+ },
+ "gravity_fixture": {
+  "pass": true,
+  "overlap_mm3": {},
+  "gravity_off_axis_deg": 0.82,
+  "hand_above_shelf_mm": 26.3,
+  "balance_with_twice_the_bottle": {
+   "from_rear_edge_mm": 179.4,
+   "to_front_edge_mm": 70.6,
+   "sideways_mm": -23.7
+  },
+  "status": "Orientation and support geometry only. No test may start until the line holding method and release are checked.",
+  "hand_turn_deg": 90,
+  "finger_end_up_deg": 17.74,
+  "gravity_off_bottle_axis_deg": 0.82,
+  "wedges": {
+   "count": 2,
+   "length_mm": 250.0,
+   "high_end_mm": 80.0,
+   "thickness_mm": 38.0
+  },
+  "shelf_mm": [290.0, 89.0, 12.0],
+  "leg_height_mm": 127.9,
+  "bottle_gap_mm": 3.0,
+  "bottle_centre_above_desk_mm": 218.3,
+  "bottle_underside_above_desk_mm": 143.3,
+  "bottle_centre_behind_wedge_front_mm": 36.9,
+  "sole_length_on_the_desk_mm": 254.3
+ },
+ "rack_on_the_bench_sled_40": {
+  "pass": true,
+  "overlap_mm3": {},
+  "solids": 52,
+  "lid_finger_press_mm3": 0,
+  "rack_top_above_desk": 152.9
+ },
+ "clamps": {
+  "pass": true,
+  "blocked": {},
+  "opening_needed_mm": "83 plus the desk top",
+  "pads_over_blocks": true
+ },
+ "tube_ends_meet_real_stops": {
+  "pass": true,
+  "stop_area_mm2": {
+   "thumb_side": 2.01,
+   "index_side": 2.01,
+   "middle_side": 2.01,
+   "thumb_flex": 2.01,
+   "index_flex": 1.47,
+   "index_assist": 1.47,
+   "middle_flex": 1.47,
+   "middle_assist": 1.47,
+   "ring_flex": 1.47,
+   "ring_assist": 1.47,
+   "little_flex": 1.47,
+   "little_assist": 1.47,
+   "ring_side": 2.01,
+   "little_side": 2.01
+  },
+  "pressure_mpa_at_12_n": 8.2
+ },
+ "bends_and_lengths": {
+  "pass": true,
+  "bends_unchanged": true,
+  "change_mm": {
+   "thumb_side": -0.5,
+   "index_side": -0.5,
+   "middle_side": -0.5,
+   "thumb_flex": -0.5,
+   "index_flex": 0.0,
+   "index_assist": 0.0,
+   "middle_assist": 0.0,
+   "middle_flex": 0.0,
+   "ring_assist": 0.0,
+   "ring_flex": 0.0,
+   "little_assist": 0.0,
+   "little_flex": 0.0,
+   "ring_side": -0.5,
+   "little_side": -0.5
+  },
+  "total_tube_mm": 5359,
+  "straight_after_face_mm": [15.5, 18.0]
+ },
+ "port_planes": {
+  "pass": true,
+  "face_step_mm": 2.5,
+  "tube_end_step_mm": 0.5
+ },
+ "equalizer_snapshot_is_current": {
+  "pass": true
+ },
+ "line_height": {
+  "pass": true,
+  "drum_line_minus_hand_axis_mm": 0.0,
+  "before_blocks_mm": -71.0
+ },
+ "height_error_is_harmless": {
+  "pass": true,
+  "most_added_bend_deg_if_the_rack_is_off_by": {
+   "+2 mm": 0.46,
+   "+1 mm": 0.21,
+   "-1 mm": 0.24,
+   "-2 mm": 0.49
+  }
+ },
+ "tubes_can_be_fitted_in_place": {
+  "pass": true,
+  "bow": {
+   "equalizer": {
+    "free_span_mm": 147.9,
+    "bow_mm": 21.9,
+    "least_radius_mm": 50.6
+   },
+   "rack_port": {
+    "free_span_mm": 147.9,
+    "bow_mm": 24.5,
+    "least_radius_mm": 45.3
+   }
+  }
+ },
+ "wood_fits_common_stock": {
+  "pass": true,
+  "sheet_mm": [610, 914],
+  "strip_beside_base_mm": 207.0,
+  "strip_length_used_mm": 540.0,
+  "stud_38x89_length_mm": 505
+ },
+ "flat_bench_does_not_load_the_bottle_axis": {
+  "pass": true,
+  "target_axis_down_hand": [0.9523, -0.3047, 0.0143],
+  "flat_bench": {
+   "gravity_in_hand_frame": [0, 0, -1],
+   "off_target_deg": 90.8,
+   "matches": false
+  },
+  "little_side_down_on_the_stand": {
+   "hand_turn_deg": 90,
+   "off_target_deg": 17.8,
+   "tube_fan": "collides, see ../wrist"
+  },
+  "separate_static_fixture": {
+   "hand_turn_deg": 90,
+   "finger_end_up_deg": 17.74,
+   "off_target_deg": 0.82
+  }
+ },
+ "tube_model_slack": {
+  "pass": true,
+  "closest": [
+   1.224,
+   "ring_assist",
+   "little_assist",
+   -24.0
+  ],
+  "to_deck_mm": 0.83
+ },
+ "tube_model_working_pull": {
+  "pass": true,
+  "closest": [
+   1.221,
+   "ring_assist",
+   "little_assist",
+   -18.9
+  ],
+  "to_deck_mm": 0.83
+ },
+ "tube_model_all_at_12_n": {
+  "pass": true,
+  "closest": [
+   1.139,
+   "ring_side",
+   "little_side",
+   -51.8
+  ],
+  "to_deck_mm": 0.85
+ },
+ "all_pass": true
+}

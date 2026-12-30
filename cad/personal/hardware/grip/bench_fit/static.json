@@ -1,0 +1,19 @@
+{
+ "status": "Orientation and support geometry only. No test may start until the line holding method and release are checked.",
+ "hand_turn_deg": 90,
+ "finger_end_up_deg": 17.74,
+ "gravity_off_bottle_axis_deg": 0.82,
+ "wedges": {
+  "count": 2,
+  "length_mm": 250.0,
+  "high_end_mm": 80.0,
+  "thickness_mm": 38.0
+ },
+ "shelf_mm": [290.0, 89.0, 12.0],
+ "leg_height_mm": 127.9,
+ "bottle_gap_mm": 3.0,
+ "bottle_centre_above_desk_mm": 218.3,
+ "bottle_underside_above_desk_mm": 143.3,
+ "bottle_centre_behind_wedge_front_mm": 36.9,
+ "sole_length_on_the_desk_mm": 254.3
+}

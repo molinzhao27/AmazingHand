@@ -1,0 +1,66 @@
+{
+ "status": "CAD and calculation only. Nothing cut, printed, loaded or powered.",
+ "frame": "Hand frame, mm: +X little side, +Y to the fingertips, +Z back of the hand, wrist face y = 0.",
+ "hand_from_rack_mm": [0.0, -573.5, -60.0],
+ "heights_above_desk": {
+  "hand_axis": 143.0,
+  "drum_line": 143.0,
+  "sole_top": 12.0,
+  "base_top": 83.0,
+  "deck_top": 134.3
+ },
+ "height_rule": {
+  "A": "71 + sole thickness - base thickness",
+  "B": "71 - base thickness",
+  "C": "51.3 - deck thickness"
+ },
+ "port_planes_y": {
+  "equalizer_face": -363.0,
+  "rack_port_face": -360.5,
+  "equalizer_tube_end": -371.0,
+  "rack_port_tube_end": -370.5
+ },
+ "boards_x0_x1_y0_y1_top": {
+  "base": [-200.0, 200.0, -793.5, -82.4, -60.0],
+  "deck": [-135.0, 135.0, -222.0, -82.4, -8.7],
+  "sole": [-100.0, 100.0, -175.0, 92.0, -131.0]
+ },
+ "board_thickness": 12.0,
+ "blocks": "blocks.csv",
+ "holes": "holes.csv",
+ "tubes": "lines.csv",
+ "clamp_pads_xy": [
+  [-179.0, -769.5],
+  [-179.0, -332.5]
+ ],
+ "insertion_bow": {
+  "equalizer": {
+   "free_span_mm": 147.9,
+   "bow_mm": 21.9,
+   "least_radius_mm": 50.6
+  },
+  "rack_port": {
+   "free_span_mm": 147.9,
+   "bow_mm": 24.5,
+   "least_radius_mm": 45.3
+  }
+ },
+ "gravity": {
+  "target_axis_down_hand": [0.9523, -0.3047, 0.0143],
+  "flat_bench": {
+   "gravity_in_hand_frame": [0, 0, -1],
+   "off_target_deg": 90.8,
+   "matches": false
+  },
+  "little_side_down_on_the_stand": {
+   "hand_turn_deg": 90,
+   "off_target_deg": 17.8,
+   "tube_fan": "collides, see ../wrist"
+  },
+  "separate_static_fixture": {
+   "hand_turn_deg": 90,
+   "finger_end_up_deg": 17.74,
+   "off_target_deg": 0.82
+  }
+ }
+}

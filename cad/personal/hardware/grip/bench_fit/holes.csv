@@ -1,0 +1,71 @@
+board,use,hand_x,hand_y,from_left_mm,from_motor_end_mm,diameter_mm,note
+base,rail,-193.4,-631.5,6.6,162.0,3.4,"through, 8 x 3.5 counterbore below"
+base,rail,-193.4,-585.5,6.6,208.0,3.4,"through, 8 x 3.5 counterbore below"
+base,rail,-193.4,-539.5,6.6,254.0,3.4,"through, 8 x 3.5 counterbore below"
+base,rail,193.4,-631.5,393.4,162.0,3.4,"through, 8 x 3.5 counterbore below"
+base,rail,193.4,-585.5,393.4,208.0,3.4,"through, 8 x 3.5 counterbore below"
+base,rail,193.4,-539.5,393.4,254.0,3.4,"through, 8 x 3.5 counterbore below"
+base,glide,-32.0,-627.5,168.0,166.0,2.3,"through, 8 x 3.5 counterbore below"
+base,glide,-32.0,-609.5,168.0,184.0,2.3,"through, 8 x 3.5 counterbore below"
+base,glide,76.0,-627.5,276.0,166.0,2.3,"through, 8 x 3.5 counterbore below"
+base,glide,76.0,-609.5,276.0,184.0,2.3,"through, 8 x 3.5 counterbore below"
+base,beam_a,-162.0,-518.25,38.0,275.25,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_a,-126.0,-518.25,74.0,275.25,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_a,-54.0,-518.25,146.0,275.25,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_a,-18.0,-518.25,182.0,275.25,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_a,18.0,-518.25,218.0,275.25,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_a,54.0,-518.25,254.0,275.25,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_a,126.0,-518.25,326.0,275.25,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_a,162.0,-518.25,362.0,275.25,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_b,-162.0,-405.5,38.0,388.0,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_b,-126.0,-405.5,74.0,388.0,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_b,-54.0,-405.5,146.0,388.0,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_b,-18.0,-405.5,182.0,388.0,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_b,18.0,-405.5,218.0,388.0,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_b,54.0,-405.5,254.0,388.0,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_b,126.0,-405.5,326.0,388.0,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_b,162.0,-405.5,362.0,388.0,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_c,-162.0,-368.0,38.0,425.5,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_c,-126.0,-368.0,74.0,425.5,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_c,-54.0,-368.0,146.0,425.5,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_c,-18.0,-368.0,182.0,425.5,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_c,18.0,-368.0,218.0,425.5,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_c,54.0,-368.0,254.0,425.5,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_c,126.0,-368.0,326.0,425.5,3.4,"through, 8 x 3.5 counterbore below"
+base,beam_c,162.0,-368.0,362.0,425.5,3.4,"through, 8 x 3.5 counterbore below"
+base,pin RUN,30.0,-665.5,230.0,128.0,12.5,through
+base,pin SLACK,30.0,-625.5,230.0,168.0,12.5,through
+base,screw to A_rear_left,-116.5,-769.5,83.5,24.0,4.5,"through, countersink above"
+base,screw to A_rear_right,116.5,-769.5,316.5,24.0,4.5,"through, countersink above"
+base,screw to A_middle_left,-116.5,-332.5,83.5,461.0,4.5,"through, countersink above"
+base,screw to A_middle_right,116.5,-332.5,316.5,461.0,4.5,"through, countersink above"
+base,screw to A_rear_left,-176.0,-769.5,24.0,24.0,4.5,"through, countersink above"
+base,screw to A_rear_right,176.0,-769.5,376.0,24.0,4.5,"through, countersink above"
+base,screw to A_middle_left,-176.0,-332.5,24.0,461.0,4.5,"through, countersink above"
+base,screw to A_middle_right,176.0,-332.5,376.0,461.0,4.5,"through, countersink above"
+base,screw to B_front_left,-66.0,-150.0,134.0,643.5,4.5,"through, countersink above"
+base,screw to B_front_left,-66.0,-105.0,134.0,688.5,4.5,"through, countersink above"
+base,screw to B_front_right,66.0,-150.0,266.0,643.5,4.5,"through, countersink above"
+base,screw to B_front_right,66.0,-105.0,266.0,688.5,4.5,"through, countersink above"
+sole,screw to B_front_left,-66.0,-160.0,34.0,15.0,4.5,"through, countersink below"
+sole,screw to B_front_left,-66.0,-95.0,34.0,80.0,4.5,"through, countersink below"
+sole,screw to B_front_right,66.0,-160.0,166.0,15.0,4.5,"through, countersink below"
+sole,screw to B_front_right,66.0,-95.0,166.0,80.0,4.5,"through, countersink below"
+base,screw to C_deck_left,-105.0,-150.0,95.0,643.5,4.5,"through, countersink below"
+base,screw to C_deck_left,-105.0,-120.0,95.0,673.5,4.5,"through, countersink below"
+base,screw to C_deck_right,105.0,-150.0,305.0,643.5,4.5,"through, countersink below"
+base,screw to C_deck_right,105.0,-120.0,305.0,673.5,4.5,"through, countersink below"
+deck,screw to C_deck_left,-105.0,-168.0,30.0,54.0,4.5,"through, countersink above"
+deck,screw to C_deck_left,-105.0,-103.0,30.0,119.0,4.5,"through, countersink above"
+deck,screw to C_deck_right,105.0,-168.0,240.0,54.0,4.5,"through, countersink above"
+deck,screw to C_deck_right,105.0,-103.0,240.0,119.0,4.5,"through, countersink above"
+deck,pilot for comb_rear,-115.27,-193.4,19.73,28.6,2.5,10 deep from above
+deck,pilot for comb_rear,115.27,-193.4,250.27,28.6,2.5,10 deep from above
+deck,pilot for comb_middle,-72.75,-130.4,62.25,91.6,2.5,10 deep from above
+deck,pilot for comb_middle,72.75,-130.4,207.75,91.6,2.5,10 deep from above
+deck,pilot for comb_front,-51.86,-103.6,83.14,118.4,2.5,10 deep from above
+deck,pilot for comb_front,51.86,-103.6,186.86,118.4,2.5,10 deep from above
+sole,pilot for stand_base,-52.0,-64.0,48.0,111.0,2.5,10 deep from above
+sole,pilot for stand_base,-52.0,64.0,48.0,239.0,2.5,10 deep from above
+sole,pilot for stand_base,52.0,-64.0,152.0,111.0,2.5,10 deep from above
+sole,pilot for stand_base,52.0,64.0,152.0,239.0,2.5,10 deep from above
