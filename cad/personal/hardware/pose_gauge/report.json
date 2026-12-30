@@ -1,0 +1,117 @@
+{
+  "status": "CAD only, nothing printed or pulled",
+  "all_checks_pass": true,
+  "sources": {
+    "checks": {
+      "gauge_built_from_current_files": true,
+      "trial_foot_cut_from_current_hand": true,
+      "straight_angles_are_the_files": true,
+      "straight_tip_agrees": true,
+      "straight_travel_agrees": true,
+      "rest_angles_are_the_files": true,
+      "rest_tip_agrees": true,
+      "rest_travel_agrees": true,
+      "fist_angles_are_the_files": true,
+      "fist_tip_agrees": true,
+      "fist_travel_agrees": true,
+      "pins_in_step_match_kinematics": true,
+      "poses_stay_off_the_joint_stops": true
+    },
+    "travel_mm": {
+      "straight": 0.0,
+      "rest": 4.1094,
+      "fist": 18.9175
+    },
+    "step_pin_error_mm": 5.346834086594754e-12
+  },
+  "fit": {
+    "checks": {
+      "sticker_has_a_flat_seat": true,
+      "card_clears_foot": true,
+      "card_clears_base": true,
+      "card_clears_links": true,
+      "card_clears_lines": true,
+      "clamp_fits_beside_board": true,
+      "tab_is_the_foot_edge": true
+    },
+    "card_to_foot_mm": 0.7575273561839921,
+    "card_to_base_mm": 5.13675138472,
+    "card_to_links_mm": 4.9286587572009815,
+    "card_to_lines_mm": {
+      "flex": 12.13072765948243,
+      "side": 16.608049810097487,
+      "return": 5.033969653456465
+    },
+    "clamp_land_mm": 14.0,
+    "sticker_off_surface_mm": 0.0912500092643105,
+    "clevis_top_view_mm": 98.4328754495195
+  },
+  "sheet": {
+    "checks": {
+      "three_letter_pages": true,
+      "scaling_off": true,
+      "two_100_mm_bars": true,
+      "straight_finger_sits_inside_its_outline": true,
+      "rest_finger_sits_inside_its_outline": true,
+      "fist_finger_sits_inside_its_outline": true,
+      "line_scale_is_1_mm": true,
+      "scale_reaches_the_stops": true,
+      "text_is_clean": true,
+      "svg_in_mm": true
+    },
+    "bars_mm": [
+      100.00001960330538,
+      99.99997923109265
+    ],
+    "outline_air_mm": {
+      "straight": {
+        "0.7m": 1.15,
+        "1m": 1.98,
+        "2m": 1.81,
+        "far": 1.5
+      },
+      "rest": {
+        "0.7m": 1.19,
+        "1m": 1.98,
+        "2m": 1.51,
+        "far": 1.06
+      },
+      "fist": {
+        "0.7m": 1.49,
+        "1m": 1.98,
+        "2m": 1.72,
+        "far": 1.32
+      }
+    },
+    "text_overlaps": [],
+    "text_outside": []
+  },
+  "photo": {
+    "checks": {
+      "photo_error_within_the_printed_figure": true,
+      "mirrored_photo_refused": true,
+      "picking_error_below_rest_limit": true
+    },
+    "worst_error_perfect_picks_deg": 0.3515093270810894,
+    "error_95pct_with_0.3mm_picks_deg": [
+      1.1939227,
+      2.6195844,
+      4.1678646
+    ],
+    "aim_offset_seen_mm": 0.8317567046374748
+  },
+  "readings": {
+    "checks": {
+      "good_run_passes": true,
+      "bad_run_gets_five_flags": true,
+      "blank_templates_read": true
+    },
+    "synthetic_bad_run": [
+      "full curl took 20.9 mm, expected 18.9",
+      "finger does not return to zero",
+      "friction takes more than half of the pull at rest",
+      "pull passed 8 N",
+      "glove changes the full-curl travel"
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "units": "mm, deg, N",
+  "status": "CAD only, nothing printed or pulled",
+  "sources_sha256_16": {
+    "postures": "4544eafb28543b06",
+    "hand": "3bd16c670ea39264",
+    "trial_foot": "62d08bab0a7d8148",
+    "interfaces": "dbf04c5f5674f0ba",
+    "links": "fd18975af83411be",
+    "loads": "24ee2b951b08ef6d"
+  },
+  "card": {
+    "plane_x": -13.0,
+    "camera_mm": 1000.0,
+    "outline_gap": 2.0,
+    "marks_zy": {
+      "A": [
+        -70.0,
+        194.0
+      ],
+      "B": [
+        20.0,
+        194.0
+      ],
+      "C": [
+        20.0,
+        65.0
+      ],
+      "D": [
+        -70.0,
+        65.0
+      ]
+    },
+    "knuckle_pin_zy": [
+      0.7357344,
+      92.2774635
+    ],
+    "seat_deg": 10.0
+  },
+  "poses": {
+    "straight": {
+      "model_deg": [
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      "from_straight_up_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "line_from_straight": 0.0,
+      "points_from_1m_zy": [
+        [
+          0.736,
+          92.277
+        ],
+        [
+          0.736,
+          139.365
+        ],
+        [
+          0.736,
+          165.253
+        ],
+        [
+          0.725,
+          181.667
+        ]
+      ]
+    },
+    "rest": {
+      "model_deg": [
+        0.0,
+        28.0,
+        29.0,
+        12.0
+      ],
+      "from_straight_up_deg": [
+        18.0,
+        29.0,
+        12.0
+      ],
+      "line_from_straight": 4.1094,
+      "points_from_1m_zy": [
+        [
+          0.736,
+          92.277
+        ],
+        [
+          -13.83,
+          137.056
+        ],
+        [
+          -32.757,
+          154.711
+        ],
+        [
+          -46.819,
+          163.163
+        ]
+      ]
+    },
+    "fist": {
+      "model_deg": [
+        0.0,
+        86.0,
+        94.0,
+        66.0
+      ],
+      "from_straight_up_deg": [
+        76.0,
+        94.0,
+        66.0
+      ],
+      "line_from_straight": 18.9175,
+      "points_from_1m_zy": [
+        [
+          0.736,
+          92.277
+        ],
+        [
+          -44.956,
+          103.624
+        ],
+        [
+          -49.383,
+          78.246
+        ],
+        [
+          -35.802,
+          69.185
+        ]
+      ]
+    }
+  },
+  "joint_stops_line_mm": 20.372,
+  "limits": {
+    "STOP_N": 8.0,
+    "TRAVEL_MM": 1.5,
+    "ZERO_MM": 0.5,
+    "EASE_SHARE": 0.5,
+    "REST_DEG": [
+      5.0,
+      5.0,
+      8.0
+    ],
+    "LAG_DEG": 10.0,
+    "TURN_DEG": 15.0,
+    "GLOVE_MM": 1.0,
+    "AIM_MM": 1.0
+  },
+  "planned_line_n": {
+    "rest": 2.0,
+    "fist": 4.8
+  },
+  "weight_as_line_n": {
+    "finger_up": {
+      "straight": -0.0,
+      "rest": 0.41,
+      "fist": 0.71
+    },
+    "palm_down": {
+      "straight": 1.13,
+      "rest": 0.88,
+      "fist": -0.02
+    },
+    "palm_up": {
+      "straight": -1.13,
+      "rest": -0.88,
+      "fist": 0.02
+    }
+  },
+  "photo_error_deg": 0.4,
+  "line_mm_per_deg": {
+    "straight": [
+      0.0703,
+      0.061,
+      0.0575
+    ],
+    "rest": [
+      0.08,
+      0.0784,
+      0.0631
+    ],
+    "fist": [
+      0.0839,
+      0.0948,
+      0.0697
+    ]
+  }
+}
