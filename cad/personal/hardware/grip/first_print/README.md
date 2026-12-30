@@ -4,6 +4,8 @@ This is the smallest print that tries the new bottle-grip index: the knuckle-onl
 
 ![Trial at the desk edge, and the thin wall as sliced](preview.png)
 
+[One-page test card, US Letter](../first_card/first_print.pdf) · Use actual size and check the 50 mm bar. The pin and braid price excludes the elastic, clamp, force scale and glue.
+
 ## Print
 
 Open each file as a project. PETG, Kobra X 0.4 mm nozzle, 0.16 mm layers, 4 walls, 40 % infill, 3 mm brim, no supports. Keep the orientation.
@@ -16,7 +18,7 @@ Open each file as a project. PETG, Kobra X 0.4 mm nozzle, 0.16 mm layers, 4 wall
 **Print plate 1 first and stop.** It has the thinnest walls in the finger and costs a fifth of the time.
 
 - **Already printed?** Delete the pin coupon from plate 1 or `index_middle` from plate 2. Both are unchanged. The older base, proximal, fingertip and foot do not fit this test.
-- **If it passes,** the base and three links go into the hand. The foot and coupon are throwaway.
+- **After a pass**, inspect the three links before reusing them with [the remaining eleven](../delivery/plates/links.3mf). Replace worn links. Keep the foot and four-wall base with the jig. For the hand, install the six-wall base from [carriers](../kit/plates/carriers.3mf).
 - The slicer warns that the 75 °C bed is hot for this PETG. That is the stock preset. Follow your spool's label. Leave traditional timelapse off.
 
 ## Buy or set aside
@@ -27,8 +29,8 @@ Full list: [bom.csv](bom.csv). New compared with the [earlier index trial](../..
 
 1. Find the notch where a 2 mm pin grips, and the one where it turns freely. Finish the holes in plate 2 to match.
 2. Stiffen a braid end with a drop of glue. Pass it into the small square slot next to the main tunnel, out into the side pocket, then through the angled hole.
-3. Tie a knot of 3.2 mm at most and seat it in the pocket. Pull slowly to **2 N (200 g)**, then **5 N (500 g)**, 20 times, straight out and bent 60° towards the palm.
-4. Pass braid through the main tunnel and the 1.0 mm elastic through the back tunnel.
+3. Tie a knot of 3.2 mm at most and seat it in the pocket. Pull slowly to **2 N (200 g)**, then **5 N (500 g)**, 20 times straight out and 20 more bent 60° towards the palm. Clamp the plain end first, use eye protection and keep clear of the pull.
+4. Pass braid through the main tunnel and the 1.0 mm elastic through the back tunnel. Verify both before starting plate 2.
 
 **Stop if** the thin wall beside the slot splits, whitens or lifts, the knot moves, or the braid fuzzes. Then do not print plate 2.
 

@@ -212,3 +212,55 @@ def test_real_hangers_are_passive_and_can_go_slack():
     assert not d.warning.number.any()
     result = hangers.run(replace(model, slack_mm=0.0), seconds=0.05)
     assert not result["within_limits"] and result["simulated_s"] == pytest.approx(0.05)
+
+
+def test_free_weight_results_and_stops():
+    report = json.loads((c.HERE / "hangers.json").read_text())
+    assert "independent weights" in report["scope"]
+    result = report["results"]
+    assert len(result) == len(list(hangers.jobs())) == 70
+
+    def pair(**kw):
+        cases = [
+            r
+            for r in result
+            if r["settings"]
+            == vars(hangers.Hangers(**kw, lower_pull=r["settings"]["lower_pull"]))
+        ]
+        assert len(cases) == 2
+        return cases
+
+    assert report["paired_pass"] == [
+        a["within_limits"] and b["within_limits"]
+        for a, b in zip(result[::2], result[1::2], strict=True)
+    ]
+    for r in pair():
+        assert r["within_limits"] and 0.75 < r["transfer_peak_mm"] < 0.90
+        assert 1 < r["max_travel_mm"] < 1.2 and r["transfer_end_support_n"] < 1e-5
+        assert r["hanger_clearance_mm"] > 0
+    for params in [
+        dict(mu=0.8),
+        dict(mass=1.06),
+        dict(backing_mm=0.0),
+        dict(slack_mm=-1.0),
+        dict(mu=1.0, web_nmm=22.0),
+    ]:
+        assert not any(r["within_limits"] for r in pair(**params))
+    assert all("middle_assist" in r["over_limit"] for r in pair(slack_mm=-1.0))
+    assert pair(imp=32000.0)[1]["free_drift_mm"] < pair()[1]["free_drift_mm"]
+    solids = json.loads((c.HERE / "hanger_replay.json").read_text())
+    assert set(solids) == {"nominal", "lighter", "adverse", "lower"}
+    assert all(
+        row["samples"] == row["line_gaps"]["poses"] == 17 for row in solids.values()
+    )
+    assert (
+        not solids["nominal"]["rigid_stop_replay"]
+        and solids["nominal"]["min_mm"] > 0.80
+    )
+    assert solids["lower"]["travel_mm"] == pytest.approx(
+        pair(mu=1.0)[1]["max_travel_mm"]
+    )
+    stops = json.loads((c.HERE / "limits.json").read_text())
+    assert stops["joint"] == "middle_dip"
+    assert stops["at_stop_mm3"] < 0.001 < stops["scan"][0]["volume_mm3"]
+    assert stops["replays"]["hanger_replay adverse"]["clipped_mm3"] < 0.001

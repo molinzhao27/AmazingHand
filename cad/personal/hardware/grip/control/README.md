@@ -1,6 +1,6 @@
 # Offline controller for the ten-motor hand
 
-Starter firmware for the ESP32-DevKitC-32E and the [power and pin design](../power/README.md). Four MG996R and six MG90S, ten commands, 14 tendons.
+Starter firmware for the ESP32-DevKitC-32E and the [G2RL power and pin design](../power_value/README.md). Four MG996R and six MG90S, ten commands, 14 tendons.
 
 **As shipped it cannot move anything.** The default build is DRY-RUN: the code that raises a pin is not compiled in. A live build is refused until [calibration.h](firmware/main/calibration.h) holds measured limits, and that table is empty. Nothing here has been flashed, wired or tested on a board or servo.
 
@@ -63,7 +63,7 @@ If a lock goes back in, set `lock_removed` to false and rebuild. `thumb_side` is
 
 Every row ships as `UNSET`. Per motor: lowest, rest and highest pulse in µs, speed in µs/s, and `checked`. The controller never measures position or force, so these numbers are the only thing keeping a line within its approved pull.
 
-Work on one motor at a time, following steps 1–5 of the [power bring-up](../power/README.md#before-all-ten-motors), with the horn off first. Start with lowest = rest = highest, then widen in small steps, rebuilding each time. Leave the other nine `UNSET`: they get no signal. The 500–2500 µs check only catches typing errors.
+For the first real row, characterize the loose servo off the hand, horn removed, on a separately supplied tester that displays pulse width. Borrow the tester if possible. A nominal centre pulse alone is insufficient. Until then leave the table empty and the controller dry. Work on one motor at a time, following steps 1–5 of the [power bring-up](../power/README.md#before-all-ten-motors), with the horn off first. Start with lowest = rest = highest, then widen in small steps, rebuilding each time. Leave the other nine `UNSET`: they get no signal. The 500–2500 µs check only catches typing errors.
 
 `./build.sh bench` makes the live image. Building and flashing it is a separate decision that needs its own approval.
 

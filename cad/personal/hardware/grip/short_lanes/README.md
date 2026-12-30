@@ -60,7 +60,7 @@ PETG, 0.4 mm nozzle, 0.16 mm layers, 4 walls, 40% infill, no supports. Sliced fo
 |---|---|---:|---:|
 | `drive_first` | One small cradle, guard and drum. Needed six times | 33.0 g | 1 h 53 min |
 | `spread_lane_first` | Everything for one spread lane, with hood. Needed four times | 35.7 g | 1 h 53 min |
-| `hoods_rest` | Five more hoods. Only two are needed after four spread lanes | 13.7 g | 49 min |
+| [Two thumb hoods](../delivery/plates/thumb_hoods.3mf) | Print once after four spread lanes. Skip the older five-hood plate | 5.47 g | 23 min |
 
 The slicer gives its usual bed temperature warning for this PETG profile. The cradle has 9 mm bridges over the cable tunnel, the sliders have 7 mm ones over the loop slot. Check both on the first print.
 

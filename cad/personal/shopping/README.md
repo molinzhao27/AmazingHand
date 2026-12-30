@@ -1,5 +1,11 @@
 # Right hand · Amazon US shopping list
 
+**[Current 199 mm right hand · 14 cords and ten motions](../hardware/grip/README.md)** · [First print card](../hardware/grip/first_card/first_print.pdf) · [Parts and US prices](../hardware/grip/order/README.md) · [Print sequence](../hardware/grip/delivery/README.md)
+
+Start with the unpowered finger trial. The white glove fits over the open frame and foam pads. The [powered bottle grip](../hardware/grip/study/README.md) is still experimental. Keep the earlier parts and wiring below separate.
+
+## Earlier ten-line design
+
 [Interactive checklist](index.html) · [CSV](shopping.csv) · [Build guide](../hardware/build_guide/hand_assembly.pdf) · [First print](../hardware/START.md)
 
 For the proposed lower-cost drive system, see the [cost audit](budget/README.md) and [budget calculator](budget/index.html). Keep these alternatives separate from the reference rack and electronics below.

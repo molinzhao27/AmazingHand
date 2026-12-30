@@ -1,5 +1,7 @@
 # Two-tendon desk equalizer
 
+> The [installed release check](../release_check/README.md) supersedes the original load and link targets below. The provisional hand-end limits are **5 N assist, 8 N main and 5 N at any fingertip**. Start at or below 2.1 N at a long drum with the motors disconnected. The high-force examples below exceed the assist limit. Use only isolated component tests for destructive work. The installed hand stays unpowered.
+
 One MG996R pulls two tendons in each long finger: 60 % to the knuckle assist, 40 % to the main bend. Four units, one mirrored for the index.
 
 **Unpowered. Checked in CAD, by calculation and in the slicer. Nothing has been printed, loaded or measured.** The break links are a trial part, not a safety device, and earn no credit in any safety argument. The [original limits](../../START.md) still apply: with a finger attached, stop at 8 N on a line or 5 N at the fingertip.

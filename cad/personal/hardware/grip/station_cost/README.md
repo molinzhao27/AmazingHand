@@ -13,13 +13,13 @@
 Every line, source and assumption: [costs.csv](costs.csv). Printer filament is left out.
 
 - **The low column still buys** the plywood, the stud, the two M6 release pins and a hanging scale. It assumes you have loose wood screws, a straight batten, a 6 mm ply offcut, cord, glue and eleven empty bottles. Nobody has checked that you do.
-- **The high column is not a ceiling.** Six of its prices were found, all in search snippets, old coupons or an undated repo note. The rest are my estimates. No product page was opened, so check each price in the shop.
+- **The high column is not a ceiling.** It combines search snippets, old coupons and estimates. Confirm each price and dimension in the shop.
 
-## Do not buy a "2 x 4 ft" plywood panel
+## A smaller cutting plan
 
-A [common one](https://www.homedepot.com/p/202093791) really measures 603 x 1213 mm. The [cutting layout](../station/sheet.dxf) needs 610 x 1214 mm, so it does not fit. That panel also showed $45.28.
+Use [the compact drawing and cut order](small_sheet/README.md) for all 28 blanks. It needs a square **603 × 1212 mm or larger** sheet, 11.4–12.4 mm thick. Check the actual panel and kerf before cutting. A [common project panel](https://www.homedepot.com/p/202093791) clears those plan dimensions by very little. The original [sheet drawing](../station/sheet.dxf) needs 610 × 1214 mm and will not fit that size. Use the station drawings for slots, holes and finishing.
 
-Buy the **4 x 4 ft, 15/32 in sanded panel**, seen at about $31.31. Move one 24 x 120 mm strip (A8, the one ending at 1214) to the spare half. If the shop has none, a full 4 x 8 ft BC sanded sheet was about $40.35. Measure before paying: the station needs **11.4 to 12.4 mm**. Cheaper sheathing at $26.64 is rough, and one listing gives 0.438 in, which is only 11.1 mm.
+The budget carries the earlier $31.31 allowance for a larger 4 ft square panel. Check local prices before choosing by size. A smaller panel can cost more. Use both the [cut replay](small_sheet/layout.py) and the [detailed parts list](costs.csv).
 
 ## Already paid for
 

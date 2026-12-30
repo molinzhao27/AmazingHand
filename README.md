@@ -1,5 +1,13 @@
 # Ten-motion right hand
 
+**[Current 199 mm right hand · 14 cords and ten motions](cad/personal/hardware/grip/README.md)** · [First print card](cad/personal/hardware/grip/first_card/first_print.pdf) · [Parts and US prices](cad/personal/hardware/grip/order/README.md) · [Print sequence](cad/personal/hardware/grip/delivery/README.md)
+
+Start with the unpowered finger trial. The white glove fits over the open frame and foam pads. The [powered bottle grip](cad/personal/hardware/grip/study/README.md) is still experimental. Keep the earlier parts and wiring below separate.
+
+<img src="cad/personal/hardware/grip/render/hero.png" width="405" alt="Fitted pose of the right hand in a white glove around a bottle">
+
+## Earlier ten-line design
+
 [Start with the index](cad/personal/hardware/START.md) · [Assembly PDF](cad/personal/hardware/build_guide/hand_assembly.pdf) · [Hardware and tests](cad/personal/hardware/README.md) · [Parts](cad/personal/hardware/bom.csv) · [3D bench](cad/personal/hardware/layout/ten_line_bench.glb)
 
 ![Open palm frame and white glove](cad/personal/hardware/renders/pair.png)

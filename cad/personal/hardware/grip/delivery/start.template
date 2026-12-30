@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Right hand · Print guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#132d32;font:16px/1.53 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:30px}header,nav,.row,.options{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}.label,header,small{font-weight:650;letter-spacing:.12em;font-size:12px;text-transform:uppercase}header>span{color:#50696a}a{color:#126653;text-underline-offset:3px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.hero{display:grid;grid-template-columns:1.35fr 1fr;background:#103a39;color:#f7fbf5;border-radius:18px;overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.shot{position:relative}.intro{padding:clamp(23px,4vw,48px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.8vw,58px);letter-spacing:-.045em;line-height:1.06;font-weight:600;margin:14px 0 20px}.intro p{color:#d1dfd8;max-width:41ch}.hero .label{color:#bddfb4}.hero a,.btn{background:#caebb0;color:#163832;text-decoration:none;display:inline-block;padding:12px 16px;border-radius:8px;margin:0;font-size:15px;letter-spacing:0;text-transform:none;font-weight:650}.hero a+a{background:#2a5251;color:#fff}.intro .row{margin-top:26px}.hero a:hover{box-shadow:0 0 0 2px #ebffec}.notice{border-left:3px solid #b66a36;padding-left:14px;color:#784123;margin:22px 0 32px}h2{font-size:28px;letter-spacing:-.025em}h3{font-size:18px}.cards{display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0 38px;gap:14px}.cards section{background:white;border-radius:11px;padding:19px}.cards p{font-size:14px;color:#526767;margin:8px 0 16px}.cards a{display:block;font-size:15px;margin:.5em 0}.options{margin:18px 0;gap:16px}label{font-size:13px;font-weight:600;color:#405853}select{display:block;max-width:100%;border:1px solid #cad6d0;background:white;border-radius:6px;font:15px system-ui;padding:10px 12px;margin-top:5px;color:#183a37}details{border-top:1px solid #ced7d0}summary{padding:16px 0;font-weight:650;cursor:pointer}summary span{color:#58736a;display:inline-block;width:32px}summary small{float:right;color:#4f6761;margin-top:4px;letter-spacing:0;text-transform:none;font-weight:500}.plate{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:11px 10px 11px 36px;align-items:center;gap:10px;font-size:15px}.plate:hover{background:#eaf0e8}.plate em{font-style:normal;color:#465f5e;font-size:13px}.plate code{display:block;overflow-wrap:anywhere;color:#5f716d;font-size:12px}footer{padding:25px 0;font-size:14px;color:#526767;border-top:1px solid #ced7d0}#total{font-weight:650;margin:10px 0 18px}button{font:inherit}#desc{font-size:14px;margin-top:8px;color:#50696a}@media(max-width:710px){main{padding:16px}.hero,.cards{grid-template-columns:1fr}.shot{height:250px}.hero img{object-position:50% 46%}h2{font-size:24px}.cards{gap:9px}summary small{float:none;display:block;margin-left:32px}.plate{padding-left:8px;grid-template-columns:1fr}.options label{width:100%}select{width:100%}}
+</style>
+<main><header>Personal right hand <span>199 mm &nbsp; / &nbsp; 10 motions &nbsp; / &nbsp; 14 cords</span><nav><a href="Right-hand.html">Explore 3D</a><a href="grip/order/shopping.html">Shopping list</a><a href="grip/README.html">Guide</a></nav></header>
+<div class="hero"><div class="intro"><div class="label">Kobra X &nbsp; · &nbsp; PETG &nbsp; · &nbsp; 0.4 mm nozzle</div>
+<h1>Start with a<br>single joint.</h1>
+<p>Print the 5 g sample. Check the pin fit, cord path and thin wall before making the index finger. Allow about 21 minutes.</p>
+<div class="row"><a href="grip/first_print/plates/1_lip_coupon.3mf">Get the first 3MF ↓</a><a href="grip/first_card/first_print.pdf">Open test card</a></div></div><div class="shot"><img src="grip/render/hero.png" alt="White glove around a bottle in a fitted pose"></div></div>
+<p class="notice"><b>Unpowered prototype.</b> The image shows a fitted pose. The powered hand has yet to pass the full-bottle test. Hold off on the motors and electronics.</p>
+<h2>Build references</h2><div class="cards">
+<section><h3>Frame &amp; joints</h3><p>Keep the palm open. Test both index cords by hand.</p><a href="grip/first_print/README.html">Index trial</a><a href="grip/kit/README.html">Hand assembly</a><a href="grip/kit/right_hand_14.step">Full CAD assembly ↓</a><a href="grip/reconcile/README.html">Fastener counts and fit</a></section>
+<section><h3>White glove</h3><p>Use thin foam underneath. Check the print scale before cutting.</p><a href="grip/glove/README.html">Glove fit</a><a href="grip/contact_pads/templates_letter.pdf">Finger templates</a><a href="grip/pad/pattern/palm_face_letter.pdf">Palm template</a><a href="grip/glove/test_card.pdf">Glove test card</a></section>
+<section><h3>Grip &amp; controls</h3><p>These are design studies. The controller stays in dry mode.</p><a href="grip/study/README.html">Bottle results</a><a href="grip/paired_check/README.html">Shared pulls under load</a><a href="grip/drive_audit/README.html">Timing and power</a><a href="grip/power_value/installed/wiring.svg">G2RL wiring</a></section>
+</div>
+<h2>Print projects</h2><p id="desc">Open one project at a time in Anycubic Slicer Next. Follow the <a href="grip/delivery/README.html">sequence and stop conditions</a>. Later stages are for planning.</p>
+<div class="options"><label>Stage<select id="mode"><option value="first">First sample</option><option value="index">Through index</option><option value="hand">Through hand</option><option value="desk">Desk study</option><option value="station">Upright study</option></select></label>
+<label id="linkbox">Index links<select id="links"><option value="reuse">Reuse three</option><option value="replace">Replace all</option></select></label>
+<label id="corebox">Palm insert<select id="core"><option value="stock">Original</option><option value="thick">Thicker trial</option></select></label>
+<label id="lanebox">Spread lanes<select id="lanes"><option value="spring">Spring</option><option value="elastic">Elastic trial</option></select></label>
+</div><div id="total"></div><div id="list"></div>
+<footer>Estimates include earlier trial prints for the chosen route. Tongue widths are examples for planning only. <a href="grip/refill/README.html">Select from measured breaks</a> before reprinting. <a href="grip/delivery/projects.csv">All project files and counts</a> · <a href="grip/order/parts.csv">Parts CSV</a></footer></main>
+<script>
+const data=__DATA__;
+const $=s=>document.getElementById(s), stages=['','Pin and cord sample','Index trial','Proof samples and wrist','Hand and insert','Printed stand','Guide combs','Upright test wheels','Four splitters','Rack and drives','Spread lanes and hoods','Panel fit'];
+function time(t){let m=Math.round(t/60);return (m>59?Math.floor(m/60)+' h ':'')+(m%60)+' min'}
+function show(){
+ const mode=$('mode').value, lane=$('lanes').value, hand=['hand','desk','station'].includes(mode);
+ $('linkbox').hidden=$('corebox').hidden=!hand;$('lanebox').hidden=mode!=='desk';
+ let n=0,t=0,g=0,groups={};
+ for(const r of data){
+ let i=+r.stage;
+ if(i>({first:1,index:2,hand:4,desk:11,station:7})[mode]||(i===7&&mode!=='station')||(mode==='station'&&(i===6)))continue;
+ if(!['always',$('core').value,$('links').value,lane,'upright','splitter_lot',...(lane==='elastic'?['elastic_lot']:[])].includes(r.option))continue;
+ n+=r.copies; t+=r.seconds_each*r.copies; g+=r.grams_each*r.copies; (groups[i]??=[]).push(r)}
+ $('total').textContent=n+' print'+(n===1?'':'s')+'   ·   '+g.toFixed(1)+' g PETG   ·   '+time(t);
+ $('list').innerHTML=Object.entries(groups).map(([i,a])=>'<details '+(i<=2?'open':'')+'><summary><span>'+i.padStart(2,'0')+'</span>'+stages[i]+'<small>'+time(a.reduce((x,r)=>x+r.seconds_each*r.copies,0))+'</small></summary>'+a.map(r=>'<div class="plate"><div><a href="grip/'+r.path+'">'+r.description+'</a><code>'+r.path.split('/').at(-1)+'</code></div><em>'+r.copies+' × '+r.grams_each.toFixed(1)+' g &nbsp; · &nbsp; '+time(r.seconds_each)+' each</em></div>').join('')+'</details>').join('')
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=show);show()
+</script></html>

@@ -1,5 +1,11 @@
 # Check or rebuild the hand
 
+**[Current 199 mm right hand · 14 cords and ten motions](grip/README.md)** · [First print card](grip/first_card/first_print.pdf) · [Parts and US prices](grip/order/README.md) · [Print sequence](grip/delivery/README.md)
+
+Start with the unpowered finger trial. The white glove fits over the open frame and foam pads. The [powered bottle grip](grip/study/README.md) is still experimental. Keep the earlier parts and wiring below separate.
+
+## Earlier ten-line design
+
 [First physical test](START.md) · [Hand overview](README.md) · [One continuous line](lane/README.md)
 
 The supplied 3MF projects, STEP assemblies and PDFs can be opened without these steps. Scripts run locally. They do not provision a printer or drive a motor.

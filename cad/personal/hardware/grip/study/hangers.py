@@ -60,6 +60,12 @@ class Hangers:
     scale: float = 1.0
     inset_deg: float = 0.0
     diameter_error_mm: float = 0.0
+    imp: float = 2000.0
+    palm_gap_mm: float = 0.0
+    lateral_mm: float = 0.0
+    # Also screen a reduced hanging load. This bounds steady tension on
+    # take-up without trusting the solver to sustain static friction.
+    lower_pull: bool = False
 
 
 def stiffness(n, friction):
@@ -79,12 +85,12 @@ def stiffness(n, friction):
     return 1 / ((tube + free + INSIDE[n]) / ea + tube / (area * e))
 
 
-def branch(n, mu):
+def branch(n, mu, drag="likely", revised=None):
     """Effective in-hand line arms. External tube/axle drag is on the slider."""
     finger, key = n.split("_")
-    row = FITS[0]["revised"][finger]
+    row = (FITS[0]["revised"] if revised is None else revised)[finger]
     if key == "side":
-        arm = np.array([tune.ARM[-1]])
+        arm = np.array([tune.ARM[-1] - tune.CASES[drag]["pin"] * tune.PIN_R])
         turns = tune.TURN[-1]
     else:
         prefix = "assist_" if key == "assist" else ""
@@ -95,13 +101,15 @@ def branch(n, mu):
     return 4 * DIGITS.index(finger), arm * np.exp(-mu * turns) * 0.001
 
 
-def setup(h):
+def setup(h, revised=None):
     if not (
         0 < h.scale <= 1
         and h.k_scale > 0
         and h.ramp_s >= 0
         and h.damping >= 0
         and h.error_line in NAMES
+        and np.isfinite([h.palm_gap_mm, h.lateral_mm, h.imp]).all()
+        and h.imp > 0
     ):
         raise ValueError("outside the hanger study")
     info, c, rig, _, fit = prepare(
@@ -111,6 +119,7 @@ def setup(h):
         mu=h.mu,
         palm_backing_mm=h.backing_mm,
         dt=h.dt,
+        impratio=h.imp,
         mass=h.mass,
         stop_inset_deg=h.inset_deg,
         diameter_error_mm=h.diameter_error_mm,
@@ -133,12 +142,21 @@ def setup(h):
     names = [t.get("name") for t in wb.iter("joint")]
     angles = pose[[names.index(n) for n in HINGES]]
     down = fit["axis_down"]
+    # Offsets are perpendicular to gravity so the starting shelf height is constant.
+    away = np.array([0.0, 0.0, -1.0])
+    away -= down * (down @ away)
+    away /= np.linalg.norm(away)
+    pose[-7:-4] += 1e-3 * (h.palm_gap_mm * away + h.lateral_mm * np.cross(down, away))
     spring, weight, offset = [], [], []
     for n in NAMES:
         mass = info["grams"][n] * 0.001 * (1 if n == "thumb_side" else h.scale)
         w = mass * G
         r = ROUTES[n]
         share = float(r["share_" + h.friction])
+        if h.lower_pull:
+            mass *= share
+            w = mass * G
+            share = 1.0
         # Dry friction may oppose either direction. The starting resistance
         # is a fixed estimate from the tabulated weight, not a cap on tension.
         slide = "drop_" + n
@@ -159,8 +177,9 @@ def setup(h):
             solimplimit=".998 .9999 .0002",
             damping=str(h.damping),
             solreffriction=".001 1",
+            solimpfriction=".9999 .9999 .001",
         )
-        idx, a = branch(n, rig.cable_mu)
+        idx, a = branch(n, rig.cable_mu, drag, revised)
         k = stiffness(n, h.friction) * 1000 * h.k_scale
         # Positive slide coordinate goes down. Finger closure shortens the line.
         # The general spring is inactive through the open half-space below rest.
@@ -206,14 +225,15 @@ def setup(h):
     return stage, free, c, down, np.array(spring), np.array(weight), np.array(offset)
 
 
-def run(h, seconds=30.0, detail=False):
-    stage, m, c, down, K, W, offset = setup(h)
+def run(h, seconds=30.0, detail=False, revised=None):
+    stage, m, c, down, K, W, offset = setup(h) if revised is None else setup(h, revised)
     d = mj.MjData(stage)
     mj.mj_resetDataKeyframe(stage, d, 0)
     hinges, foam, ob = addresses(m)
     ids = np.array([m.joint("drop_" + n).id for n in NAMES])
     assert np.array_equal(ids, m.jnt_qposadr[ids])
     start = d.qpos[hinges]
+    start_bottle = d.qpos[ob : ob + 3].copy()
     duration = max(h.ramp_s + 0.35, 1.6)
     first, second, last = np.rint(
         np.array([duration, c.transfer_s, seconds]) / h.dt
@@ -294,6 +314,9 @@ def run(h, seconds=30.0, detail=False):
         if stage.geom("stand").id in b.geom:
             mj.mj_contactForce(stage, d, i, force)
             support += force[0]
+    transfer_travel = move
+    seating_change = 1e3 * np.linalg.norm(before - start_bottle)
+    at_release = d.qpos[ob : ob + 3].copy()
     before_peak = peak.copy()
     after = mj.MjData(m)
     after.qpos[:] = d.qpos
@@ -364,6 +387,10 @@ def run(h, seconds=30.0, detail=False):
         screen=bool(ok),
         within_limits=bool(ok and not failures),
         max_travel_mm=move,
+        seating_mm=seating_change,
+        transfer_peak_mm=transfer_travel,
+        free_drift_mm=1e3 * np.linalg.norm(after.qpos[ob : ob + 3] - at_release),
+        final_hinges_deg=np.rad2deg(after.qpos[hinges]),
         max_tilt_deg=angle,
         max_axial_mm=axial,
         minimum_catch_clearance_bound_mm=clearance,
@@ -410,8 +437,17 @@ def jobs():
         {"diameter_error_mm": 1.0},
         {"scale": 0.9},
         {"scale": 0.8},
+        {"imp": 8000.0},
+        {"imp": 32000.0},
+        {"mu": 0.95},
+        {"mu": 0.9},
+        {"mu": 1.0, "friction": "adverse"},
+        {"mu": 1.0, "web_nmm": 22.0},
+        *({"palm_gap_mm": s} for s in [-2.0, -1.0, 1.0, 2.0]),
+        *({"lateral_mm": s} for s in [-2.0, -1.0, 1.0, 2.0]),
     ):
         yield replace(base, **param)
+        yield replace(base, lower_pull=True, **param)
 
 
 def replay():
@@ -425,6 +461,7 @@ def replay():
         ("nominal", Hangers()),
         ("lighter", Hangers(scale=0.8)),
         ("adverse", Hangers(friction="adverse")),
+        ("lower", Hangers(lower_pull=True, mu=1.0)),
     ]:
         r = run(h, detail=True)
         out = check(r, parts, setup(h)[2])
@@ -452,9 +489,21 @@ def replay():
 
 
 def main():
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(6) as pool:
         rows = list(pool.map(run, jobs()))
-    write(HERE / "hangers.json", dict(order=NAMES, limits=LIMIT, results=rows))
+    write(
+        HERE / "hangers.json",
+        dict(
+            scope="ten independent weights, no motor drive, pre-seated object",
+            order=NAMES,
+            limits=LIMIT,
+            results=rows,
+            paired_pass=[
+                a["within_limits"] and b["within_limits"]
+                for a, b in zip(rows[::2], rows[1::2], strict=True)
+            ],
+        ),
+    )
     for r in rows:
         print(
             {k: v for k, v in r["settings"].items() if v != getattr(Hangers(), k)},

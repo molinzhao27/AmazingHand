@@ -1,7 +1,6 @@
 // Runs the real controller.cpp on a made-up clock. No hardware. The limits here are invented and must never reach calibration.h.
 //   probe empty                          can the shipped, empty table arm?
 //   probe drain TAU_S                    bank voltage decays with this time constant after `disarm`
-//   probe grasp SPEED TYPING_MS HOLD_MS  reads "motor pulse" lines, "hold" marks the hold. TYPING_MS of 0 is a script
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -59,10 +58,10 @@ int main(int n, char** a) {
     printf("%s\n", r.say("arm").c_str());
     return 0;
   }
-  for (Limit& l : wide) l = {500, 1500, 2500, uint16_t(job == "grasp" ? atoi(a[2]) : 200), true, false};
+  for (Limit& l : wide) l = {500, 1500, 2500, 200, true, false};
   Run r(wide);
   r.ready();
-  if (job == "drain") {
+  if (job == "drain" && n == 3) {
     r.tau = atof(a[2]);
     r.off = r.in.ms;
     r.say("disarm");
@@ -70,29 +69,5 @@ int main(int n, char** a) {
     printf("%s %s\n", name(r.c.state()), name(r.c.why()));
     return 0;
   }
-  if (job != "grasp" || n != 5) return 2;
-  for (const Channel& c : CH)
-    if (c.role != Role::Spread) {
-      const std::string s = r.say(std::string("enable ") + c.name + " slack");
-      if (s != "ok") return printf("SETUP %s\n", s.c_str()), 2;
-      r.run(1502);
-    }
-  std::string motor, pulse;
-  int step = 0;
-  while (std::cin >> motor) {
-    if (motor == "hold") {
-      r.run(uint32_t(atoi(a[4])));
-      continue;
-    }
-    std::cin >> pulse;
-    step++;
-    r.run(uint32_t(atoi(a[3])));
-    std::string s;
-    while ((s = r.say("move " + motor + " " + pulse)) == "no busy") r.run(2);
-    if (r.c.state() != State::Ready) break;
-    if (s != "ok") return printf("SETUP step %d %s\n", step, s.c_str()), 2;
-  }
-  r.run(12000);
-  if (r.c.state() == State::Ready) printf("OK\n");
-  else printf("%s step %d\n", name(r.c.why()), step);
+  return 2;
 }

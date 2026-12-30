@@ -23,7 +23,7 @@ Measure the servos first, as the [rack README](../rack/README.md) says. If a rea
 | [09_links](plates/09_links.3mf) | second thumb tray, lid and 2 shuttles | 1 | 1 h 16 min | 26 g |
 | [10_rails_ports](plates/10_rails_ports.3mf) | rails, glides, pin, 5 port blocks | 1 | 3 h 18 min | 70 g |
 
-**These 11 prints take 42 h 25 min and 853 g.** The [spread cartridges and hoods](../short_lanes/README.md) need four spread_lane_first projects and one hoods_rest, about 156 g extra. Skip drive_first when using these full rack plates. Have a second spool before the complete run.
+**These 11 prints take 42 h 25 min and 853 g.** The [spread cartridges and hoods](../short_lanes/README.md) need four spread_lane_first projects and one [two-hood plate](../delivery/plates/thumb_hoods.3mf), about 148 g extra. Skip drive_first when using these full rack plates. Have a second spool before the complete run.
 
 **Stop after 01 and 02.** Try real M2 and M3 screws, the line and the tube in 01, and the supplied horns and plugs in 02. Change `rack.py` if they do not fit. The parts of 02 and 04 count toward the rack if they are good. Print 05 to 10 only after one drive of each size turns freely.
 

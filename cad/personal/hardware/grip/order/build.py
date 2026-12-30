@@ -221,10 +221,10 @@ def catalog():
         "D4",
         "H",
         "M3 stand fasteners and shortfalls",
-        "2 × 20 and 4 × 25 for stand, verify other bins",
+        "Stand needs 2 × M3×20 and 4 × M3×25. Count spares first.",
         0,
         12,
-        "The 30 rack screws use the full known 20 mm bin. Check head fit on the stand and stock of 12, 25 and 30 mm screws before ordering.",
+        "Plan on two extra M3×20 unless already in stock. The rack takes all 30. Reserve 30 × M3×16 too. Confirm at least 18 × M3×12, 4 × M3×25 and 20 × M3×30 before buying. The low price assumes all shortfalls are on hand.",
         query="M3 x 20 25 30 socket head cap machine screw assortment",
     )
     add(
@@ -413,6 +413,18 @@ def catalog():
         22,
         "Use these for the index and later for the mounted desk. Check reach.",
         query="bar clamps 6 inch pair",
+    )
+    add(
+        "T6",
+        "T",
+        "Digital servo tester with pulse-width readout",
+        "1 borrowed or bought · for separate bench calibration",
+        0,
+        "12.99",
+        "A loose motor needs its first measured calibration before any live controller build. Confirm the tester displays microseconds and use a suitable separate bench supply.",
+        "https://www.redwingrc.com/product.php?productid=1975",
+        query="digital LED servo tester display pulse width 4.8 6V 50Hz",
+        basis="Borrow or RedwingRC digital LED tester",
     )
     return parts
 

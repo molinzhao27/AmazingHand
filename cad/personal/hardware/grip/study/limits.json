@@ -1,0 +1,85 @@
+{
+  "joint": "middle_dip",
+  "lower_deg": -1.000000000003249,
+  "at_stop_mm3": 8.348476588095295e-06,
+  "scan": [
+    {
+      "deg": -1.100000000003249,
+      "volume_mm3": 0.11766520798194521
+    },
+    {
+      "deg": -1.010000000003249,
+      "volume_mm3": 0.011719246910260533
+    },
+    {
+      "deg": -1.0050000000032489,
+      "volume_mm3": 0.0058616829229142355
+    },
+    {
+      "deg": -1.000000000003249,
+      "volume_mm3": 8.348476588095295e-06
+    },
+    {
+      "deg": -0.995000000003249,
+      "volume_mm3": 0.0
+    },
+    {
+      "deg": -0.990000000003249,
+      "volume_mm3": 0.0
+    },
+    {
+      "deg": -0.900000000003249,
+      "volume_mm3": 0.0
+    }
+  ],
+  "replays": {
+    "hanger_replay nominal": {
+      "minimum_deg": 12.4233,
+      "overtravel_deg": 0.0,
+      "as_simulated_mm3": 0.0,
+      "clipped_mm3": 0.0
+    },
+    "hanger_replay lighter": {
+      "minimum_deg": 0.0819,
+      "overtravel_deg": 0.0,
+      "as_simulated_mm3": 0.0,
+      "clipped_mm3": 0.0
+    },
+    "hanger_replay adverse": {
+      "minimum_deg": -1.0033,
+      "overtravel_deg": 0.003299999996751124,
+      "as_simulated_mm3": 0.003870788802687546,
+      "clipped_mm3": 8.348476588095295e-06
+    },
+    "hanger_replay lower": {
+      "minimum_deg": 10.8541,
+      "overtravel_deg": 0.0,
+      "as_simulated_mm3": 0.0,
+      "clipped_mm3": 0.0
+    },
+    "saddle/replay balanced": {
+      "minimum_deg": 12.2663,
+      "overtravel_deg": 0.0,
+      "as_simulated_mm3": 0.0,
+      "clipped_mm3": 0.0
+    },
+    "saddle/replay at stop": {
+      "minimum_deg": -1.0058,
+      "overtravel_deg": 0.005799999996751071,
+      "as_simulated_mm3": 0.006798693245434351,
+      "clipped_mm3": 8.348476588095295e-06
+    },
+    "saddle/replay earlier stops": {
+      "minimum_deg": -0.9058,
+      "overtravel_deg": 0.0,
+      "as_simulated_mm3": 0.0,
+      "clipped_mm3": 0.0
+    },
+    "saddle/replay adverse": {
+      "minimum_deg": -1.0043,
+      "overtravel_deg": 0.004299999996751014,
+      "as_simulated_mm3": 0.005041861348279893,
+      "clipped_mm3": 8.348476588095295e-06
+    }
+  }
+}

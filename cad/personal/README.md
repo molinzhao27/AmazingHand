@@ -1,5 +1,11 @@
 # Personal right hand
 
+**[Current 199 mm right hand · 14 cords and ten motions](hardware/grip/README.md)** · [First print card](hardware/grip/first_card/first_print.pdf) · [Parts and US prices](hardware/grip/order/README.md) · [Print sequence](hardware/grip/delivery/README.md)
+
+Start with the unpowered finger trial. The white glove fits over the open frame and foam pads. The [powered bottle grip](hardware/grip/study/README.md) is still experimental. Keep the earlier parts and wiring below separate.
+
+## Earlier ten-line design
+
 **[Current hardware · ten independent pulls](hardware/README.md)** · [Amazon shopping list](shopping/README.md) · [Interactive checklist](shopping/index.html) · [First print](hardware/START.md) · [Guide](hardware/build_guide/hand_assembly.pdf) · [3D bench](hardware/layout/ten_line_bench.glb)
 
 [Lower-cost electronics and desk drive study](shopping/budget/README.md) · [Adjust the parts budget](shopping/budget/index.html)

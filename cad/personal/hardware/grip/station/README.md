@@ -1,5 +1,7 @@
 # One station for the unpowered upright bottle test
 
+[Compact sheet layout and cuts](../station_cost/small_sheet/README.md) · [Optional station costs](../station_cost/README.md)
+
 This joins [the line holder](../upright/README.md) and [the bottle catch](../catch/README.md). **The weight slide is now two slides, so the fingers can let go while the thumb stays swung under at 36°.**
 
 **CAD and calculation only. Nothing has been cut, printed, loaded or measured. No bottle load is authorised here, 530 g least of all.** The 625 and 650 g thumb masses appear only in simulations. Keep the nine main weights at 200 g each. Use the measured thumb check below, never above 390 g including the hook. Use at most an **empty** bottle.

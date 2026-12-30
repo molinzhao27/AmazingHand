@@ -1,5 +1,11 @@
 # 199 mm right hand · ten motions
 
+**[Current 199 mm right hand · 14 cords and ten motions](grip/README.md)** · [First print card](grip/first_card/first_print.pdf) · [Parts and US prices](grip/order/README.md) · [Print sequence](grip/delivery/README.md)
+
+Start with the unpowered finger trial. The white glove fits over the open frame and foam pads. The [powered bottle grip](grip/study/README.md) is still experimental. Keep the earlier parts and wiring below separate.
+
+## Earlier ten-line design
+
 A slim, cable-driven right hand with a removable white glove. The open PETG frame leaves the palm free of motors. The cable housings terminate in a removable wrist fitting. This revision is independent of the future arm.
 
 **Prototype status.** The parts have been modelled, checked for fit and sliced. There is no printed or powered test result. Build the **one-finger trial** first. The complete system is a design and test package. The load limit, release behaviour, motor controls and electrics still need physical qualification.

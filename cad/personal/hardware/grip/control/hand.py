@@ -5,7 +5,7 @@ python3 hand.py --port NAME     # a board you name yourself. Never scans for por
 
 Commands:  arm | sim 5500 5500 (dry run only: stands in for pressing START) | enable index_flex slack
            move index_flex 1520 | move index_flex rest | disarm | reset | status | quit
-An empty line, Ctrl-C or closing the terminal is an emergency stop. Pressing Enter by mistake only stops the hand.
+An empty line, Ctrl-C or closing the terminal is an emergency stop. It cuts servo power and can drop a held object.
 Every number is a commanded pulse in microseconds. The servos report nothing back.
 """
 

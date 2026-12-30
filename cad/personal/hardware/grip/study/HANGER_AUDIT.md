@@ -1,5 +1,7 @@
 # Audit of the free-weight hold
 
+**Historical review.** For the revised paired sweep, firmer friction, thumb pin correction, placement errors, recorded replay and shared-drive control use the [current report](README.md). The reproduction at the end of this review refers to the earlier revision.
+
 Audited `hangers.py` and `retuned.py` at `8482969`, MuJoCo 4.2.0, on 2026-12-30. Calculation only. Nothing was built, loaded or measured.
 
 ## Verdict

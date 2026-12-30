@@ -1,23 +1,21 @@
 # Does the print and order list build one hand and its desk?
 
-**Yes for installed parts and screw counts, with ten things to sort out below.** Audited at 8482969: all 40 rows of [projects.csv](../delivery/projects.csv), opened and compared with the STLs. File check only. Nothing was sliced, printed or measured here, and this is not a release for load or power.
+**The 42 project files cover eight alternative desk builds.** The check reads the objects inside [each 3MF](../delivery/projects.csv), compares them with source geometry and counts the [fasteners by assembly](../order/fasteners.csv). These are digital checks. No part has been printed.
 
-## Act on these
+## Before buying or printing
 
-| # | Finding | Do |
-|---|---|---|
-| 1 | **M3×20 is 2 short.** The build needs 32 and the M3 kit (D1) has 30. D4 covers it, but its low price is $0 | Buy D4, or use M3×25 for the two upper stand screws. The [bench guide](../../bench/README.md) allows that and it makes six M3×25 |
-| 2 | **M3×16 has no spare**: 30 needed, 30 in the kit. The rack's advice to use M3×16 in the beams therefore does not work | Do not substitute with M3×16 |
-| 3 | **The kit's M3×12, ×25 and ×30 counts are unknown.** Needed: 18, 4 and 20 | Read the listing before ordering |
-| 4 | **Do not buy the 20 M3×25 in [equalizer/bom.csv](../equalizer/bom.csv).** On this rack the stack is 29.2 mm, so they are too short. They are the same joints as the order's 20 M3×30 | Use the order's list only |
-| 5 | **Splitter break tongues: 6 short.** One links plate makes one of each width. Four fingers need 4 equal assist and 4 equal main tongues. Its 8 drive halves are enough, with no spare | After the lot test, print 3 more of each chosen width. Three full repeats also work |
-| 6 | **Elastic lanes: one 3.10 mm tongue short** if the lead tests near 220 MPa, because ring and little both want it. The four lane plates carry only 2.40, 3.45 and 4.50 | Pick the width first, then print what is missing |
-| 7 | **Two index bases, and the notes disagree.** The [index trial](../first_print/README.md) says its base goes into the hand. It has 4 walls. The carriers plate always prints the 6-wall one, and [finish.json](../delivery/finish.json) asks for that | Reuse the three links and the metal. Leave the trial base out |
-| 8 | **Stage 07 is not part of this build.** Its 11 forks and wheels (78 g, 4.5 h) belong to the dead-weight stand, yet are marked `always`. Their screws are not on the order | Skip stage 07 for the desk |
-| 9 | **The stage 03 port sample has no cap**, so its clamp test cannot be done. Both caps are on the stage 05 adapter plate | Print the adapter plate before that test, or test the clamp then |
-| 10 | **A regular splitter also bolts into the index lane.** Nothing blocks it, and both sets of files use the same part names | Bag and mark the index set as it comes off. Seen from the motors, its main tube leaves on the **left**. On the other three it leaves on the right |
+1. The listed assortment provides 30 M3×20 screws. The complete plan uses 32. Budget for two more under D4 unless you have spares.
+2. Reserve all 30 M3×16 screws. They have no surplus for beam substitutions.
+3. Verify at least 18 M3×12, four M3×25 and 20 M3×30 in the packs. The catalogue did not confirm these counts.
+4. Use 20 M3×30 for the four splitter bases and lids through the 29.2 mm stacks. They are in the rack count.
+5. The splitter sample plate supplies one tongue of each width. Use [four matched pairs](../refill/README.md) after measuring the lead lot.
+6. The optional elastic lane has its [own refill plate](../refill/plates/spread_tongues.3mf). Both saved plates use trial widths. Regenerate them if measurements select different widths.
+7. Reuse only the three undamaged index links and sound hardware. Keep the four-wall trial base with the test foot. Use the six-wall base in the hand.
+8. Stage 07 makes eleven forks and wheels for the optional upright station. Skip it for the desk.
+9. Stage 03 includes the heel adapter plate for both caps. Save these after the clamp test.
+10. Label the mirrored index splitter as soon as it leaves the printer. Seen from the motors its main tube exits left. The other three exit right.
 
-**Only if it applies:** a small servo that needs more than 1 mm of shim takes two M2×10 instead of M2×8. The kit has two spare M2×10, so a second such servo runs out. M2×4 set screws have one spare.
+A small servo that needs more than 1 mm of shim takes two M2×10 in place of M2×8. Check for extras if more than one needs this adjustment.
 
 ## Choose one of each
 
@@ -26,7 +24,7 @@
 | Finger links | `reuse`, 11 links, if the index trial passes | `replace`, all 14 |
 | Palm insert | `stock` | `thick` |
 | Spread lanes | `elastic` or `spring`, four plates | the other one. With elastic, skip D6 and eight M2×6 |
-| Hoods | four lane plates + `thumb_hoods` = 6 | `hoods_rest`, still named in the [rack print](../rack_print/README.md) and [short lanes](../short_lanes/README.md) notes. It adds 3 unused hoods |
+| Hoods | four lane plates + `thumb_hoods` = 6 | `hoods_rest`, which adds three unused hoods |
 | Small drives | the rack plates | `drive_first` |
 
 ## What agrees
@@ -47,4 +45,4 @@ python -m hardware.grip.reconcile.check          # about 15 s, exit 1 if files d
 python -m pytest -q hardware/grip/reconcile      # about 25 s, with planted faults
 ```
 
-It fails if a plate, count, hand or part shape changes. It prints items 1–3, 5, 6 and 8 as open without failing. The kit contents are the numbers quoted in [economy/bom.csv](../economy/bom.csv), not a checked listing. Joint counts per part are written in [check.py](check.py), so a new joint needs a line there.
+It fails if a plate, count, hand or part shape changes. It separately reports available stock and the shortfalls for other assumed lead lots. The kit contents are the numbers quoted in [economy/bom.csv](../economy/bom.csv), not a checked listing. Joint counts per part are written in [check.py](check.py), so a new joint needs a line there.

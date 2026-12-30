@@ -80,7 +80,16 @@ def plan():
         "Destructive samples · three separate batches",
         3,
     )
-    add("kit/bench/port_coupon.3mf", "03", "Tube port sample")
+    add(
+        "kit/bench/heel_adapter.3mf",
+        "03",
+        "Heel adapter and both tube caps · retain for mounting",
+    )
+    add(
+        "kit/bench/port_coupon.3mf",
+        "03",
+        "Tube port sample · clamp with a cap from the heel adapter",
+    )
     add("wrist/plates/wrist_comb.3mf", "03", "Wrist guide and bore test")
     add("delivery/plates/links.3mf", "04", "Eleven remaining links", 1, "reuse")
     add("kit/plates/links.3mf", "04", "Fourteen new links", 1, "replace")
@@ -94,7 +103,6 @@ def plan():
         1,
         "thick",
     )
-    add("kit/bench/heel_adapter.3mf", "05", "Heel adapter and tube caps")
     add("kit/bench/stand_base.3mf", "05", "Stand base")
     add("wrist/plates/upright_slotted.3mf", "05", "Slotted upright")
     for name in ("front", "middle", "rear"):
@@ -103,17 +111,25 @@ def plan():
             "06",
             name.capitalize() + " guide comb",
         )
-    add("fixture/plates/first_wheel.3mf", "07", "First fork and wheel")
+    add("fixture/plates/first_wheel.3mf", "07", "First fork and wheel", 1, "upright")
     add(
         "fixture/plates/idler_batch.3mf",
         "07",
         "Five fork and wheel sets · one spare overall",
         2,
+        "upright",
     )
     add(
         "equalizer/plates/links.3mf",
         "08",
         "Release samples · repeat only after lot trials",
+    )
+    add(
+        "refill/plates/splitter_tongues.3mf",
+        "08",
+        "Four pairs · select widths from measured breaks before use",
+        1,
+        "splitter_lot",
     )
     add("equalizer/plates/bench_bracket.3mf", "08", "Test bracket")
     for suffix, count in (("standard", 3), ("mirrored", 1)):
@@ -152,6 +168,13 @@ def plan():
         "Elastic release test samples",
         1,
         "elastic",
+    )
+    add(
+        "refill/plates/spread_tongues.3mf",
+        "10",
+        "Four spread tongues · select widths from measured breaks before use",
+        1,
+        "elastic_lot",
     )
     add("delivery/plates/thumb_hoods.3mf", "10", "Two thumb hoods")
     add("power/plates/panel.3mf", "11", "Unpowered control panel and spacers")

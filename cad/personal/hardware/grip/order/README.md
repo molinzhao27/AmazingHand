@@ -16,7 +16,7 @@ Use [the G2RL layout](../power_value/installed/layout.svg), [matched wire list](
 | Through one index, including both assortments for it | $36.54–$38.93 |
 | Covered hand, wrist fittings and stocks of fasteners and tube | $91.27–$130.67 |
 | Horizontal build with ten motors, electronics and catalog springs | $266.74–$385.92 |
-| Same, including the listed check tools | $278.74–$446.51 |
+| Same, including the listed check tools | $278.74–$459.50 |
 | Horizontal build, substituting one unqualified spring pack | $239.93–$356.91 |
 | Loop trial on four spread lanes, one roll of elastic | $236.78–$353.76 |
 | Already stocked workshop, loop trial | $160.58–$185.27 |
@@ -57,7 +57,7 @@ Plan to borrow tools before buying. In addition to the rows below, the project a
 | H8 | M2 × 8 button head and M2 washers · [Amazon search](https://www.amazon.com/s?k=M2+x+8mm+button+head+socket+screws+washers+kit) | 1 button head, 12 washers | $0.00–$6.00 | Use spare stock if possible. The assist clamp needs a low head through 4.4 mm access. Washers are for the small motor ears. |
 | H7 | [PTFE tube · 2 mm OD, 1 mm ID](https://www.amazon.com/dp/B012T95N6K) · Amazon | 2 × 5 m · rough cuts 5.57 m, plus guides | $14.78 | Lengths are for the horizontal rack only. Trim after fitting. The upright test uses its own cuts. |
 | D1 | [M3 button-head assortment](https://www.amazon.com/dp/B0GV4K44W2) · Amazon | 1 kit · 8, 10, 12, 16, 20, 25, 30 mm | $8.49 | Check every bin against fasteners.csv. Includes four shared splitter lids with 20 long screws, plus four fixed line screws. Reserve the arm's fasteners. |
-| D4 | M3 stand fasteners and shortfalls · [Amazon search](https://www.amazon.com/s?k=M3+x+20+25+30+socket+head+cap+machine+screw+assortment) | 2 × 20 and 4 × 25 for stand, verify other bins | $0.00–$12.00 | The 30 rack screws use the full known 20 mm bin. Check head fit on the stand and stock of 12, 25 and 30 mm screws before ordering. |
+| D4 | M3 stand fasteners and shortfalls · [Amazon search](https://www.amazon.com/s?k=M3+x+20+25+30+socket+head+cap+machine+screw+assortment) | Stand needs 2 × M3×20 and 4 × M3×25. Count spares first. | $0.00–$12.00 | Plan on two extra M3×20 unless already in stock. The rack takes all 30. Reserve 30 × M3×16 too. Confirm at least 18 × M3×12, 4 × M3×25 and 20 × M3×30 before buying. The low price assumes all shortfalls are on hand. |
 
 ## White skin · $17.48–$36.49
 
@@ -100,8 +100,8 @@ Plan to borrow tools before buying. In addition to the rows below, the project a
 | E-F0-F6 holders | [Keystone 3568 MINI fuse holder](https://www.digikey.com/en/products/detail/keystone-electronics/3568/2137306) · [Amazon search](https://www.amazon.com/s?k=Keystone+3568+MINI+fuse+holder) | 7 | $8.26–$9.17 | Confirm holder dimensions and pin spacing before drilling. |
 | E-F0-F6 fuses | [Littelfuse 297 MINI: four 3 A, two 2 A, one 5 A, three spares](https://www.digikey.com/en/products/detail/littelfuse-inc/0297003-U/3427703) · [Amazon search](https://www.amazon.com/s?k=Littelfuse+297+MINI%3A+four+3+A%2C+two+2+A%2C+one+5+A%2C+three+spares) | 10 | $4.10–$4.70 | The source link is for the 3 A part. Order each value separately, including one spare of each. |
 | E-C1 C2 | [Panasonic EEU-FR1C102 1000 uF 16 V](https://www.digikey.com/en/products/detail/panasonic-electronic-components/EEU-FR1C102/2433532) · [Amazon search](https://www.amazon.com/s?k=Panasonic+EEU-FR1C102+1000+uF+16+V) | 2 | $1.78–$2.00 | Snapshots run from 0.63 to 1.08 each and disagree about stock |
-| E-D1 D2 Q1 | Two 1N4007 and one PN2222A · [Amazon search](https://www.amazon.com/s?k=Two+1N4007+and+one+PN2222A) | 1 lot | $0.30–$0.70 | Seal-in diode and coil diode and permit transistor |
-| E-R | 470 x10, 10k x13, 33k x2, 1k x1, 1 % metal film · [Amazon search](https://www.amazon.com/s?k=470+x10%2C+10k+x13%2C+33k+x2%2C+1k+x1%2C+1+%25+metal+film) | 1 lot | $1.50–$3.00 | 10k x13 = ten signal pull-downs + two dividers + one at Q1 |
+| E-D1 D2 Q1 | Two 1N4007 and one PN2222A · [Amazon search](https://www.amazon.com/s?k=Two+1N4007+and+one+PN2222A) | 1 lot | $0.30–$0.70 | D1 seal-in and D2 across the relay coil and Q1 permit transistor. Not the P2N2222A: its emitter and collector are swapped |
+| E-R | 470 x10, 10k x13, 33k x2, 1k x5, 1 % 1/4 W metal film · [Amazon search](https://www.amazon.com/s?k=470+x10%2C+10k+x13%2C+33k+x2%2C+1k+x5%2C+1+%25+1%2F4+W+metal+film) | 1 lot | $1.50–$3.00 | 10k x13 = ten signal pull-downs + two dividers + one at Q1. 1k x5 = Q1 base + one bleeder per bank + two spare |
 | E-P1-P10 | [0.1 inch header, 1 x 40, pack of ten strips](https://skycraftsurplus.com/products/pack-of-10-40-pin-1-x-40-header-connector.html) · [Amazon search](https://www.amazon.com/s?k=0.1+inch+header%2C+1+x+40%2C+pack+of+ten+strips) | 1 lot | $1.95 | At least 3 A per contact. Verify the servo plug orientation. |
 | E-B1 | [Perfboard 120 x 80 mm double sided plated](https://skycraftsurplus.com/products/4-11-16in-x-3-1-8in-12x-8cm-protoboard-double-sided.html) · [Amazon search](https://www.amazon.com/s?k=Perfboard+120+x+80+mm+double+sided+plated) | 1 | $2.95 | Use the 120 × 80 mm site plan and check actual parts before drilling. |
 | E-W | [BNTECHGO 22 AWG silicone wire, 7 colours, 3.05 m each](https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/) · [Amazon search](https://www.amazon.com/s?k=BNTECHGO+22+AWG+silicone+wire%2C+7+colours%2C+3.05+m+each) | 1 | $12.48 | Brown on bank B, red on A. Use the specified parallel strands for the high-current paths. |
@@ -114,7 +114,7 @@ Plan to borrow tools before buying. In addition to the rows below, the project a
 | W1 | Plywood and blocks for the horizontal desk · [Amazon search](https://www.amazon.com/s?k=12mm+plywood+sheet+24+x+36) | 610 × 914 × 12 mm and a 376 × 109.5 × 6 mm sled | $0.00–$38.00 | Plus 505 mm of 38 × 89 mm stud. Low assumes offcuts. No old M4 bolt pattern. |
 | W2 | 4 mm wood screws and adhesive · [Amazon search](https://www.amazon.com/s?k=4x30mm+countersunk+wood+screw+4x16+pan+screw) | 28 × 30 countersunk, 10 × 16 pan | $0.00–$10.00 | Includes four 30 mm screws for the power panel. Check actual wood thickness. |
 
-## Check tools · $12.00–$60.59
+## Check tools · $12.00–$73.58
 
 | ID | Item | Need | US estimate | Check |
 |---|---|---|---:|---|
@@ -123,3 +123,4 @@ Plan to borrow tools before buying. In addition to the rows below, the project a
 | T3 | Multimeter · [Amazon search](https://www.amazon.com/s?k=digital+multimeter) | 1 | $0.00–$15.00 | Budget assumes one can be borrowed. A meter alone cannot measure start transients and ripple. |
 | T4 | [0.9 mm straight hex driver](https://www.amazon.com/dp/B09JFRQ7NN) · Amazon | 16 mm reach minimum | $0.00–$5.59 | Check the set screw kit first. Also match the cone screw's actual drive. |
 | T5 | Two clamps · [Amazon search](https://www.amazon.com/s?k=bar+clamps+6+inch+pair) | Opening at least 83 mm plus desk thickness | $0.00–$22.00 | Use these for the index and later for the mounted desk. Check reach. |
+| T6 | [Digital servo tester with pulse-width readout](https://www.redwingrc.com/product.php?productid=1975) · [Amazon search](https://www.amazon.com/s?k=digital+LED+servo+tester+display+pulse+width+4.8+6V+50Hz) | 1 borrowed or bought · for separate bench calibration | $0.00–$12.99 | A loose motor needs its first measured calibration before any live controller build. Confirm the tester displays microseconds and use a suitable separate bench supply. |

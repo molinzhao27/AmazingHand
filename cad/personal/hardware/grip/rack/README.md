@@ -57,18 +57,19 @@ The two dots beside the guard opening are the knot angle when released and after
 
 ## Screws
 
-Everything uses the two assortments already on the shopping list, plus the set screw kit: **142 M3 screws and 94 M3 nuts, 64 M2 screws and 20 M2 nuts**. Exact counts are in [bom.csv](bom.csv).
+The rack alone uses **142 M3 screws and 94 M3 nuts, 64 M2 screws and 20 M2 nuts**. Exact counts are in [bom.csv](bom.csv).
 
 | M3 length | Needed | In the [M3 kit](https://www.amazon.com/dp/B0GV4K44W2) | Use |
 |---|---:|---:|---|
 | 8 | 32 | 40 | guards, link lids |
 | 10 | 16 | 40, the hand takes 8 | MG996R ears |
-| 12 | 18 | not confirmed | link trays, port blocks. 16 or 20 mm also fits |
+| 12 | 18 | not confirmed | link trays, port blocks. reserve the 16 and 20 mm screws for other joints |
 | 16 | 26 | 30 | drive feet, rails |
 | 20 | 30 | 30 | beams and hoods. No spare |
 | 30 | 20 | not confirmed | equalizers, five each |
 
 - The [M2 kit](https://www.amazon.com/dp/B082XRX17Z) has 30 of each length. This needs 20 × 6, 12 × 8, 28 × 10 and 4 × 12 mm. **No low-head M2×6 pack is needed** if the small horn sits at 14.4 mm or higher.
+- For the complete hand, check [the combined counts](../order/fasteners.csv). The panel consumes the four remaining M3×16. The stand takes two extra M3×20 beyond the kit. Reserve 20 M3×30 for the four splitters.
 - Try the ear screws supplied with the servos first. That could save the 16 M3×10 and 12 M2×8.
 - Feet, guards and lids went from four screws to two on a diagonal. At 13.8 N of line pull a foot screw sees about 15 N.
 - I kept four screws on beams, large servo ears and large horns, and five on each equalizer. Those joints carry the line load.

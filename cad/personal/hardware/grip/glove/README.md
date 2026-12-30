@@ -1,6 +1,6 @@
 # White exam glove for the right hand
 
-**Start with one size S, fully textured white exam glove, 85 mm wide when flat.** Try a sample before ordering a box. Use the foam pieces below, the [finger pads](../contact_pads/README.md) and a removable palm pad. For the loaded prototype, substitute the index wrap on page 3 of the [contact templates](../contact_pads/templates_letter.pdf). The solid index wrap on the test card would overlap the pad.
+**Start with one size S, fully textured white exam glove, 85 mm wide when flat.** Try a sample before ordering a box. The finish is a single colour. The [fully textured Shamrock 10111](https://smcgloves.com/products/10000-series-shamrock-latex-exam-powder-free-gloves) is natural latex white. Use non-latex material for anyone with [latex sensitivity](https://www.fda.gov/medical-devices/personal-protective-equipment-infection-control/medical-gloves). Use the foam pieces below, the [finger pads](../contact_pads/README.md) and a removable palm pad. For the loaded prototype, substitute the index wrap on page 3 of the [contact templates](../contact_pads/templates_letter.pdf). The solid index wrap on the test card would overlap the pad.
 
 **Status:** calculated from CAD. No glove has been bought, worn or gripped with. Grip strength is unknown until the [test card](test_card.pdf) is filled in.
 
@@ -42,7 +42,7 @@ Checked in 45 poses and over the full bend of each joint: at least 3.7 mm to any
 ## Fit it
 
 1. Motors unplugged, lines slack. Rub a cotton swab over every printed edge, pin end and screw. Smooth whatever pulls fibres. The film rests on about 49 mm of bare metal edge even with the patches, mostly pin ends on the index and ring fingers.
-2. Tape on the four foam pieces. Fit the palm pad ([current liner](../../liner/README.md) or its replacement). **Do not skip the pad:** without it the film can lie on the moving finger lines. The current liner shields most of them, but film could still touch lines beyond its edges. Rub chalk on the lines and look for marks inside the glove.
+2. Tape on the four foam pieces. Fit the [small palm insert](../pad/palm_core.3mf) and its [2 mm face](../pad/pattern/palm_face_letter.pdf). Use the windowed wrap from the contact templates and keep the thumb guide and screw accessible. **Do not skip the pad:** without it the film can lie on the moving finger lines. The current liner shields most of them, but film could still touch lines beyond its edges. Rub chalk on the lines and look for marks inside the glove.
 3. Use no powder, oil or lotion. Powder gets into the line guides and oil weakens latex.
 4. Puff air into the glove. Slide the four fingers in halfway, then the thumb, then ease each tip home. Never pull by a fingernail or tweezers.
 5. Draw the glove about 6 mm towards the wrist with the fingers straight.

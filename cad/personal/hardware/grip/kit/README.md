@@ -15,6 +15,8 @@ Start with the [index test](../first_print/README.md). Leave all drives disconne
 | 51 | Fourteen hinge pins plus 37 other metal pieces or hardware envelopes | [Parts and transformations](parts.json) |
 | 19 | Fourteen contact pads, four small fillers and the palm face | [Finger patterns](../contact_pads/README.md) and [palm pattern](../pad/README.md) |
 
+If the three index links passed the separate trial without damage, use the [eleven remaining links](../delivery/plates/links.3mf) in place of the full link plate. Use the six-wall index base on the carrier plate either way. The [staged plate audit](../delivery/finish.json) includes the reused links.
+
 The frame stays open under the removable glove. There is no external hard palm shell. The foam, cords, elastics and glove are separate operations. The STEP omits them. Pins, screws and nuts represent occupied space, without threads. Re-import returned all 74 solids. Maximum volume change was 0.0022 mm³, maximum centre change 0.00004 mm. [Round-trip report](step.json)
 
 Using the slicer's PETG estimates less support and brim, the rigid printed parts weigh about **122 g**, including the 12 g palm support. The steel envelopes add about **9 g**. Allow for foam, film, tendons, elastics, the wrist fitting and any carried tube bundle separately. The ten motors stay on the desk.

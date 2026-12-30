@@ -1,5 +1,7 @@
 # Wrist and tube breakout for fourteen lines
 
+> For the current horizontal layout, cut from [bench_fit/lines.csv](../bench_fit/lines.csv). Print the slotted upright, wrist guide and three combs. Skip both breakout blocks and their M4 hardware. The [motor-free station](../station/README.md) has its own [ten routes](../upright/routes.csv) and wood supports. The original breakout below is a design reference.
+
 Ten commands need fourteen tubes, because each long finger now has a main bend line and an assist line. This folder takes them from the rack exits to the wrist. **The adapter, its two caps, the stand base, the palm screws and the ten old ports are unchanged.**
 
 **Calculated, checked in CAD and sliced. Nothing has been printed, loaded or powered.** This is for pulling lines by hand only.
