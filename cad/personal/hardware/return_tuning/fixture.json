@@ -1,0 +1,99 @@
+{
+ "line_corner_mm": [
+  -7.354,
+  -20.535,
+  14.5
+ ],
+ "tab_pitch_deg": 10,
+ "axis_above_desk_mm": 14.5,
+ "mcp_axis_from_rail_front_mm": 9.0,
+ "mcp_axis_from_palm_edge_mm": 24.0,
+ "print": {
+  "mount_index": {
+   "size_mm": [
+    44.0,
+    17.8,
+    30.7
+   ],
+   "cm3": 9.21,
+   "watertight": true
+  },
+  "rail": {
+   "size_mm": [
+    44.0,
+    165.0,
+    5.0
+   ],
+   "cm3": 35.82,
+   "watertight": true
+  },
+  "tensioner": {
+   "size_mm": [
+    23.1,
+    122.0,
+    15.5
+   ],
+   "cm3": 18.42,
+   "watertight": true
+  },
+  "shuttle": {
+   "size_mm": [
+    10.4,
+    15.5,
+    4.0
+   ],
+   "cm3": 0.52,
+   "watertight": true
+  },
+  "slider": {
+   "size_mm": [
+    13.4,
+    16.9,
+    10.1
+   ],
+   "cm3": 1.42,
+   "watertight": true
+  },
+  "knob": {
+   "size_mm": [
+    11.7,
+    11.7,
+    6.6
+   ],
+   "cm3": 0.48,
+   "watertight": true
+  },
+  "link_45": {
+   "size_mm": [
+    6.0,
+    51.0,
+    2.0
+   ],
+   "cm3": 0.59,
+   "watertight": true
+  },
+  "cord_tpu_0p8": {
+   "size_mm": [
+    170.0,
+    8.0,
+    0.8
+   ],
+   "cm3": 0.22,
+   "watertight": true
+  }
+ },
+ "step": {
+  "tensioner_lane": {
+   "solids": 13,
+   "all_valid": true,
+   "max_volume_diff_mm3": 1.3e-10,
+   "max_centre_diff_mm": 3.3e-13
+  },
+  "jig_index_rest": {
+   "solids": 22,
+   "all_valid": true,
+   "max_volume_diff_mm3": 0.00012,
+   "max_centre_diff_mm": 3.9e-07
+  }
+ }
+}

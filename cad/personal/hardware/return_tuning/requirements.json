@@ -1,0 +1,712 @@
+{
+ "bias_n": 2.0,
+ "spring": {
+  "part": "Lee Spring LE 016B 03 M",
+  "rate": 0.0806,
+  "initial": 0.356,
+  "max_load": 5.34,
+  "free": 25.4,
+  "max_length": 87.12,
+  "od": 4.78,
+  "wire": 0.41
+ },
+ "assumed": {
+  "sheath_mu": [
+   0.04,
+   0.15
+  ],
+  "sheath_bend_deg": 180.0,
+  "core_density": 0.0011430000000000001,
+  "pin_g": 0.3
+ },
+ "digits": {
+  "index": {
+   "straighten": {
+    "extra_cord_n_3mm_cords": 1.15,
+    "payout_locked_line_mm": 4.8,
+    "payout_through_spring_mm": 25.2
+   },
+   "line_straight_to_rest_mm": 4.78,
+   "line_rest_to_curl_mm": 5.35,
+   "line_straight_to_full_mm": 21.04,
+   "finger_n_at_rest": 2.0,
+   "desk_n_direct": 2.0,
+   "desk_n_sheathed": [
+    2.27,
+    3.2
+   ],
+   "finger_n_band_if_desk_held_at_2N": [
+    1.25,
+    3.2
+   ],
+   "spring_n": {
+    "straight": 2.39,
+    "rest": 2.0,
+    "curl": 1.57,
+    "full": 0.69
+   },
+   "core_mass_g": [
+    6.5,
+    3.3,
+    2.4
+   ],
+   "joints": [
+    {
+     "joint": 0,
+     "rest_deg": 28.0,
+     "curl_deg": 50.0,
+     "max_deg": 90.0,
+     "flexor_arm_mm": 4.59,
+     "elastic_arm_mm": 3.33,
+     "cord_n_at_rest": 2.76,
+     "cord_n_per_flexor_n": 1.379,
+     "cord_span_straight_mm": 38.4,
+     "stretch_straight_to_rest_mm": 1.66,
+     "stretch_straight_to_full_mm": 5.26,
+     "least_k_n_per_mm": 0.285,
+     "most_stretch_at_rest_mm": 9.7,
+     "cord_n_extra_palm_down": 1.4
+    },
+    {
+     "joint": 1,
+     "rest_deg": 29.0,
+     "curl_deg": 56.0,
+     "max_deg": 100.0,
+     "flexor_arm_mm": 4.49,
+     "elastic_arm_mm": 3.13,
+     "cord_n_at_rest": 2.87,
+     "cord_n_per_flexor_n": 1.434,
+     "cord_span_straight_mm": 35.6,
+     "stretch_straight_to_rest_mm": 1.62,
+     "stretch_straight_to_full_mm": 5.5,
+     "least_k_n_per_mm": 0.352,
+     "most_stretch_at_rest_mm": 8.1,
+     "cord_n_extra_palm_down": 0.26
+    },
+    {
+     "joint": 2,
+     "rest_deg": 12.0,
+     "curl_deg": 30.0,
+     "max_deg": 75.0,
+     "flexor_arm_mm": 3.61,
+     "elastic_arm_mm": 2.94,
+     "cord_n_at_rest": 2.46,
+     "cord_n_per_flexor_n": 1.23,
+     "cord_span_straight_mm": 19.0,
+     "stretch_straight_to_rest_mm": 0.65,
+     "stretch_straight_to_full_mm": 3.88,
+     "least_k_n_per_mm": 0.332,
+     "most_stretch_at_rest_mm": 7.4,
+     "cord_n_extra_palm_down": 0.05
+    }
+   ]
+  },
+  "middle": {
+   "straighten": {
+    "extra_cord_n_3mm_cords": 1.45,
+    "payout_locked_line_mm": 5.3,
+    "payout_through_spring_mm": 25.7
+   },
+   "line_straight_to_rest_mm": 5.3,
+   "line_rest_to_curl_mm": 7.59,
+   "line_straight_to_full_mm": 24.31,
+   "finger_n_at_rest": 2.0,
+   "desk_n_direct": 2.0,
+   "desk_n_sheathed": [
+    2.27,
+    3.2
+   ],
+   "finger_n_band_if_desk_held_at_2N": [
+    1.25,
+    3.2
+   ],
+   "spring_n": {
+    "straight": 2.43,
+    "rest": 2.0,
+    "curl": 1.39,
+    "full": 0.47
+   },
+   "core_mass_g": [
+    8.8,
+    4.1,
+    2.8
+   ],
+   "joints": [
+    {
+     "joint": 0,
+     "rest_deg": 22.0,
+     "curl_deg": 49.0,
+     "max_deg": 90.0,
+     "flexor_arm_mm": 5.39,
+     "elastic_arm_mm": 4.19,
+     "cord_n_at_rest": 2.58,
+     "cord_n_per_flexor_n": 1.288,
+     "cord_span_straight_mm": 40.7,
+     "stretch_straight_to_rest_mm": 1.63,
+     "stretch_straight_to_full_mm": 6.6,
+     "least_k_n_per_mm": 0.226,
+     "most_stretch_at_rest_mm": 11.4,
+     "cord_n_extra_palm_down": 1.45
+    },
+    {
+     "joint": 1,
+     "rest_deg": 31.0,
+     "curl_deg": 68.0,
+     "max_deg": 100.0,
+     "flexor_arm_mm": 5.09,
+     "elastic_arm_mm": 3.58,
+     "cord_n_at_rest": 2.84,
+     "cord_n_per_flexor_n": 1.422,
+     "cord_span_straight_mm": 38.4,
+     "stretch_straight_to_rest_mm": 1.97,
+     "stretch_straight_to_full_mm": 6.28,
+     "least_k_n_per_mm": 0.284,
+     "most_stretch_at_rest_mm": 10.0,
+     "cord_n_extra_palm_down": 0.26
+    },
+    {
+     "joint": 2,
+     "rest_deg": 14.0,
+     "curl_deg": 31.0,
+     "max_deg": 75.0,
+     "flexor_arm_mm": 3.99,
+     "elastic_arm_mm": 3.24,
+     "cord_n_at_rest": 2.46,
+     "cord_n_per_flexor_n": 1.232,
+     "cord_span_straight_mm": 20.1,
+     "stretch_straight_to_rest_mm": 0.82,
+     "stretch_straight_to_full_mm": 4.27,
+     "least_k_n_per_mm": 0.285,
+     "most_stretch_at_rest_mm": 8.7,
+     "cord_n_extra_palm_down": 0.04
+    }
+   ]
+  },
+  "ring": {
+   "straighten": {
+    "extra_cord_n_3mm_cords": 1.25,
+    "payout_locked_line_mm": 4.9,
+    "payout_through_spring_mm": 25.3
+   },
+   "line_straight_to_rest_mm": 4.94,
+   "line_rest_to_curl_mm": 7.75,
+   "line_straight_to_full_mm": 22.2,
+   "finger_n_at_rest": 2.0,
+   "desk_n_direct": 2.0,
+   "desk_n_sheathed": [
+    2.27,
+    3.2
+   ],
+   "finger_n_band_if_desk_held_at_2N": [
+    1.25,
+    3.2
+   ],
+   "spring_n": {
+    "straight": 2.4,
+    "rest": 2.0,
+    "curl": 1.38,
+    "full": 0.61
+   },
+   "core_mass_g": [
+    7.1,
+    3.4,
+    2.3
+   ],
+   "joints": [
+    {
+     "joint": 0,
+     "rest_deg": 23.0,
+     "curl_deg": 52.0,
+     "max_deg": 90.0,
+     "flexor_arm_mm": 4.94,
+     "elastic_arm_mm": 3.76,
+     "cord_n_at_rest": 2.63,
+     "cord_n_per_flexor_n": 1.314,
+     "cord_span_straight_mm": 38.5,
+     "stretch_straight_to_rest_mm": 1.54,
+     "stretch_straight_to_full_mm": 5.93,
+     "least_k_n_per_mm": 0.259,
+     "most_stretch_at_rest_mm": 10.2,
+     "cord_n_extra_palm_down": 1.2
+    },
+    {
+     "joint": 1,
+     "rest_deg": 32.0,
+     "curl_deg": 72.0,
+     "max_deg": 100.0,
+     "flexor_arm_mm": 4.66,
+     "elastic_arm_mm": 3.2,
+     "cord_n_at_rest": 2.92,
+     "cord_n_per_flexor_n": 1.458,
+     "cord_span_straight_mm": 35.4,
+     "stretch_straight_to_rest_mm": 1.82,
+     "stretch_straight_to_full_mm": 5.61,
+     "least_k_n_per_mm": 0.33,
+     "most_stretch_at_rest_mm": 8.8,
+     "cord_n_extra_palm_down": 0.21
+    },
+    {
+     "joint": 2,
+     "rest_deg": 13.0,
+     "curl_deg": 34.0,
+     "max_deg": 75.0,
+     "flexor_arm_mm": 3.73,
+     "elastic_arm_mm": 3.02,
+     "cord_n_at_rest": 2.47,
+     "cord_n_per_flexor_n": 1.234,
+     "cord_span_straight_mm": 19.1,
+     "stretch_straight_to_rest_mm": 0.72,
+     "stretch_straight_to_full_mm": 3.99,
+     "least_k_n_per_mm": 0.315,
+     "most_stretch_at_rest_mm": 7.8,
+     "cord_n_extra_palm_down": 0.03
+    }
+   ]
+  },
+  "little": {
+   "straighten": {
+    "extra_cord_n_3mm_cords": 1.01,
+    "payout_locked_line_mm": 4.8,
+    "payout_through_spring_mm": 25.2
+   },
+   "line_straight_to_rest_mm": 4.77,
+   "line_rest_to_curl_mm": 6.81,
+   "line_straight_to_full_mm": 18.82,
+   "finger_n_at_rest": 2.0,
+   "desk_n_direct": 2.0,
+   "desk_n_sheathed": [
+    2.27,
+    3.2
+   ],
+   "finger_n_band_if_desk_held_at_2N": [
+    1.25,
+    3.2
+   ],
+   "spring_n": {
+    "straight": 2.38,
+    "rest": 2.0,
+    "curl": 1.45,
+    "full": 0.87
+   },
+   "core_mass_g": [
+    4.3,
+    1.9,
+    1.7
+   ],
+   "joints": [
+    {
+     "joint": 0,
+     "rest_deg": 24.0,
+     "curl_deg": 56.0,
+     "max_deg": 90.0,
+     "flexor_arm_mm": 4.12,
+     "elastic_arm_mm": 3.02,
+     "cord_n_at_rest": 2.73,
+     "cord_n_per_flexor_n": 1.363,
+     "cord_span_straight_mm": 33.2,
+     "stretch_straight_to_rest_mm": 1.3,
+     "stretch_straight_to_full_mm": 4.78,
+     "least_k_n_per_mm": 0.341,
+     "most_stretch_at_rest_mm": 8.0,
+     "cord_n_extra_palm_down": 0.7
+    },
+    {
+     "joint": 1,
+     "rest_deg": 35.0,
+     "curl_deg": 74.0,
+     "max_deg": 100.0,
+     "flexor_arm_mm": 4.07,
+     "elastic_arm_mm": 2.65,
+     "cord_n_at_rest": 3.07,
+     "cord_n_per_flexor_n": 1.535,
+     "cord_span_straight_mm": 26.7,
+     "stretch_straight_to_rest_mm": 1.65,
+     "stretch_straight_to_full_mm": 4.66,
+     "least_k_n_per_mm": 0.412,
+     "most_stretch_at_rest_mm": 7.4,
+     "cord_n_extra_palm_down": 0.1
+    },
+    {
+     "joint": 2,
+     "rest_deg": 18.0,
+     "curl_deg": 38.0,
+     "max_deg": 75.0,
+     "flexor_arm_mm": 3.44,
+     "elastic_arm_mm": 2.65,
+     "cord_n_at_rest": 2.59,
+     "cord_n_per_flexor_n": 1.296,
+     "cord_span_straight_mm": 15.2,
+     "stretch_straight_to_rest_mm": 0.87,
+     "stretch_straight_to_full_mm": 3.5,
+     "least_k_n_per_mm": 0.342,
+     "most_stretch_at_rest_mm": 7.6,
+     "cord_n_extra_palm_down": 0.01
+    }
+   ]
+  },
+  "thumb": {
+   "straighten": {
+    "extra_cord_n_3mm_cords": 0.29,
+    "payout_locked_line_mm": 1.2,
+    "payout_through_spring_mm": 21.6
+   },
+   "line_straight_to_rest_mm": 1.24,
+   "line_rest_to_curl_mm": 4.31,
+   "line_straight_to_full_mm": 12.2,
+   "finger_n_at_rest": 2.0,
+   "desk_n_direct": 2.0,
+   "desk_n_sheathed": [
+    2.27,
+    3.2
+   ],
+   "finger_n_band_if_desk_held_at_2N": [
+    1.25,
+    3.2
+   ],
+   "spring_n": {
+    "straight": 2.1,
+    "rest": 2.0,
+    "curl": 1.65,
+    "full": 1.12
+   },
+   "core_mass_g": [
+    4.4,
+    3.0
+   ],
+   "joints": [
+    {
+     "joint": 0,
+     "rest_deg": 4.0,
+     "curl_deg": 32.0,
+     "max_deg": 75.0,
+     "flexor_arm_mm": 3.8,
+     "elastic_arm_mm": 3.54,
+     "cord_n_at_rest": 2.15,
+     "cord_n_per_flexor_n": 1.073,
+     "cord_span_straight_mm": 30.8,
+     "stretch_straight_to_rest_mm": 0.25,
+     "stretch_straight_to_full_mm": 4.38,
+     "least_k_n_per_mm": 0.617,
+     "most_stretch_at_rest_mm": 3.5,
+     "cord_n_extra_palm_down": 0.52
+    },
+    {
+     "joint": 1,
+     "rest_deg": 15.0,
+     "curl_deg": 45.0,
+     "max_deg": 85.0,
+     "flexor_arm_mm": 3.95,
+     "elastic_arm_mm": 3.13,
+     "cord_n_at_rest": 2.53,
+     "cord_n_per_flexor_n": 1.263,
+     "cord_span_straight_mm": 21.8,
+     "stretch_straight_to_rest_mm": 0.85,
+     "stretch_straight_to_full_mm": 4.68,
+     "least_k_n_per_mm": 0.339,
+     "most_stretch_at_rest_mm": 7.4,
+     "cord_n_extra_palm_down": 0.11
+    }
+   ]
+  }
+ },
+ "index_poses": {
+  "2 N": {
+   "3 mm": {
+    "cord_k": [
+     0.92,
+     0.96,
+     0.82
+    ],
+    "cord_ea_n": [
+     34.1,
+     32.7,
+     13.6
+    ],
+    "taut_when_straight": true,
+    "on_its_side": [
+     28.0,
+     29.0,
+     12.0
+    ],
+    "bias_minus_20pc": [
+     19.6,
+     19.4,
+     0.0
+    ],
+    "bias_plus_20pc": [
+     36.5,
+     38.9,
+     23.0
+    ],
+    "palm_down_spring": [
+     50.7,
+     29.0,
+     0.3
+    ],
+    "palm_up_spring": [
+     0.0,
+     24.3,
+     17.1
+    ],
+    "palm_down_locked": [
+     44.0,
+     19.8,
+     0.0
+    ],
+    "palm_up_locked": [
+     0.0,
+     37.8,
+     30.9
+    ],
+    "flexor_n_to_hold_full": 4.79
+   },
+   "4 mm": {
+    "cord_k": [
+     0.69,
+     0.72,
+     0.61
+    ],
+    "cord_ea_n": [
+     24.9,
+     23.8,
+     9.6
+    ],
+    "taut_when_straight": true,
+    "on_its_side": [
+     28.0,
+     29.0,
+     12.0
+    ],
+    "bias_minus_20pc": [
+     16.9,
+     15.6,
+     0.0
+    ],
+    "bias_plus_20pc": [
+     38.3,
+     41.6,
+     26.1
+    ],
+    "palm_down_spring": [
+     56.1,
+     26.5,
+     0.0
+    ],
+    "palm_up_spring": [
+     0.0,
+     20.6,
+     20.9
+    ],
+    "palm_down_locked": [
+     49.6,
+     14.7,
+     0.0
+    ],
+    "palm_up_locked": [
+     0.3,
+     36.0,
+     34.4
+    ],
+    "flexor_n_to_hold_full": 4.13
+   },
+   "6 mm": {
+    "cord_k": [
+     0.46,
+     0.48,
+     0.41
+    ],
+    "cord_ea_n": [
+     15.7,
+     14.9,
+     5.6
+    ],
+    "taut_when_straight": true,
+    "on_its_side": [
+     28.0,
+     29.0,
+     12.0
+    ],
+    "bias_minus_20pc": [
+     14.3,
+     0.0,
+     0.0
+    ],
+    "bias_plus_20pc": [
+     40.3,
+     46.3,
+     31.6
+    ],
+    "palm_down_spring": [
+     65.4,
+     17.8,
+     0.0
+    ],
+    "palm_up_spring": [
+     0.0,
+     0.0,
+     36.5
+    ],
+    "palm_down_locked": [
+     59.4,
+     0.0,
+     0.0
+    ],
+    "palm_up_locked": [
+     0.8,
+     27.5,
+     45.1
+    ],
+    "flexor_n_to_hold_full": 3.48
+   }
+  },
+  "4 N": {
+   "3 mm": {
+    "cord_k": [
+     1.84,
+     1.91,
+     1.64
+    ],
+    "cord_ea_n": [
+     68.1,
+     65.4,
+     27.2
+    ],
+    "taut_when_straight": true,
+    "on_its_side": [
+     28.0,
+     29.0,
+     12.0
+    ],
+    "bias_minus_20pc": [
+     17.2,
+     16.6,
+     0.0
+    ],
+    "bias_plus_20pc": [
+     38.9,
+     41.8,
+     26.1
+    ],
+    "palm_down_spring": [
+     42.1,
+     30.1,
+     6.9
+    ],
+    "palm_up_spring": [
+     5.9,
+     26.4,
+     13.9
+    ],
+    "palm_down_locked": [
+     37.6,
+     25.0,
+     0.0
+    ],
+    "palm_up_locked": [
+     13.3,
+     32.9,
+     21.4
+    ],
+    "flexor_n_to_hold_full": 9.57
+   },
+   "4 mm": {
+    "cord_k": [
+     1.38,
+     1.43,
+     1.23
+    ],
+    "cord_ea_n": [
+     49.7,
+     47.6,
+     19.2
+    ],
+    "taut_when_straight": true,
+    "on_its_side": [
+     28.0,
+     29.0,
+     12.0
+    ],
+    "bias_minus_20pc": [
+     12.7,
+     10.2,
+     0.0
+    ],
+    "bias_plus_20pc": [
+     42.2,
+     46.5,
+     31.2
+    ],
+    "palm_down_spring": [
+     47.2,
+     30.1,
+     0.0
+    ],
+    "palm_up_spring": [
+     0.0,
+     25.2,
+     16.3
+    ],
+    "palm_down_locked": [
+     42.0,
+     22.3,
+     0.0
+    ],
+    "palm_up_locked": [
+     0.0,
+     37.0,
+     29.0
+    ],
+    "flexor_n_to_hold_full": 8.27
+   },
+   "6 mm": {
+    "cord_k": [
+     0.92,
+     0.96,
+     0.82
+    ],
+    "cord_ea_n": [
+     31.3,
+     29.8,
+     11.2
+    ],
+    "taut_when_straight": true,
+    "on_its_side": [
+     28.0,
+     29.0,
+     12.0
+    ],
+    "bias_minus_20pc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bias_plus_20pc": [
+     47.7,
+     56.0,
+     39.9
+    ],
+    "palm_down_spring": [
+     56.0,
+     26.0,
+     0.0
+    ],
+    "palm_up_spring": [
+     0.0,
+     13.6,
+     25.8
+    ],
+    "palm_down_locked": [
+     50.5,
+     10.4,
+     0.0
+    ],
+    "palm_up_locked": [
+     2.8,
+     36.7,
+     38.4
+    ],
+    "flexor_n_to_hold_full": 6.96
+   }
+  }
+ }
+}
