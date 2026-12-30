@@ -1,0 +1,108 @@
+{
+ "currency": "USD, before tax and shipping. [low, high]",
+ "stages": {
+  "1 hand": [
+   58.51,
+   58.51
+  ],
+  "2 cover": [
+   20.48,
+   28.48
+  ],
+  "3 motors": [
+   35.5,
+   50.18
+  ],
+  "4 power": [
+   119.16,
+   149.71
+  ],
+  "5 desk": [
+   16.67,
+   17.37
+  ],
+  "6 supplements": [
+   31.07,
+   63.96
+  ],
+  "7 tests": [
+   12.0,
+   38.59
+  ]
+ },
+ "cases": {
+  "as listed": {
+   "core": [
+    250.32,
+    304.25
+   ],
+   "everything": [
+    293.39,
+    406.8
+   ]
+  },
+  "own 12 V 5 A brick and cord": {
+   "core": [
+    227.1,
+    275.2
+   ],
+   "everything": [
+    270.17,
+    377.75
+   ]
+  },
+  "small momentary NC stop button, price unconfirmed": {
+   "core": [
+    241.83,
+    288.46
+   ],
+   "everything": [
+    284.9,
+    391.01
+   ]
+  },
+  "both of the above": {
+   "core": [
+    218.61,
+    259.41
+   ],
+   "everything": [
+    261.68,
+    361.96
+   ]
+  },
+  "own brick, cord, USB cable, M2 and M3 screw kits, and small stop button": {
+   "core": [
+    199.58,
+    240.38
+   ],
+   "everything": [
+    242.65,
+    342.93
+   ]
+  },
+  "motors from US stock (6.26 and 4.19 each)": {
+   "core": [
+    265.0,
+    304.25
+   ],
+   "everything": [
+    308.07,
+    406.8
+   ]
+  }
+ },
+ "allowance_or_estimate": [
+  "P13",
+  "P14",
+  "P18",
+  "S2",
+  "S3",
+  "S5",
+  "S6",
+  "S7",
+  "T1",
+  "T2",
+  "T3"
+ ]
+}

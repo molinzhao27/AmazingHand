@@ -1,0 +1,44 @@
+id,stage,status,item,need,pack,packs,low_usd,high_usd,basis,link,note
+H1,1 hand,core,2 mm smooth pins,"3x10, 13x12, 2x14",180 pins / 20 per length,1,9.99,9.99,page read 2026-12-29,https://www.amazon.com/dp/B0G8ZHR9XQ,Whole kit charged
+H2,1 hand,core,3 x 12 mm smooth pins,8 equalizer + 1 thumb,60,1,6.39,6.39,repo snapshot 2026-12-29,https://www.amazon.com/dp/B0DRSCHW83,Shorten one to 10 mm and chamfer it for the thumb. That drops the separate 5.89 pack of 3x10. Buy the pack if you cannot cut a pin cleanly
+H3,1 hand,core,M2 cup-point set screws,"19 M2x4 + 4 M2x5 hand, 6 more in the rack draft",240 / 20 per size,1,9.99,9.99,repo snapshot 2026-12-29,https://www.amazon.com/dp/B073H68PJH,"25 M2x4 wanted, 20 supplied. Use spare M2x5 for the six snug-only rack screws if they fit"
+H4,1 hand,core,M2 socket screws and nuts,"thumb 2 x M2x16, rack 28 x M2x10, 12 x M2x8, 4 x M2x16, 22 nuts",410 / 30 per length,1,7.59,7.59,repo snapshot 2026-12-29,https://www.amazon.com/dp/B082XRX17Z,Confirm the kit has M2x8 and M2x10
+H5,1 hand,core,0.5 mm braid,about 21 m,100 m,1,6.98,6.98,repo snapshot 2026-12-29,https://www.amazon.com/dp/B07TZRC3QY,"14 tendons, equalizer lines and tests"
+H6,1 hand,core,1 mm white elastic,one hand,4.5 m,1,2.79,2.79,repo snapshot 2026-12-29,https://www.michaels.com/product/1mm-stringing-elastic-cord-by-bead-landing-10442837,Return design still open
+H7,1 hand,core,PTFE tube 2 mm OD 1 mm ID,"14 cuts of 380-420 mm = 5.57 m, plus 10 guides",5 m,2,7.39,7.39,repo snapshot 2026-12-29,https://www.amazon.com/dp/B012T95N6K,One 5 m roll is about 0.7 m short. Two leave about 4.3 m spare
+C1,2 cover,core,"Textured ivory latex exam gloves, size S (AMMEX GPPFT42100)",1 glove,100,1,13.99,21.99,search snapshot,https://petershardware.com/p/ammex-professional-latex-disposable-gloves-small-ivory-powder-free-697383400413,"Ivory, not pure white. Staples 14.95-21.99. Latex allergy warning. Smallest pack found"
+C2,2 cover,core,White 3 mm EVA,palm pad,1 sheet,1,6.49,6.49,page read 2026-12-29,https://www.hobbylobby.com/crafts-hobbies/basic-crafts/cosplay/white---cosplay-high-density-eva-foam---3mm/p/81004183,High density. Check softness against the pad design
+M1,3 motors,core,MG996R positional 180 degrees,4,1,4,4.99,6.26,search snapshot,https://www.waveshare.com/mg996r-servo.htm,"SKU 15299. Ships from abroad. US stock: RobotShop 6.26"
+M2,3 motors,core,MG90S positional 180 degrees,6,1,6,2.59,4.19,search snapshot,https://www.waveshare.com/mg90s-servo.htm,"SKU 15024. Ships from abroad. US stock: Circuit Specialists 4.19, page read today"
+P1,4 power,core,Espressif ESP32-DevKitC-32E,1,1,1,10.20,10.21,search snapshot,https://www.mouser.com/en/ProductDetail/Espressif-Systems/ESP32-DevKitC-32E?qs=GedFDFLaBXFpgD0kAZWDrQ%3D%3D,Keeps the pin map
+P2,4 power,core,Mean Well GST60A12-P1J 12 V 5 A,1,1,1,19.40,23.05,search snapshot,https://www.jameco.com/z/GST60A12-P1J-MEAN-WELL-MEAN-WELL-GST60A12-P1J-60W-12V-Desktop-AC-to-DC-Power-Adapter-with-2-1mm-Plug_2224382.html,High is RS
+P3,4 power,core,"C13 mains cord, 18 AWG, UL",1,1,1,3.82,6.00,search snapshot from 2021,https://www.monoprice.com/product?p_id=5279,The brick is sold without one. Missing from the power list
+P4,4 power,core,"USB A to micro-B data cable, 3 ft",1,1,1,2.95,2.95,page read 2026-12-29,https://www.adafruit.com/product/592,Missing from the power list. Jameco 2.49
+P5,4 power,core,Tempest TEM-SBEC-06A 5.5 V 6 A,2,1,2,7.99,9.99,page read 2026-12-29,https://innov8tivedesigns.com/tempest-switching-bec-2-8s-6a.html,Sale price. High is regular price
+P6,4 power,core,Tensility 54-00151 jack 7.5 A,1,1,1,4.25,4.81,search snapshot,https://www.trustedparts.com/en/part/tensility/54-00151,DigiKey through TrustedParts. This plug is the disconnect
+P7,4 power,core,Omron G2R-1A-E DC12 relay,1,1,1,5.23,7.00,search snapshot,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1A-E-DC12/368726,Low is Heilind. DigiKey 6.62-7.00
+P8,4 power,core,Red 22 mm latching NC stop button,1,1,1,9.49,17.79,unconfirmed listing,https://www.newegg.com/p/0R7-001A-00D09,High is a Dayton 1NC at Zoro. Prove the contact opens
+P9,4 power,core,E-Switch PS1024A start button,1,1,1,1.49,1.89,search snapshot,https://www.digikey.com/en/products/detail/e-switch/PS1024ARED/EG2015-ND/44577,"Link shows the red one, sold at 1.89. Choose another colour for START"
+P10,4 power,core,Keystone 3568 MINI fuse holder,7,1,7,1.18,1.31,search snapshot,https://www.newark.com/keystone/3568/fuse-holder-0-8-x-2-8mm-pcb-mount/dp/22M2715,DigiKey 1.31
+P11,4 power,core,"Littelfuse 297 MINI fuses","4 x 3 A, 2 x 2 A, 1 x 5 A, 3 spares",1,10,0.41,0.47,search snapshot,https://www.digikey.com/en/products/detail/littelfuse-inc/0297002-WXNV/124900,Link is the 2 A at 0.39. The 3 A is 0.42
+P12,4 power,core,Panasonic EEU-FR1C102 1000 uF 16 V,2,1,2,0.89,1.00,power list,https://www.findchips.com/search/EEU-FR1C102,
+P13,4 power,core,"Diodes, transistor and resistors","2 x 1N4007, PN2222A, 26 resistors",1,1,1.80,3.70,allowance,,Same parts as the power list
+P14,4 power,core,0.1 inch header strip,ten 3-pin plugs,1,1,1.00,3.50,allowance,,3 A per contact
+P15,4 power,core,Perfboard 90 x 150 mm double sided,1,1,1,5.45,7.00,search snapshot,https://abra-electronics.com/boards/printed-circuit-boards/brd-270-dd-9cm-x-15cm-printed-circuit-protoboard-double-sided-1782-pth.html,"Layout asks for about 120 x 80 mm. Seller may ship from Canada"
+P16,4 power,core,"18 AWG silicone wire, red and black","0.54 + 1.32 m red, 0.38 + 1.32 m black",3 m each,1,9.48,9.48,search snapshot,https://bntechgo.com/silicone-wire/silicone-wire-kit/,Also replaces the 20 AWG so one 8.48 pack is not needed. Thicker than drawn
+P17,4 power,core,"22 AWG silicone wire, 7 colours","1.63 red, 1.81 black, 3.16 blue, 1.06 yellow",3 m each,1,12.48,12.48,page read 2026-12-29,https://bntechgo.com/bntechgo-22-gauge-silicone-wire-kit-ultra-flexible-7-colors-each-10-ft-high-temp-200-c-600v-22-awg-silicone-wire-60-strands-of-tinned-copper-wire-stranded-wire-for-model-battery/,Blue runs 0.11 m over 3.05 m. Use a second colour for one signal
+P18,4 power,core,Heat shrink and cable ties,few,1,1,2.00,4.00,allowance,,
+D1,5 desk,core,M3 button screws with nuts and washers,"rack, wrist, equalizer",250 screws / 250 nuts / 250 washers,1,8.49,8.49,repo snapshot 2026-12-29,https://www.amazon.com/dp/B0GV4K44W2,"Known: 40 x 8, 40 x 10, 30 x 16, 30 x 20 mm. Counts of x25 and x30 not confirmed"
+D2,5 desk,core,Pentel 0.7 mm HB lead,"8 links, 20 tests",12 leads,1,2.79,2.89,search snapshot,https://www.staples.com/pentel-super-hi-polymer-lead-refill-0-7mm-12-leads-50-hb/product_617944,One lot. Each lead makes several pins
+D3,5 desk,core,2 lb clear mono line,"6 short-line break loops, alternate links",110 yd,1,5.39,5.99,search snapshot,https://discounttackle.com/collections/all-freshwater-products/products/berkley-trilene-xl-monofilament-clear-pony-spool-110-yards,Candidate only. Must pass the lot test
+S1,6 supplements,open,M3x16 button screws,104 in the rack draft less 30 in the kit,50,2,3.89,3.89,search snapshot,https://www.zoro.com/zoro-select-m3-050-socket-head-cap-screw-button-plain-18-8-stainless-steel-16-mm-length-50-pk-m510300300016/i/G1723099/,Not needed if the rack drops to 30 or fewer
+S2,6 supplements,open,M3x25 screws top-up,30 rack + 2 stand,50,1,4.50,6.00,estimate,https://www.zoro.com/k/m3-button-head-screw/,Skip if the M3 kit has enough. Six need cap heads
+S3,6 supplements,open,M2x6 low-head screws,12 with head at most 1.3 mm,100,1,5.00,7.00,estimate,,Kit socket heads are too tall. Check the screws supplied with the servos first
+S4,6 supplements,open,M3x4 cone-point set screws,4,100,1,6.79,9.18,search snapshot,https://www.zoro.com/i/G2811140/,Side locks for the bottle hold. Zoro shows a Torx drive. AFT hex at 9.18
+S5,6 supplements,open,"2 mm soft foam, 6 mm band, thin tape",glove fit,1,1,4.00,6.00,estimate,,From the glove draft
+S6,6 supplements,open,Compliant inserts for four spread lines,4,1,1,3.00,8.00,estimate,,No design chosen
+S7,6 supplements,open,"Plywood 400 x 780 x 12 and 376 x 110 x 6 mm",1 each,1,1,0.00,20.00,estimate,,Zero with offcuts
+T1,7 tests,test,Luggage scale reading 10 g,1,1,1,8.00,12.00,estimate,,Covers line pulls and 12 N breaks
+T2,7 tests,test,"Power resistors 25 W: 2.2 ohm and 3.3 ohm",1 each,1,2,2.00,3.00,estimate,,"2.2 ohm draws 2.5 A. Both in parallel draw 4.2 A, for the regulator load test"
+T3,7 tests,test,Multimeter,1,1,1,0.00,15.00,estimate,,Zero if you have one. Needed before first power
+T4,7 tests,test,0.9 mm hex key,1,5,1,0.00,5.59,repo snapshot 2026-12-29,https://www.amazon.com/dp/B09JFRQ7NN,Zero if the set screw kit includes a long one
