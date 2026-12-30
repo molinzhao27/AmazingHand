@@ -1,0 +1,40 @@
+{
+ "deep": {
+  "formula_mm_per_N": 1.514,
+  "whole_foot": {
+   "A": -0.0,
+   "B": 1.623,
+   "B_minus_A": 1.623
+  },
+  "lower_half": {
+   "A": 0.007,
+   "B": 1.754,
+   "B_minus_A": 1.747
+  },
+  "bottom_face": {
+   "A": 0.04,
+   "B": 1.798,
+   "B_minus_A": 1.758
+  },
+  "fe_over_formula": 1.072
+ },
+ "old": {
+  "formula_mm_per_N": 4.847,
+  "whole_foot": {
+   "A": -0.0,
+   "B": 5.24,
+   "B_minus_A": 5.24
+  },
+  "lower_half": {
+   "A": 0.006,
+   "B": 5.512,
+   "B_minus_A": 5.506
+  },
+  "bottom_face": {
+   "A": 0.039,
+   "B": 5.557,
+   "B_minus_A": 5.518
+  },
+  "fe_over_formula": 1.081
+ }
+}
