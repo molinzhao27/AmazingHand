@@ -1,0 +1,60 @@
+{
+  "label": "brief",
+  "note": "Edit this file when the final leverage is known, then run design.py. Any arm, turn or ratio may be one number or a table [[joint angle in degrees, value], ...]. Angles are measured from the finger's own base, as in assembly/postures.json.",
+  "equalizer": {
+    "assist_share": 0.6,
+    "multiplier": 1.5,
+    "efficiency": 0.9583
+  },
+  "limits_drum_N": {
+    "trial": 8.0,
+    "work": 9.6,
+    "release": 12.0
+  },
+  "friction": {
+    "mu": 0.12,
+    "mu_low_high": [0.04, 0.21]
+  },
+  "line_N_per_mm": {
+    "main": 2.5,
+    "assist": 2.5
+  },
+  "fingers": {
+    "index": {
+      "assist_arm_mm": 5.9,
+      "assist_turn_deg": 75,
+      "dip_arm_ratio": 0.7,
+      "main_sheath_turn_deg": 3.4,
+      "assist_sheath_turn_deg": 5
+    },
+    "middle": {
+      "assist_arm_mm": 6.7,
+      "assist_turn_deg": 75,
+      "dip_arm_ratio": 0.7,
+      "main_sheath_turn_deg": 5.4,
+      "assist_sheath_turn_deg": 15
+    },
+    "ring": {
+      "assist_arm_mm": 6.3,
+      "assist_turn_deg": 75,
+      "dip_arm_ratio": 0.7,
+      "main_sheath_turn_deg": 17.2,
+      "assist_sheath_turn_deg": 25
+    },
+    "little": {
+      "assist_arm_mm": 5.6,
+      "assist_turn_deg": 75,
+      "dip_arm_ratio": 0.7,
+      "main_sheath_turn_deg": 36.5,
+      "assist_sheath_turn_deg": 40
+    }
+  },
+  "design": {
+    "opening_reserve_Nmm": [1.5, 0.8, 0.8],
+    "closing_surplus_Nmm": [0.2, 0.1, 0.05],
+    "dip_extra_at_fist": [0.0, 0.05, 0.1, 0.15],
+    "max_strain_at_stop": [0.33, 0.33, 0.40],
+    "assumed_MPa": 62.0,
+    "area_mm2": [0.2628, 0.7177]
+  }
+}
