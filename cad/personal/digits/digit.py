@@ -154,10 +154,13 @@ def _child_side(d, j, env):
     return part.cut(ring.cut(_sector(y, a0, a1))).cut(_cyl_x(y, PIN_RUN_D / 2, -30, 30))
 
 
-def _parent_side(d, j, env):
+def _parent_side(d, j, env, *, extension_deg=-EXT_STOP_GAP):
     """Proximal-side part at joint j: fork ears with chamfered rims, slot, stop faces."""
     y, R, half = d.piv[j], d.R[j], d.t[j] / 2 + SIDE_GAP
-    a0, a1 = 270 - d.beta[j] - 360, 90 - DORSAL_SPLIT
+    # The distal face always ends at (90 - DORSAL_SPLIT - EXT_STOP_GAP).
+    # An inclined MCP seat can advance only the opposing face in the base.
+    a0 = 270 - d.beta[j] - 360
+    a1 = 90 - DORSAL_SPLIT - EXT_STOP_GAP - extension_deg
     c, w, re = 0.8, d.W[j] / 2, R - DISC_INSET
     keep = _cyl_x(y, re, c - w, w - c)
     for s in (-1, 1):  # cone runs past the side face so the rim ends in a clean edge

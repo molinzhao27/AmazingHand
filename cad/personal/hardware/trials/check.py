@@ -51,6 +51,11 @@ def index_checks(s, foot, whole):
     out, ok = {}, {}
     k = km.build("index")
     crop = t.knuckle_crop(whole)
+    # Check the entire fixed knuckle survives cutting the neighbouring
+    # rail. Comparing the finished part with the same crop cannot catch it.
+    lost = k["fixed"].cut(foot).Volume()
+    out["whole_clevis_missing_mm3"] = round(lost, 5)
+    ok["whole_clevis_present"] = lost < .01
     above = box(0, t.CUT + t.COLLAR + 50, 0, 300, 100, 300)
     a, b = foot.intersect(above), crop.intersect(above)
     out["joint_differs_from_palm_mm3"] = round(a.cut(b).Volume() + b.cut(a).Volume(), 4)
@@ -71,7 +76,7 @@ def index_checks(s, foot, whole):
     h = Kinematics()
     top = foot.intersect(box(0, t.CUT - 50 + 0.02, 0, 300, 100, 300))  # foot, without the clevis it bears on
     grip, near = 0.0, 999.0
-    limits = [np.zeros(3), h.rest["index"][1:], JOINT_LIMITS["index"]]
+    limits = [np.array([h.specs['index'].seat_deg, 0., 0.]), h.rest["index"][1:], JOINT_LIMITS["index"]]
     for q in np.linspace(*k["limits"], 6):
         swing = h.side("index", q)
         grip = max(grip, vol(moved(s["index_base"], swing), foot))

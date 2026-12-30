@@ -1,5 +1,5 @@
 {
- "mesh_sha256": "71a428dd29d0bf95731e3f3882393ed6cdd61aa5fb63c6ab7d958ac2124d2dc1",
+ "mesh_sha256": "710e95e7cc46d97033f7dff2e379b36d469bc08d472c926a4d15a067c3d55ac1",
  "nominal_inputs": { "fine": 0.35, "k": 2, "E": 1800.0, "ratio": 0.8, "wall": 1.7, "core": 0.25, "hold": "face", "shift": 0.0 },
  "runs": {
   "nominal": {

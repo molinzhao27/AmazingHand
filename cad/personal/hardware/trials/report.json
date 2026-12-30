@@ -13,6 +13,7 @@
   },
   "index_knuckle": {
     "checks": {
+      "whole_clevis_present": true,
       "joint_is_the_palms_own": true,
       "strut_is_whole": true,
       "same_line_clearance_as_palm": true,
@@ -22,6 +23,7 @@
       "room_for_two_clamps": true,
       "lines_clear_the_desk": true
     },
+    "whole_clevis_missing_mm3": 0.0,
     "joint_differs_from_palm_mm3": 0.0,
     "palm_material_missing_mm3": 0.0,
     "line_surface_to_petg_mm": {
@@ -47,7 +49,7 @@
     },
     "clamp_land_each_side_mm": [
       18.9,
-      20.5
+      18.9
     ],
     "line_exit_past_desk_edge_mm": {
       "flex": 3.09,
@@ -55,9 +57,9 @@
       "return": 7.71
     },
     "bending_mpa_at_5N_fingertip": {
-      "y60.5": 2.6,
-      "y62": 3.5,
-      "y65.2": 7.8,
+      "y60.5": 1.1,
+      "y62": 1.6,
+      "y65.2": 4.3,
       "y67": 3.0
     }
   },
@@ -87,8 +89,8 @@
         "index_knuckle_foot",
         "index_splay_base"
       ],
-      "time": "59m 13s",
-      "grams_total": 13.53,
+      "time": "59m 45s",
+      "grams_total": 13.81,
       "grams_support": 0.0,
       "grams_brim": 0.17,
       "printed_xy_mm": [
@@ -130,8 +132,8 @@
           "PETG"
         ],
         "resliced": {
-          "time": "59m 11s",
-          "grams_total": 13.53
+          "time": "59m 45s",
+          "grams_total": 13.81
         }
       }
     },
@@ -211,18 +213,18 @@
       "parts": [
         "thumb_heel"
       ],
-      "time": "44m 38s",
-      "grams_total": 6.84,
+      "time": "45m 57s",
+      "grams_total": 7.13,
       "grams_support": 0.29,
       "grams_brim": 0.04,
       "printed_xy_mm": [
         [
           113.3,
-          114.3
+          115.2
         ],
         [
           147.5,
-          148.2
+          149.0
         ]
       ],
       "smallest_part_gap_mm": null,
@@ -264,8 +266,8 @@
           "PETG"
         ],
         "resliced": {
-          "time": "44m 38s",
-          "grams_total": 6.84
+          "time": "45m 58s",
+          "grams_total": 7.13
         }
       },
       "support_to_port_axis_mm": {

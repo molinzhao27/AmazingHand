@@ -1,11 +1,11 @@
 {
   "scope": "Static replay of sampled dynamic motion on rigid solids. No contact response, cables, preload tolerances or fabric.",
   "gravity": "palm_down",
-  "step_sha256": "b1ba903be4d0b6c663a6dd0cddf88c8e74610e9902da7c7d2a1ed541eeca70a1",
-  "model_sha256": "88c62ed23bc3fe002330d8a2bf855efa0b11a3e38398de2e879b4b6a48c73583",
+  "step_sha256": "3bd16c670ea39264e04f6e87c93fff67bbb3c21ed7f496eca917d2c008970d86",
+  "model_sha256": "be21c3758e84744740d9f93d578c3723d63b5ce04604fe9b8b5c3d7a07fdc776",
   "counts": {
     "poses": 103,
-    "rigid_booleans": 2876
+    "rigid_booleans": 2801
   },
   "stages": {
     "rest": {
@@ -14,60 +14,60 @@
       "end_error_vs_rounded_replay_deg": 0.00043
     },
     "clear": {
-      "elapsed_s": 1.62,
+      "elapsed_s": 1.625,
       "samples": 17,
       "end_error_vs_rounded_replay_deg": 0.00043
     },
     "folded": {
-      "elapsed_s": 2.695,
+      "elapsed_s": 2.705,
       "samples": 17,
-      "end_error_vs_rounded_replay_deg": 0.00043
+      "end_error_vs_rounded_replay_deg": 0.00042
     },
     "fist": {
-      "elapsed_s": 3.765,
+      "elapsed_s": 3.775,
       "samples": 17,
       "end_error_vs_rounded_replay_deg": 0.00043
     },
     "unfold_thumb": {
-      "elapsed_s": 4.73,
+      "elapsed_s": 4.74,
       "samples": 17,
-      "end_error_vs_rounded_replay_deg": 0.00043
+      "end_error_vs_rounded_replay_deg": 0.00042
     },
     "open_fingers": {
-      "elapsed_s": 6.04,
+      "elapsed_s": 6.05,
       "samples": 17,
       "end_error_vs_rounded_replay_deg": 0.00043
     },
     "return": {
-      "elapsed_s": 7.11,
+      "elapsed_s": 7.12,
       "samples": 17,
       "end_error_vs_rounded_replay_deg": 0.00043
     }
   },
   "peak_line_N": {
-    "index_flex": 4.9171,
-    "middle_flex": 5.0787,
-    "ring_flex": 4.8097,
-    "little_flex": 4.1458,
-    "thumb_flex": 2.7091,
-    "index_side": 0.0024,
-    "middle_side": 0.0017,
-    "ring_side": 0.0022,
-    "little_side": 0.005,
-    "thumb_side": 5.2305
+    "index_flex": 4.9321,
+    "middle_flex": 5.0948,
+    "ring_flex": 4.8179,
+    "little_flex": 4.141,
+    "thumb_flex": 2.7019,
+    "index_side": 0.0009,
+    "middle_side": 0.0006,
+    "ring_side": 0.0008,
+    "little_side": 0.0019,
+    "thumb_side": 5.2469
   },
-  "max_stop_overtravel_deg": 0.003368,
+  "max_stop_overtravel_deg": 0.028025,
   "overlaps": {},
   "closest_digits": {
     "index/middle": {
       "mm": 4.07831,
       "parts": "middle_base/index_base",
-      "at": "return@7.1100"
+      "at": "return@7.1200"
     },
     "middle/ring": {
       "mm": 2.51392,
       "parts": "ring_base/middle_base",
-      "at": "return@7.1100"
+      "at": "return@7.1200"
     },
     "ring/little": {
       "mm": 2.98905,
@@ -75,14 +75,14 @@
       "at": "rest@0.5550"
     },
     "index/thumb": {
-      "mm": 4.11325,
+      "mm": 4.12034,
       "parts": "thumb_proximal/index_distal",
-      "at": "folded@1.9550"
+      "at": "folded@1.9600"
     },
     "middle/thumb": {
-      "mm": 7.38664,
+      "mm": 7.38667,
       "parts": "thumb_distal/middle_middle",
-      "at": "fist@3.7650"
+      "at": "fist@3.7750"
     }
   },
   "endpoint_gaps_mm": {
@@ -105,8 +105,8 @@
       "index/middle": 4.0783,
       "middle/ring": 2.5139,
       "ring/little": 2.9891,
-      "index/thumb": 8.0121,
-      "middle/thumb": 7.3866
+      "index/thumb": 8.0122,
+      "middle/thumb": 7.3867
     },
     "unfold_thumb": {
       "index/middle": 4.0783,

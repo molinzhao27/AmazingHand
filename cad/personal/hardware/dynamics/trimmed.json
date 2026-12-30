@@ -277,7 +277,7 @@
           "middle_side": 0.0,
           "ring_side": 0.001,
           "little_side": 0.001,
-          "thumb_side": 4.502
+          "thumb_side": 4.501
         }
       },
       "unfold_thumb": {
@@ -517,7 +517,7 @@
           ],
           "thumb": [
             -0.0,
-            4.003,
+            4.001,
             15.0
           ]
         },
@@ -526,15 +526,15 @@
           "middle": 0.0004,
           "ring": 0.0006,
           "little": 0.001,
-          "thumb": 0.0025
+          "thumb": 0.0012
         },
-        "max_joint_error_deg": 0.0028,
+        "max_joint_error_deg": 0.0014,
         "tensions_n": {
           "index_flex": 2.0,
           "middle_flex": 2.0,
           "ring_flex": 2.0,
           "little_flex": 2.0,
-          "thumb_flex": 1.198,
+          "thumb_flex": 1.199,
           "index_side": 0.001,
           "middle_side": 0.0,
           "ring_side": 0.001,
@@ -581,9 +581,9 @@
             18.0
           ],
           "thumb": [
-            36.0,
-            3.471,
-            15.321
+            35.995,
+            3.463,
+            15.326
           ]
         },
         "tip_error_mm": {
@@ -591,20 +591,20 @@
           "middle": 0.0004,
           "ring": 0.0006,
           "little": 0.001,
-          "thumb": 0.3885
+          "thumb": 0.3796
         },
-        "max_joint_error_deg": 0.4708,
+        "max_joint_error_deg": 0.4632,
         "tensions_n": {
           "index_flex": 2.0,
           "middle_flex": 2.0,
           "ring_flex": 2.0,
           "little_flex": 2.0,
-          "thumb_flex": 1.073,
+          "thumb_flex": 1.076,
           "index_side": 0.001,
           "middle_side": 0.0,
           "ring_side": 0.001,
           "little_side": 0.001,
-          "thumb_side": 4.87
+          "thumb_side": 4.876
         }
       },
       "folded": {
@@ -623,53 +623,53 @@
         "reached_deg": {
           "index": [
             -0.0,
-            87.405,
-            92.933,
-            65.72
+            87.426,
+            93.097,
+            65.469
           ],
           "middle": [
             -0.0,
-            77.561,
-            92.053,
-            66.444
+            77.677,
+            92.126,
+            66.152
           ],
           "ring": [
             -0.0,
-            75.528,
-            93.152,
-            66.475
+            75.742,
+            93.287,
+            65.97
           ],
           "little": [
             -0.001,
-            72.455,
-            91.183,
-            63.587
+            73.062,
+            91.476,
+            62.461
           ],
           "thumb": [
-            36.0,
-            3.466,
-            15.282
+            35.995,
+            3.459,
+            15.287
           ]
         },
         "tip_error_mm": {
-          "index": 1.1095,
-          "middle": 1.3588,
-          "ring": 0.3925,
-          "little": 0.4189,
-          "thumb": 0.3657
+          "index": 1.1581,
+          "middle": 1.4891,
+          "ring": 0.5927,
+          "little": 0.1703,
+          "thumb": 0.357
         },
-        "max_joint_error_deg": 1.9473,
+        "max_joint_error_deg": 1.8741,
         "tensions_n": {
-          "index_flex": 4.849,
-          "middle_flex": 4.804,
-          "ring_flex": 4.541,
-          "little_flex": 3.934,
-          "thumb_flex": 1.104,
+          "index_flex": 4.852,
+          "middle_flex": 4.814,
+          "ring_flex": 4.55,
+          "little_flex": 3.915,
+          "thumb_flex": 1.106,
           "index_side": 0.001,
           "middle_side": 0.0,
           "ring_side": 0.001,
           "little_side": 0.001,
-          "thumb_side": 4.87
+          "thumb_side": 4.876
         }
       },
       "fist": {
@@ -688,53 +688,53 @@
         "reached_deg": {
           "index": [
             -0.0,
-            87.402,
-            92.949,
-            65.747
+            87.416,
+            93.111,
+            65.507
           ],
           "middle": [
             -0.0,
-            77.561,
-            92.063,
-            66.429
+            77.677,
+            92.136,
+            66.15
           ],
           "ring": [
             -0.0,
-            75.527,
-            93.153,
-            66.432
+            75.741,
+            93.287,
+            65.951
           ],
           "little": [
             -0.001,
-            72.455,
-            91.167,
-            63.516
+            73.06,
+            91.442,
+            62.44
           ],
           "thumb": [
             32.18,
-            26.614,
-            39.067
+            26.613,
+            39.063
           ]
         },
         "tip_error_mm": {
-          "index": 1.0934,
-          "middle": 1.3596,
-          "ring": 0.4082,
-          "little": 0.3959,
-          "thumb": 0.121
+          "index": 1.1356,
+          "middle": 1.4847,
+          "ring": 0.5993,
+          "little": 0.156,
+          "thumb": 0.122
         },
-        "max_joint_error_deg": 1.9371,
+        "max_joint_error_deg": 1.8636,
         "tensions_n": {
-          "index_flex": 4.817,
+          "index_flex": 4.82,
           "middle_flex": 4.805,
-          "ring_flex": 4.571,
-          "little_flex": 3.992,
-          "thumb_flex": 2.754,
+          "ring_flex": 4.565,
+          "little_flex": 3.957,
+          "thumb_flex": 2.758,
           "index_side": 0.001,
           "middle_side": 0.0,
           "ring_side": 0.001,
           "little_side": 0.001,
-          "thumb_side": 4.384
+          "thumb_side": 4.383
         }
       },
       "unfold_thumb": {
@@ -753,53 +753,53 @@
         "reached_deg": {
           "index": [
             -0.0,
-            87.377,
-            92.962,
-            65.766
+            87.383,
+            93.123,
+            65.537
           ],
           "middle": [
             -0.0,
-            77.56,
-            92.073,
-            66.415
+            77.676,
+            92.146,
+            66.145
           ],
           "ring": [
             -0.0,
-            75.527,
-            93.158,
-            66.403
+            75.74,
+            93.289,
+            65.937
           ],
           "little": [
             -0.001,
-            72.456,
-            91.165,
-            63.485
+            73.059,
+            91.419,
+            62.445
           ],
           "thumb": [
             35.895,
-            3.137,
-            15.59
+            3.139,
+            15.593
           ]
         },
         "tip_error_mm": {
-          "index": 1.0704,
-          "middle": 1.36,
-          "ring": 0.4169,
-          "little": 0.3867,
-          "thumb": 0.1972
+          "index": 1.1056,
+          "middle": 1.4818,
+          "ring": 0.6029,
+          "little": 0.1484,
+          "thumb": 0.1997
         },
-        "max_joint_error_deg": 1.9268,
+        "max_joint_error_deg": 1.854,
         "tensions_n": {
-          "index_flex": 4.812,
-          "middle_flex": 4.805,
-          "ring_flex": 4.587,
-          "little_flex": 4.013,
-          "thumb_flex": 1.123,
+          "index_flex": 4.814,
+          "middle_flex": 4.799,
+          "ring_flex": 4.573,
+          "little_flex": 3.973,
+          "thumb_flex": 1.119,
           "index_side": 0.001,
           "middle_side": 0.0,
           "ring_side": 0.001,
           "little_side": 0.001,
-          "thumb_side": 5.006
+          "thumb_side": 5.007
         }
       },
       "open_fingers": {
@@ -818,48 +818,48 @@
         "reached_deg": {
           "index": [
             -0.0,
-            25.745,
-            29.418,
-            14.298
+            25.242,
+            29.599,
+            14.726
           ],
           "middle": [
             -0.0,
-            19.919,
-            31.287,
-            16.475
+            19.632,
+            31.437,
+            16.677
           ],
           "ring": [
             -0.0,
-            21.357,
-            32.157,
-            14.951
+            20.933,
+            32.238,
+            15.43
           ],
           "little": [
             -0.001,
-            23.515,
-            35.603,
-            17.711
+            22.822,
+            35.095,
+            19.135
           ],
           "thumb": [
             35.895,
-            3.134,
-            15.557
+            3.136,
+            15.56
           ]
         },
         "tip_error_mm": {
-          "index": 2.3954,
-          "middle": 2.353,
-          "ring": 1.7586,
-          "little": 0.3117,
-          "thumb": 0.1881
+          "index": 2.8931,
+          "middle": 2.6396,
+          "ring": 2.1917,
+          "little": 1.019,
+          "thumb": 0.1901
         },
-        "max_joint_error_deg": 2.4745,
+        "max_joint_error_deg": 2.7581,
         "tensions_n": {
-          "index_flex": 2.003,
-          "middle_flex": 1.952,
-          "ring_flex": 2.001,
-          "little_flex": 2.092,
-          "thumb_flex": 1.147,
+          "index_flex": 1.983,
+          "middle_flex": 1.941,
+          "ring_flex": 1.979,
+          "little_flex": 2.094,
+          "thumb_flex": 1.144,
           "index_side": 0.001,
           "middle_side": 0.0,
           "ring_side": 0.001,
@@ -883,47 +883,47 @@
         "reached_deg": {
           "index": [
             -0.0,
-            25.745,
-            29.418,
-            14.259
+            25.243,
+            29.597,
+            14.672
           ],
           "middle": [
             -0.0,
-            19.92,
-            31.284,
-            16.423
+            19.633,
+            31.432,
+            16.619
           ],
           "ring": [
             -0.0,
-            21.358,
-            32.158,
-            14.917
+            20.934,
+            32.237,
+            15.38
           ],
           "little": [
             -0.001,
-            23.517,
-            35.617,
-            17.777
+            22.825,
+            35.118,
+            19.163
           ],
           "thumb": [
             -0.0,
-            3.649,
-            15.416
+            3.647,
+            15.418
           ]
         },
         "tip_error_mm": {
-          "index": 2.407,
-          "middle": 2.3719,
-          "ring": 1.767,
-          "little": 0.288,
-          "thumb": 0.1595
+          "index": 2.9114,
+          "middle": 2.6614,
+          "ring": 2.2064,
+          "little": 0.9971,
+          "thumb": 0.1608
         },
-        "max_joint_error_deg": 2.4225,
+        "max_joint_error_deg": 2.7574,
         "tensions_n": {
-          "index_flex": 2.027,
-          "middle_flex": 1.991,
-          "ring_flex": 2.021,
-          "little_flex": 2.041,
+          "index_flex": 2.019,
+          "middle_flex": 1.986,
+          "ring_flex": 2.012,
+          "little_flex": 2.059,
           "thumb_flex": 1.145,
           "index_side": 0.001,
           "middle_side": 0.0,
@@ -950,9 +950,9 @@
         "reached_deg": {
           "index": [
             -0.0,
-            -1.0,
-            40.643,
-            28.141
+            9.5,
+            35.843,
+            23.975
           ],
           "middle": [
             -0.0,
@@ -979,15 +979,15 @@
           ]
         },
         "tip_error_mm": {
-          "index": 29.9864,
+          "index": 19.2376,
           "middle": 25.1476,
           "ring": 24.1355,
           "little": 16.761,
           "thumb": 0.5426
         },
-        "max_joint_error_deg": 29.0003,
+        "max_joint_error_deg": 24.0002,
         "tensions_n": {
-          "index_flex": 2.759,
+          "index_flex": 2.582,
           "middle_flex": 2.716,
           "ring_flex": 2.636,
           "little_flex": 2.42,
@@ -1015,9 +1015,9 @@
         "reached_deg": {
           "index": [
             -0.0,
-            -1.0,
-            40.643,
-            28.141
+            9.5,
+            35.843,
+            23.975
           ],
           "middle": [
             -0.0,
@@ -1044,15 +1044,15 @@
           ]
         },
         "tip_error_mm": {
-          "index": 29.9864,
+          "index": 19.2376,
           "middle": 25.1476,
           "ring": 24.1355,
           "little": 16.7613,
-          "thumb": 1.0994
+          "thumb": 1.0995
         },
-        "max_joint_error_deg": 29.0003,
+        "max_joint_error_deg": 24.0002,
         "tensions_n": {
-          "index_flex": 2.759,
+          "index_flex": 2.582,
           "middle_flex": 2.716,
           "ring_flex": 2.636,
           "little_flex": 2.42,
@@ -1113,7 +1113,7 @@
           "middle": 3.8961,
           "ring": 1.9908,
           "little": 1.1408,
-          "thumb": 1.0994
+          "thumb": 1.0995
         },
         "max_joint_error_deg": 5.3252,
         "tensions_n": {
@@ -1243,7 +1243,7 @@
           "middle": 3.896,
           "ring": 1.9908,
           "little": 1.1408,
-          "thumb": 1.0994
+          "thumb": 1.0995
         },
         "max_joint_error_deg": 5.3252,
         "tensions_n": {
@@ -1275,9 +1275,9 @@
         "reached_deg": {
           "index": [
             -0.0,
-            -1.0,
-            40.643,
-            28.141
+            9.5,
+            35.843,
+            23.975
           ],
           "middle": [
             -0.0,
@@ -1304,15 +1304,15 @@
           ]
         },
         "tip_error_mm": {
-          "index": 29.9864,
+          "index": 19.2376,
           "middle": 25.1476,
           "ring": 24.1355,
           "little": 16.761,
-          "thumb": 1.0994
+          "thumb": 1.0995
         },
-        "max_joint_error_deg": 29.0003,
+        "max_joint_error_deg": 24.0002,
         "tensions_n": {
-          "index_flex": 2.759,
+          "index_flex": 2.582,
           "middle_flex": 2.716,
           "ring_flex": 2.636,
           "little_flex": 2.42,
@@ -1340,9 +1340,9 @@
         "reached_deg": {
           "index": [
             -0.0,
-            -1.0,
-            40.643,
-            28.141
+            9.5,
+            35.843,
+            23.975
           ],
           "middle": [
             -0.0,
@@ -1369,15 +1369,15 @@
           ]
         },
         "tip_error_mm": {
-          "index": 29.9864,
+          "index": 19.2376,
           "middle": 25.1476,
           "ring": 24.1355,
           "little": 16.7613,
           "thumb": 0.5427
         },
-        "max_joint_error_deg": 29.0003,
+        "max_joint_error_deg": 24.0002,
         "tensions_n": {
-          "index_flex": 2.759,
+          "index_flex": 2.582,
           "middle_flex": 2.716,
           "ring_flex": 2.636,
           "little_flex": 2.42,

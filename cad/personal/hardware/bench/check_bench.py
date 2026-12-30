@@ -17,7 +17,10 @@ import cadquery as cq
 import numpy as np
 import trimesh as tm
 
-import bench as b
+if __package__:
+    from . import bench as b
+else:
+    import bench as b
 
 PERSONAL = b.HERE.parents[1]
 sys.path[:0] = [str(PERSONAL), str(PERSONAL / "digits"), str(PERSONAL / "printing")]

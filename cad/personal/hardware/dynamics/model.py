@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[1] / "digits")]
 import interfaces as side  # noqa: E402
 from digits import digit  # noqa: E402
-from hardware.anchors import knot_y  # noqa: E402
+from hardware.anchors import knot_y, extension_limit  # noqa: E402
 from mechanism import dimensions  # noqa: E402
 
 NAMES = side.NAMES
@@ -173,7 +173,7 @@ def xml(geo, a, cal=None, friction=0.0, gravity="palm_down", source=None):
             y = D.piv[j] - (D.piv[j - 1] if j else 0)
             tip = f'<site name="{n}_tip" pos="{vec([0, end * MM, 0])}"/>' if j + 1 == D.n else ""
             body, _ = inertial(groups[j + 1], D.piv[j], a.print_density)
-            limits = np.radians([-digit.EXT_STOP_GAP, D.flex_max[j] + digit.STOP_GAP])
+            limits = np.radians([extension_limit(n, j), D.flex_max[j] + digit.STOP_GAP])
             text = (
                 f'<body name="{n}_{names[j + 1]}" pos="{vec([0, y * MM, 0])}">{body}\n'
                 f'<joint name="{hinges(n)[j]}" axis="-1 0 0" range="{vec(limits)}" '
@@ -216,7 +216,7 @@ def xml(geo, a, cal=None, friction=0.0, gravity="palm_down", source=None):
 Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits pass through each other.
 *_eq* sites are equivalent guide points fitted to the pull tables, not CAD positions. -->
 <compiler angle="radian" autolimits="true"/>
-<option timestep="0.0005" integrator="implicitfast" gravity="{vec(np.array((GRAVITY | WEIGHTLESS)[gravity]) * 9.81)}"/>
+<option timestep="0.000125" integrator="implicitfast" gravity="{vec(np.array((GRAVITY | WEIGHTLESS)[gravity]) * 9.81)}"/>
 <statistic center="0 0.08 -0.01" extent="0.25"/>
 <visual><map znear="0.02"/><headlight ambient="0.4 0.4 0.4"/></visual>
 <default>
@@ -272,7 +272,7 @@ def calibrate(geo, a, trim="palm_down"):
         t_side = 0.0 if on_stop else inward / arm
         lo, hi = g.hinge["limits"]
         k, cap = a.line_n_per_mm, a.line_cap_n
-        stops = [np.full(g.dims.n, -digit.EXT_STOP_GAP), np.array(g.dims.flex_max) + digit.STOP_GAP]
+        stops = [np.asarray([extension_limit(n, j) for j in range(g.dims.n)]), np.array(g.dims.flex_max) + digit.STOP_GAP]
         turn = side.pulls(g.flex_spans, np.linspace(lo, hi, 30)) if g.flex_spans else np.zeros(1)
         travel = {
             "flex": (g.hold_n, path_mm(g, stops[0], 0)[0] + turn.min(), path_mm(g, stops[1], 0)[0] + turn.max()),

@@ -3,7 +3,7 @@
 Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits pass through each other.
 *_eq* sites are equivalent guide points fitted to the pull tables, not CAD positions. -->
 <compiler angle="radian" autolimits="true"/>
-<option timestep="0.0005" integrator="implicitfast" gravity="0 0 -9.81"/>
+<option timestep="0.000125" integrator="implicitfast" gravity="0 0 -9.81"/>
 <statistic center="0 0.08 -0.01" extent="0.25"/>
 <visual><map znear="0.02"/><headlight ambient="0.4 0.4 0.4"/></visual>
 <default>
@@ -37,7 +37,7 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <inertial mass="1e-6" pos="0 0 0" diaginertia="1e-10 1e-10 1e-10"/>
 <site name="index_side_eq0" pos="-0.003640331617 -0.00616211121 -0.0009881149516"/>
 <site name="index_flex_eq0" pos="1.07444779e-05 0.002399679538 0.0004205837447"/>
-<body name="index_base" pos="-0.0005164149 0.0122007498 0.0021529095" quat="0.9959176198 0.08693276346 0.01066834693 0.02183976892"><inertial mass="0.0022903665" pos="3.254490933e-05 -0.005698685551 0.0008452637625" fullinertia="8.950623763e-08 7.450979779e-08 1.268730098e-07 9.230214423e-10 -3.647019287e-10 9.996224583e-09"/>
+<body name="index_base" pos="-0.0005164149 0.0122007498 0.0021529095" quat="0.9959176198 0.08693276346 0.01066834693 0.02183976892"><inertial mass="0.0023161065" pos="3.219211999e-05 -0.005584544326 0.0008877194271" fullinertia="9.266835916e-08 7.517212844e-08 1.299184339e-07 9.317720211e-10 -3.616308145e-10 8.97489967e-09"/>
 <geom name="index_base" class="look" type="box" rgba="0.3 0.35 0.36 1" pos="0 -0.012 0" size="0.0066 0.004 0.005676"/>
 <site name="index_mcp_f0" pos="0 -0.00477490314 -0.003676"/>
 <site name="index_mcp_e0" pos="0 -0.00477490314 0.003676"/>
@@ -45,7 +45,7 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <site name="index_mcp_c0" pos="0 -0.00697490314 0.003676"/>
 <geom name="index_mcp_drum" class="drum" size="0.003326" fromto="-0.002 0 0 0.002 0 0"/>
 <body name="index_proximal" pos="0 0 0"><inertial mass="0.0056732894" pos="-1.377786917e-05 0.02451392583 0.0001520489163" fullinertia="1.168359837e-06 1.185134001e-07 1.195136637e-06 6.937070621e-11 2.686849561e-10 -2.399904822e-09"/>
-<joint name="index_mcp" axis="-1 0 0" range="-0.01745329252 1.588249619" damping="0.000708479" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
+<joint name="index_mcp" axis="-1 0 0" range="0.1658062789 1.588249619" damping="0.000708479" frictionloss="0" solreffriction="0.001 1" solimpfriction="0.9999 0.9999 0.001"/>
 <geom name="index_proximal" class="look" type="capsule" rgba="0.33 0.57 0.75 1" fromto="0 0.002 0 0 0.0403885 0" size="0.0051084"/>
 <site name="index_mcp_f1" pos="0 0.003806609433 -0.003676"/>
 <site name="index_mcp_e1" pos="0 0.003195498048 0.003676"/>
@@ -81,7 +81,7 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <inertial mass="1e-6" pos="0 0 0" diaginertia="1e-10 1e-10 1e-10"/>
 <site name="middle_side_eq0" pos="-0.003704284231 -0.006890448451 0"/>
 <site name="middle_flex_eq0" pos="8.752899144e-07 0.002444165005 0"/>
-<body name="middle_base" pos="-0.0001151903 0.0131994974 0" quat="0.9999904807 0 0 0.004363309285"><inertial mass="0.0031362844" pos="8.895580175e-06 -0.006011087743 0.0009187196088" fullinertia="1.506286892e-07 1.266582514e-07 2.087980458e-07 4.513007168e-10 -2.873456188e-10 1.586705969e-08"/>
+<body name="middle_base" pos="-0.0001151903 0.0131994974 0" quat="0.9999904807 0 0 0.004363309285"><inertial mass="0.0031370395" pos="8.895845055e-06 -0.006011266733 0.0009187469651" fullinertia="1.506659409e-07 1.266908908e-07 2.088496116e-07 4.51417821e-10 -2.874225966e-10 1.587083664e-08"/>
 <geom name="middle_base" class="look" type="box" rgba="0.3 0.35 0.36 1" pos="0 -0.012 0" size="0.0076 0.004 0.006536"/>
 <site name="middle_mcp_f0" pos="0 -0.005180897606 -0.004536"/>
 <site name="middle_mcp_e0" pos="0 -0.005180897606 0.004536"/>
@@ -125,7 +125,7 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <inertial mass="1e-6" pos="0 0 0" diaginertia="1e-10 1e-10 1e-10"/>
 <site name="ring_side_eq0" pos="0.003990599442 -0.006022195868 -0.0001859815116"/>
 <site name="ring_flex_eq0" pos="-1.571233679e-06 0.002496858751 5.013772242e-06"/>
-<body name="ring_base" pos="0.0005806462 0.0127868233 0" quat="0.9995046977 0.0004949215736 0.02180927009 -0.0226819346"><inertial mass="0.0026493737" pos="-2.269000358e-06 -0.005727712658 0.0008867947406" fullinertia="1.159101931e-07 9.322761458e-08 1.598621299e-07 -1.837195911e-10 1.881778802e-10 1.295089491e-08"/>
+<body name="ring_base" pos="0.0005806462 0.0127868233 0" quat="0.9995046977 0.0004949215736 0.02180927009 -0.0226819346"><inertial mass="0.002649997" pos="-2.269080339e-06 -0.005727914555 0.0008868259994" fullinertia="1.159383678e-07 9.325121476e-08 1.599007668e-07 -1.837680823e-10 1.882286036e-10 1.29539243e-08"/>
 <geom name="ring_base" class="look" type="box" rgba="0.3 0.35 0.36 1" pos="0 -0.012 0" size="0.0071 0.004 0.006106"/>
 <site name="ring_mcp_f0" pos="0 -0.004982037736 -0.004106"/>
 <site name="ring_mcp_e0" pos="0 -0.004982037736 0.004106"/>
@@ -169,7 +169,7 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <inertial mass="1e-6" pos="0 0 0" diaginertia="1e-10 1e-10 1e-10"/>
 <site name="little_side_eq0" pos="0.003541352505 -0.005939079282 -0.0003951704957"/>
 <site name="little_flex_eq0" pos="2.125317705e-06 0.00243197335 2.264753784e-05"/>
-<body name="little_base" pos="0.0011807531 0.0120422515 0" quat="0.9976558987 0.002343720533 0.04792084923 -0.04879351374"><inertial mass="0.0020311081" pos="-2.663271712e-05 -0.005502989126 0.000820683227" fullinertia="7.385127205e-08 6.040533736e-08 1.051894995e-07 -6.909782348e-10 2.850044491e-10 8.571406968e-09"/>
+<body name="little_base" pos="0.0011807531 0.0120422515 0" quat="0.9976558987 0.002343720533 0.04792084923 -0.04879351374"><inertial mass="0.0020315776" pos="-2.663376673e-05 -0.005503206003 0.0008207155706" fullinertia="7.386873381e-08 6.042064521e-08 1.052145529e-07 -6.911534437e-10 2.850798068e-10 8.573364349e-09"/>
 <geom name="little_base" class="look" type="box" rgba="0.3 0.35 0.36 1" pos="0 -0.012 0" size="0.00625 0.004 0.005375"/>
 <site name="little_mcp_f0" pos="0 -0.004624391852 -0.003375"/>
 <site name="little_mcp_e0" pos="0 -0.004624391852 0.003375"/>
@@ -213,7 +213,7 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <inertial mass="1e-6" pos="0 0 0" diaginertia="1e-10 1e-10 1e-10"/>
 <site name="thumb_side_eq0" pos="0.002473337915 -0.002710165766 -0.006979347828"/>
 <site name="thumb_flex_eq0" pos="-0.002715247816 0.004702469991 0.001279552066"/>
-<body name="thumb_base" pos="-0.01011697051 0.04465901714 -0.01843120527" quat="0.7329339572 -0.1144792849 -0.6313066253 0.2261730591"><inertial mass="0.01052382" pos="-0.001645435832 -0.0221867031 0.0004050828477" fullinertia="2.07188585e-06 4.248186042e-07 2.149024866e-06 -2.583955339e-07 -1.358512999e-08 -1.541774534e-08"/>
+<body name="thumb_base" pos="-0.01011697051 0.04465901714 -0.01843120527" quat="0.7329339572 -0.1144792849 -0.6313066253 0.2261730591"><inertial mass="0.010526232" pos="-0.001645507957 -0.02218717906 0.0004050533736" fullinertia="2.072356102e-06 4.249132188e-07 2.14952077e-06 -2.584577803e-07 -1.358810062e-08 -1.542081182e-08"/>
 <geom name="thumb_base" class="look" type="box" rgba="0.3 0.35 0.36 1" pos="0 -0.012 0" size="0.0066 0.004 0.005676"/>
 <site name="thumb_mcp_f0" pos="0 -0.00477490314 -0.003676"/>
 <site name="thumb_mcp_e0" pos="0 -0.00477490314 0.003676"/>
@@ -268,7 +268,7 @@ Controls: mm of line reeled in from the "rest" keyframe. No collisions: digits p
 <spatial name="thumb_ip_elastic" stiffness="1704.862357" springlength="0 0.02178893316" rgba="0.2 0.6 0.3 1"><site site="thumb_ip_c0"/><site site="thumb_ip_e0"/><geom geom="thumb_ip_drum" sidesite="thumb_ip_es"/><site site="thumb_ip_e1"/><site site="thumb_ip_c1"/></spatial>
 </tendon>
 <actuator>
-<general name="index_flex" tendon="index_flex" biastype="affine" gainprm="-10" biasprm="785.3904518 -10000 0" ctrlrange="-6.16377 17.8001" forcerange="-15 0"/>
+<general name="index_flex" tendon="index_flex" biastype="affine" gainprm="-10" biasprm="785.3904518 -10000 0" ctrlrange="-5.46206 17.8001" forcerange="-15 0"/>
 <general name="middle_flex" tendon="middle_flex" biastype="affine" gainprm="-10" biasprm="847.3256213 -10000 0" ctrlrange="-6.70662 20.5805" forcerange="-15 0"/>
 <general name="ring_flex" tendon="ring_flex" biastype="affine" gainprm="-10" biasprm="787.9236746 -10000 0" ctrlrange="-6.327 18.7942" forcerange="-15 0"/>
 <general name="little_flex" tendon="little_flex" biastype="affine" gainprm="-10" biasprm="606.11381 -10000 0" ctrlrange="-6.12983 15.5615" forcerange="-15 0"/>

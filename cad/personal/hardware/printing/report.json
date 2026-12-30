@@ -173,8 +173,8 @@
         "thumb_base",
         "thumb_carrier"
       ],
-      "time": "1h 40m 29s",
-      "grams_total": 18.04,
+      "time": "1h 40m 35s",
+      "grams_total": 18.07,
       "grams_support": 0.0,
       "grams_brim": 0.3,
       "printed_xy_mm": [
@@ -259,17 +259,17 @@
           "PETG"
         ],
         "resliced": {
-          "time": "1h 40m 29s",
-          "grams_total": 18.05
+          "time": "1h 40m 37s",
+          "grams_total": 18.07
         }
       },
-      "part_grams": 17.74
+      "part_grams": 17.77
     },
     "palm_10": {
       "parts": [
         "palm_10"
       ],
-      "time": "3h 28m 19s",
+      "time": "3h 28m 21s",
       "grams_total": 46.09,
       "grams_support": 5.86,
       "grams_brim": 0.08,
@@ -367,8 +367,8 @@
           "PETG"
         ],
         "resliced": {
-          "time": "3h 26m 55s",
-          "grams_total": 45.66
+          "time": "3h 26m 54s",
+          "grams_total": 45.64
         }
       },
       "support_to_heel_axis_mm": {
@@ -750,7 +750,7 @@
         "index_proximal",
         "pin_fit_coupon"
       ],
-      "time": "56m 57s",
+      "time": "56m 58s",
       "grams_total": 14.07,
       "grams_support": 0.0,
       "grams_brim": 0.32,
@@ -844,8 +844,8 @@
       "part_grams": 13.75
     }
   },
-  "petg_g": 102.24,
+  "petg_g": 102.27,
   "steel_envelopes_g": 8.43,
-  "dry_hand_g": 110.67,
+  "dry_hand_g": 110.7,
   "wrist_fitting_petg_g": 25.38
 }

@@ -261,15 +261,26 @@ def check_one(k, skin, fail):
 
     # --- curl at both ends of the spread
     over, near = 0.0, FAR
+    opened = max(0.0, k.spec.seat_deg)
+    out["mcp_curl_start_deg"] = opened
+    # Check both sides of the physical stop in addition to the working
+    # sweep. Index zero is ten degrees *behind* its operational open pose.
+    stop = km.extension_limit(k.name, 0)
+    stop_gaps = []
     for q in (k.lo, k.hi):
         b = k.body(q)
-        for a in range(0, 91, 5):
-            p = k.finger([a, 100 * a / 90, 75 * a / 90], q)
+        before, after = (k.finger([stop + dx, 0, 0], q)["proximal"] for dx in (-.25, .25))
+        need(hit(b, before) > .01 and hit(b, after) < EPS, "extension stop misses the target")
+        stop_gaps.append(round(gap(b, k.finger([opened, 0, 0], q)["proximal"]), 4))
+        for t in np.linspace(0, 1, 19):
+            p = k.finger([opened + (90 - opened) * t, 100 * t, 75 * t], q)
             over = max([over] + [hit(b, p["proximal"])] + [hit(k.fixed, s) for s in p.values()])
             near = min([near] + [gap(k.fixed, s) for s in p.values()])
             over = max([over] + [hit(s, l) for s in steel.values() for l in p.values()])
     need(over < EPS, f"curl overlap {over:.3f} mm3")
-    out["gap_clevis_to_phalanges_0_to_90_mm"] = round(near, 2)
+    out["mcp_extension_stop_deg"] = stop
+    out["open_stop_air_mm"] = stop_gaps
+    out["gap_clevis_to_phalanges_open_to_90_mm"] = round(near, 2)
 
     # --- lines
     path = {q: {**d["paths"](q), "return": d["return_path"](q)} for q in (k.lo, mid, k.hi)}

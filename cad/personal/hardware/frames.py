@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from .anchors import INDEX_STOP
 from mechanism import dimensions
 from rig import HERE, NAMES, Hand, apply, rx, transform
 
@@ -95,6 +96,7 @@ class Kinematics:
                 raise ValueError(f"{name} bad angles")
             if (
                 not low - 1e-5 <= q[0] <= high + 1e-5
+                or (name == 'index' and q[1] < INDEX_STOP - 1e-5)
                 or np.any(q[1:] < -1e-5)
                 or np.any(q[1:] > JOINT_LIMITS[name] + 1e-5)
             ):

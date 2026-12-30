@@ -13,29 +13,29 @@
     "parts": {
       "base": {
         "group": 0,
-        "density_kg_m3": 1060.8041,
+        "density_kg_m3": 1061.0911,
         "is_metal": false,
-        "volume_mm3": 1880.11005,
+        "volume_mm3": 1903.85958,
         "centre_mm": [
-          0.037374,
-          -6.54427,
-          0.970686
+          0.036908,
+          -6.402634,
+          1.017763
         ],
         "inertia_mm5": [
           [
-            73603.47773,
-            810.69801,
-            -334.98455
+            76969.41846,
+            820.64108,
+            -331.67248
           ],
           [
-            810.69801,
-            66592.32264,
-            7880.06355
+            820.64108,
+            67175.36727,
+            6872.98591
           ],
           [
-            -334.98455,
-            7880.06355,
-            105779.00238
+            -331.67248,
+            6872.98591,
+            109049.41885
           ]
         ]
       },
@@ -307,7 +307,7 @@
     "parts": {
       "base": {
         "group": 0,
-        "density_kg_m3": 1060.8041,
+        "density_kg_m3": 1061.0911,
         "is_metal": false,
         "volume_mm3": 2631.045,
         "centre_mm": [
@@ -601,7 +601,7 @@
     "parts": {
       "base": {
         "group": 0,
-        "density_kg_m3": 1060.8041,
+        "density_kg_m3": 1061.0911,
         "is_metal": false,
         "volume_mm3": 2172.04345,
         "centre_mm": [
@@ -895,7 +895,7 @@
     "parts": {
       "base": {
         "group": 0,
-        "density_kg_m3": 1060.8041,
+        "density_kg_m3": 1061.0911,
         "is_metal": false,
         "volume_mm3": 1635.71209,
         "centre_mm": [
@@ -1187,7 +1187,7 @@
     "parts": {
       "base": {
         "group": 0,
-        "density_kg_m3": 1060.8041,
+        "density_kg_m3": 1061.0911,
         "is_metal": false,
         "volume_mm3": 1970.28343,
         "centre_mm": [
@@ -1215,7 +1215,7 @@
       },
       "carrier": {
         "group": 0,
-        "density_kg_m3": 1060.8041,
+        "density_kg_m3": 1061.0911,
         "is_metal": false,
         "volume_mm3": 6433.96964,
         "centre_mm": [

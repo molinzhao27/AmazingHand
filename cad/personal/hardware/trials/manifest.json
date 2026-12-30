@@ -4,14 +4,14 @@
   "frame": "hand: origin at the wrist, +Y to the fingers, +Z back of the hand, +X little finger",
   "palm_source": {
     "file": "hardware/assembly/hand_10.step",
-    "sha256_16": "fcc512ee18bf8fb6"
+    "sha256_16": "3bd16c670ea39264"
   },
   "new_parts": {
     "index_knuckle_foot": {
       "stl": "hardware/trials/stl/index_knuckle_foot.stl",
-      "sha256_16": "f17795b28b2892e7",
+      "sha256_16": "15dd339430c9e5d9",
       "plate": "knuckle",
-      "volume_mm3": 13451.2,
+      "volume_mm3": 13827.5,
       "bed_size_mm": [
         58.0,
         35.5,
@@ -46,12 +46,12 @@
     },
     "thumb_heel": {
       "stl": "hardware/trials/stl/thumb_heel.stl",
-      "sha256_16": "50a59d0599a8d074",
+      "sha256_16": "f07994c4f24761ae",
       "plate": "thumb_heel",
-      "volume_mm3": 6092.9,
+      "volume_mm3": 6558.3,
       "bed_size_mm": [
         29.85,
-        26.15,
+        27.93,
         29.0
       ],
       "print_to_hand": [
@@ -71,7 +71,7 @@
           -0.0,
           -1.0,
           0.0,
-          -0.174128
+          0.7159258
         ],
         [
           0.0,
@@ -85,7 +85,7 @@
   "reused_parts": {
     "index_splay_base": {
       "stl": "hardware/assembly/stl/index_splay_base.stl",
-      "sha256_16": "fa593d0eb29f588c",
+      "sha256_16": "819738c9a3c6adb2",
       "plate": "knuckle"
     },
     "index_proximal": {

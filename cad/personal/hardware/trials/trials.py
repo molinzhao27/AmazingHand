@@ -54,7 +54,11 @@ def single(shape):
 
 def knuckle_crop(whole):
     """The strut and clevis above the cut, without the neighbouring middle knuckle."""
-    cut = whole.intersect(box(-28, CUT + 20, 0, 60, 40, 60))
+    # The stiff palm now links the two rails with a transverse rib.
+    # Split that rib halfway between the index and middle clevis edges
+    # (-17.48 and -14.27) before looking for the connected index part.
+    inner, outer = -15.9, -58.
+    cut = whole.intersect(box((inner+outer)/2, CUT + 20, 0, inner-outer, 40, 60))
     return max(cut.Solids(), key=lambda s: -s.Center().x)
 
 

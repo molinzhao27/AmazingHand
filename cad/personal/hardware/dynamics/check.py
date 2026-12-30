@@ -21,7 +21,7 @@ import interfaces as side
 import model as M
 from model import ACTUATORS, HERE, MM, NAMES, digit, hinges
 
-SHEATH = dict(mu=0.1, bend_deg=180.0)  # example only, no route is known yet
+SHEATH = dict(mu=0.1, bend_deg=180.0)  # sensitivity example only. See layout/budget.py for the actual bench.
 PLAY_MM = 0.5  # example lost motion
 FRICTION = (0.0005, 0.001, 0.002)  # N·m per hinge
 
@@ -55,7 +55,8 @@ def off(b, digits=NAMES):
 def go(b, ctrl, ramp=0.2, limit=4.0, trace=None, sample=None):
     """Move the spools, then wait until every hinge has stopped."""
     start, ctrl = b.d.ctrl.copy(), np.asarray(ctrl, float)
-    dt, chunk = b.m.opt.timestep, 10
+    dt = b.m.opt.timestep
+    chunk = max(1, round(.005 / dt))  # hold the input for 5 ms across solver step sizes
     steps = max(1, round(ramp / dt / chunk))
     still = 0
     for i in range(round(limit / dt / chunk)):

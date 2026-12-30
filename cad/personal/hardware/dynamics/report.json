@@ -97,11 +97,11 @@
   },
   "held_rest_by_orientation": {
    "palm_down": { "finger_deg": 0.0, "side_deg": 0.0, "tip_mm": 0.0, "least_line_n": 0.0 },
-   "palm_up": { "finger_deg": 29.0, "side_deg": 0.0, "tip_mm": 28.8, "least_line_n": 0.0 },
-   "fingers_up": { "finger_deg": 29.0, "side_deg": 0.0, "tip_mm": 27.1, "least_line_n": 0.0 },
-   "fingers_down": { "finger_deg": 29.0, "side_deg": 0.0, "tip_mm": 28.4, "least_line_n": 0.0 },
-   "thumb_up": { "finger_deg": 29.0, "side_deg": 0.0, "tip_mm": 27.7, "least_line_n": 0.0 },
-   "thumb_down": { "finger_deg": 29.0, "side_deg": 0.0, "tip_mm": 27.7, "least_line_n": 0.0 }
+   "palm_up": { "finger_deg": 25.0, "side_deg": 0.0, "tip_mm": 24.2, "least_line_n": 0.0 },
+   "fingers_up": { "finger_deg": 24.0, "side_deg": 0.0, "tip_mm": 22.4, "least_line_n": 0.0 },
+   "fingers_down": { "finger_deg": 25.0, "side_deg": 0.0, "tip_mm": 24.1, "least_line_n": 0.0 },
+   "thumb_up": { "finger_deg": 25.0, "side_deg": 0.0, "tip_mm": 23.2, "least_line_n": 0.0 },
+   "thumb_down": { "finger_deg": 24.0, "side_deg": 0.0, "tip_mm": 23.2, "least_line_n": 0.0 }
   },
   "side_spring_spare_nmm_worst_orientation": { "index": 24.9, "middle": 22.8, "ring": 24.5, "little": 27.3, "thumb": 23.5 }
  },
@@ -198,7 +198,7 @@
     "after_flexor_correction_deg": [ -2.88, 2.57 ]
    }
   },
-  "other_digits_worst_deg": 1.289e-05,
+  "other_digits_worst_deg": 2.814e-06,
   "side_and_curl_together": {
    "index": {
     "side_short_of_outer_deg": -0.0,
@@ -253,7 +253,7 @@
     "pull_rest_to_range_mm": 11.0
    }
   },
-  "up_down_difference_deg": 0.001159
+  "up_down_difference_deg": 0.001168
  },
  "release": {
   "start_deg_and_settle_1deg_s": {
@@ -266,14 +266,14 @@
    "middle_side released": [ 4.0, 0.01 ],
    "ring_side released": [ 3.0, 0.005 ],
    "little_side released": [ 12.0, 0.01 ],
-   "thumb_side released": [ 36.0, 0.22 ],
+   "thumb_side released": [ 36.0, 0.215 ],
    "all ten released": [ 44.6, 0.3 ]
   },
   "end_error_deg": 0.001006,
   "all_lines_slack": {
    "pose": {
     "index": {
-     "finger_deg": [ -1.0, -1.0, -1.3 ],
+     "finger_deg": [ 9.5, -1.0, -1.0 ],
      "side_deg": -0.0
     },
     "middle": {
@@ -281,15 +281,15 @@
      "side_deg": -0.0
     },
     "ring": {
-     "finger_deg": [ -1.0, -1.0, -1.2 ],
+     "finger_deg": [ -1.0, -1.0, -1.0 ],
      "side_deg": -0.0
     },
     "little": {
-     "finger_deg": [ -1.0, -1.0, -1.2 ],
+     "finger_deg": [ -1.0, -1.0, -1.0 ],
      "side_deg": -0.0
     },
     "thumb": {
-     "finger_deg": [ -1.0, -1.2 ],
+     "finger_deg": [ -1.0, -1.0 ],
      "side_deg": -0.0
     }
    },
@@ -297,11 +297,11 @@
    "after_retensioning_deg": 0.001006
   },
   "end_error_with_dry_friction": {
-   "0.5 mNm": { "finger_deg": 3.5, "side_deg": 0.0, "band_deg": 5.6 },
-   "1 mNm": { "finger_deg": 3.7, "side_deg": 0.0, "band_deg": 5.5 },
-   "2 mNm": { "finger_deg": 3.8, "side_deg": 0.0, "band_deg": 5.4 }
+   "0.5 mNm": { "finger_deg": 4.4, "side_deg": 0.0, "band_deg": 7.1 },
+   "1 mNm": { "finger_deg": 4.4, "side_deg": 0.0, "band_deg": 7.0 },
+   "2 mNm": { "finger_deg": 4.9, "side_deg": 0.0, "band_deg": 7.4 }
   },
-  "friction_creep_2s_deg": 0.09755
+  "friction_creep_2s_deg": 0.02035
  },
  "backlash": {
   "swing_for_play_mm": 0.5,
@@ -331,11 +331,11 @@
   "hinges": 19,
   "lines": 10,
   "sha_of_interfaces": "dbf04c5f5674f0ba",
-  "motion_difference_deg": { "file": 0.0, "file_saved_again": 0.001666, "binary": 0.0 }
+  "motion_difference_deg": { "file": 0.0, "file_saved_again": 0.00126, "binary": 0.0 }
  },
  "variants": {
-  "rest_on_stop": { "rest_drift_deg": 0.001006, "tip_mm": 4.175e-08, "short_of_outer_deg": 3.438e-07, "release_deg": 0.001006, "table_error_mm": 0.003804 },
-  "skewed_axes_strong_coupling": { "rest_drift_deg": 1.207e-07, "tip_mm": 6.261e-09, "short_of_outer_deg": 3.63e-07, "release_deg": 0.000496, "table_error_mm": 0.001288 },
+  "rest_on_stop": { "rest_drift_deg": 0.001006, "tip_mm": 4.225e-09, "short_of_outer_deg": 3.399e-07, "release_deg": 0.001006, "table_error_mm": 0.003804 },
+  "skewed_axes_strong_coupling": { "rest_drift_deg": 1.24e-07, "tip_mm": 6.266e-09, "short_of_outer_deg": 3.608e-07, "release_deg": 0.0005002, "table_error_mm": 0.001288 },
   "refused": {
    "missing_digit": "interfaces.json: need exactly ('index', 'middle', 'ring', 'little', 'thumb'), got ['index', 'little', 'middle', 'thumb']",
    "limits_without_0": "index: limits 2.0, 15.0 must include 0",
@@ -346,13 +346,13 @@
   }
  },
  "cords": {
-  "2 N hold, 8 N cord": { "curl_miss_deg": 20.0, "curl_line_n": 2.3, "release_error_deg": 16.0, "lines_slack_error_deg": 36.0, "worst_orientation_sag_deg": 29.0 },
-  "2 N hold, 20 N cord": { "curl_miss_deg": 9.4, "curl_line_n": 2.8, "release_error_deg": 0.0, "lines_slack_error_deg": 36.1, "worst_orientation_sag_deg": 29.0 },
-  "2 N hold, 20 N cord, preload set without weight": { "curl_miss_deg": 7.8, "curl_line_n": 2.6, "release_error_deg": 0.0, "lines_slack_error_deg": 36.0, "worst_orientation_sag_deg": 29.0 },
-  "2 N hold, 40 N cord": { "curl_miss_deg": 5.5, "curl_line_n": 3.5, "release_error_deg": 0.0, "lines_slack_error_deg": 36.0, "worst_orientation_sag_deg": 29.0 },
+  "2 N hold, 8 N cord": { "curl_miss_deg": 20.0, "curl_line_n": 2.3, "release_error_deg": 16.0, "lines_slack_error_deg": 36.0, "worst_orientation_sag_deg": 36.7 },
+  "2 N hold, 20 N cord": { "curl_miss_deg": 9.4, "curl_line_n": 2.8, "release_error_deg": 0.0, "lines_slack_error_deg": 36.0, "worst_orientation_sag_deg": 25.0 },
+  "2 N hold, 20 N cord, preload set without weight": { "curl_miss_deg": 7.8, "curl_line_n": 2.6, "release_error_deg": 0.0, "lines_slack_error_deg": 36.0, "worst_orientation_sag_deg": 25.0 },
+  "2 N hold, 40 N cord": { "curl_miss_deg": 5.5, "curl_line_n": 3.5, "release_error_deg": 0.0, "lines_slack_error_deg": 36.0, "worst_orientation_sag_deg": 24.0 },
   "2 N hold, 100 N cord": { "curl_miss_deg": 4.7, "curl_line_n": 6.1, "release_error_deg": 0.0, "lines_slack_error_deg": 18.2, "worst_orientation_sag_deg": 9.3 },
   "2 N hold, 300 N cord": { "curl_miss_deg": 5.0, "curl_line_n": 14.8, "release_error_deg": 0.0, "lines_slack_error_deg": 6.3, "worst_orientation_sag_deg": 3.0 },
-  "0 N hold, 20 N cord": { "curl_miss_deg": 7.8, "curl_line_n": 0.9, "release_error_deg": 0.0, "lines_slack_error_deg": 0.0, "worst_orientation_sag_deg": 29.0 },
+  "0 N hold, 20 N cord": { "curl_miss_deg": 7.8, "curl_line_n": 0.9, "release_error_deg": 0.0, "lines_slack_error_deg": 0.0, "worst_orientation_sag_deg": 25.0 },
   "2 N hold, matched cords": {
    "curl_miss_deg": 0.1,
    "curl_line_n": 4.0,
