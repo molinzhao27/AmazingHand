@@ -16,6 +16,12 @@ from pathlib import Path
 DIR = Path(__file__).resolve().parent
 OUT = DIR.parents[1] / "out"
 PACK = OUT / "hardware/viewer"
+# Joined in this order into one module, for the installed and the portable page.
+MODULES = ("motion.js", "remote.js", "glove.js", "bottle.js", "studio.js")
+
+
+def scripts():
+    return "\n".join((DIR / name).read_text() for name in MODULES)
 
 
 def insert(source, old, new):
@@ -76,9 +82,7 @@ def build(web, destination):
         scene[name] = info
         payload.append(data_block(name, data))
     spec = scene["hardware"] | {"bench": scene["hand-bench"]}
-    app = "\n".join(
-        (DIR / f).read_text() for f in ("motion.js", "remote.js", "studio.js")
-    )
+    app = scripts()
     # Reuse only the self-contained, final studio-lighting function.
     source = (web / "look.js").read_text()
     mark = "export function studio(renderer, scene) {"

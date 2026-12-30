@@ -79,7 +79,8 @@ function mechanism(T, data) {
     }
     return save(guides.map((_,i)=>[x[3*i],x[3*i+1],x[3*i+2]]))
   }
-  function solve(pose) {
+  // route=false skips the ten cables when nothing shows them.
+  function solve(pose, route=true) {
     const frames = inv.map(M), lines = {}
     for (const n of data.order) {
       const d = data.digits[n], q = pose[n]
@@ -93,6 +94,7 @@ function mechanism(T, data) {
         frames[b] = m.clone().multiply(inv[b])
         m.multiply(move(0,d.lengths[i],0))
       }
+      if(!route)continue
       lines[n+'_flex']=cable(n+'_flex',q,frames)
       lines[n+'_side']=cable(n+'_side',q.slice(0,1),frames)
     }

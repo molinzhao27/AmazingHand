@@ -13,12 +13,15 @@ import numpy as np
 import trimesh as tm
 
 from rig import NAMES, HERE
-from ..frames import BUILD, ROOT, ASM, LINKS, CARRIER, Kinematics, write
+from ..anchors import INDEX_STOP
+from ..cords import length
+from ..frames import BUILD, ROOT, JOINT_LIMITS, LINKS, CARRIER, Kinematics, write
 from ..parts import load_interfaces
 from ..build import mesh_items
 from ..wear import paths
 from ..frames import PORTS
 from ..poses import presets, ROUTES
+from .portable import scripts
 
 PACK = BUILD / "viewer"
 DIR = Path(__file__).resolve().parent
@@ -59,6 +62,48 @@ def mount():
             yield name, "head", 0, Part(name, part, "steel").mesh()
 
 
+def joint_limits(h, n):
+    """Degrees for each independent hinge: sideways pivot first, then the bends."""
+    bends = [[0.0, float(hi)] for hi in JOINT_LIMITS[n]]
+    if n == "index":
+        bends[0][0] = INDEX_STOP
+    return [[float(x) for x in h.interfaces[n]["limits"]], *bends]
+
+
+def bottle(h):
+    """The kinematic grip target, with its pose rounded inside the hinge limits."""
+    target = json.loads((ROOT / "grip/target.json").read_text())
+    pose = {n: np.asarray(target["angles_deg"][n], float) for n in NAMES}
+    h.validate(pose)
+    keep = ("diameter_mm", "filled_mass_g", "center_mm", "axis_down", "status")
+    return pose, {k: target[k] for k in keep}
+
+
+def glove(emit):
+    """Skin weights of the fitted cover. The browser bends the same 42k vertices.
+
+    Six influences per vertex are enough: the seventh is always below 1/512.
+    """
+    a = np.load(HERE / "out/slim.npz")
+    w = a["weights"].astype(float)
+    ids = np.argsort(-w, axis=1, kind="stable")[:, :6]
+    top = np.take_along_axis(w, ids, axis=1)
+    top /= top.sum(axis=1, keepdims=True)
+    rest = tm.Trimesh(
+        np.load(BUILD / "skin_rest.npz")["v"], a["faces"], process=False
+    )
+    # The glove is cut at the mounting plane. A rolled bead follows that edge.
+    hem = max(rest.section([0, 1, 0], [0, 0.5, 0]).discrete, key=len)
+    t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(hem, axis=0), axis=1))]
+    u = np.linspace(0, t[-1], 97)[:-1]
+    return dict(
+        bind=emit(a["vertices"]),
+        bone=emit(ids, "u1"),
+        weight=emit(np.round(top * 65535), "<u2"),
+        hem=np.stack([np.interp(u, t, x) for x in hem.T], axis=1).round(3),
+    )
+
+
 def mechanical(h, poses):
     spec = {}
     rims = {}
@@ -72,6 +117,7 @@ def mechanical(h, poses):
             axis=m["axis"],
             pivot=m["pivot"],
             bounds=m["limits"],
+            joints=joint_limits(h, n),
         )
     for name in PORTS:
         rims[name] = [[r.bone, *r.center, *r.axis, r.radius-paths.LINE]
@@ -82,6 +128,7 @@ def mechanical(h, poses):
         poses=poses,
         arcs=ROUTES,
         neutral=h.neutral,
+        flat_inv=h.flat_inv,
         order=NAMES,
     )
 
@@ -89,10 +136,14 @@ def mechanical(h, poses):
 def pack():
     h = Kinematics(load_interfaces())
     poses = presets(h)
+    fitted = list(poses)
+    poses["bottle"], grip = bottle(h)
     PACK.mkdir(exist_ok=True, parents=True)
     meta = mechanical(h, poses)
     travel = json.loads((ROOT / "wear/travel.json").read_text())["lines"]
-    meta["pulls"] = {k:{n:v["poses"][k]["pull_mm"] for n,v in travel.items()} for k in poses}
+    meta["pulls"] = {k:{n:v["poses"][k]["pull_mm"] for n,v in travel.items()} for k in fitted}
+    meta["grip"] = grip
+    meta["arcs"] = {**ROUTES, "bottle": ("rest", "clear", "bottle")}
     meta["parts"] = []
     meta["skins"] = {}
     meta["cables"] = {}
@@ -127,7 +178,7 @@ def pack():
                 f=emit(liner.faces, "<u4"),
             )
         )
-        for k, p in poses.items():
+        for k in fitted:
             a = np.load(BUILD / f"skin_{k}.npz")
             if k == "rest":
                 faces = a["f"]
@@ -135,10 +186,16 @@ def pack():
             elif not np.array_equal(a["f"], faces):
                 raise ValueError("Skin topology mismatch")
             meta["skins"][k] = emit(a["v"])
+        meta["glove"] = glove(emit)
+        for k, p in poses.items():
             points = meta["cables"][k] = {}
             for name in PORTS:
                 _, q, _ = paths.solve(h, name, p)
                 points[name] = q
+    meta["pulls"]["bottle"] = {
+        n: length(meta["cables"]["rest"][n]) - length(q)
+        for n, q in meta["cables"]["bottle"].items()
+    }
     meta["length"] = geo.stat().st_size
     meta["revision"] = hashlib.sha256(geo.read_bytes()).hexdigest()[:12]
     meta["frames"] = {k: h.transforms(p) for k, p in poses.items()}
@@ -152,9 +209,9 @@ def install(web):
         raise ValueError("Choose the existing Deskworld web folder")
     spec = json.loads((PACK / "hardware.json").read_text())
     spec["bench"] = json.loads((PACK / "hand-bench.json").read_text())
-    js = "\n".join(
-        (DIR / module).read_text() for module in ("motion.js", "remote.js", "studio.js")
-    )
+    if "glove" not in spec or "grip" not in spec:
+        raise ValueError("Packed before the glove controls. Run hardware.viewer.pack")
+    js = scripts()
     if "WebSocket" in js or "http:" in js:
         raise ValueError("Use only static local assets")
     html = (

@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {resolve} from 'node:path'
+import assert from 'node:assert/strict'
 const T=await import(pathToFileURL(resolve(process.argv[2],'vendor/three.module.js')))
 const motion=readFileSync(new URL('motion.js',import.meta.url),'utf8')
 const {mechanism}=await import('data:text/javascript;base64,'+Buffer.from(motion+'\nexport {mechanism}').toString('base64'))
@@ -64,3 +65,60 @@ if(!Number.isFinite(offset+rimError)||offset>.02||rimError>.0001){
   console.log(worstBy)
   throw Error('Tensioned line solve disagrees with offline check')
 }
+
+// The glove: approved vertices at every fit, and a local, finite bend between.
+const load=(file,...names)=>import('data:text/javascript;base64,'+Buffer.from(readFileSync(new URL(file,import.meta.url),'utf8')+`\nexport {${names}}`).toString('base64'))
+const {fittedGlove}=await load('glove.js','fittedGlove')
+const {waterBottle}=await load('bottle.js','waterBottle')
+const raw=readFileSync(new URL('../../out/hardware/viewer/hardware.bin',import.meta.url))
+const bin=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length)
+const fits={}
+for(const [k,p] of Object.entries(data.skins)){
+  fits[k]=new Float32Array(bin,...p)
+  fits[k].solved=rig.solve(data.poses[k],false)
+}
+const skin=data.glove
+const glove=fittedGlove(T,data,fits,new Uint32Array(bin,...data.faces),{bind:new Float32Array(bin,...skin.bind),bone:new Uint8Array(bin,...skin.bone),weight:new Uint16Array(bin,...skin.weight)})
+const bend=pose=>glove.shape(pose,rig.solve(pose,false).frames)
+const apart=(p,q)=>{
+  let most=0
+  for(let k=0;k<p.length;k+=3)most=Math.max(most,Math.hypot(p[k]-q[k],p[k+1]-q[k+1],p[k+2]-q[k+2]))
+  return most
+}
+let drape=0
+for(const k in fits)drape=Math.max(drape,apart(bend(data.poses[k]),fits[k]))
+assert(drape<.002,'Approved cover moved '+drape+' mm')
+const hinges=data.order.flatMap(n=>data.digits[n].joints.map((range,i)=>({n,i,range})))
+assert.equal(hinges.length,19)
+const still=bend(data.poses.rest).slice(), own=data.order.map((_,i)=>i+1)
+let jump=0
+for(const {n,i,range} of hinges){
+  // Follow each slider from end to end in 1 degree steps.
+  const pose=q=>({...data.poses.rest,[n]:data.poses.rest[n].map((x,j)=>j===i?q:x)})
+  let last=bend(pose(range[0])).slice()
+  const steps=Math.ceil(range[1]-range[0])
+  for(let s=1;s<=steps;s++){
+    const next=bend(pose(range[0]+(range[1]-range[0])*s/steps))
+    jump=Math.max(jump,apart(last,next))
+    last=next.slice()
+  }
+  assert(apart(last,still)>1,`Hinge ${n} ${i} does nothing`)
+  // Neighbours keep their fingertips. Only the shared web may follow.
+  const start=1+own.indexOf(data.order.indexOf(n)+1)
+  let leak=0
+  for(let v=0;v<glove.digit.length;v++){
+    const d=glove.digit[v]
+    if(d===0||d===start||still[3*v+1]<125||n==='thumb'||d===5)continue
+    leak=Math.max(leak,Math.hypot(last[3*v]-still[3*v],last[3*v+1]-still[3*v+1],last[3*v+2]-still[3*v+2]))
+  }
+  assert(leak<.4,`Hinge ${n} ${i} drags a neighbour by ${leak} mm`)
+}
+// The furthest point turns on a radius of about 180 mm, 3.2 mm per degree.
+assert(jump<4,'The glove jumps '+jump+' mm in one degree')
+assert(glove.normal.every(Number.isFinite))
+const bottle=waterBottle(T,data.grip)
+const gaps=bottle.gaps(bend(data.poses.bottle),glove.digit)
+assert(gaps.slice(1).every(g=>Math.abs(g)<.5),'Bottle pose misses the body: '+gaps)
+assert(bottle.gaps(bend(data.poses.fist),glove.digit).some(g=>g<-5),'Overlap goes unnoticed')
+assert(bottle.level>60&&bottle.level<bottle.top,'Water level is off')
+console.log('Glove at the fits within',drape,'mm. Largest step per degree',jump,'mm. Gaps to the bottle',gaps.map(g=>+g.toFixed(3)))

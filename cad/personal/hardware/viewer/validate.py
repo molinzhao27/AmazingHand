@@ -5,6 +5,7 @@ from ..parts import load_interfaces
 from ..poses import presets, route, ROUTES
 from ..wear import paths
 from ..cords import length
+from .pack import joint_limits
 
 
 def main():
@@ -25,6 +26,9 @@ def main():
             q[0] = rng.uniform(*h.interfaces[n]["limits"])
             pose[n] = q
         checks.append(pose)
+    # Each hinge anywhere in its own range, as the 19 sliders allow.
+    for i in range(24):
+        checks.append({n: np.array([rng.uniform(*x) for x in joint_limits(h, n)]) for n in h.specs})
     refs = []
     for p in checks:
         pulls = {n:base[n]-length(paths.solve(h,n,p)[1]) for n in PORTS}
