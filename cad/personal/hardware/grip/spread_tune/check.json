@@ -1,0 +1,116 @@
+{
+ "status": "CAD and hand calculation only",
+ "run_on_mm": 19.4,
+ "overlaps": [],
+ "gaps_mm": {
+  "rest, 16 mm loop": {
+   "post_heads_y": [
+    78.6,
+    98.4
+   ],
+   "fork_to_rear_wall": 46.0,
+   "hand_shuttle_to_front_wall": 3.0,
+   "lead_to_lid": 5.15,
+   "tongue_to_hand_shuttle": 9.0
+  },
+  "rest, 24 mm loop": {
+   "post_heads_y": [
+    70.6,
+    98.4
+   ],
+   "fork_to_rear_wall": 38.0,
+   "hand_shuttle_to_front_wall": 3.0,
+   "lead_to_lid": 5.15,
+   "tongue_to_hand_shuttle": 17.0
+  },
+  "rest, 40 mm loop": {
+   "post_heads_y": [
+    54.6,
+    98.4
+   ],
+   "fork_to_rear_wall": 22.0,
+   "hand_shuttle_to_front_wall": 3.0,
+   "lead_to_lid": 5.15,
+   "tongue_to_hand_shuttle": 33.0
+  },
+  "hand shuttle on the front wall": {
+   "post_heads_y": [
+    73.6,
+    101.4
+   ],
+   "fork_to_rear_wall": 41.0,
+   "hand_shuttle_to_front_wall": -0.0,
+   "lead_to_lid": 5.15,
+   "tongue_to_hand_shuttle": 17.0
+  },
+  "working": {
+   "post_heads_y": [
+    60.6,
+    94.4
+   ],
+   "fork_to_rear_wall": 28.0,
+   "hand_shuttle_to_front_wall": 7.0,
+   "lead_to_lid": 5.15,
+   "tongue_to_hand_shuttle": 23.0
+  },
+  "drum run on to 180 degrees, longest loop": {
+   "post_heads_y": [
+    35.2,
+    98.4
+   ],
+   "fork_to_rear_wall": 2.59,
+   "hand_shuttle_to_front_wall": 3.0,
+   "lead_to_lid": 5.15,
+   "tongue_to_hand_shuttle": 52.41
+  },
+  "narrowest web": {
+   "post_heads_y": [
+    70.6,
+    98.4
+   ],
+   "fork_to_rear_wall": 38.0,
+   "hand_shuttle_to_front_wall": 3.0,
+   "lead_to_lid": 5.15,
+   "tongue_to_hand_shuttle": 17.0
+  },
+  "widest web": {
+   "post_heads_y": [
+    70.6,
+    98.4
+   ],
+   "fork_to_rear_wall": 38.0,
+   "hand_shuttle_to_front_wall": 3.0,
+   "lead_to_lid": 5.15,
+   "tongue_to_hand_shuttle": 17.0
+  },
+  "pin broken": {
+   "post_heads_y": [
+    85.4,
+    96.4
+   ],
+   "fork_to_rear_wall": 21.0,
+   "hand_shuttle_to_front_wall": 5.0,
+   "lead_to_lid": null,
+   "tongue_to_hand_shuttle": 0.2
+  }
+ },
+ "loads": {
+  "pin on one cheek at 8 N, MPa (0.2 mm wide contact)": 15.4,
+  "cheek pulled at 8 N, MPa": 0.54,
+  "narrowest web as a stub at 8 N, MPa": 2.7
+ },
+ "checks": {
+  "no overlap and a clear line path in every state": true,
+  "the fork stops the pin only at its cheeks": true,
+  "only the web pushes the pin, over its own width": true,
+  "a pin that bounces meets the lid before it leaves its slots": true,
+  "a full 180 degree turn never puts the fork on the rear wall": true,
+  "post screws M2x10 do not stand out below": true,
+  "post heads stay inside the lid slot": true,
+  "webs cover 160 to 290 MPa lead for every lane": true,
+  "the shortest loop stretches 50 % or less at work": true,
+  "meshes closed": true,
+  "web steps change the break by 12 % or less": true
+ },
+ "failed": []
+}

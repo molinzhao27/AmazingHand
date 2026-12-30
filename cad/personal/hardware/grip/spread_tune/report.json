@@ -1,0 +1,891 @@
+{
+ "status": "Calculated on assumed friction, cord and glove. Nothing printed, pulled or measured. No rating, unpowered only.",
+ "assumed": {
+  "cord_strain": 0.5,
+  "glove_mass": 1.1,
+  "pin_mu": 0.2,
+  "pin_r": 1.0,
+  "main_N": 2.1,
+  "assist_N": 3.1,
+  "assist_arm": 0.3,
+  "drag_N": 0.05,
+  "relax": 0.1,
+  "set_band_N": 0.2,
+  "read_mm": 0.5
+ },
+ "rules": {
+  "release_over_work": 1.25,
+  "highest_over_lowest": 1.22,
+  "line_cap_N": 8.0
+ },
+ "return_cord": {
+  "index": {
+   "least_N": 1.5,
+   "set_new_N": [
+    1.66,
+    1.86
+   ],
+   "set_new_g": [
+    170,
+    190
+   ],
+   "at_spread_stop_N": 2.91,
+   "now_N": [
+    2.5,
+    3.0
+   ]
+  },
+  "middle": {
+   "least_N": 1.73,
+   "set_new_N": [
+    1.93,
+    2.13
+   ],
+   "set_new_g": [
+    196,
+    217
+   ],
+   "at_spread_stop_N": 2.6,
+   "now_N": [
+    2.5,
+    3.0
+   ]
+  },
+  "ring": {
+   "least_N": 1.5,
+   "set_new_N": [
+    1.67,
+    1.87
+   ],
+   "set_new_g": [
+    170,
+    190
+   ],
+   "at_spread_stop_N": 2.18,
+   "now_N": [
+    2.5,
+    3.0
+   ]
+  },
+  "little": {
+   "least_N": 1.01,
+   "set_new_N": [
+    1.13,
+    1.33
+   ],
+   "set_new_g": [
+    115,
+    135
+   ],
+   "at_spread_stop_N": 2.01,
+   "now_N": [
+    2.5,
+    3.0
+   ]
+  }
+ },
+ "loop": {
+  "preload": 0.0,
+  "rate": 0.8,
+  "limit": null,
+  "accept": [
+   0.6,
+   1.0
+  ],
+  "lengths": {
+   "3.2 N": {
+    "post_to_post_mm": 16.0,
+    "strain_at_4p5_N": 0.35
+   },
+   "4 N": {
+    "post_to_post_mm": 20.0,
+    "strain_at_4p5_N": 0.28
+   },
+   "5 N": {
+    "post_to_post_mm": 25.0,
+    "strain_at_4p5_N": 0.23
+   },
+   "6.5 N": {
+    "post_to_post_mm": 32.5,
+    "strain_at_4p5_N": 0.17
+   },
+   "8 N": {
+    "post_to_post_mm": 40.0,
+    "strain_at_4p5_N": 0.14
+   }
+  }
+ },
+ "lanes": {
+  "index": {
+   "hand_flat": {
+    "holds_stop_hand_N": 3.74,
+    "holds_stop_desk_N": 4.33,
+    "aim_N": 4.64,
+    "work_N": 4.95,
+    "floor_N": 6.18,
+    "cap_N": 7.14,
+    "room": 1.16,
+    "spread_allowed_pct": 14.41,
+    "open": false,
+    "loop_mm": 5.8,
+    "line_mm": 11.46,
+    "sweep_deg": 120.5,
+    "spare_mm": {
+     "120": 0.94,
+     "150": 4.4,
+     "180": 7.85
+    },
+    "finger_locked_same_drum_N": 5.66,
+    "glove_allowed_Nmm": null
+   },
+   "spreading_straight_up": {
+    "holds_stop_hand_N": 4.93,
+    "holds_stop_desk_N": 5.7,
+    "aim_N": 6.01,
+    "work_N": 6.32,
+    "floor_N": 7.9,
+    "cap_N": 7.14,
+    "room": 0.9,
+    "spread_allowed_pct": 0.0,
+    "open": false,
+    "loop_mm": 7.52,
+    "line_mm": 13.68,
+    "sweep_deg": 139.82,
+    "spare_mm": {
+     "120": -1.28,
+     "150": 2.17,
+     "180": 5.63
+    },
+    "finger_locked_same_drum_N": 7.03,
+    "glove_allowed_Nmm": null
+   }
+  },
+  "middle": {
+   "hand_flat": {
+    "holds_stop_hand_N": 3.07,
+    "holds_stop_desk_N": 3.42,
+    "aim_N": 3.74,
+    "work_N": 4.05,
+    "floor_N": 5.06,
+    "cap_N": 7.41,
+    "room": 1.46,
+    "spread_allowed_pct": 37.72,
+    "open": true,
+    "loop_mm": 4.67,
+    "line_mm": 8.99,
+    "sweep_deg": 99.08,
+    "spare_mm": {
+     "120": 3.41,
+     "150": 6.87,
+     "180": 10.32
+    },
+    "finger_locked_same_drum_N": 4.16,
+    "glove_allowed_Nmm": 5.4
+   },
+   "spreading_straight_up": {
+    "holds_stop_hand_N": 4.49,
+    "holds_stop_desk_N": 5.01,
+    "aim_N": 5.32,
+    "work_N": 5.63,
+    "floor_N": 7.04,
+    "cap_N": 7.41,
+    "room": 1.05,
+    "spread_allowed_pct": 5.07,
+    "open": false,
+    "loop_mm": 6.65,
+    "line_mm": 11.55,
+    "sweep_deg": 121.27,
+    "spare_mm": {
+     "120": 0.85,
+     "150": 4.31,
+     "180": 7.77
+    },
+    "finger_locked_same_drum_N": 5.74,
+    "glove_allowed_Nmm": null
+   }
+  },
+  "ring": {
+   "hand_flat": {
+    "holds_stop_hand_N": 2.63,
+    "holds_stop_desk_N": 2.96,
+    "aim_N": 3.26,
+    "work_N": 3.57,
+    "floor_N": 4.47,
+    "cap_N": 7.14,
+    "room": 1.6,
+    "spread_allowed_pct": 46.12,
+    "open": true,
+    "loop_mm": 4.08,
+    "line_mm": 8.09,
+    "sweep_deg": 91.23,
+    "spare_mm": {
+     "120": 4.31,
+     "150": 7.77,
+     "180": 11.23
+    },
+    "finger_locked_same_drum_N": 3.57,
+    "glove_allowed_Nmm": 6.81
+   },
+   "spreading_straight_up": {
+    "holds_stop_hand_N": 3.79,
+    "holds_stop_desk_N": 4.26,
+    "aim_N": 4.56,
+    "work_N": 4.87,
+    "floor_N": 6.09,
+    "cap_N": 7.14,
+    "room": 1.17,
+    "spread_allowed_pct": 15.89,
+    "open": false,
+    "loop_mm": 5.71,
+    "line_mm": 10.19,
+    "sweep_deg": 109.51,
+    "spare_mm": {
+     "120": 2.21,
+     "150": 5.66,
+     "180": 9.12
+    },
+    "finger_locked_same_drum_N": 4.87,
+    "glove_allowed_Nmm": null
+   }
+  },
+  "little": {
+   "hand_flat": {
+    "holds_stop_hand_N": 2.71,
+    "holds_stop_desk_N": 3.28,
+    "aim_N": 3.59,
+    "work_N": 3.89,
+    "floor_N": 4.87,
+    "cap_N": 6.92,
+    "room": 1.42,
+    "spread_allowed_pct": 34.81,
+    "open": true,
+    "loop_mm": 4.48,
+    "line_mm": 9.68,
+    "sweep_deg": 105.03,
+    "spare_mm": {
+     "120": 2.72,
+     "150": 6.18,
+     "180": 9.64
+    },
+    "finger_locked_same_drum_N": 4.52,
+    "glove_allowed_Nmm": 3.24
+   },
+   "spreading_straight_up": {
+    "holds_stop_hand_N": 3.34,
+    "holds_stop_desk_N": 4.04,
+    "aim_N": 4.34,
+    "work_N": 4.65,
+    "floor_N": 5.81,
+    "cap_N": 6.92,
+    "room": 1.19,
+    "spread_allowed_pct": 17.4,
+    "open": false,
+    "loop_mm": 5.43,
+    "line_mm": 10.91,
+    "sweep_deg": 115.72,
+    "spare_mm": {
+     "120": 1.49,
+     "150": 4.95,
+     "180": 8.4
+    },
+    "finger_locked_same_drum_N": 5.28,
+    "glove_allowed_Nmm": null
+   }
+  }
+ },
+ "break_target_N": {
+  "index": 6.65,
+  "middle": 6.12,
+  "ring": 5.65,
+  "little": 5.8
+ },
+ "weakest_part_must_hold_N": {
+  "index": 14.29,
+  "middle": 14.82,
+  "ring": 14.29,
+  "little": 13.84
+ },
+ "web_mm": {
+  "index": {
+   "160 MPa": 4.96,
+   "220 MPa": 3.74,
+   "320 MPa": 1.71
+  },
+  "middle": {
+   "160 MPa": 4.68,
+   "220 MPa": 3.36,
+   "320 MPa": 1.16
+  },
+  "ring": {
+   "160 MPa": 4.38,
+   "220 MPa": 2.95,
+   "320 MPa": 0.57
+  },
+  "little": {
+   "160 MPa": 4.49,
+   "220 MPa": 3.09,
+   "320 MPa": 0.77
+  }
+ },
+ "letting_out": {
+  "index": {
+   "leaves_stop_desk_N": 2.01,
+   "home_desk_N": 1.09
+  },
+  "middle": {
+   "leaves_stop_desk_N": 1.82,
+   "home_desk_N": 1.43
+  },
+  "ring": {
+   "leaves_stop_desk_N": 1.41,
+   "home_desk_N": 1.18
+  },
+  "little": {
+   "leaves_stop_desk_N": 1.13,
+   "home_desk_N": 0.6
+  }
+ },
+ "stuck": {
+  "index": {
+   "normal_mark_N": 5.66,
+   "runs_on_to_150_deg_if_the_pin_never_breaks_N": 8.37,
+   "runs_on_to_180_deg_if_the_pin_never_breaks_N": 10.51,
+   "pin_breaks_N": 6.65,
+   "torque_on_the_lock_at_break_Nmm": 47.92
+  },
+  "middle": {
+   "normal_mark_N": 4.16,
+   "runs_on_to_150_deg_if_the_pin_never_breaks_N": 8.42,
+   "runs_on_to_180_deg_if_the_pin_never_breaks_N": 10.57,
+   "pin_breaks_N": 6.12,
+   "torque_on_the_lock_at_break_Nmm": 47.8
+  },
+  "ring": {
+   "normal_mark_N": 3.57,
+   "runs_on_to_150_deg_if_the_pin_never_breaks_N": 8.37,
+   "runs_on_to_180_deg_if_the_pin_never_breaks_N": 10.51,
+   "pin_breaks_N": 5.65,
+   "torque_on_the_lock_at_break_Nmm": 40.73
+  },
+  "little": {
+   "normal_mark_N": 4.52,
+   "runs_on_to_150_deg_if_the_pin_never_breaks_N": 8.31,
+   "runs_on_to_180_deg_if_the_pin_never_breaks_N": 10.43,
+   "pin_breaks_N": 5.8,
+   "torque_on_the_lock_at_break_Nmm": 40.11
+  }
+ },
+ "sensitivity_room": {
+  "as assumed": {
+   "index": 1.16,
+   "middle": 1.46,
+   "ring": 1.6,
+   "little": 1.42
+  },
+  "return cord 25 % stretched": {
+   "index": 0.97,
+   "middle": 1.34,
+   "ring": 1.5,
+   "little": 1.22
+  },
+  "return cord 100 % stretched": {
+   "index": 1.27,
+   "middle": 1.54,
+   "ring": 1.66,
+   "little": 1.55
+  },
+  "dowel friction 0.4": {
+   "index": 0.98,
+   "middle": 1.27,
+   "ring": 1.36,
+   "little": 1.16
+  },
+  "cord loses 25 % in a day": {
+   "index": 1.01,
+   "middle": 1.29,
+   "ring": 1.41,
+   "little": 1.27
+  },
+  "finger and glove 25 % heavier": {
+   "index": 1.04,
+   "middle": 1.3,
+   "ring": 1.44,
+   "little": 1.32
+  },
+  "loop read to 1 mm": {
+   "index": 1.03,
+   "middle": 1.27,
+   "ring": 1.36,
+   "little": 1.23
+  },
+  "glove resists 5 N mm": {
+   "index": 0.98,
+   "middle": 1.24,
+   "ring": 1.3,
+   "little": 1.14
+  },
+  "glove resists 10 N mm": {
+   "index": 0.85,
+   "middle": 1.07,
+   "ring": 1.1,
+   "little": 0.95
+  },
+  "glove resists 20 N mm": {
+   "index": 0.67,
+   "middle": 0.84,
+   "ring": 0.84,
+   "little": 0.71
+  },
+  "loop 0.6 N/mm": {
+   "index": 1.19,
+   "middle": 1.51,
+   "ring": 1.66,
+   "little": 1.47
+  },
+  "loop 1.0 N/mm": {
+   "index": 1.13,
+   "middle": 1.42,
+   "ring": 1.55,
+   "little": 1.38
+  },
+  "tube friction 0.21": {
+   "index": 0.98,
+   "middle": 1.32,
+   "ring": 1.4,
+   "little": 1.15
+  },
+  "tube friction 0.04": {
+   "index": 1.34,
+   "middle": 1.62,
+   "ring": 1.84,
+   "little": 1.71
+  }
+ },
+ "weaker_return_30deg": {
+  "index": {
+   "return_pull_N": [
+    1.08,
+    1.28
+   ],
+   "room": {
+    "hand_flat": 1.53,
+    "spreading_straight_up": 1.12
+   }
+  },
+  "middle": {
+   "return_pull_N": [
+    1.16,
+    1.36
+   ],
+   "room": {
+    "hand_flat": 2.02,
+    "spreading_straight_up": 1.31
+   }
+  },
+  "ring": {
+   "return_pull_N": [
+    1.05,
+    1.25
+   ],
+   "room": {
+    "hand_flat": 2.11,
+    "spreading_straight_up": 1.43
+   }
+  },
+  "little": {
+   "return_pull_N": [
+    0.82,
+    1.02
+   ],
+   "room": {
+    "hand_flat": 1.71,
+    "spreading_straight_up": 1.39
+   }
+  }
+ },
+ "other_couplers": {
+  "as designed now, new return cord": {
+   "index": {
+    "hand_flat": {
+     "holds_stop_hand_N": 3.74,
+     "holds_stop_desk_N": 4.33,
+     "aim_N": 7.1,
+     "work_N": 7.3,
+     "floor_N": 9.13,
+     "cap_N": 7.14,
+     "room": 0.78,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 0.43,
+     "line_mm": 7.0,
+     "sweep_deg": 81.76,
+     "spare_mm": {
+      "120": 5.4,
+      "150": 8.86,
+      "180": 12.32
+     },
+     "finger_locked_same_drum_N": 7.77,
+     "glove_allowed_Nmm": null
+    },
+    "spreading_straight_up": {
+     "holds_stop_hand_N": 4.93,
+     "holds_stop_desk_N": 5.7,
+     "aim_N": 7.1,
+     "work_N": 7.3,
+     "floor_N": 9.13,
+     "cap_N": 7.14,
+     "room": 0.78,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 0.43,
+     "line_mm": 7.0,
+     "sweep_deg": 81.76,
+     "spare_mm": {
+      "120": 5.4,
+      "150": 8.86,
+      "180": 12.32
+     },
+     "finger_locked_same_drum_N": 7.77,
+     "glove_allowed_Nmm": null
+    }
+   },
+   "middle": {
+    "hand_flat": {
+     "holds_stop_hand_N": 3.07,
+     "holds_stop_desk_N": 3.42,
+     "aim_N": 7.1,
+     "work_N": 7.3,
+     "floor_N": 9.13,
+     "cap_N": 7.41,
+     "room": 0.81,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 0.43,
+     "line_mm": 5.96,
+     "sweep_deg": 72.78,
+     "spare_mm": {
+      "120": 6.44,
+      "150": 9.89,
+      "180": 13.35
+     },
+     "finger_locked_same_drum_N": 7.38,
+     "glove_allowed_Nmm": null
+    },
+    "spreading_straight_up": {
+     "holds_stop_hand_N": 4.49,
+     "holds_stop_desk_N": 5.01,
+     "aim_N": 7.1,
+     "work_N": 7.3,
+     "floor_N": 9.13,
+     "cap_N": 7.41,
+     "room": 0.81,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 0.43,
+     "line_mm": 5.96,
+     "sweep_deg": 72.78,
+     "spare_mm": {
+      "120": 6.44,
+      "150": 9.89,
+      "180": 13.35
+     },
+     "finger_locked_same_drum_N": 7.38,
+     "glove_allowed_Nmm": null
+    }
+   },
+   "ring": {
+    "hand_flat": {
+     "holds_stop_hand_N": 2.63,
+     "holds_stop_desk_N": 2.96,
+     "aim_N": 7.1,
+     "work_N": 7.3,
+     "floor_N": 9.13,
+     "cap_N": 7.14,
+     "room": 0.78,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 0.43,
+     "line_mm": 5.85,
+     "sweep_deg": 71.8,
+     "spare_mm": {
+      "120": 6.55,
+      "150": 10.01,
+      "180": 13.46
+     },
+     "finger_locked_same_drum_N": 7.3,
+     "glove_allowed_Nmm": null
+    },
+    "spreading_straight_up": {
+     "holds_stop_hand_N": 3.79,
+     "holds_stop_desk_N": 4.26,
+     "aim_N": 7.1,
+     "work_N": 7.3,
+     "floor_N": 9.13,
+     "cap_N": 7.14,
+     "room": 0.78,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 0.43,
+     "line_mm": 5.85,
+     "sweep_deg": 71.8,
+     "spare_mm": {
+      "120": 6.55,
+      "150": 10.01,
+      "180": 13.46
+     },
+     "finger_locked_same_drum_N": 7.3,
+     "glove_allowed_Nmm": null
+    }
+   },
+   "little": {
+    "hand_flat": {
+     "holds_stop_hand_N": 2.71,
+     "holds_stop_desk_N": 3.28,
+     "aim_N": 7.1,
+     "work_N": 7.3,
+     "floor_N": 9.13,
+     "cap_N": 6.92,
+     "room": 0.76,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 0.42,
+     "line_mm": 6.95,
+     "sweep_deg": 81.39,
+     "spare_mm": {
+      "120": 5.45,
+      "150": 8.9,
+      "180": 12.36
+     },
+     "finger_locked_same_drum_N": 7.71,
+     "glove_allowed_Nmm": null
+    },
+    "spreading_straight_up": {
+     "holds_stop_hand_N": 3.34,
+     "holds_stop_desk_N": 4.04,
+     "aim_N": 7.1,
+     "work_N": 7.3,
+     "floor_N": 9.13,
+     "cap_N": 6.92,
+     "room": 0.76,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 0.42,
+     "line_mm": 6.95,
+     "sweep_deg": 81.39,
+     "spare_mm": {
+      "120": 5.45,
+      "150": 8.9,
+      "180": 12.36
+     },
+     "finger_locked_same_drum_N": 7.71,
+     "glove_allowed_Nmm": null
+    }
+   }
+  },
+  "existing cartridge, 0.6 mm wire spring": {
+   "index": {
+    "hand_flat": {
+     "holds_stop_hand_N": 3.74,
+     "holds_stop_desk_N": 4.33,
+     "aim_N": 4.45,
+     "work_N": 4.57,
+     "floor_N": 5.72,
+     "cap_N": 7.14,
+     "room": 1.25,
+     "spread_allowed_pct": 22.16,
+     "open": true,
+     "loop_mm": 3.16,
+     "line_mm": 8.75,
+     "sweep_deg": 96.97,
+     "spare_mm": {
+      "120": 3.65,
+      "150": 7.11,
+      "180": 10.56
+     },
+     "finger_locked_same_drum_N": 4.86,
+     "glove_allowed_Nmm": 0.56
+    },
+    "spreading_straight_up": {
+     "holds_stop_hand_N": 4.93,
+     "holds_stop_desk_N": 5.7,
+     "aim_N": 5.83,
+     "work_N": 5.95,
+     "floor_N": 7.44,
+     "cap_N": 7.14,
+     "room": 0.96,
+     "spread_allowed_pct": 0.0,
+     "open": false,
+     "loop_mm": 8.25,
+     "line_mm": 14.35,
+     "sweep_deg": 145.56,
+     "spare_mm": {
+      "120": -1.94,
+      "150": 1.51,
+      "180": 4.97
+     },
+     "finger_locked_same_drum_N": 13.66,
+     "glove_allowed_Nmm": null
+    }
+   },
+   "middle": {
+    "hand_flat": {
+     "holds_stop_hand_N": 3.07,
+     "holds_stop_desk_N": 3.42,
+     "aim_N": 3.72,
+     "work_N": 3.85,
+     "floor_N": 4.81,
+     "cap_N": 7.41,
+     "room": 1.54,
+     "spread_allowed_pct": 42.58,
+     "open": true,
+     "loop_mm": 0.46,
+     "line_mm": 4.77,
+     "sweep_deg": 62.47,
+     "spare_mm": {
+      "120": 7.63,
+      "150": 11.08,
+      "180": 14.54
+     },
+     "finger_locked_same_drum_N": 3.89,
+     "glove_allowed_Nmm": 7.92
+    },
+    "spreading_straight_up": {
+     "holds_stop_hand_N": 4.49,
+     "holds_stop_desk_N": 5.01,
+     "aim_N": 5.14,
+     "work_N": 5.26,
+     "floor_N": 6.57,
+     "cap_N": 7.41,
+     "room": 1.13,
+     "spread_allowed_pct": 11.95,
+     "open": false,
+     "loop_mm": 5.69,
+     "line_mm": 10.51,
+     "sweep_deg": 112.29,
+     "spare_mm": {
+      "120": 1.89,
+      "150": 5.34,
+      "180": 8.8
+     },
+     "finger_locked_same_drum_N": 5.3,
+     "glove_allowed_Nmm": null
+    }
+   },
+   "ring": {
+    "hand_flat": {
+     "holds_stop_hand_N": 2.63,
+     "holds_stop_desk_N": 2.96,
+     "aim_N": 3.72,
+     "work_N": 3.85,
+     "floor_N": 4.81,
+     "cap_N": 7.14,
+     "room": 1.49,
+     "spread_allowed_pct": 39.11,
+     "open": true,
+     "loop_mm": 0.45,
+     "line_mm": 4.63,
+     "sweep_deg": 61.22,
+     "spare_mm": {
+      "120": 7.77,
+      "150": 11.23,
+      "180": 14.68
+     },
+     "finger_locked_same_drum_N": 3.85,
+     "glove_allowed_Nmm": 9.11
+    },
+    "spreading_straight_up": {
+     "holds_stop_hand_N": 3.79,
+     "holds_stop_desk_N": 4.26,
+     "aim_N": 4.38,
+     "work_N": 4.5,
+     "floor_N": 5.63,
+     "cap_N": 7.14,
+     "room": 1.27,
+     "spread_allowed_pct": 23.75,
+     "open": true,
+     "loop_mm": 2.89,
+     "line_mm": 7.3,
+     "sweep_deg": 84.42,
+     "spare_mm": {
+      "120": 5.1,
+      "150": 8.55,
+      "180": 12.01
+     },
+     "finger_locked_same_drum_N": 4.5,
+     "glove_allowed_Nmm": 1.08
+    }
+   },
+   "little": {
+    "hand_flat": {
+     "holds_stop_hand_N": 2.71,
+     "holds_stop_desk_N": 3.28,
+     "aim_N": 3.72,
+     "work_N": 3.84,
+     "floor_N": 4.81,
+     "cap_N": 6.92,
+     "room": 1.44,
+     "spread_allowed_pct": 36.06,
+     "open": true,
+     "loop_mm": 0.45,
+     "line_mm": 5.7,
+     "sweep_deg": 70.48,
+     "spare_mm": {
+      "120": 6.7,
+      "150": 10.16,
+      "180": 13.62
+     },
+     "finger_locked_same_drum_N": 4.1,
+     "glove_allowed_Nmm": 5.11
+    },
+    "spreading_straight_up": {
+     "holds_stop_hand_N": 3.34,
+     "holds_stop_desk_N": 4.04,
+     "aim_N": 4.16,
+     "work_N": 4.28,
+     "floor_N": 5.35,
+     "cap_N": 6.92,
+     "room": 1.29,
+     "spread_allowed_pct": 25.56,
+     "open": true,
+     "loop_mm": 2.07,
+     "line_mm": 7.48,
+     "sweep_deg": 85.96,
+     "spare_mm": {
+      "120": 4.92,
+      "150": 8.38,
+      "180": 11.83
+     },
+     "finger_locked_same_drum_N": 4.53,
+     "glove_allowed_Nmm": 1.26
+    }
+   }
+  }
+ },
+ "costs": {
+  "four_lanes_usd": {
+   "cord loop and lead pin, this folder": [
+    0.0,
+    2.79
+   ],
+   "Century 71041CS": 29.96,
+   "Lee LC 026E 12 M": 32.16,
+   "0.7 x 9 x 35 mm pack of ten, price from a search result": 3.15,
+   "0.6 x 9 x 35 mm pack of ten, price from a search result": 3.61
+  },
+  "already_on_the_order": [
+   "H6 1 mm elastic",
+   "D2 0.7 mm HB lead"
+  ],
+  "second_roll_if_the_first_runs_out": 2.79,
+  "horizontal_build_usd": {
+   "before": [
+    271.48,
+    411.57
+   ],
+   "after": [
+    241.52,
+    382.2
+   ]
+  }
+ }
+}
