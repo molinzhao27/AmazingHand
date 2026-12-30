@@ -1,0 +1,71 @@
+{
+ "settings": {
+  "layer_height": "0.16",
+  "wall_loops": "4",
+  "sparse_infill_density": "40%",
+  "brim_type": "outer_only",
+  "brim_width": "3",
+  "enable_prime_tower": "0",
+  "support_on_build_plate_only": "1",
+  "printer": "Anycubic Kobra X 0.4 nozzle",
+  "filament": "Anycubic PETG @Anycubic Kobra X 0.4 nozzle"
+ },
+ "jobs": {
+  "one_lid": {
+   "parts": [
+    "lid_stop"
+   ],
+   "time": "28m 10s",
+   "grams_total": 7.27,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament",
+    "not_support_traditional_timelapse"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  },
+  "bar_and_rails": {
+   "parts": [
+    "comb_left",
+    "comb_right",
+    "rail_left",
+    "rail_right",
+    "shoe_left",
+    "shoe_right"
+   ],
+   "time": "4h 19m 58s",
+   "grams_total": 94.88,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": false,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  }
+ }
+}

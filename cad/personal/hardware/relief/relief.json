@@ -1,0 +1,200 @@
+{
+ "units": "mm, N",
+ "status": "CAD, calculation and slicer only. Nothing printed, assembled or pushed.",
+ "frame": "rack x and y, z = 0 on top of the shelf",
+ "new_board_or_shelf_holes": [],
+ "uses_existing_pillar_holes_xy": [
+  [
+   -177.0,
+   190.0
+  ],
+  [
+   -177.0,
+   323.0
+  ],
+  [
+   177.0,
+   190.0
+  ],
+  [
+   177.0,
+   323.0
+  ]
+ ],
+ "tab_rear_face_y": [
+  261.35,
+  301.6
+ ],
+ "blade_face_y": {
+  "parked": 261.1,
+  "latched_hard_stop": 301.2
+ },
+ "stroke": 40.1,
+ "latch_play": 0.483,
+ "lid_stop": {
+  "bridge_y_in_coupler_frame": [
+   55.0,
+   57.1
+  ],
+  "payout_past_zero_mark": 1.35,
+  "without_it": 5.0
+ },
+ "bar_holes_from_left_and_rear_edge": [
+  [
+   10.0,
+   4.5
+  ],
+  [
+   10.0,
+   15.5
+  ],
+  [
+   58.46,
+   10.0
+  ],
+  [
+   86.46,
+   10.0
+  ],
+  [
+   142.46,
+   10.0
+  ],
+  [
+   247.54,
+   10.0
+  ],
+  [
+   275.54,
+   10.0
+  ],
+  [
+   331.54,
+   10.0
+  ],
+  [
+   370.0,
+   4.5
+  ],
+  [
+   370.0,
+   15.5
+  ]
+ ],
+ "forces": {
+  "status": "calculated, not measured",
+  "push_per_tab_n": 19.2,
+  "ten_at_once_n": 192,
+  "each_hand_n": 96,
+  "bar_sag_ten_at_once_mm": 0.5,
+  "blade_root_mpa_across_layers": 4.0,
+  "stop_contact": {
+   "height_mm": 1.2,
+   "mpa": 3.3
+  },
+  "slack_line_gap_when_latched_mm": 2.77,
+  "magnet_pull_left_per_lane_n": 2.5,
+  "latch_load_total_n": 25.0,
+  "latch_finger_strain_pct": 0.42,
+  "latch_finger_press_n": 2.1,
+  "one_hand_offset_that_jams_mm": {
+   "friction 0.15": 240,
+   "friction 0.25": 144,
+   "friction 0.35": 103
+  }
+ },
+ "bom": [
+  {
+   "item": "Aluminium flat bar 20 x 5 x 380 mm",
+   "qty": 1
+  },
+  {
+   "item": "M3x12 button head screw + nut, combs to bar",
+   "qty": 6
+  },
+  {
+   "item": "M3x10 button head screw + nut, bar to shoes",
+   "qty": 4
+  },
+  {
+   "item": "M3x16 button head screw + nut + threadlocker, shoe cross screws",
+   "qty": 4
+  },
+  {
+   "item": "M4x70 screw, replaces the four outer pillar screws at y 190 and 323; keep their nuts and washers",
+   "qty": 4
+  }
+ ],
+ "parts": {
+  "lid_stop": {
+   "qty": 10,
+   "size_mm": [
+    24.0,
+    116.0,
+    10.88
+   ],
+   "solid_cm3": 6.79,
+   "orientation": "text face on the bed, replaces release/stl/lid.stl"
+  },
+  "comb_left": {
+   "qty": 1,
+   "size_mm": [
+    122.0,
+    20.0,
+    10.1
+   ],
+   "solid_cm3": 9.76,
+   "orientation": "strip on the bed, blades up"
+  },
+  "comb_right": {
+   "qty": 1,
+   "size_mm": [
+    122.0,
+    20.0,
+    10.1
+   ],
+   "solid_cm3": 9.76,
+   "orientation": "strip on the bed, blades up"
+  },
+  "rail_left": {
+   "qty": 1,
+   "size_mm": [
+    45.0,
+    148.0,
+    12.0
+   ],
+   "solid_cm3": 22.24,
+   "orientation": "outer side on the bed"
+  },
+  "rail_right": {
+   "qty": 1,
+   "size_mm": [
+    45.0,
+    148.0,
+    12.0
+   ],
+   "solid_cm3": 22.24,
+   "orientation": "outer side on the bed"
+  },
+  "shoe_left": {
+   "qty": 1,
+   "size_mm": [
+    14.7,
+    72.0,
+    25.0
+   ],
+   "solid_cm3": 16.56,
+   "orientation": "roof on the bed, open side up"
+  },
+  "shoe_right": {
+   "qty": 1,
+   "size_mm": [
+    14.7,
+    72.0,
+    25.0
+   ],
+   "solid_cm3": 16.56,
+   "orientation": "roof on the bed, open side up"
+  }
+ }
+}

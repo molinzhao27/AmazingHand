@@ -1,0 +1,14 @@
+{
+ "method": "rigid CAD meshes, nominal sizes, 41 bar positions. 5.0 means 5 or more, 0 means bolted on",
+ "gaps": {
+  "rails_to_shelf_and_pillars_mm": 0.0,
+  "bar_to_shelf_and_pillars_mm": 5.0,
+  "rails_to_couplers_mm": 3.46,
+  "bar_to_couplers_mm": 0.7,
+  "rails_to_springs_and_drawbars_mm": 5.0,
+  "bar_to_springs_and_drawbars_mm": 5.0,
+  "rails_to_sheaths_mm": 5.0,
+  "bar_to_sheaths_mm": 5.0,
+  "rearm_key_to_parked_bar_mm": 1.4
+ }
+}
