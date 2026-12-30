@@ -1,0 +1,86 @@
+{
+ "parts": {
+  "base": {
+   "volume_mm3": 1897.744,
+   "removed_mm3": 6.116,
+   "added_mm3": 0.0,
+   "solids": 1
+  },
+  "proximal": {
+   "volume_mm3": 4948.876,
+   "removed_mm3": 491.374,
+   "added_mm3": 0.0,
+   "solids": 1
+  },
+  "middle": {
+   "volume_mm3": 2557.762,
+   "removed_mm3": 79.649,
+   "added_mm3": 0.0,
+   "solids": 1
+  },
+  "distal": {
+   "volume_mm3": 1711.57,
+   "removed_mm3": 96.323,
+   "added_mm3": 0.0,
+   "solids": 1
+  }
+ },
+ "clash_mm3": {},
+ "knot_to_clevis_mm": 0.347,
+ "spring_open_mm": {
+  "rest": 0.0,
+  "straight": -0.665,
+  "curl": 0.124,
+  "fist": 0.029,
+  "mcp_held": 4.746,
+  "mcp_open_rest_bent": 7.129,
+  "limit": 0.327
+ },
+ "section_kept": {
+  "area": 0.867,
+  "finger_bending": 0.92,
+  "sideways_bending": 0.757
+ },
+ "walls_mm": {
+  "trough_to_centre_tunnels": 1.35,
+  "tunnel_to_centre_tunnels": 0.9,
+  "rib_between_grooves": 0.7,
+  "groove_ledge_width": 1.067,
+  "dip_floor_to_pin_bore": 0.65,
+  "base_under_knot": 1.898
+ },
+ "spring": {
+  "part": "Lee Spring LEM050AB 03 M",
+  "od": 3.51,
+  "wire": 0.48,
+  "free": 16.99,
+  "max_length": 27.79,
+  "max_load": 12.01,
+  "rate": 0.94,
+  "initial": 1.77,
+  "initial_tol": 0.36
+ },
+ "trough_mm": 26.314,
+ "mass_g": {
+  "plastic_removed": 0.77,
+  "spring": 0.338,
+  "screw": 0.175,
+  "net": -0.257
+ },
+ "mesh_closed": {
+  "base": true,
+  "proximal": true,
+  "middle": true,
+  "distal": true
+ },
+ "step_solids": 12,
+ "step_volume_error_mm3": 0.044,
+ "checks": {
+  "only_removes_material": true,
+  "one_solid_each": true,
+  "meshes_closed": true,
+  "cord_and_spring_clear": true,
+  "step_reopens": true,
+  "spring_within_rating": true
+ }
+}
