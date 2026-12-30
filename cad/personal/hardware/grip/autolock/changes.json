@@ -1,0 +1,21 @@
+{
+  "index_base": {"bone": 16, "op": "replace", "stl": "stl/index_base.stl"},
+  "index_strut": {"bone": 16, "op": "add", "stl": "stl/index_strut.stl"},
+  "index_strut_pin": {"bone": 16, "op": "add", "stl": "stl/index_strut_pin.stl"},
+  "middle_base": {"bone": 17, "op": "replace", "stl": "stl/middle_base.stl"},
+  "middle_strut": {"bone": 17, "op": "add", "stl": "stl/middle_strut.stl"},
+  "middle_strut_pin": {"bone": 17, "op": "add", "stl": "stl/middle_strut_pin.stl"},
+  "ring_base": {"bone": 18, "op": "replace", "stl": "stl/ring_base.stl"},
+  "ring_strut": {"bone": 18, "op": "add", "stl": "stl/ring_strut.stl"},
+  "ring_strut_pin": {"bone": 18, "op": "add", "stl": "stl/ring_strut_pin.stl"},
+  "little_base": {"bone": 19, "op": "replace", "stl": "stl/little_base.stl"},
+  "little_strut": {"bone": 19, "op": "add", "stl": "stl/little_strut.stl"},
+  "little_strut_pin": {"bone": 19, "op": "add", "stl": "stl/little_strut_pin.stl"},
+  "palm_strut_recess_index": {"bone": 0, "op": "subtract", "target": "palm_10", "stl": "stl/palm_strut_recess_index.stl"},
+  "palm_strut_recess_middle": {"bone": 0, "op": "subtract", "target": "palm_10", "stl": "stl/palm_strut_recess_middle.stl"},
+  "palm_strut_recess_ring": {"bone": 0, "op": "subtract", "target": "palm_10", "stl": "stl/palm_strut_recess_ring.stl"},
+  "palm_strut_recess_little": {"bone": 0, "op": "subtract", "target": "palm_10", "stl": "stl/palm_strut_recess_little.stl"},
+  "palm_tie_index_middle": {"bone": 0, "op": "union", "target": "palm_10", "stl": "../knuckles/stl/palm_tie_index_middle.stl"},
+  "palm_tie_middle_ring": {"bone": 0, "op": "union", "target": "palm_10", "stl": "../knuckles/stl/palm_tie_middle_ring.stl"},
+  "palm_tie_ring_little": {"bone": 0, "op": "union", "target": "palm_10", "stl": "../knuckles/stl/palm_tie_ring_little.stl"}
+}
