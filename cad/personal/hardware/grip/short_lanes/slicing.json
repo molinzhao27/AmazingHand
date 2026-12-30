@@ -1,0 +1,148 @@
+{
+ "status": "sliced only, nothing printed",
+ "slicer": "AnycubicSlicerNext 2.0.0.3",
+ "settings": {
+  "layer_height": "0.16",
+  "wall_loops": "4",
+  "sparse_infill_density": "40%",
+  "brim_type": "outer_only",
+  "brim_width": "3",
+  "enable_prime_tower": "0",
+  "support_on_build_plate_only": "1",
+  "printer": "Anycubic Kobra X 0.4 nozzle",
+  "filament": "Anycubic PETG @Anycubic Kobra X 0.4 nozzle"
+ },
+ "jobs": {
+  "drive_first": {
+   "parts": [
+    "small_cradle",
+    "small_drum",
+    "small_guard"
+   ],
+   "time": "1h 52m 51s",
+   "grams_total": 32.97,
+   "grams_brim": 0.25,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {
+    "small_cradle": [
+     {
+      "z_mm": 18.52,
+      "area_mm2": 91.04,
+      "reach_mm": 8.6,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     },
+     {
+      "z_mm": 18.52,
+      "area_mm2": 161.1,
+      "reach_mm": 9.1,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ]
+   },
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  },
+  "spread_lane_first": {
+   "parts": [
+    "line_hood",
+    "preload_ring_0p5",
+    "preload_ring_1p0",
+    "preload_ring_2p0_a",
+    "preload_ring_2p0_b",
+    "spread_cartridge",
+    "spread_cover",
+    "spread_lid",
+    "spread_puller",
+    "spread_shuttle",
+    "spread_tray"
+   ],
+   "time": "1h 52m 57s",
+   "grams_total": 35.71,
+   "grams_brim": 0.82,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament",
+    "not_support_traditional_timelapse"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {
+    "spread_cartridge": [
+     {
+      "z_mm": 8.92,
+      "area_mm2": 40.06,
+      "reach_mm": 3.4,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ],
+    "spread_shuttle": [
+     {
+      "z_mm": 8.92,
+      "area_mm2": 40.06,
+      "reach_mm": 3.4,
+      "starts_in_air": false,
+      "supported_share": 0.0
+     }
+    ]
+   },
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  },
+  "hoods_rest": {
+   "parts": [
+    "line_hood_a",
+    "line_hood_b",
+    "line_hood_c",
+    "line_hood_d",
+    "line_hood_e"
+   ],
+   "time": "48m 55s",
+   "grams_total": 13.67,
+   "grams_brim": 0.63,
+   "slicer_warnings": [
+    "bed_temperature_too_high_than_filament"
+   ],
+   "overhangs_reaching_2mm_or_starting_in_air": {},
+   "checks": {
+    "part_count": true,
+    "petg_only": true,
+    "settings_applied": true,
+    "kobra_x_0.4": true,
+    "brim_printed": true,
+    "supports_as_planned": true,
+    "on_bed": true,
+    "placed_as_laid_out": true,
+    "brims_separate": true,
+    "no_unsupported_start_in_air": true,
+    "project_3mf_clean": true,
+    "project_3mf_reslices_the_same": true
+   }
+  }
+ }
+}

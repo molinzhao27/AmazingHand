@@ -1,0 +1,295 @@
+{
+ "status": "CAD and calculation only. Nothing printed, loaded or powered.",
+ "unit": {
+  "overlaps": [],
+  "gaps_mm": {
+   "rest": {
+    "cartridge_to_rear_wall": 19.5,
+    "shuttle_to_front_wall": 3.0
+   },
+   "rest stop, hand shuttle on the front wall": {
+    "cartridge_to_rear_wall": 22.5,
+    "shuttle_to_front_wall": -0.0
+   },
+   "working": {
+    "cartridge_to_rear_wall": 13.5,
+    "shuttle_to_front_wall": 9.0
+   },
+   "worst case": {
+    "cartridge_to_rear_wall": 10.5,
+    "shuttle_to_front_wall": 12.0
+   },
+   "puller on the rear wall": {
+    "cartridge_to_rear_wall": 7.5,
+    "shuttle_to_front_wall": 15.0
+   },
+   "loop parted, cartridge at the rear": {
+    "cartridge_to_rear_wall": 0.0,
+    "shuttle_to_front_wall": 3.0
+   }
+  },
+  "spring_preload_range_N": {
+   "0 mm of rings": [
+    4.84,
+    7.19
+   ],
+   "1 mm of rings": [
+    5.27,
+    7.71
+   ],
+   "2 mm of rings": [
+    5.7,
+    8.23
+   ],
+   "3 mm of rings": [
+    6.12,
+    8.75
+   ],
+   "4 mm of rings": [
+    6.55,
+    9.27
+   ]
+  },
+  "screws": [
+   {
+    "use": "cover M2x6",
+    "into": 4.4,
+    "pilot": 5.5
+   },
+   {
+    "use": "lid M3x8",
+    "into": 5.6,
+    "pilot": 11.2
+   },
+   {
+    "use": "loop post M2x10",
+    "into": 5.0,
+    "pilot": 6.6
+   },
+   {
+    "use": "hood and tray M3x20, 6 beam, nut",
+    "past_nut": 6.1
+   },
+   {
+    "use": "tray front M3x12, 6 beam, nut",
+    "past_nut": 0.6
+   }
+  ],
+  "loads": {
+   "cartridge side walls at 12 N, MPa": 0.77,
+   "rear wall under the spring at 12 N, bending, MPa": 0.36,
+   "loop post M2 as a 1.5 mm cantilever at 12 N, MPa": 47.0
+  },
+  "checks": {
+   "no overlap and a clear thread path in six states": true,
+   "rings supplied per lane add up to the longest stack": true,
+   "softest spring in tolerance reaches the preload with the rings supplied": true,
+   "stiffest spring in tolerance comes down to it with no ring": true,
+   "puller stops before the spring is solid, 5 mm or more in hand": true,
+   "take-up limit covers the worst case with 2 mm more": true,
+   "stiffest spring at its limit stays under the 12 N ceiling": true,
+   "normal pull leaves the 9.6 to 12 N loop window open": true,
+   "sliders have room for the worst case": true,
+   "a parted cartridge never reaches the rear wall, even on a full 180 degree pull": true,
+   "travel.py uses this spring": true,
+   "1 mm left at 150 degrees in every case, manual lock": true,
+   "1 mm left at 120 degrees, nominal and full wrap": true,
+   "screws fit": true
+  }
+ },
+ "rack_with_patch": {
+  "exit": 0,
+  "failed": [],
+  "known_misses": [],
+  "fit": {
+   "sled at 0 mm": [],
+   "sled at 20 mm": [],
+   "sled at 40 mm": [],
+   "turning large": {
+    "overlaps": [],
+    "screw_above_case_mm_by_horn_face": {
+     "14.5": -0.5,
+     "16": 1.0,
+     "17.5": 2.5
+    }
+   },
+   "turning small": {
+    "overlaps": [],
+    "screw_above_case_mm_by_horn_face": {
+     "13.5": -0.6,
+     "15": 0.9,
+     "16.5": 2.4
+    }
+   },
+   "bare lines": []
+  },
+  "sled": {
+   "module_gap_mm": 0.5,
+   "lip_to_modules_mm": 1.5,
+   "foot_head_edge_to_glide_mm": 2.5,
+   "rail_overlap_run_and_slack_mm": [
+    67.0,
+    107.0
+   ],
+   "least_wood_between_base_holes_mm": 15.7,
+   "least_wood_to_base_edge_mm": 4.9,
+   "ok": true
+  },
+  "horn_screw_N_at_12N": 6.1,
+  "drum": {
+   "line_radius": 6.75,
+   "floor_radius": 6.5,
+   "flange_radius": 9.2,
+   "horn_screw_radii": [
+    5.6,
+    7.7
+   ],
+   "dead_wrap_deg": 60.0
+  },
+  "unchanged": {
+   "shafts": true,
+   "ports": true,
+   "sled": true,
+   "beam_slots": true,
+   "drill_csv": true
+  }
+ },
+ "power_with_patch": {
+  "exit": 0,
+  "tests_exit": 0,
+  "failed": [],
+  "fuse_hold_a": {
+   "F3": 1.43,
+   "F6": 1.43
+  },
+  "small_servo_stall_share": {
+   "thumb_flex": 0.284,
+   "index_side": 0.272,
+   "middle_side": 0.272,
+   "ring_side": 0.272,
+   "little_side": 0.272,
+   "thumb_side": 0.284
+  },
+  "brick_two_large_starting_a": 4.951
+ },
+ "meshes": {
+  "line_hood": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    14.9,
+    78.5,
+    11.9
+   ]
+  },
+  "preload_ring_0p5": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    9.3,
+    9.3,
+    0.5
+   ]
+  },
+  "preload_ring_1p0": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    9.3,
+    9.3,
+    1.0
+   ]
+  },
+  "preload_ring_2p0": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    9.3,
+    9.3,
+    2.0
+   ]
+  },
+  "small_cradle": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    29.0,
+    42.5,
+    39.0
+   ]
+  },
+  "small_drum": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    18.4,
+    18.4,
+    11.0
+   ]
+  },
+  "small_guard": {
+   "watertight": true,
+   "min_z": -0.0,
+   "size_mm": [
+    29.0,
+    42.5,
+    19.7
+   ]
+  },
+  "spread_cartridge": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    13.0,
+    45.5,
+    12.4
+   ]
+  },
+  "spread_cover": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    13.0,
+    38.5,
+    1.6
+   ]
+  },
+  "spread_lid": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    25.2,
+    102.0,
+    2.4
+   ]
+  },
+  "spread_puller": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    9.3,
+    9.3,
+    22.0
+   ]
+  },
+  "spread_shuttle": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    13.0,
+    15.0,
+    12.4
+   ]
+  },
+  "spread_tray": {
+   "watertight": true,
+   "min_z": 0.0,
+   "size_mm": [
+    25.2,
+    126.0,
+    19.8
+   ]
+  }
+ },
+ "failed": []
+}

@@ -1,0 +1,151 @@
+{
+ "status": "CAD and calculation only. Nothing printed or loaded. Unpowered.",
+ "units": "mm, N",
+ "spring": {
+  "part": "Lee Spring LC 026E 12 M",
+  "od": 9.14,
+  "wire": 0.66,
+  "free": 38.1,
+  "free_tol": 1.22,
+  "rate": 0.473,
+  "rate_tol": 0.1,
+  "solid": 6.07,
+  "solid_tol": 0.05,
+  "load_at_solid": 15.57,
+  "url": "https://www.leespring.com/product/compression-spring-lc026e12m-music-wire"
+ },
+ "cartridge": {
+  "length": 45.5,
+  "spring_set_length": 23.5,
+  "ring_nominal": 2.0,
+  "take_up_limit": 7.0,
+  "tray_slide": 22.5,
+  "retreat_left_at_rest": 19.5
+ },
+ "force": {
+  "preload": 6.9,
+  "accept": [
+   6.5,
+   7.3
+  ],
+  "at_1p5": 7.61,
+  "at_take_up_limit": 10.21,
+  "at_take_up_limit_stiffest": 10.94,
+  "shortest_spring": 14.5,
+  "solid_max": 6.37,
+  "per_mm_of_ring": 0.473
+ },
+ "hood": {
+  "y": [
+   -67.0,
+   11.5
+  ],
+  "x": [
+   -2.9,
+   3.3
+  ],
+  "bare_line_left_open_in_RUN_mm": 42.4
+ },
+ "parts": {
+  "spread_cartridge": {
+   "quantity": 4,
+   "print": "flat",
+   "size_mm": [
+    13.0,
+    45.5,
+    12.4
+   ],
+   "cm3": 4.551
+  },
+  "spread_puller": {
+   "quantity": 4,
+   "print": "flange on the bed, tube up",
+   "size_mm": [
+    9.3,
+    9.3,
+    22.0
+   ],
+   "cm3": 0.81
+  },
+  "spread_cover": {
+   "quantity": 4,
+   "print": "flat",
+   "size_mm": [
+    13.0,
+    38.5,
+    1.6
+   ],
+   "cm3": 0.749
+  },
+  "spread_shuttle": {
+   "quantity": 4,
+   "print": "flat",
+   "size_mm": [
+    13.0,
+    15.0,
+    12.4
+   ],
+   "cm3": 2.123
+  },
+  "spread_tray": {
+   "quantity": 4,
+   "print": "flat",
+   "size_mm": [
+    25.2,
+    126.0,
+    19.8
+   ],
+   "cm3": 18.111
+  },
+  "spread_lid": {
+   "quantity": 4,
+   "print": "flat",
+   "size_mm": [
+    25.2,
+    102.0,
+    2.4
+   ],
+   "cm3": 3.811
+  },
+  "preload_ring_0p5": {
+   "quantity": 4,
+   "print": "flat, stack to set the preload",
+   "size_mm": [
+    9.3,
+    9.3,
+    0.5
+   ],
+   "cm3": 0.014
+  },
+  "preload_ring_1p0": {
+   "quantity": 4,
+   "print": "flat, stack to set the preload",
+   "size_mm": [
+    9.3,
+    9.3,
+    1.0
+   ],
+   "cm3": 0.027
+  },
+  "preload_ring_2p0": {
+   "quantity": 8,
+   "print": "flat, stack to set the preload",
+   "size_mm": [
+    9.3,
+    9.3,
+    2.0
+   ],
+   "cm3": 0.054
+  },
+  "line_hood": {
+   "quantity": 6,
+   "print": "roof on the bed",
+   "size_mm": [
+    14.9,
+    78.5,
+    11.9
+   ],
+   "cm3": 2.288
+  }
+ }
+}
