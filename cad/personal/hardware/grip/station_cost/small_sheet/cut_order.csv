@@ -1,0 +1,46 @@
+step,take,take_mm,cut,set_mm,left_or_bottom,size_mm,right_or_top,about_mm
+1,trimmed panel,598 x 1207,horizontal,100,P1,598 x 100,P2,598 x 1103
+2,P1,598 x 100,vertical,504,B1 weight catch board,504 x 100,P3,90 x 100
+3,P3,90 x 100,horizontal,23.3,C4 rear fence blank,90 x 23.3,C5 front fence blank,90 x 72.7
+4,C4 rear fence blank,90 x 23.3,vertical,85,C4 rear fence,85 x 23.3,waste,
+5,C5 front fence blank,90 x 72.7,vertical,85,C5 front fence blank,85 x 72.7,waste,
+6,C5 front fence blank,85 x 72.7,horizontal,10.3,C5 front fence,85 x 10.3,waste,
+7,P2,598 x 1103,horizontal,267,P4,598 x 267,P5,598 x 832
+8,P4,598 x 267,vertical,200,A9 sole,200 x 267,P6,394 x 267
+9,P6,394 x 267,vertical,367,P7,367 x 267,C6 front stop blank,23 x 267
+10,P7,367 x 267,horizontal,105,P8,367 x 105,P9,367 x 158
+11,P8,367 x 105,vertical,37,A3 thumb slide,37 x 105,A2 main slide,326 x 105
+12,P9,367 x 158,horizontal,60,C3 collar post blank,367 x 60,P10,367 x 94
+13,C3 collar post blank,367 x 60,vertical,365,C3 collar post,365 x 60,waste,
+14,P10,367 x 94,horizontal,60,C3 collar post blank,367 x 60,P11,367 x 30
+15,C3 collar post blank,367 x 60,vertical,365,C3 collar post,365 x 60,waste,
+16,P11,367 x 30,vertical,30,D1 green knob,30 x 30,A5 thumb stop blank,333 x 30
+17,A5 thumb stop blank,333 x 30,vertical,19,A5 thumb stop,19 x 30,waste,
+18,C6 front stop blank,23 x 267,vertical,18,C6 front stop blank,18 x 267,waste,
+19,C6 front stop blank,18 x 267,horizontal,40,C6 front stop,18 x 40,waste,
+20,P5,598 x 832,horizontal,114,P12,598 x 114,P13,598 x 714
+21,P12,598 x 114,vertical,290,C2 collar,290 x 114,P14,304 x 114
+22,P14,304 x 114,vertical,36,A6 guide blank,36 x 114,A7 seat board blank,264 x 114
+23,A6 guide blank,36 x 114,horizontal,110,A6 guide,36 x 110,waste,
+24,A7 seat board blank,264 x 114,vertical,230,A7 seat board blank,230 x 114,waste,
+25,A7 seat board blank,230 x 114,horizontal,102,A7 seat board,230 x 102,waste,
+26,P13,598 x 714,horizontal,140,P15,598 x 140,P16,598 x 570
+27,P15,598 x 140,vertical,290,C1 bottle shelf,290 x 140,P17,304 x 140
+28,P17,304 x 140,horizontal,120,P18,304 x 120,A4 rail between the slides blank,304 x 16
+29,P18,304 x 120,vertical,24,A8 tile strip,24 x 120,P19,276 x 120
+30,P19,276 x 120,vertical,24,A8 tile strip,24 x 120,P20,248 x 120
+31,P20,248 x 120,vertical,24,A8 tile strip,24 x 120,P21,220 x 120
+32,P21,220 x 120,vertical,24,A8 tile strip,24 x 120,P22,192 x 120
+33,P22,192 x 120,vertical,24,A8 tile strip,24 x 120,P23,164 x 120
+34,P23,164 x 120,vertical,24,A8 tile strip,24 x 120,P24,136 x 120
+35,P24,136 x 120,vertical,24,A8 tile strip,24 x 120,P25,108 x 120
+36,P25,108 x 120,vertical,24,A8 tile strip,24 x 120,A8 tile strip blank,80 x 120
+37,A8 tile strip blank,80 x 120,vertical,24,A8 tile strip,24 x 120,waste,
+38,A4 rail between the slides blank,304 x 16,vertical,131,A4 rail between the slides blank,131 x 16,waste,
+39,A4 rail between the slides blank,131 x 16,horizontal,11,A4 rail between the slides,131 x 11,waste,
+40,P16,598 x 570,horizontal,450,A1 bed blank,598 x 450,P26,598 x 116
+41,A1 bed blank,598 x 450,vertical,582.8,A1 bed,582.8 x 450,waste,
+42,P26,598 x 116,vertical,504,B1 weight catch board blank,504 x 116,A6 guide blank,90 x 116
+43,B1 weight catch board blank,504 x 116,horizontal,100,B1 weight catch board,504 x 100,waste,
+44,A6 guide blank,90 x 116,vertical,36,A6 guide blank,36 x 116,waste,
+45,A6 guide blank,36 x 116,horizontal,110,A6 guide,36 x 110,waste,
