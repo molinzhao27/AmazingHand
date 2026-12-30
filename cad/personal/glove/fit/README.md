@@ -82,7 +82,7 @@ After fitting it, repeat the 20 bends, then compare with the bare finger. Remove
 ## Reproduce
 
 ```sh
-/Users/molin/AmazingHand/.venv/bin/python measure_fit.py    # about 15 s; rewrites report.json and strips.svg
+python measure_fit.py    # about 15 s; rewrites report.json and strips.svg
 ```
 
 It reads the committed `models/`, `assembly/stl/` and glove files. It stops if the viewer cores differ from the print STLs (now within 0.001 mm in size and 0.01 % in volume), if `glove/out` does not come from the current input, or if the 1.5 mm lining breaks a limit.
